@@ -1,0 +1,126 @@
+# ============================================================
+#  NexusAuction messages. Same format as NexusCore's messages.yml.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>AUCTION</bold></gradient> <dark_gray>»</dark_gray> "
+unlimited: "∞"
+search-none: "none"
+category-all: "All"
+category-none: "Other"
+history:
+  view-own: "Your history"
+  view-sales: "Server sales"
+
+sort:
+  newest: "Newest"
+  cheapest: "Lowest price"
+  priciest: "Highest price"
+  ending: "Ending soon"
+reason:
+  expired: "<#FF5C7A>Expired"
+  cancelled: "<gray>Cancelled"
+  removed: "<#FF5C7A>Removed by staff"
+  delivery: "<#4F8CFF>Bought (didn't fit)"
+
+auction:
+  listed:
+    - "<prefix><#5CE1A0>Listed <white><amount>× <item></white> for <white><price></white> (ends in <time_left>)."
+  fee-paid: "<prefix><gray>Listing fee paid: <white><fee>"
+  bought:
+    - "<prefix><#5CE1A0>You bought <white><amount>× <item></white> from <white><seller></white> for <white><price></white>."
+  sold:
+    - "<prefix><#5CE1A0><white><buyer></white> bought your <white><amount>× <item></white>! You received <white><money></white>."
+  sold-offline: "<prefix><#5CE1A0>While you were away you sold <white><count></white> listings for <white><money></white>."
+  items-waiting: "<prefix><gray>You have <white><count></white> items in your collection box. <#4F8CFF>/ah collect"
+  expired: "<prefix><gray>Your listing of <white><amount>× <item></white> expired. Collect it with <#4F8CFF>/ah collect</#4F8CFF>."
+  cancelled: "<prefix><#5CE1A0>Listing cancelled; <white><amount>× <item></white> returned to you."
+  cancelled-to-box: "<prefix><#5CE1A0>Listing cancelled; <white><amount>× <item></white> is in the seller's collection box."
+  removed: "<prefix><#5CE1A0>Removed <white><seller></white>'s listing of <white><amount>× <item></white>; it is in their collection box."
+  removed-by-staff: "<prefix><#FF5C7A>Staff removed your listing of <white><amount>× <item></white>. Collect it with <#4F8CFF>/ah collect</#4F8CFF>."
+  removed-offline: "<prefix><#FF5C7A>Staff removed <white><count></white> of your listings while you were away. <#4F8CFF>/ah collect"
+  delivered-to-box: "<prefix><yellow>Your inventory was full, so <white><amount>× <item></white> is waiting in <#4F8CFF>/ah collect</#4F8CFF>."
+  claimed: "<prefix><#5CE1A0>Collected <white><amount>× <item></white>."
+  claimed-all: "<prefix><#5CE1A0>Collected <white><count></white> items."
+  claimed-some: "<prefix><yellow>Collected <white><count></white> items; <white><left></white> didn't fit in your inventory."
+  broadcast: "<prefix><gray><white><seller></white> listed <white><amount>× <item></white> for <#5CE1A0><price></#5CE1A0>. <#4F8CFF>/ah"
+
+error:
+  no-item: "<prefix><#FF5C7A>Hold the item you want to sell in your main hand."
+  invalid-price: "<prefix><#FF5C7A>The price must be between <white><min></white> and <white><max></white> (e.g. 250, 1.5k, 2m)."
+  invalid-amount: "<prefix><#FF5C7A>You don't have that many in your hand."
+  blacklisted: "<prefix><#FF5C7A>That item can't be sold on the auction house."
+  damaged: "<prefix><#FF5C7A>Damaged items can't be listed."
+  limit-reached: "<prefix><#FF5C7A>You already have <white><limit></white> active listings."
+  cant-afford-fee: "<prefix><#FF5C7A>You can't afford the listing fee."
+  not-found: "<prefix><#FF5C7A>That listing is no longer available."
+  own-listing: "<prefix><#FF5C7A>You can't buy your own listing."
+  not-enough-money: "<prefix><#FF5C7A>You need <white><price></white> but have <white><balance></white>."
+  inventory-full: "<prefix><#FF5C7A>Make room in your inventory first."
+  not-allowed: "<prefix><#FF5C7A>You can only cancel your own listings."
+  economy-unavailable: "<prefix><#FF5C7A>The auction house is closed: no economy plugin is available."
+  payment-failed: "<prefix><#FF5C7A>The payment failed, nothing was charged. Please try again."
+  no-listings: "<prefix><#FF5C7A><player> has no active listings."
+  busy: "<prefix><yellow>That listing is being processed, try again in a moment."
+  database: "<prefix><#FF5C7A>The auction house couldn't save that change, nothing was charged or moved. Please try again."
+  unknown-category: "<prefix><#FF5C7A>There is no category called <white><category></white>."
+
+prompt:
+  price: "<prefix><gray>Type the price for the item in your hand (e.g. 250, 1.5k):"
+  search: "<prefix><gray>Type an item or player name to search for:"
+  search-sales: "<prefix><gray>Type an item name to see what it sold for:"
+
+confirm:
+  buy: "Buy <amount>× <item> for <price>?"
+  cancel: "Cancel your listing of <amount>× <item>?"
+  remove: "Remove <seller>'s listing of <amount>× <item>?"
+
+command:
+  purged: "<prefix><#5CE1A0>Removed <white><count></white> listings of <white><player></white>; the items are in their collection box."
+  reloaded:
+    - "<prefix><#5CE1A0>NexusAuction reloaded in <ms>ms."
+    - "[sound] success"
+  info:
+    - "<prefix><white><bold><amount>× <item></bold></white> <dark_gray>(#<id>)"
+    - "<gray>  Seller: <white><seller>"
+    - "<gray>  Price: <#5CE1A0><price>"
+    - "<gray>  Ends in: <white><time_left>"
+
+commands:
+  auction:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusAuction</bold></gradient> <dark_gray>- commands"
+    sell:
+      usage: "/<label> sell <price> [amount]"
+      description: "list the item in your hand"
+    search:
+      usage: "/<label> search <text>"
+      description: "search listings by item or seller"
+    listings:
+      usage: "/<label> listings [player]"
+      description: "your active listings"
+    collect:
+      usage: "/<label> collect"
+      description: "collect expired or cancelled items"
+    category:
+      usage: "/<label> category <category>"
+      description: "browse one category"
+    history:
+      usage: "/<label> history [player]"
+      description: "your sales, purchases and listings"
+    sales:
+      usage: "/<label> sales [item]"
+      description: "the server's latest sales (price check)"
+    cancel:
+      usage: "/<label> cancel <id> [reason]"
+      description: "cancel a listing (staff: remove it)"
+    admin:
+      usage: "/<label> admin [search]"
+      description: "moderate listings"
+    purge:
+      usage: "/<label> purge <player> [reason]"
+      description: "remove all listings of a player"
+    info:
+      usage: "/<label> info <id>"
+      description: "show a listing"
+    reload:
+      usage: "/<label> reload"
+      description: "reload NexusAuction"

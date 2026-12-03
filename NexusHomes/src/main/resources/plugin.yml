@@ -1,0 +1,89 @@
+name: NexusHomes
+version: '${project.version}'
+main: dev.nexus.homes.NexusHomes
+api-version: '26.3'
+description: Personal homes with a full GUI, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+
+# Commands (/homes, /home, /sethome, /delhome) are registered at runtime so their names and aliases
+# can be changed in config.yml.
+
+permissions:
+  nexushomes.player:
+    description: Everything a normal player needs.
+    default: true
+    children:
+      nexushomes.use: true
+      nexushomes.command.set: true
+      nexushomes.command.delete: true
+      nexushomes.command.rename: true
+      nexushomes.command.tp: true
+      nexushomes.command.icon: true
+      nexushomes.command.list: true
+  nexushomes.use:
+    description: Use /homes and /home and open the homes menu.
+    default: true
+  nexushomes.command.set:
+    description: Set or move your own homes (/sethome, /homes set).
+    default: true
+  nexushomes.command.delete:
+    description: Delete your own homes (/delhome, /homes delete).
+    default: true
+  nexushomes.command.rename:
+    description: Rename your own homes.
+    default: true
+  nexushomes.command.tp:
+    description: Teleport to your own homes.
+    default: true
+  nexushomes.command.icon:
+    description: Change the menu icon of your own homes.
+    default: true
+  nexushomes.command.list:
+    description: List your homes in chat.
+    default: true
+  nexushomes.admin:
+    description: Every NexusHomes admin permission.
+    default: op
+    children:
+      nexushomes.player: true
+      nexushomes.admin.others: true
+      nexushomes.admin.manage: true
+      nexushomes.admin.reload: true
+      nexushomes.admin.import: true
+      nexushomes.bypass.cooldown: true
+      nexushomes.bypass.delay: true
+      nexushomes.bypass.disabled-worlds: true
+      nexushomes.bypass.world-limits: true
+      nexushomes.bypass.blocked-worlds: true
+      nexushomes.limit.unlimited: true
+  nexushomes.admin.others:
+    description: View, list and teleport to other players' homes (/homes others <player>).
+    default: op
+  nexushomes.admin.manage:
+    description: Create, move, rename, re-icon and delete other players' homes from their homes menu.
+    default: op
+  nexushomes.admin.import:
+    description: Copy homes from EssentialsX (/homes import essentials).
+    default: op
+  nexushomes.admin.reload:
+    description: Reload NexusHomes (/homes reload).
+    default: op
+  nexushomes.bypass.cooldown:
+    description: No cooldown between home teleports.
+    default: op
+  nexushomes.bypass.delay:
+    description: Teleport to homes without the warm-up.
+    default: op
+  nexushomes.bypass.disabled-worlds:
+    description: Set homes in worlds listed under homes.disabled-worlds.
+    default: op
+  nexushomes.bypass.world-limits:
+    description: Ignore homes.world-limits (per-world home limits).
+    default: op
+  nexushomes.bypass.blocked-worlds:
+    description: Use /home while standing in a world listed under teleport.blocked-from-worlds.
+    default: op
+  nexushomes.limit.unlimited:
+    description: No home limit. Use nexushomes.limit.<number> (e.g. nexushomes.limit.5) for a specific limit.
+    default: false

@@ -1,0 +1,23 @@
+# ============================================================
+#  NexusSpawn spawn points. Set them in game with /setspawn [name] [priority] [permission].
+#  /spawn sends a player to the usable spawn with the highest priority. "main" is the protected spawn,
+#  "first-join" (if set) is where brand-new players appear.
+#
+#  spawns:
+#    main:
+#      world: world
+#      x: 0.5
+#      y: 64.0
+#      z: 0.5
+#      yaw: 0.0
+#      pitch: 0.0
+#      permission: ""          # "" = everyone
+#      priority: 0
+#    vip:
+#      world: world
+#      ...
+#      permission: nexusspawn.spawn.vip
+#      priority: 10
+# ============================================================
+
+spawns: {}

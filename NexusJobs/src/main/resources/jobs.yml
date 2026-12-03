@@ -1,0 +1,149 @@
+# ============================================================
+#  NexusJobs jobs. Every job here is an example: rename, change or delete them, or add your own.
+#  Changes made with /jobs editor are written to this file. Reload with /jobs reload.
+#
+#  <id>:                        a-z, 0-9, _ and - (used in commands and placeholders)
+#    name, icon, description    how the job looks in menus
+#    permission: ""             needed to join (empty = everyone)
+#    max-level: 50              highest level (default: config.yml levels.max-level)
+#    xp-formula: "..."          job XP from <level> to the next (default: config.yml levels.xp-formula)
+#    income-bonus-per-level: 1  +N % money per level above 1
+#    xp-bonus-per-level: 0      +N % job XP per level above 1
+#    salary: "10 + 2 * level"   money every salary interval while working ("none" = no salary,
+#                               left out = config.yml salary.formula)
+#    actions:                   what pays: { type, targets, money, xp }
+#      type: BLOCK_BREAK, BLOCK_PLACE, HARVEST, MOB_KILL, PLAYER_KILL, CRAFT, FISH, SMELT, ENCHANT, BREED, TAME,
+#            CONSUME, DAMAGE_DEALT, PROJECTILE_HIT, DAMAGE_TAKEN, or EXPLORE (first players in a chunk; targets
+#            are world names)
+#      targets: names with * wildcards or @blocks/@items/@edible/@records; left out = anything
+#      count-placed: true       also pay for blocks players placed themselves (default false)
+#      per-amount: true/false   pay per item/damage point (default true for CRAFT, SMELT and damage)
+#    perks:                     potion effects from a level on: { level, effect, amplifier (0 = level I) }
+#    rewards:                   at a level ("10") or every N levels ("every-5"): money, items, commands,
+#                               permissions (LuckPerms), xp, display lines for the menu
+# ============================================================
+
+jobs:
+  miner:
+    name: "<#9AA5B1>Miner"
+    icon: IRON_PICKAXE
+    description: ["<gray>Mine stone and ores underground."]
+    income-bonus-per-level: 1.0
+    actions:
+      - { type: BLOCK_BREAK, targets: [STONE, DEEPSLATE, ANDESITE, DIORITE, GRANITE, TUFF, CALCITE, NETHERRACK, BLACKSTONE, BASALT, END_STONE], money: 0.05, xp: 0.5 }
+      - { type: BLOCK_BREAK, targets: [COAL_ORE, DEEPSLATE_COAL_ORE, COPPER_ORE, DEEPSLATE_COPPER_ORE, NETHER_QUARTZ_ORE], money: 1, xp: 4 }
+      - { type: BLOCK_BREAK, targets: [IRON_ORE, DEEPSLATE_IRON_ORE, NETHER_GOLD_ORE, REDSTONE_ORE, DEEPSLATE_REDSTONE_ORE], money: 2, xp: 7 }
+      - { type: BLOCK_BREAK, targets: [GOLD_ORE, DEEPSLATE_GOLD_ORE, LAPIS_ORE, DEEPSLATE_LAPIS_ORE], money: 3, xp: 10 }
+      - { type: BLOCK_BREAK, targets: [DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE, EMERALD_ORE, DEEPSLATE_EMERALD_ORE], money: 10, xp: 25 }
+      - { type: BLOCK_BREAK, targets: [ANCIENT_DEBRIS], money: 25, xp: 50 }
+    perks:
+      - { level: 15, effect: haste, amplifier: 0 }
+      - { level: 40, effect: haste, amplifier: 1 }
+    rewards:
+      every-10: { money: 500, display: ["<#FFB86B>$500"] }
+      "25": { items: [ { material: DIAMOND_PICKAXE, amount: 1 } ], display: ["<aqua>A diamond pickaxe"] }
+
+  farmer:
+    name: "<#5CE1A0>Farmer"
+    icon: WHEAT
+    description: ["<gray>Harvest grown crops and breed animals."]
+    income-bonus-per-level: 1.0
+    actions:
+      - { type: HARVEST, targets: [WHEAT, CARROTS, POTATOES, BEETROOTS], money: 0.4, xp: 2 }
+      - { type: HARVEST, targets: [NETHER_WART, COCOA, SWEET_BERRY_BUSH], money: 0.5, xp: 2 }
+      - { type: BLOCK_BREAK, targets: [MELON, PUMPKIN], money: 0.6, xp: 3 }
+      - { type: BLOCK_BREAK, targets: [SUGAR_CANE, CACTUS, BAMBOO], money: 0.1, xp: 0.5 }
+      - { type: BREED, money: 1.5, xp: 5 }
+    perks:
+      - { level: 20, effect: saturation, amplifier: 0 }
+    rewards:
+      every-10: { money: 500, display: ["<#FFB86B>$500"] }
+      "20": { items: [ { material: GOLDEN_HOE, amount: 1 } ], display: ["<gold>A golden hoe"] }
+
+  hunter:
+    name: "<#FF5C7A>Hunter"
+    icon: IRON_SWORD
+    description: ["<gray>Hunt hostile mobs and animals."]
+    income-bonus-per-level: 1.0
+    actions:
+      - { type: MOB_KILL, targets: [ZOMBIE, HUSK, DROWNED, SKELETON, STRAY, SPIDER, CAVE_SPIDER, SLIME, ZOMBIE_VILLAGER], money: 2, xp: 6 }
+      - { type: MOB_KILL, targets: [CREEPER, WITCH, PHANTOM, PILLAGER, VINDICATOR, MAGMA_CUBE, BLAZE, GHAST, HOGLIN, PIGLIN_BRUTE, GUARDIAN], money: 4, xp: 10 }
+      - { type: MOB_KILL, targets: [ENDERMAN, WITHER_SKELETON, EVOKER, RAVAGER, SHULKER, ELDER_GUARDIAN], money: 8, xp: 20 }
+      - { type: MOB_KILL, targets: [COW, PIG, SHEEP, CHICKEN, RABBIT, MOOSHROOM, GOAT], money: 0.5, xp: 2 }
+    perks:
+      - { level: 25, effect: strength, amplifier: 0 }
+    rewards:
+      every-10: { money: 500, display: ["<#FFB86B>$500"] }
+
+  fisherman:
+    name: "<#4F8CFF>Fisherman"
+    icon: FISHING_ROD
+    description: ["<gray>Catch fish and treasure."]
+    income-bonus-per-level: 1.5
+    actions:
+      - { type: FISH, targets: [COD, SALMON], money: 2, xp: 8 }
+      - { type: FISH, targets: [TROPICAL_FISH, PUFFERFISH], money: 4, xp: 12 }
+      - { type: FISH, targets: [NAME_TAG, SADDLE, NAUTILUS_SHELL, ENCHANTED_BOOK, BOW, FISHING_ROD], money: 10, xp: 20 }
+    perks:
+      - { level: 20, effect: luck, amplifier: 0 }
+      - { level: 30, effect: water_breathing, amplifier: 0 }
+    rewards:
+      every-10: { money: 500, display: ["<#FFB86B>$500"] }
+
+  builder:
+    name: "<#FFB86B>Builder"
+    icon: BRICKS
+    description: ["<gray>Place blocks to build."]
+    income-bonus-per-level: 0.5
+    actions:
+      - { type: BLOCK_PLACE, targets: ["*_PLANKS", "*_LOG", "*_WOOD", "*BRICKS", "*_CONCRETE", "*_TERRACOTTA", "*GLASS*", STONE, SMOOTH_STONE, "*_STAIRS", "*_SLAB", "*_WALL", "*_FENCE"], money: 0.1, xp: 0.6 }
+      - { type: BLOCK_PLACE, targets: [QUARTZ_BLOCK, "*_QUARTZ*", PRISMARINE, "*PRISMARINE*", "*PURPUR*", "*_COPPER"], money: 0.3, xp: 1.5 }
+    perks:
+      - { level: 20, effect: jump_boost, amplifier: 0 }
+    rewards:
+      every-10: { money: 400, display: ["<#FFB86B>$400"] }
+
+  woodcutter:
+    name: "<#C08552>Woodcutter"
+    icon: IRON_AXE
+    description: ["<gray>Chop down trees."]
+    income-bonus-per-level: 1.0
+    actions:
+      - { type: BLOCK_BREAK, targets: ["*_LOG", "*_STEM", "*_WOOD", "*_HYPHAE"], money: 0.4, xp: 2 }
+      - { type: BLOCK_BREAK, targets: ["*_LEAVES"], money: 0.02, xp: 0.1 }
+    perks:
+      - { level: 15, effect: haste, amplifier: 0 }
+    rewards:
+      every-10: { money: 500, display: ["<#FFB86B>$500"] }
+
+  explorer:
+    name: "<#9D7BFF>Explorer"
+    icon: COMPASS
+    description: ["<gray>Be among the first to reach new land."]
+    income-bonus-per-level: 1.0
+    salary: "none"
+    actions:
+      - { type: EXPLORE, targets: [world], money: 1, xp: 5 }
+      - { type: EXPLORE, targets: [world_nether], money: 2, xp: 8 }
+      - { type: EXPLORE, targets: [world_the_end], money: 3, xp: 10 }
+    perks:
+      - { level: 10, effect: speed, amplifier: 0 }
+    rewards:
+      every-10: { money: 500, display: ["<#FFB86B>$500"] }
+
+  blacksmith:
+    name: "<#B8C4D6>Blacksmith"
+    icon: ANVIL
+    description: ["<gray>Craft tools and armour, smelt ores and enchant."]
+    income-bonus-per-level: 1.0
+    actions:
+      # Tools and armour only (not ingots, blocks or nuggets, which could be crafted back and forth).
+      - { type: CRAFT, targets: [IRON_SWORD, IRON_PICKAXE, IRON_AXE, IRON_SHOVEL, IRON_HOE, IRON_HELMET, IRON_CHESTPLATE, IRON_LEGGINGS, IRON_BOOTS, GOLDEN_SWORD, GOLDEN_PICKAXE, GOLDEN_AXE, GOLDEN_SHOVEL, GOLDEN_HOE, GOLDEN_HELMET, GOLDEN_CHESTPLATE, GOLDEN_LEGGINGS, GOLDEN_BOOTS, SHIELD, BUCKET, SHEARS, ANVIL, CROSSBOW], money: 1.5, xp: 5 }
+      - { type: CRAFT, targets: [DIAMOND_SWORD, DIAMOND_PICKAXE, DIAMOND_AXE, DIAMOND_SHOVEL, DIAMOND_HOE, DIAMOND_HELMET, DIAMOND_CHESTPLATE, DIAMOND_LEGGINGS, DIAMOND_BOOTS], money: 5, xp: 15 }
+      - { type: CRAFT, targets: [STONE_SWORD, STONE_PICKAXE, STONE_AXE, STONE_SHOVEL, STONE_HOE, WOODEN_SWORD, WOODEN_PICKAXE, WOODEN_AXE, WOODEN_SHOVEL, WOODEN_HOE], money: 0.2, xp: 1 }
+      - { type: SMELT, targets: [IRON_INGOT, GOLD_INGOT, COPPER_INGOT, NETHERITE_SCRAP], money: 0.5, xp: 2 }
+      - { type: ENCHANT, money: 0.5, xp: 3 }
+    perks:
+      - { level: 25, effect: resistance, amplifier: 0 }
+    rewards:
+      every-10: { money: 500, display: ["<#FFB86B>$500"] }

@@ -1,0 +1,101 @@
+package dev.nexus.menus;
+
+import net.kyori.adventure.text.Component;
+import org.bukkit.plugin.Plugin;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * A menu that spreads a list of entries over pages. Subclasses supply the entries and the slots
+ * used for them; navigation is usually wired through {@link MenuTemplate} actions
+ * {@code previous-page} and {@code next-page}.
+ */
+public abstract class PaginatedMenu extends Menu {
+
+    private int page;
+
+    protected PaginatedMenu(Plugin owner, Component title, int rows) {
+        super(owner, title, rows);
+    }
+
+    /** Slots that hold entries, in display order. */
+    protected abstract List<Integer> contentSlots();
+
+    /** All entries across all pages. */
+    protected abstract List<MenuItem> entries();
+
+    /** Draws everything except the entries (borders, buttons). Called before entries are placed. */
+    protected abstract void renderFrame();
+
+    /** Item to show when there are no entries at all (may return null). */
+    protected MenuItem emptyItem() {
+        return null;
+    }
+
+    @Override
+    protected final void render() {
+        List<Integer> slots = contentSlots();
+        List<MenuItem> all = entries();
+        int perPage = Math.max(1, slots.size());
+        int maxPage = Math.max(0, (all.size() - 1) / perPage);
+        if (page > maxPage) {
+            page = maxPage;
+        }
+        renderFrame();
+        int start = page * perPage;
+        for (int i = 0; i < slots.size(); i++) {
+            int index = start + i;
+            set(slots.get(i), index < all.size() ? all.get(index) : null);
+        }
+        if (all.isEmpty() && !slots.isEmpty()) {
+            MenuItem empty = emptyItem();
+            if (empty != null) {
+                set(slots.get(Math.min(slots.size() - 1, slots.size() / 2)), empty);
+            }
+        }
+    }
+
+    public int page() {
+        return page;
+    }
+
+    public int pageCount() {
+        int perPage = Math.max(1, contentSlots().size());
+        return Math.max(1, (entries().size() + perPage - 1) / perPage);
+    }
+
+    public boolean hasPrevious() {
+        return page > 0;
+    }
+
+    public boolean hasNext() {
+        return page + 1 < pageCount();
+    }
+
+    public void previousPage() {
+        if (hasPrevious()) {
+            page--;
+            refresh();
+        }
+    }
+
+    public void nextPage() {
+        if (hasNext()) {
+            page++;
+            refresh();
+        }
+    }
+
+    public void setPage(int page) {
+        this.page = Math.max(0, page);
+    }
+
+    protected static List<Integer> range(int fromInclusive, int toInclusive) {
+        List<Integer> out = new ArrayList<>();
+        for (int i = fromInclusive; i <= toInclusive; i++) {
+            out.add(i);
+        }
+        return out;
+    }
+}

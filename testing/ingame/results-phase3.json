@@ -1,0 +1,187 @@
+[
+ {
+  "name": "auction: (setup) listing created",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "auction: (setup) both buyers see the confirmation",
+  "ok": true,
+  "detail": "Confirm › Are you sure? / Confirm › Are you sure?"
+ },
+ {
+  "name": "auction: two buyers at once: exactly one gets the diamonds",
+  "ok": true,
+  "detail": "0 + 5"
+ },
+ {
+  "name": "auction: only the winner pays, the other keeps their money",
+  "ok": true,
+  "detail": "50000 49500"
+ },
+ {
+  "name": "auction: seller paid once",
+  "ok": true,
+  "detail": "50475"
+ },
+ {
+  "name": "auction: category button filters listings (Weapons shows the sword)",
+  "ok": true,
+  "detail": "Category: Weapons iron_sword"
+ },
+ {
+  "name": "auction: history menu lists the sale",
+  "ok": true,
+  "detail": "AUCTION › History  / Sold to Third / Price: $500 (tax $25) / You received: $475 / 2026-12-02 21:39"
+ },
+ {
+  "name": "auction: staff purge removes listings and tells the seller",
+  "ok": true,
+  "detail": "[21:39:58 INFO]: AUCTION ? Removed 1 listings of Rival; the items are in their collection box. | AUCTION » Staff removed your listing of 3× Gold Ingot. Collect it with /ah collect.\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤"
+ },
+ {
+  "name": "auction: removed item comes back through the collection box",
+  "ok": true,
+  "detail": "null 3"
+ },
+ {
+  "name": "shop: stock and personal limit shown on the item",
+  "ok": true,
+  "detail": " / Buy: $25,000 / Stock: 3/3 · restock in 2h 19m 58s / You can buy: 1 more /  / Click to choose an amount / Right-click sell 1 · Shift+Right sell all"
+ },
+ {
+  "name": "shop: purchase over the confirm limit asks for confirmation",
+  "ok": true,
+  "detail": "Confirm › Are you sure? ✔ Confirm | ✔ Confirm | ✔ Confirm | elytra | ✕ Cancel | ✕ Cancel | ✕ Cancel"
+ },
+ {
+  "name": "shop: elytra bought",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤  "
+ },
+ {
+  "name": "shop: stock went down to 2",
+  "ok": true,
+  "detail": " / Buy: $25,000 / Stock: 2/3 · restock in 2h 19m 52s / You can buy: 0 more /  / Click to choose an amount / Right-click sell 1 · Shift+Right sell all"
+ },
+ {
+  "name": "shop: second elytra refused by the per-player limit",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\nSHOP » You can buy 0 more units of Elytra until the restock in 2h 19m 50s.\n20/20❤                 20/20 Mana\nAB:20/2"
+ },
+ {
+  "name": "shop: /shop log shows the purchase",
+  "ok": true,
+  "detail": "[21:40:12 INFO]: SHOP ? Last 1 shop transactions of Third: / [21:40:12 INFO]: 2026-12-02 21:40 Third bought 1? Elytra for $25,000"
+ },
+ {
+  "name": "rewards: weekly menu opens",
+  "ok": true,
+  "detail": "REWARDS › Weekly"
+ },
+ {
+  "name": "rewards: weekly reward claimed",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\nAUCTION » Collected 1 items.\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤          "
+ },
+ {
+  "name": "rewards: weekly reward only once per week",
+  "ok": true,
+  "detail": "32"
+ },
+ {
+  "name": "rewards: history lists the claims",
+  "ok": true,
+  "detail": "REWARDS › History of Rival Claim history | Day 1 | Weekly supplies | ✕ Close"
+ },
+ {
+  "name": "crates: editor creates a crate from chat",
+  "ok": true,
+  "detail": "EDIT › livecrate 20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20"
+ },
+ {
+  "name": "crates: held item added as a prize",
+  "ok": true,
+  "detail": "Livecrate Crate | 7x Emerald | ← Back | Add held item | ✕ Close"
+ },
+ {
+  "name": "crates: new crate saved with 1 prize and instant animation",
+  "ok": true,
+  "detail": "[21:40:28 INFO]: CRATES ? Crates (4): / [21:40:28 INFO]:   ? Vote Crate (vote) 5 prizes, 1 blocks, any keys, roll / [21:40:28 INFO]:   ? Rare Crate (rare) 5 prizes, 0 blocks, any keys, shuffle / [21:40:28 INFO]:   ? Legendary Crate (legendary) 4 prizes, 0 blocks, physical keys, roll / [21:40:28 INFO]:   ? Livecrate Crate (livecrate) 1 prizes, 0 blocks, any keys, instant"
+ },
+ {
+  "name": "crates: prizes from the new crate",
+  "ok": true,
+  "detail": "14"
+ },
+ {
+  "name": "crates: statistics count the openings",
+  "ok": true,
+  "detail": "[21:40:33 INFO]: CRATES ? Livecrate Crate: 2 opened by 1 players / [21:40:33 INFO]:   7x Emerald: 2x (100.0% won, 100.0% chance)"
+ },
+ {
+  "name": "crates: statistics menu shows wins per prize",
+  "ok": true,
+  "detail": " / Won: 2 times / Share: 100.0% (chance 100.0%)"
+ },
+ {
+  "name": "claims: /claim blocks shows base, playtime, bonus and bought chunks",
+  "ok": true,
+  "detail": "CLAIMS » Claim chunks of Rival: 0 used of 64 (64 left)\n  Base: 64 | Playtime: +0 | Bonus: +0 | Bought: +0\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana"
+ },
+ {
+  "name": "claims: staff bonus adds chunks",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤  "
+ },
+ {
+  "name": "claims: transfer asks for confirmation",
+  "ok": true,
+  "detail": "Confirm › Are you sure? ✔ Confirm | ✔ Confirm | ✔ Confirm | Give Claim 2 (1 chunks) to Rival? | ✕ Cancel | ✕ Cancel | ✕ Cancel"
+ },
+ {
+  "name": "claims: claim transferred and the new owner told",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤  "
+ },
+ {
+  "name": "claims: new owner shown",
+  "ok": true,
+  "detail": "CLAIMS » Claim 2 #27cdf875\n  Owner: Rival | Chunks: 1 | World: world\n  Your trust: none\n  Trusted: none\n  Flags on: Monster spawning\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤           "
+ },
+ {
+  "name": "claims: staff list of every claim",
+  "ok": true,
+  "detail": "ALL CLAIMS › all players Owner: Rival / World: world (1000, 1000) / Chunks: 1  Trusted: 0 / #27cdf875 /  / Left-click to manage / Right-click to teleport"
+ },
+ {
+  "name": "claims: chunk inside a WorldGuard region refused",
+  "ok": true,
+  "detail": "CLAIMS » This chunk overlaps WorldGuard region testregion, so it can't be claimed.\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana"
+ },
+ {
+  "name": "claims: chunk inside a GriefPrevention claim refused",
+  "ok": true,
+  "detail": "CLAIMS » This chunk overlaps GriefPrevention claim of Tester, so it can't be claimed.\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 M"
+ },
+ {
+  "name": "claims: GriefPrevention import preview changes nothing",
+  "ok": true,
+  "detail": "[21:40:57 INFO]: CLAIMS ? Preview (nothing changed yet): 1 of 1 GriefPrevention claims would be imported (9 chunks). / [21:40:57 INFO]:   Skipped: 0 imported before, 0 subdivisions, 0 too large, 0 already claimed here, 0 unreadable. Unloaded worlds: - / [21:40:57 INFO]:   Run /claim import griefprevention confirm to import. GriefPrevention's files are never changed."
+ },
+ {
+  "name": "claims: GriefPrevention claim imported",
+  "ok": true,
+  "detail": "\tat com.mojang.authlib.minecraft.client.MinecraftClient.readServiceResponse(MinecraftClient.java:130) ~[authlib-10.0.77.jar:?] / \t... 10 more"
+ },
+ {
+  "name": "claims: imported claim keeps owner and trusted builder",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤  "
+ },
+ {
+  "name": "claims: running the import again adds nothing",
+  "ok": true,
+  "detail": "[21:41:03 INFO]:   Skipped: 1 imported before, 0 subdivisions, 0 too large, 0 already claimed here, 0 unreadable. Unloaded worlds: - / [21:41:03 INFO]: [NexusCore] [audit] CONSOLE NexusClaims:claims.import griefprevention (0 claims, 0 chunks)"
+ }
+]

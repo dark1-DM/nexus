@@ -1,0 +1,162 @@
+== a1.js
+PASS core: /nexus opens admin panel
+PASS core: panel shows MYSQL storage + EssentialsX economy
+PASS core: Vault, PlaceholderAPI, LuckPerms detected
+PASS core: Modules button opens modules menu
+PASS core: modules menu lists the Nexus modules (Phase 4 ones included)
+PASS core: back button returns to admin panel
+PASS core: debug toggle updates in place
+PASS core: reload asks for confirmation
+PASS core: confirming reloads
+PASS core: close button closes
+PASS core: /nexus info in chat
+PASS homes: /sethome base
+PASS homes: menu lists home "base"
+PASS homes: create button asks for a name in chat
+PASS homes: chat answer creates "garden"
+PASS homes: both homes listed
+PASS homes: home options menu has teleport button
+FAIL homes: menu teleport moves you to base  -- {"x":130.5,"y":-60,"z":130.5} 20/20❤                 20/20 Mana
+FAIL homes: /home base teleports after warm-up  -- {"x":130.5,"y":-60,"z":130.5} 20/20❤                 20/20 Mana
+PASS homes: delete asks for confirmation
+PASS homes: garden deleted
+PASS warps: /setwarp market
+PASS warps: menu lists market
+PASS warps: right-clicking warp teleports
+PASS warps: /warp market teleports
+PASS warps: filter button cycles
+PASS warps: sort button cycles
+PASS spawn: /spawn teleports to main
+PASS spawn: spawns menu click teleports
+== core-homes-warps-spawn: 27/29 passed
+== a2.js
+PASS shop: item opens amount menu
+PASS shop: buy gives the diamond
+PASS shop: Vault balance charged $250 (EssentialsX)
+PASS shop: right-click sells one
+PASS shop: sale paid $60
+PASS shop: /worth shows price (not Essentials)
+PASS shop: /sell hand sells whole units of 8 (Nexus, not Essentials)
+PASS shop: sell-all GUI sells coal
+PASS shop: editor opens for admins
+PASS kits: preview has claim button
+PASS kits: claiming starter gives items
+PASS kits: starter cannot be claimed twice
+PASS kits: paid kit charges $250
+PASS rewards: day 1 gives 16 bread
+PASS rewards: streak updates in the open menu
+PASS rewards: playtime submenu opens
+PASS rewards: rank submenu opens
+PASS rewards: day 1 paid $100 money
+PASS quests: mining 5 stone counts (0 -> 5)
+PASS quests: completed quest reward claimed ($100)
+PASS auction: (setup) seller holds 3 golden apples
+PASS auction: sell button prompts for price
+PASS auction: listing created
+PASS auction: other player sees listing
+PASS auction: buyer receives the apples
+PASS auction: buyer charged $300
+PASS auction: seller paid (minus any tax)
+== economy: 27/27 passed
+== a3.js
+PASS claims: /claim claims the chunk
+PASS claims: stranger cannot break blocks in the claim
+PASS claims: trusted player can break blocks
+PASS claims: claim opens its management menu
+PASS claims: flags menu opens
+PASS claims: map opens
+PASS spawn: protection stops non-op breaking blocks at spawn
+PASS papi: %nexus_...% placeholders resolve
+PASS luckperms: nexushomes.limit.1 blocks a second home
+PASS luckperms: meta nexushomes-limit 2 allows a second home
+PASS crates: physical key received
+PASS crates: right-clicking the crate with a key opens the animation
+PASS crates: prize given and key used
+PASS crates: menu shows 1 virtual key
+PASS crates: right-click previews prizes
+PASS crates: menu left-click opens with a virtual key
+PASS crates: virtual key consumed
+PASS crates: hologram text display exists above crate
+PASS combat: hit lands outside protected areas
+PASS combat: both players tagged (papi)
+PASS combat: /spawn blocked while tagged
+PASS combat: menu shows tag timer
+PASS combat: logging out in combat is punished
+PASS combat: /pvp off refused while tagged or toggled
+== claims-combat-crates-integrations: 24/24 passed
+== a7.js
+PASS origins: selection opens by itself for a player without an origin
+PASS origins: picking Dwarf in the menu
+PASS origins: Dwarf attribute applied (scale 0.8)
+PASS origins: placeholder %nexus_origins_name%
+PASS origins: locked ability refused below its level
+PASS origins: ability gives its effects (resistance)
+PASS origins: ability cooldown
+PASS jobs: join a job
+PASS quests: story quest accepted (new quests.yml format)
+PASS (setup) mined 4 stone
+FAIL skills: mining XP from breaking stone (+1 per stone)  -- 1.2 -> 2
+PASS jobs: miner XP from breaking stone (0.5 per stone)
+PASS jobs: miner paid for the stone (4 x $0.05)
+PASS quests: story quest claimed and the chain continues
+PASS quests: reward paid
+PASS quests: quest XP (100) gives quest level 2
+PASS quests: completion counted
+PASS quests: level-locked quest now unlocked (Live veteran listed)
+PASS quests: VISIT objective completes on arrival
+PASS quests: old daily/weekly quests still load next to the new ones
+PASS quests: editor menu opens for staff
+PASS items: custom item given
+PASS items: Blink ability teleports forward
+PASS items: ability cooldown
+PASS items: the eye of ender was not thrown
+PASS items: recipe menu shows the custom ingredient
+PASS combat: hit outside the safe zone lands
+PASS combat: tagged
+PASS combat: tagged player can not walk into the safe zone
+PASS combat: told why
+PASS combat: no PvP inside the config safe zone
+PASS combat: attacker told it is a safe zone
+PASS combat: WorldGuard pvp-deny region is a safe zone
+PASS combat: logging out leaves a body (broadcast)
+PASS combat: body is there with the player name
+PASS combat: body named after the player
+PASS combat: killing the body is broadcast
+PASS combat: the body dropped the player's items
+PASS combat: player told on rejoin
+PASS combat: player lost the items
+PASS combat: no errors in the log during the logout body test
+== phase4: 40/41 passed
+== a9.js
+PASS worldedit: no selection yet is explained
+PASS worldedit: preview lists the chunks (6 new) and claims nothing
+PASS worldedit: preview claimed nothing
+PASS worldedit: confirm claims every chunk at once
+PASS worldedit: one claim of 6 chunks
+PASS worldedit: selecting the same area again claims nothing new
+PASS worldedit: too big a selection refused
+PASS bluemap: warp marker appears
+PASS bluemap: warp marker at the warp with its name
+PASS bluemap: spawn marker
+PASS bluemap: claim drawn as one area with owner
+PASS bluemap: claim area covers the 3x2 chunks
+PASS bluemap: deleted warp leaves the map
+PASS decentholograms: crate hologram lines come from DecentHolograms
+PASS decentholograms: a crate reload replaces them (no duplicates)
+PASS excellentcrates: /ncrate opens the Nexus crates menu
+PASS excellentcrates: detected and active
+PASS auraskills: Nexus skill placeholders show the AuraSkills level
+PASS auraskills: /nskills opens the Nexus skills menu
+PASS auraskills: /skills stays AuraSkills (NexusSkills is /nskills)
+PASS mythicmobs: test mob spawned
+PASS mythicmobs: killing a MythicMobs mob completes the quest objective
+PASS skript: a script runs a Nexus command for the player
+PASS deluxemenus: its menu opens
+PASS deluxemenus: its button opens the Nexus warps menu
+PASS tab: tab list header shows a Nexus placeholder
+PASS multiverse: test world created
+PASS multiverse: warp set in the Multiverse world
+PASS multiverse: after a restart the warp leads into the Multiverse world
+PASS no errors from Nexus or the integrations during the test
+== phase6-integrations: 30/30 passed
+DONE

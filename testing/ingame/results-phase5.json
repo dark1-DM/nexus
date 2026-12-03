@@ -1,0 +1,257 @@
+[
+ {
+  "name": "discord: join posted to the events webhook",
+  "ok": true,
+  "detail": "{\"embeds\":[{\"description\":\"Welcome to Nexus SMP! Player #2\",\"color\":16758891,\"author\":{\"name\":\"Rival joined for the first time!\",\"icon_url\":\"https://mc-heads.net/avatar/1b8419ba47da3467a92b802c73b64b23/64\"}}],\"allowed_mentions\":{\"parse\":[]}}"
+ },
+ {
+  "name": "discord: mentions are always off",
+  "ok": true,
+  "detail": "{\"embeds\":[{\"description\":\"Welcome to Nexus SMP! Player #2\",\"color\":16758891,\"author\":{\"name\":\"Rival joined for the first time!\",\"icon_url\":\"https://mc-heads.net/avatar/1b8419ba47da3467a92b802c73b64b23/64\"}}],\"allowed_mentions\":{\"parse\":[]}}"
+ },
+ {
+  "name": "discord: player head as the author icon",
+  "ok": true,
+  "detail": "{\"embeds\":[{\"description\":\"Welcome to Nexus SMP! Player #2\",\"color\":16758891,\"author\":{\"name\":\"Rival joined for the first time!\",\"icon_url\":\"https://mc-heads.net/avatar/1b8419ba47da3467a92b802c73b64b23/64\"}}],\"allowed_mentions\":{\"parse\":[]}}"
+ },
+ {
+  "name": "discord: chat sent as the player",
+  "ok": true,
+  "detail": "{\"content\":\"hello @​everyone this is \\\\*\\\\*bold\\\\*\\\\*\",\"username\":\"Rival\",\"avatar_url\":\"https://mc-heads.net/avatar/1b8419ba47da3467a92b802c73b64b23/64\",\"embeds\":[],\"allowed_mentions\":{\"parse\":[]}}"
+ },
+ {
+  "name": "discord: chat escaped (no @everyone ping, markdown shown as text)",
+  "ok": true,
+  "detail": "hello @​everyone this is \\*\\*bold\\*\\*"
+ },
+ {
+  "name": "discord: /ndiscord test reaches the channel",
+  "ok": true,
+  "detail": "REWARDS » You have 6 reward(s) to claim. Click here or use /rewards.\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\nWELCOME Rival joined for the first time! (#2)\nRival has made the advancement [Getting an Upgrade]\nWelcome Rival to the server!\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20"
+ },
+ {
+  "name": "discord: staff note",
+  "ok": true,
+  "detail": "DISCORD » Sent to the staff channel.\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\nSPAWN » Found a nice place? /sethome saves it and /home brings you back.\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤"
+ },
+ {
+  "name": "discord: admin log entry (eco give) to the staff channel",
+  "ok": true,
+  "detail": "{\"embeds\":[{\"title\":\"🛡️ discord.reload\",\"description\":\"**CONSOLE** → \\\\-\\n\",\"color\":8346352,\"footer\":{\"text\":\"NexusDiscord\"},\"timestamp\":\"2026-12-02T21:43:14.510333172Z\"}],\"allowed_mentions\":{\"parse\":[]}} || {\"embeds\":[{\"title\":\"🛡️ economy.set\",\"description\":\"**CONSOLE** → Tester\\n$10,000.00 \\\\-\\\\"
+ },
+ {
+  "name": "discord: auction listing announced (item name, seller)",
+  "ok": true,
+  "detail": "{\"content\":\"✅ NexusDiscord test message for channel **announcements** from Nexus SMP.\",\"embeds\":[],\"allowed_mentions\":{\"parse\":[]}} || {\"embeds\":[{\"description\":\"**3x Diamond** for **$1,200**\",\"color\":5213439,\"author\":{\"name\":\"Tester put an item up for auction\",\"icon_url\":\"https://mc-heads.net/avata"
+ },
+ {
+  "name": "discord: story quest completion announced",
+  "ok": true,
+  "detail": "{\"content\":\"✅ NexusDiscord test message for channel **announcements** from Nexus SMP.\",\"embeds\":[],\"allowed_mentions\":{\"parse\":[]}} || {\"embeds\":[{\"description\":\"**3x Diamond** for **$1,200**\",\"color\":5213439,\"author\":{\"name\":\"Tester put an item up for auction\",\"icon_url\":\"https://mc-heads.net/avata"
+ },
+ {
+  "name": "discord: status message posted",
+  "ok": true,
+  "detail": "{\"embeds\":[{\"title\":\"🟢 Nexus SMP\",\"description\":\"**0/100** players online\\n\",\"color\":6087072,\"fields\":[{\"name\":\"TPS\",\"value\":\"20.0\",\"inline\":true},{\"name\":\"Uptime\",\"value\":\"51s\",\"inline\":true},{\"name\":\"Version\",\"value\":\"26.3\",\"inline\":true}],\"footer\":{\"text\":\"Updated\"},\"timestamp\":\"2026-12-02T21:43:16.491764160Z\"}],\"allowed_mentions\":{\"parse\":[]}}"
+ },
+ {
+  "name": "discord: status message edited in place (same message id)",
+  "ok": true,
+  "detail": "/api/webhooks/1/status/messages/5001"
+ },
+ {
+  "name": "discord: /ndiscord status (transport, counts, no webhook URL)",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤  "
+ },
+ {
+  "name": "discord: placeholder %nexus_discord_transport%",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "discord: webhook URLs never in the log",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "cosmetics: menu opens",
+  "ok": true,
+  "detail": "COSMETICS › Tester"
+ },
+ {
+  "name": "cosmetics: equip a free cosmetic",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤  "
+ },
+ {
+  "name": "cosmetics: another player sees the particles around the wearer",
+  "ok": true,
+  "detail": "18 of 18"
+ },
+ {
+  "name": "cosmetics: placeholder %nexus_cosmetics_particle%",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "cosmetics: /cosmetics hide stops them for that player",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "name": "cosmetics: trail while moving",
+  "ok": true,
+  "detail": "16"
+ },
+ {
+  "name": "cosmetics: buying asks for confirmation",
+  "ok": true,
+  "detail": "Confirm › Are you sure?"
+ },
+ {
+  "name": "cosmetics: bought for 2500",
+  "ok": true,
+  "detail": "5000 -> 2500 20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\nCOSMETICS » You bought Flame Halo for $2,500. It is equipped.\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/2"
+ },
+ {
+  "name": "cosmetics: a bought cosmetic can be worn",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\nCOSMETICS » Equipped Flame Halo (Particle effect)\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana"
+ },
+ {
+  "name": "cosmetics: locked cosmetic refused",
+  "ok": true,
+  "detail": "COSMETICS » You don't own Angel Wings yet.\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana"
+ },
+ {
+  "name": "cosmetics: preview of a locked cosmetic",
+  "ok": true,
+  "detail": "AB:Previewing Angel Wings (only you can see it)\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana"
+ },
+ {
+  "name": "cosmetics: pet follows its owner",
+  "ok": true,
+  "detail": "player,sheep,sheep,cow,cow,cow,sheep,cow,chicken,sheep,item,item,item,item,chicken,item,item,item,item,item,item,item,player,fox"
+ },
+ {
+  "name": "cosmetics: the pet can't be hurt",
+  "ok": true,
+  "detail": "gone"
+ },
+ {
+  "name": "cosmetics: unequip removes the pet",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "cosmetics: victory effect plays",
+  "ok": true,
+  "detail": "462"
+ },
+ {
+  "name": "admin: players without permission can't open the dashboard",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤  "
+ },
+ {
+  "name": "admin: dashboard opens",
+  "ok": true,
+  "detail": "NEXUS › Admin dashboard"
+ },
+ {
+  "name": "admin: every section is there (plugins installed here)",
+  "ok": true,
+  "detail": "  |   |   |   |   |   |   |   |   |   | Players |   | Economy |   | Warps |   | Crates |   |   | Quests |   | Origins |   | Jobs |   | Claims |   |   | Rewards |   | Plugins |   | Integrations |   | Database |   |   |   | Admin log |   | Reload everything |   | Debug tools |   |   |   |   |   |   | ✕ Close |   |   |   |  "
+ },
+ {
+  "name": "admin: database tile shows MYSQL and a response time",
+  "ok": true,
+  "detail": "Type: MYSQL / Response time: 0 ms /  / Click for details"
+ },
+ {
+  "name": "admin: player list shows Rival",
+  "ok": true,
+  "detail": "  |   |   |   |   |   |   |   |   |   | Rival | Tester |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   | ← Back |   | Find a player |   | ✕ Close |   |  "
+ },
+ {
+  "name": "admin: player page with statistics",
+  "ok": true,
+  "detail": "First joined: 2026-12-02 / Playtime: 56s / Balance: $2,500 / Origin: none (level 1) / Jobs: none / Skill power: 0 / Quests done: 1 · quest level 2 / Claims: 0 · homes: 0 / Daily streak: 0 / Cosmetics owned: 6 / Discord linked: no"
+ },
+ {
+  "name": "admin: heal",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤  "
+ },
+ {
+  "name": "admin: inventory opens (live for ops)",
+  "ok": true,
+  "detail": "emerald"
+ },
+ {
+  "name": "admin: economy section",
+  "ok": true,
+  "detail": "ADMIN › Economy"
+ },
+ {
+  "name": "admin: confirmation after the prompts",
+  "ok": true,
+  "detail": "Confirm › Are you sure?"
+ },
+ {
+  "name": "admin: money given through the economy section",
+  "ok": true,
+  "detail": "2500 -> 2750"
+ },
+ {
+  "name": "admin: the action is in the admin log (and reaches Discord staff)",
+  "ok": true,
+  "detail": "{\"embeds\":[{\"title\":\"🛡️ admin.inventory.edit\",\"description\":\"**Tester** → Rival\\n\",\"color\":8346352,\"footer\":{\"text\":\"NexusAdmin\"},\"timestamp\":\"2026-12-02T21:44:23.816673309Z\"}],\"allowed_mentions\":{\"parse\":[]}} || {\"embeds\":[{\"title\":\"🛡️ admin.command\",\"description\":\"**Tester** → \\\\-\\n/eco give Riv"
+ },
+ {
+  "name": "admin: plugin list with the Phase 5 plugins running",
+  "ok": true,
+  "detail": "  |   |   |   |   |   |   |   |   |   | NexusCore v1.0.0 | NexusAdmin v1.0.0 | NexusAuction v1.0.0 | NexusClaims v1.0.0 | NexusCombat v1.0.0 | NexusCosmetics v1.0.0 | NexusCrates v1.0.0 |   |   | NexusDiscord v1.0.0 | NexusEconomy v1.0.0 | NexusHomes v1.0.0 | NexusItems v1.0.0 | NexusJobs v1.0.0 | NexusKits v1.0.0 | NexusMenus v1.0.0 |   |   | NexusOrigins v1.0.0 | NexusQuests v1.0.0 | NexusReward"
+ },
+ {
+  "name": "admin: database page lists schema versions",
+  "ok": true,
+  "detail": "  |   |   |   |   |   |   |   |   |   | Database | auction | claims | core | core-audit | core-cooldowns | cosmetics |   |   |   |   | ← Back |   | ✕ Close |   |   |  "
+ },
+ {
+  "name": "admin: admin log shows the dashboard actions",
+  "ok": true,
+  "detail": "  |   |   |   |   |   |   |   |   |   | economy.give | admin.command | admin.inventory.edit | admin.heal | cosmetic.give | cosmetic.give | cosmetic.buy |   |   | economy.set | economy.give | discord.test | economy.set | economy.set | discord.reload |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   | ← Back |   | ✕ Close |   |   |  "
+ },
+ {
+  "name": "admin: debug report written",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤  "
+ },
+ {
+  "name": "admin: debug report has no secrets (database password, webhook URLs)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "no errors in the log during the Phase 5 tests",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "discord: leave posted",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "discord: server stop posted before shutdown",
+  "ok": true,
+  "detail": "{\"embeds\":[{\"title\":\"🛑 Nexus SMP is offline\",\"color\":16735354,\"timestamp\":\"2026-12-02T21:44:45.063838193Z\"}],\"allowed_mentions\":{\"parse\":[]}} || {\"embeds\":[{\"title\":\"🔴 Nexus SMP\",\"description\":\"The server is offline.\",\"color\":16735354,\"timestamp\":\"2026-12-02T21:44:45.065142795Z\"}],\"allowed_mention"
+ },
+ {
+  "name": "discord: status message switched to offline",
+  "ok": true,
+  "detail": ""
+ }
+]

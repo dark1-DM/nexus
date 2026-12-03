@@ -1,0 +1,110 @@
+# ============================================================
+#  NexusJobs configuration
+#  Jobs, actions, perks and level rewards are in jobs.yml, menus in menus.yml, texts in messages.yml.
+#  Reload with /jobs reload or /nexus reload jobs.
+# ============================================================
+
+jobs:
+  # How many jobs a player can have at once. Players get more with the permission nexusjobs.max.<n> or the
+  # LuckPerms meta "nexusjobs-max" (the highest applies; nexusjobs.max.unlimited = no limit).
+  max-jobs: 2
+
+levels:
+  # Job XP needed to go from <level> to the next level, for jobs without their own xp-formula.
+  # Numbers, + - * / % ^, parentheses and min max floor ceil round sqrt abs log pow are allowed.
+  xp-formula: "100 + 20 * (level - 1) ^ 1.4"
+  # Highest level for jobs without their own max-level.
+  max-level: 50
+
+payments:
+  # Multiplies the money and the job XP of every action (salaries are not multiplied).
+  # Players also get +N % with the permission nexusjobs.boost.<N> or the LuckPerms meta "nexusjobs-boost".
+  money-multiplier: 1.0
+  xp-multiplier: 1.0
+  # Mobs from spawners pay this share (0 = nothing, 1 = full).
+  spawner-mob-multiplier: 0.2
+  # Creative and spectator players are not paid unless this is true.
+  pay-creative: false
+  # Worlds where jobs pay nothing.
+  disabled-worlds: []
+  # Placing a block at a spot pays only once in this many seconds (stops place-break-place farming; 0 = off).
+  block-place-cooldown-seconds: 3600
+  # Money is collected and paid through the economy every this many ticks (20 = 1 second), and when a player
+  # leaves or the server stops. Fewer, bigger deposits keep the economy plugin fast.
+  batch-ticks: 40
+
+limits:
+  # Most money and job XP a player can earn from actions per day. A formula where "level" is the sum of the
+  # player's job levels, or "none". Example: "2000 + 100 * level".
+  money: "2000 + 100 * level"
+  xp: "none"
+  # Time zone for when a day starts (e.g. "Europe/Amsterdam"); empty = the server's time zone.
+  time-zone: ""
+
+salary:
+  # Every interval, online members get the salary of each of their jobs (jobs.yml "salary", or the formula below).
+  enabled: true
+  interval-minutes: 15
+  # Default salary formula for jobs without their own (variable "level"), or "none".
+  formula: "5 + 1 * level"
+  # Only pay players who earned something from a job during the last interval (no salary while AFK).
+  require-activity: true
+  # Salaries count toward the daily money limit.
+  counts-toward-limit: false
+
+switching:
+  # Seconds a player must wait after leaving a job before joining another one.
+  join-cooldown-seconds: 3600
+  # Seconds a player must stay in a job after joining it before they can leave it.
+  leave-cooldown-seconds: 600
+  # Leaving a job resets its level to 1 (false = the level is kept for when they come back).
+  reset-progress-on-leave: false
+
+explore:
+  # The first this many players to enter a chunk are paid for exploring it (EXPLORE actions).
+  paid-players-per-chunk: 5
+
+perks:
+  # How often job potion effects are refreshed (they last three times as long, so they don't flicker).
+  refresh-seconds: 5
+
+display:
+  # How payments are shown: actionbar, chat or none.
+  payments: actionbar
+  # Shortest time between two action bar updates (milliseconds).
+  actionbar-interval-ms: 250
+  # Progress bar in menus.
+  bar-length: 20
+  bar-full: "<#7F5AF0>|"
+  bar-empty: "<dark_gray>|"
+
+level-up:
+  # Announce to everyone when a player reaches a multiple of this job level (0 = never).
+  broadcast-every: 10
+
+leaderboards:
+  size: 45
+  refresh-seconds: 300
+
+storage:
+  # Changed jobs are written to the database this often (and when a player leaves or the server stops).
+  save-every-seconds: 60
+
+jobsreborn:
+  # auto:  when Jobs Reborn is installed, NexusJobs pauses (no payments, salaries, perks or joins) so no action
+  #        pays twice. Import levels with "/jobs import jobsreborn", remove Jobs Reborn, restart.
+  # force: run NexusJobs next to Jobs Reborn anyway (both pay for the same actions).
+  mode: auto
+  # Jobs Reborn job names that are called differently in jobs.yml (Jobs Reborn name: NexusJobs id).
+  # Names not listed here are matched by their lower-case name (Miner -> miner).
+  job-map:
+    Weaponsmith: blacksmith
+    Enchanter: blacksmith
+    Digger: miner
+    Brewer: farmer
+
+commands:
+  jobs:
+    enabled: true
+    name: "jobs"
+    aliases: ["job", "njobs"]

@@ -1,0 +1,137 @@
+[
+ {
+  "name": "shop: item opens amount menu",
+  "ok": true,
+  "detail": "SHOP › Diamond"
+ },
+ {
+  "name": "shop: buy gives the diamond",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "name": "shop: Vault balance charged $250 (EssentialsX)",
+  "ok": true,
+  "detail": "4750"
+ },
+ {
+  "name": "shop: right-click sells one",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "name": "shop: sale paid $60",
+  "ok": true,
+  "detail": "4810"
+ },
+ {
+  "name": "shop: /worth shows price (not Essentials)",
+  "ok": true,
+  "detail": "Tester has made the advancement [Acquire Hardware]\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\nSHOP » 10× Iron Ingot sells for $24 ($24 per 8)\n20/20❤           "
+ },
+ {
+  "name": "shop: /sell hand sells whole units of 8 (Nexus, not Essentials)",
+  "ok": true,
+  "detail": "SHOP » Sold 8× Iron Ingot for $24.\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana"
+ },
+ {
+  "name": "shop: sell-all GUI sells coal",
+  "ok": true,
+  "detail": "0 20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤"
+ },
+ {
+  "name": "shop: editor opens for admins",
+  "ok": true,
+  "detail": "SHOP EDITOR"
+ },
+ {
+  "name": "kits: preview has claim button",
+  "ok": true,
+  "detail": "KITS › Starter"
+ },
+ {
+  "name": "kits: claiming starter gives items",
+  "ok": true,
+  "detail": "iron_ingot,stone_sword,stone_pickaxe,stone_axe,bread,torch"
+ },
+ {
+  "name": "kits: starter cannot be claimed twice",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤  "
+ },
+ {
+  "name": "kits: paid kit charges $250",
+  "ok": true,
+  "detail": "4866 -> 4616 KITS » You claimed the Builder kit!\nKITS » Paid $250.\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana"
+ },
+ {
+  "name": "rewards: day 1 gives 16 bread",
+  "ok": true,
+  "detail": "32"
+ },
+ {
+  "name": "rewards: streak updates in the open menu",
+  "ok": true,
+  "detail": "Streak: 1 day(s) / Best streak: 1 / Rewards claimed: 1 / Ready to claim: 2"
+ },
+ {
+  "name": "rewards: playtime submenu opens",
+  "ok": true,
+  "detail": "REWARDS › Playtime"
+ },
+ {
+  "name": "rewards: rank submenu opens",
+  "ok": true,
+  "detail": "REWARDS › Rank"
+ },
+ {
+  "name": "rewards: day 1 paid $100 money",
+  "ok": true,
+  "detail": "4616 -> 4716"
+ },
+ {
+  "name": "quests: mining 5 stone counts (0 -> 5)",
+  "ok": true,
+  "detail": "• Mine 128 stone, deepslate, cobblestone, cobbled deepslate, andesite, diorite, granite, tuff: 5/128 |||||||||| /  / Reward: $100"
+ },
+ {
+  "name": "quests: completed quest reward claimed ($100)",
+  "ok": true,
+  "detail": "4716 -> 4816"
+ },
+ {
+  "name": "auction: (setup) seller holds 3 golden apples",
+  "ok": true,
+  "detail": "iron_ingotx2,cobblestonex4,golden_applex3,diamond_pickaxex1,stone_swordx1,stone_pickaxex1,stone_axex1,breadx32,torchx16,oak_logx64,stone_bricksx64,glassx32"
+ },
+ {
+  "name": "auction: sell button prompts for price",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "auction: listing created",
+  "ok": true,
+  "detail": "AUCTION » Listed 3× Golden Apple for $300 (ends in 2d).\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 "
+ },
+ {
+  "name": "auction: other player sees listing",
+  "ok": true,
+  "detail": "Category: All| |Sort: Newest| |Auction House| |Search| | | |golden_apple| | | | | | | | |My listings| |History|✕ Close|Collection box| |+ Sell item in hand| "
+ },
+ {
+  "name": "auction: buyer receives the apples",
+  "ok": true,
+  "detail": "3 SUB:Have fun, Rival!\nTITLE:Welcome\nWelcome to the server, Rival! Type /kit starter to get started.\nWELCOME Rival joined for the first time! (#2)\nWelcome! Use /kit to see other kits.\nKITS » Here is your Starter kit. Welcome!\nRival has made the advancement [Getting an Upgrade]\nWelcome Rival to the server!\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                "
+ },
+ {
+  "name": "auction: buyer charged $300",
+  "ok": true,
+  "detail": "700"
+ },
+ {
+  "name": "auction: seller paid (minus any tax)",
+  "ok": true,
+  "detail": "4816 -> 5101"
+ }
+]

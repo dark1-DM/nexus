@@ -1,0 +1,56 @@
+name: NexusJobs
+version: '${project.version}'
+main: dev.nexus.jobs.NexusJobs
+api-version: '26.3'
+description: Jobs with money, job levels, daily limits, salaries, perks, leaderboards and an in-game editor, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [Jobs]
+
+# /jobs is registered at runtime so its name and aliases can be changed in config.yml.
+
+permissions:
+  nexusjobs.use:
+    description: Open /jobs, join and leave jobs, see job details, leaderboards and your own statistics.
+    default: true
+  nexusjobs.stats.others:
+    description: See other players' jobs and statistics (/jobs info <player>, /jobs stats <player>).
+    default: op
+  nexusjobs.bypass.cooldown:
+    description: Join and leave jobs without waiting for the switching cooldowns.
+    default: op
+  nexusjobs.admin:
+    description: Every NexusJobs admin permission.
+    default: op
+    children:
+      nexusjobs.use: true
+      nexusjobs.stats.others: true
+      nexusjobs.bypass.cooldown: true
+      nexusjobs.admin.xp: true
+      nexusjobs.admin.manage: true
+      nexusjobs.admin.reset: true
+      nexusjobs.admin.stats: true
+      nexusjobs.admin.edit: true
+      nexusjobs.admin.import: true
+      nexusjobs.admin.reload: true
+  nexusjobs.admin.xp:
+    description: Give or take job XP and set job levels (/jobs xp, /jobs setlevel).
+    default: op
+  nexusjobs.admin.manage:
+    description: Put players into jobs or take them out, ignoring limits and cooldowns (/jobs hire, /jobs fire).
+    default: op
+  nexusjobs.admin.reset:
+    description: Reset a player's jobs (/jobs reset).
+    default: op
+  nexusjobs.admin.stats:
+    description: Server-wide job statistics (/jobs server).
+    default: op
+  nexusjobs.admin.edit:
+    description: Create, change and delete jobs in-game (/jobs editor).
+    default: op
+  nexusjobs.admin.import:
+    description: Import job levels from Jobs Reborn (/jobs import jobsreborn).
+    default: op
+  nexusjobs.admin.reload:
+    description: Reload NexusJobs (/jobs reload).
+    default: op

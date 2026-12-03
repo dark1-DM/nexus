@@ -1,0 +1,97 @@
+package dev.nexus.core.api;
+
+import dev.nexus.core.command.CommandService;
+import dev.nexus.core.config.ConfigService;
+import dev.nexus.core.util.SoundService;
+import dev.nexus.core.database.DatabaseService;
+import dev.nexus.core.economy.EconomyService;
+import dev.nexus.core.command.NexusCommand;
+import dev.nexus.core.util.NexusLogger;
+import dev.nexus.core.input.ChatInputService;
+import dev.nexus.core.integration.IntegrationService;
+import dev.nexus.core.message.MessageBundle;
+import dev.nexus.core.message.MessageService;
+import dev.nexus.core.permission.PermissionService;
+import dev.nexus.core.placeholder.PlaceholderService;
+import dev.nexus.core.player.PlayerDataService;
+import dev.nexus.core.teleport.TeleportService;
+import dev.nexus.core.util.CooldownService;
+import dev.nexus.core.util.TimeFormatter;
+import org.bukkit.plugin.Plugin;
+
+/**
+ * Entry point for Nexus plugins. Obtain it with {@link Nexus#api()} after NexusCore has enabled
+ * (declare {@code depend: [NexusCore]} in plugin.yml).
+ */
+public interface NexusAPI {
+
+    /** The NexusCore plugin instance. */
+    Plugin plugin();
+
+    String version();
+
+    ConfigService configs();
+
+    MessageService messages();
+
+    /** NexusCore's own messages (shared texts such as no-permission and teleport messages). */
+    MessageBundle coreMessages();
+
+    DatabaseService database();
+
+    PlayerDataService players();
+
+    PermissionService permissions();
+
+    EconomyService economy();
+
+    PlaceholderService placeholders();
+
+    IntegrationService integrations();
+
+    /** Web map markers (BlueMap); see {@link dev.nexus.core.integration.MapMarkerService}. Since API 5. */
+    dev.nexus.core.integration.MapMarkerService maps();
+
+    TeleportService teleports();
+
+    CooldownService cooldowns();
+
+    ChatInputService chatInput();
+
+    TimeFormatter time();
+
+    ModuleRegistry modules();
+
+    /** Named sounds (success, error, menu-open, purchase, ...) configured in NexusCore's config.yml. */
+    SoundService sounds();
+
+    /** Registers commands with configurable names/aliases, permission checks, help and tab completion. */
+    CommandService commands();
+
+    /** The {@code /nexus} command, so Nexus plugins can add their own sub-commands (remove them on disable). */
+    NexusCommand coreCommand();
+
+    /** NexusCore's logger (debug output is shown only while debug mode is on). */
+    NexusLogger logger();
+
+    /**
+     * A logger for a Nexus plugin: secrets are masked and debug lines show while global debug is on or while
+     * {@code /nexus debug <plugin>} is on for that plugin.
+     */
+    NexusLogger logger(Plugin plugin);
+
+    /** Server/Java checks, API compatibility ({@code versions().require(this, 2)}) and the optional update check. */
+    dev.nexus.core.version.VersionService versions();
+
+    /** Log of sensitive admin actions (table admin_log). */
+    dev.nexus.core.audit.AuditLog audit();
+
+    /** Which blocks players placed; the same data NexusProgressEvent#playerPlaced uses. */
+    dev.nexus.core.progress.PlacedBlockTracker placedBlocks();
+
+    /** Custom items by {@code namespace:id} (NexusItems, ItemsAdder, MMOItems, MythicMobs). API 3. */
+    dev.nexus.core.item.CustomItemService customItems();
+
+    /** Reloads NexusCore and every registered module; returns the names of modules that failed. */
+    java.util.List<String> reloadAll();
+}

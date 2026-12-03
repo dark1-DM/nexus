@@ -1,0 +1,78 @@
+name: NexusEconomy
+version: '${project.version}'
+main: dev.nexus.economy.NexusEconomy
+api-version: '26.3'
+description: Player balances, payments, transaction history and a Vault economy provider for the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [Vault, VaultUnlocked, Essentials]
+
+# Commands (/balance, /pay, /baltop, /eco) are registered at runtime so their names and aliases can be changed in
+# config.yml.
+
+permissions:
+  nexuseconomy.player:
+    description: Everything a normal player needs.
+    default: true
+    children:
+      nexuseconomy.balance: true
+      nexuseconomy.pay: true
+      nexuseconomy.baltop: true
+      nexuseconomy.menu: true
+      nexuseconomy.history: true
+  nexuseconomy.balance:
+    description: See your own balance (/balance).
+    default: true
+  nexuseconomy.balance.others:
+    description: See other players' balances (/balance <player>).
+    default: true
+  nexuseconomy.pay:
+    description: Send money to other players (/pay, economy menu).
+    default: true
+  nexuseconomy.baltop:
+    description: See the richest players (/baltop).
+    default: true
+  nexuseconomy.menu:
+    description: Open the economy menu (/eco).
+    default: true
+  nexuseconomy.history:
+    description: See your own transaction history.
+    default: true
+  nexuseconomy.history.others:
+    description: See any player's transaction history.
+    default: op
+  nexuseconomy.bypass.pay-cooldown:
+    description: No waiting time between payments.
+    default: op
+  nexuseconomy.bypass.pay-tax:
+    description: Pay without the payment tax.
+    default: false
+  nexuseconomy.admin:
+    description: Every admin permission below.
+    default: op
+    children:
+      nexuseconomy.history.others: true
+      nexuseconomy.admin.give: true
+      nexuseconomy.admin.take: true
+      nexuseconomy.admin.set: true
+      nexuseconomy.admin.import: true
+      nexuseconomy.admin.alerts: true
+      nexuseconomy.admin.reload: true
+  nexuseconomy.admin.give:
+    description: Add money to a player (/eco give).
+    default: op
+  nexuseconomy.admin.take:
+    description: Remove money from a player (/eco take).
+    default: op
+  nexuseconomy.admin.set:
+    description: Set or reset a balance (/eco set, /eco reset).
+    default: op
+  nexuseconomy.admin.import:
+    description: Import balances from EssentialsX or the current Vault economy (/eco import).
+    default: op
+  nexuseconomy.admin.alerts:
+    description: Receive large-transaction and unusual-income alerts in chat.
+    default: op
+  nexuseconomy.admin.reload:
+    description: Reload NexusEconomy and see provider status (/eco reload, /eco status).
+    default: op

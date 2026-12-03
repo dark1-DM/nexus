@@ -1,0 +1,208 @@
+# ============================================================
+#  NexusQuests menus. Same format as NexusCore's gui.yml.
+# ============================================================
+
+# Hub. Plugin actions: daily, weekly, story, repeatable, permanent.
+# Placeholders: <claimable> <daily_reset> <weekly_reset> <level> <xp> <xp_needed> <completions>
+#   <daily_done> <daily_total> (same for weekly, story, repeatable, permanent).
+quests:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>QUESTS</bold></gradient> <dark_gray>› <gray><player>"
+  layout:
+    - "a###I###b"
+    - "#D#W#S#R#"
+    - "#########"
+    - "b###P#C#a"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    'C': { preset: close }
+    'I':
+      material: WRITABLE_BOOK
+      name: "<gradient:#7F5AF0:#4F8CFF><bold>Quests</bold></gradient>"
+      lore: ["<gray>Quest level: <white><level></white> <dark_gray>(<xp>/<xp_needed>)", "<gray>Quests completed: <white><completions>", "<gray>Rewards to claim: <white><claimable>"]
+    'D':
+      material: CLOCK
+      name: "<#4F8CFF><bold>Daily quests"
+      lore: ["<gray>Done: <white><daily_done></white>/<white><daily_total>", "<gray>New quests in <white><daily_reset>", "", "<#4F8CFF>Click to open"]
+      action: daily
+    'W':
+      material: COMPASS
+      name: "<#7F5AF0><bold>Weekly quests"
+      lore: ["<gray>Done: <white><weekly_done></white>/<white><weekly_total>", "<gray>New quests in <white><weekly_reset>", "", "<#7F5AF0>Click to open"]
+      action: weekly
+    'S':
+      material: WRITTEN_BOOK
+      name: "<#FFB86B><bold>Story"
+      lore: ["<gray>Done: <white><story_done></white>/<white><story_total>", "", "<#FFB86B>Click to open"]
+      action: story
+    'R':
+      material: RECOVERY_COMPASS
+      name: "<#5CE1A0><bold>Repeatable quests"
+      lore: ["<gray>Done: <white><repeatable_done></white>/<white><repeatable_total>", "", "<#5CE1A0>Click to open"]
+      action: repeatable
+    'P':
+      material: KNOWLEDGE_BOOK
+      name: "<#9D7BFF><bold>Side quests"
+      lore: ["<gray>Done: <white><permanent_done></white>/<white><permanent_total>", "", "<#9D7BFF>Click to open"]
+      action: permanent
+
+# One category. Placeholders: <category> <reset> <done> <total>; quests: <quest_name> <group> <reward> <quest_xp>
+# <min_level> <time> (cooldown left) <completions>. States: available, locked, in-progress, completed, turn-in
+# (completed, hand in at the NPC), claimed, cooldown.
+quest-list:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>QUESTS</bold></gradient> <dark_gray>› <gray><category>"
+  layout:
+    - "a###I###b"
+    - "#.......#"
+    - "#.......#"
+    - "<##B#C##>"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    '<': { preset: previous-page, unavailable: { preset: filler } }
+    '>': { preset: next-page, unavailable: { preset: filler } }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'I':
+      material: BOOK
+      name: "<#4F8CFF><bold><category> quests"
+      lore: ["<gray>Done: <white><done></white>/<white><total>", "<gray>Resets: <white><reset>"]
+  # The quest's icon is used; description, objective lines, reward and footer are added to the lore.
+  quest-item:
+    available: { material: BOOK, name: "<quest_name> <#FFB86B>(new)", lore: [] }
+    locked: { material: BOOK, name: "<dark_gray>🔒 <quest_name>", lore: [] }
+    in-progress: { material: BOOK, name: "<quest_name>", lore: [] }
+    completed: { material: BOOK, name: "<quest_name> <#5CE1A0>✔", lore: [] }
+    turn-in: { material: BOOK, name: "<quest_name> <#5CE1A0>✔", lore: [] }
+    claimed: { material: BOOK, name: "<quest_name> <dark_gray>(done)", lore: [] }
+    cooldown: { material: BOOK, name: "<quest_name> <dark_gray>(again in <time>)", lore: [] }
+  objective-line: "<gray>• <objective>: <white><current>/<amount></white> <bar>"
+  progress-bar: { length: 10, filled: "<#5CE1A0>|", empty: "<dark_gray>|" }
+  reward-lore: ["", "<gray>Reward: <white><reward>", "<gray>Quest XP: <white><quest_xp>"]
+  xp-lore: ["", "<gray>Quest XP: <white><quest_xp>"]
+  locked-level: "<#FF5C7A>Needs quest level <min_level>"
+  locked-quest: "<#FF5C7A>Finish <required> <#FF5C7A>first"
+  footer:
+    available: ["", "<#FFB86B>Click to start this quest"]
+    available-npc: ["", "<gray>Start it at the quest giver."]
+    locked: []
+    in-progress: []
+    abandon: ["<dark_gray>Shift-right-click to give up"]
+    completed: ["", "<#5CE1A0>Click to claim your reward!"]
+    turn-in: ["", "<#5CE1A0>Return to the quest giver for your reward."]
+    claimed: ["", "<#5CE1A0>✔ Reward claimed"]
+    cooldown: ["", "<gray>Done <white><completions></white> times. Again in <white><time></white>."]
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No quests here"
+
+# An NPC's quests (Citizens). Same quest items as quest-list. Placeholder: <npc>
+npc:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>QUESTS</bold></gradient> <dark_gray>› <gray><npc>"
+  layout:
+    - "a###I###b"
+    - "#.......#"
+    - "<###C###>"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    '<': { preset: previous-page, unavailable: { preset: filler } }
+    '>': { preset: next-page, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'I':
+      material: PLAYER_HEAD
+      name: "<#4F8CFF><bold><npc>"
+      lore: ["<gray>Quests I have for you."]
+  quest-item:
+    available: { material: BOOK, name: "<quest_name> <#FFB86B>(new)", lore: [] }
+    locked: { material: BOOK, name: "<dark_gray>🔒 <quest_name>", lore: [] }
+    in-progress: { material: BOOK, name: "<quest_name>", lore: [] }
+    completed: { material: BOOK, name: "<quest_name> <#5CE1A0>✔", lore: [] }
+    turn-in: { material: BOOK, name: "<quest_name> <#5CE1A0>✔", lore: [] }
+    claimed: { material: BOOK, name: "<quest_name> <dark_gray>(done)", lore: [] }
+    cooldown: { material: BOOK, name: "<quest_name> <dark_gray>(again in <time>)", lore: [] }
+  objective-line: "<gray>• <objective>: <white><current>/<amount></white> <bar>"
+  progress-bar: { length: 10, filled: "<#5CE1A0>|", empty: "<dark_gray>|" }
+  reward-lore: ["", "<gray>Reward: <white><reward>", "<gray>Quest XP: <white><quest_xp>"]
+  xp-lore: ["", "<gray>Quest XP: <white><quest_xp>"]
+  footer:
+    available: ["", "<#FFB86B>Click to accept"]
+    in-progress: []
+    abandon: ["<dark_gray>Shift-right-click to give up"]
+    completed: ["", "<#5CE1A0>Click to hand it in!"]
+    claimed: ["", "<#5CE1A0>✔ Done"]
+    cooldown: ["", "<gray>Come back in <white><time></white>."]
+  empty-item: { material: STRUCTURE_VOID, name: "<gray>Nothing for you right now" }
+
+# Admin: all quests. Plugin action: new-quest. Entry placeholders: <quest_name> <quest> <type> <objectives> <state>
+editor:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>QUESTS</bold></gradient> <dark_gray>› <#FF5C7A>Editor"
+  layout:
+    - "a###I###b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "<##NC###>"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    'C': { preset: close }
+    '<': { preset: previous-page, unavailable: { preset: filler } }
+    '>': { preset: next-page, unavailable: { preset: filler } }
+    'I':
+      material: COMMAND_BLOCK
+      name: "<#FF5C7A><bold>Quest editor"
+      lore: ["<gray>Changes are saved to quests.yml", "<gray>and used at once."]
+    'N':
+      material: LIME_CONCRETE
+      name: "<#5CE1A0><bold>New quest"
+      lore: ["<gray>Type an id and a type in chat.", "", "<#5CE1A0>Click to create"]
+      action: new-quest
+  quest-entry:
+    name: "<quest_name> <dark_gray>(<quest>)"
+    lore: ["<gray>Type: <white><type>", "<gray>Objectives: <white><objectives>", "<gray>State: <state>", "", "<#4F8CFF>Click to edit"]
+  empty-item: { preset: empty, name: "<gray>No quests yet" }
+
+# Admin: one quest. Content: objectives (left: amount, shift-right: remove).
+# Plugin actions: rename icon type weight min-level quest-xp cooldown money permission next npc add-objective
+# visit-here toggle delete
+quest-editor:
+  title: "<#FF5C7A>Edit <dark_gray>› <quest_name>"
+  layout:
+    - "NITWLXKMa"
+    - "PFGOVb#E#"
+    - "#.......#"
+    - "#.......#"
+    - "<#B#D#C>#"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    'B': { preset: back }
+    'C': { preset: close }
+    '<': { preset: previous-page, unavailable: { preset: filler } }
+    '>': { preset: next-page, unavailable: { preset: filler } }
+    'N': { material: NAME_TAG, name: "<#4F8CFF>Name: <quest_name>", lore: ["<#4F8CFF>Click to rename"], action: rename }
+    'I': { material: ITEM_FRAME, name: "<#4F8CFF>Icon", lore: ["<#4F8CFF>Click to choose"], action: icon }
+    'T': { material: WRITTEN_BOOK, name: "<#4F8CFF>Type: <type>", lore: ["<#4F8CFF>Click for the next type"], action: type }
+    'W': { material: HOPPER, name: "<#4F8CFF>Weight: <white><weight>", lore: ["<gray>Daily/weekly pick chance.", "<#4F8CFF>Click to change"], action: weight }
+    'L': { material: EXPERIENCE_BOTTLE, name: "<#4F8CFF>Needs quest level: <white><min_level>", lore: ["<#4F8CFF>Click to change"], action: min-level }
+    'X': { material: LAPIS_LAZULI, name: "<#4F8CFF>Quest XP: <white><quest_xp>", lore: ["<#4F8CFF>Click to change"], action: quest-xp }
+    'K': { material: CLOCK, name: "<#4F8CFF>Cooldown: <white><cooldown>s", lore: ["<gray>Repeatable quests.", "<#4F8CFF>Click to change"], action: cooldown }
+    'M': { material: GOLD_INGOT, name: "<#4F8CFF>Money reward: <white><money>", lore: ["<gray>Other rewards: quests.yml", "<#4F8CFF>Click to change"], action: money }
+    'P': { material: TRIPWIRE_HOOK, name: "<#4F8CFF>Permission: <white><permission>", lore: ["<#4F8CFF>Click to change"], action: permission }
+    'F': { material: CHAIN, name: "<#4F8CFF>Next quest: <white><next>", lore: ["<gray>Starts when this one is claimed.", "<#4F8CFF>Click to change"], action: next }
+    'G': { material: VILLAGER_SPAWN_EGG, name: "<#4F8CFF>NPC: <white><npc>", lore: ["<gray>Citizens NPC that gives it.", "<#4F8CFF>Click to change"], action: npc }
+    'O': { material: LIME_DYE, name: "<#5CE1A0>Add objective", lore: ["<gray>e.g. MINE 20 IRON_ORE"], action: add-objective }
+    'V': { material: COMPASS, name: "<#5CE1A0>Add 'visit here'", lore: ["<gray>A VISIT objective where you stand."], action: visit-here }
+    'E': { material: LEVER, name: "<#4F8CFF>State: <state>", lore: ["<#4F8CFF>Click to switch on/off"], action: toggle }
+    'D': { material: BARRIER, name: "<#FF5C7A>Delete", lore: ["<gray>Asks first."], action: delete }
+  objective-entry:
+    material: PAPER
+    name: "<#9D7BFF><index>. <type> <white>x<amount>"
+    lore: ["<gray>Targets: <white><targets>", "", "<#4F8CFF>Left: change amount", "<#FF5C7A>Shift-right: remove"]
+  empty-item: { preset: empty, name: "<gray>No objectives" }

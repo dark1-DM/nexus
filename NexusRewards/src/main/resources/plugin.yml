@@ -1,0 +1,36 @@
+name: NexusRewards
+version: '${project.version}'
+main: dev.nexus.rewards.NexusRewards
+api-version: '26.3'
+description: Daily rewards with streaks, playtime, rank, weekly and monthly rewards, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+
+# /rewards is registered at runtime so its name and aliases can be changed in config.yml.
+
+permissions:
+  nexusrewards.use:
+    description: Use /rewards and the rewards menus.
+    default: true
+  nexusrewards.daily:
+    description: Claim the daily reward.
+    default: true
+  nexusrewards.bypass.ip-limit:
+    description: Claim the daily reward even when the per-IP limit was reached.
+    default: false
+  nexusrewards.admin:
+    description: All NexusRewards admin permissions.
+    default: op
+    children:
+      nexusrewards.admin.others: true
+      nexusrewards.admin.reset: true
+      nexusrewards.admin.reload: true
+  nexusrewards.admin.others:
+    description: See another player's streak and history (/rewards streak|history <player>).
+    default: op
+  nexusrewards.admin.reset:
+    description: Reset a player's reward data or set their streak.
+    default: op
+  nexusrewards.admin.reload:
+    description: Reload NexusRewards.
+    default: op

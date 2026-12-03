@@ -1,0 +1,78 @@
+# ============================================================
+#  NexusAuction configuration
+#  Menus are in menus.yml, texts in messages.yml. Needs Vault and an economy plugin.
+#  Reload with /ah reload or /nexus reload auction.
+# ============================================================
+
+listings:
+  # How long a listing stays up (e.g. 12h, 2d, 1w). Unsold items go to the seller's collection box.
+  duration: "2d"
+  # Active listings a player may have without nexusauction.limit.<n> or "nexusauction-limit" meta.
+  default-limit: 5
+  min-price: 1
+  max-price: 1000000000
+  # Items that can't be listed (nexusauction.bypass.blacklist ignores this).
+  blacklist: [BEDROCK, BARRIER, COMMAND_BLOCK, STRUCTURE_BLOCK, SPAWNER]
+  allow-damaged-items: true
+  # Announce every new listing to everyone online.
+  broadcast-new: false
+  # How often expired listings are moved to collection boxes.
+  expiry-check-seconds: 30
+
+fees:
+  # Paid when listing (percent of the price, at least the minimum). Not refunded on cancel. 0 = free.
+  listing-fee-percent: 0
+  listing-fee-minimum: 0
+  # Taken from the money the seller receives.
+  sales-tax-percent: 5
+
+history:
+  # Rows shown in the history and recent-sales menus (/ah history, /ah sales).
+  size: 90
+
+# Category filters in the auction house (the hopper button, or /ah category <id>). An item belongs to the first
+# category whose "match" list contains it. Entries are material names, may use * ("*_SWORD") and these groups:
+# @blocks, @items, @edible, @records. Remove or add categories freely; "All" is always there.
+categories:
+  weapons:
+    name: "<#FF5C7A>Weapons"
+    icon: DIAMOND_SWORD
+    match: ["*_SWORD", BOW, CROSSBOW, TRIDENT, MACE, "*_SPEAR", ARROW, SPECTRAL_ARROW, TIPPED_ARROW]
+  armor:
+    name: "<#4F8CFF>Armor"
+    icon: DIAMOND_CHESTPLATE
+    match: ["*_HELMET", "*_CHESTPLATE", "*_LEGGINGS", "*_BOOTS", SHIELD, ELYTRA, "*_HORSE_ARMOR", "*_NAUTILUS_ARMOR", WOLF_ARMOR]
+  tools:
+    name: "<#FFB86B>Tools"
+    icon: DIAMOND_PICKAXE
+    match: ["*_PICKAXE", "*_AXE", "*_SHOVEL", "*_HOE", SHEARS, FISHING_ROD, FLINT_AND_STEEL, BRUSH, SPYGLASS, COMPASS, RECOVERY_COMPASS, CLOCK, "*_BUCKET", BUCKET, LEAD, NAME_TAG]
+  enchanting:
+    name: "<#9D7BFF>Enchanting & potions"
+    icon: ENCHANTED_BOOK
+    match: [ENCHANTED_BOOK, EXPERIENCE_BOTTLE, POTION, SPLASH_POTION, LINGERING_POTION, BOOK, LAPIS_LAZULI]
+  resources:
+    name: "<#5CE1A0>Ores & resources"
+    icon: DIAMOND
+    match: ["*_INGOT", "RAW_*", "*_NUGGET", DIAMOND, EMERALD, COAL, CHARCOAL, REDSTONE, QUARTZ, AMETHYST_SHARD, NETHERITE_SCRAP, NETHER_STAR, BLAZE_ROD, ENDER_PEARL, SLIME_BALL, STRING, LEATHER, FEATHER, GUNPOWDER, BONE, PHANTOM_MEMBRANE, "*_DYE"]
+  food:
+    name: "<#FFB86B>Food & farming"
+    icon: GOLDEN_CARROT
+    match: ["@edible", WHEAT, WHEAT_SEEDS, "*_SEEDS", SUGAR_CANE, BAMBOO, CACTUS, EGG, NETHER_WART, COCOA_BEANS]
+  blocks:
+    name: "<#7F5AF0>Blocks"
+    icon: GRASS_BLOCK
+    match: ["@blocks"]
+  other:
+    name: "<gray>Other"
+    icon: CHEST
+    match: ["*"]
+
+menu:
+  # Sort when the auction house opens: newest, cheapest, priciest or ending.
+  default-sort: newest
+
+commands:
+  auction:
+    enabled: true
+    name: "ah"
+    aliases: ["auction", "auctionhouse", "nah"]

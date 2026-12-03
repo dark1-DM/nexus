@@ -1,0 +1,95 @@
+{
+ "bots": 40,
+ "seconds": 180,
+ "idle": {
+  "avg5": 1.4,
+  "max5": 8.2,
+  "avg60": 2.1,
+  "max60": 59.9
+ },
+ "owners": {
+  "server": 138,
+  "idle": 105,
+  "nexus": 26,
+  "multiverse": 7,
+  "essentials": 1,
+  "auraskills": 1
+ },
+ "msptSeen": [
+  {
+   "avg5": 45.3,
+   "max5": 117.5,
+   "avg60": 46.5,
+   "max60": 874.6
+  },
+  {
+   "avg5": 39,
+   "max5": 221.2,
+   "avg60": 53.6,
+   "max60": 874.6
+  },
+  {
+   "avg5": 36.4,
+   "max5": 194.1,
+   "avg60": 44.6,
+   "max60": 254.6
+  },
+  {
+   "avg5": 41.4,
+   "max5": 312.2,
+   "avg60": 40.3,
+   "max60": 312.2
+  },
+  {
+   "avg5": 44.7,
+   "max5": 270,
+   "avg60": 40.3,
+   "max60": 312.2
+  },
+  {
+   "avg5": 45.8,
+   "max5": 243.4,
+   "avg60": 41.5,
+   "max60": 312.2
+  },
+  {
+   "avg5": 47.5,
+   "max5": 343.4,
+   "avg60": 41.8,
+   "max60": 343.4
+  },
+  {
+   "avg5": 45.1,
+   "max5": 274,
+   "avg60": 42.1,
+   "max60": 343.4
+  },
+  {
+   "avg5": 36.2,
+   "max5": 149.6,
+   "avg60": 41.1,
+   "max60": 343.4
+  }
+ ],
+ "tpsSeen": [
+  20,
+  20,
+  19.9,
+  19.9,
+  19.8
+ ],
+ "samples": 278,
+ "dbOnMain": 0,
+ "nexusOnMain": 26,
+ "stats": {
+  "joined": 40,
+  "joinFail": 0,
+  "kicked": 0,
+  "dropped": 0,
+  "actions": 5249,
+  "actionErrors": 0,
+  "noMenu": 0,
+  "buys": 2,
+  "pays": 417
+ }
+}

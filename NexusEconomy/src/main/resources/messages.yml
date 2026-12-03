@@ -1,0 +1,116 @@
+# ============================================================
+#  NexusEconomy messages (MiniMessage, hex, <prefix>, [actionbar]/[title]/[sound] lines). "" disables a message.
+#  Placeholders: <amount>, <balance>, <player>, <tax>, <received>, <provider>, <rank>.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>ECONOMY</bold></gradient> <dark_gray>»</dark_gray> "
+
+balance:
+  self: "<prefix><gray>Balance: <#5CE1A0><balance>"
+  other: "<prefix><gray><white><player></white>'s balance: <#5CE1A0><balance>"
+  unknown-player: "<prefix><#FF5C7A><white><player></white> has never joined this server."
+
+pay:
+  sent: "<prefix><#5CE1A0>Sent <white><amount></white> to <white><player></white>."
+  sent-taxed: "<prefix><#5CE1A0>Sent <white><amount></white> to <white><player></white> <gray>(they received <white><received></white>, tax <white><tax></white>)."
+  received:
+    - "<prefix><#5CE1A0>You received <white><received></white> from <white><player></white>."
+    - "[sound] success"
+  usage: "<prefix><gray>Usage: <white>/<label> <player> <amount>"
+  self: "<prefix><#FF5C7A>You can't pay yourself."
+  too-small: "<prefix><#FF5C7A>The smallest payment is <white><amount></white>."
+  too-large: "<prefix><#FF5C7A>The largest payment is <white><amount></white>."
+  not-enough: "<prefix><#FF5C7A>You only have <white><balance></white>."
+  receiver-full: "<prefix><#FF5C7A><white><player></white> can't hold that much money."
+  offline-disabled: "<prefix><#FF5C7A><white><player></white> must be online to receive money."
+  cooldown: "<prefix><#FF5C7A>Wait <white><time></white> before paying again."
+  confirm-question: "Pay <amount> to <player>?"
+  cancelled: "<prefix><gray>Payment cancelled."
+  prompt: "<prefix><gray>How much do you want to send to <white><player></white>? <dark_gray>(type cancel to stop)"
+  failed: "<prefix><#FF5C7A>The payment failed: <white><reason></white>"
+
+amount:
+  invalid: "<prefix><#FF5C7A><white><value></white> isn't a valid amount."
+
+baltop:
+  header: "<prefix><gray>Richest players <dark_gray>(page <white><page></white>/<white><pages></white>)"
+  entry: "<gray>  <#4F8CFF>#<rank></#4F8CFF> <white><player></white> <dark_gray>- <#5CE1A0><balance>"
+  footer: "<gray>  Total money: <white><total></white> <dark_gray>· your rank: <white><rank>"
+  unavailable: "<prefix><#FF5C7A>The ranking needs NexusEconomy as the economy; this server uses <white><provider></white>."
+  empty: "<prefix><gray>Nobody has any money yet."
+
+history:
+  header: "<prefix><gray>Transactions of <white><player></white> <dark_gray>(page <white><page></white>)"
+  entry: "<dark_gray>  <time> <amount_colored> <gray><description> <dark_gray>→ <white><balance>"
+  empty: "<prefix><gray>No transactions yet."
+  loading: "<gray>Loading…"
+
+# How each transaction type is described in history (chat and menu).
+types:
+  PAY_SENT: "paid <other>"
+  PAY_RECEIVED: "from <other>"
+  PAY_TAX: "payment tax"
+  DEPOSIT: "deposit by <source>"
+  WITHDRAW: "withdrawal by <source>"
+  ADMIN_GIVE: "given by <actor>"
+  ADMIN_TAKE: "taken by <actor>"
+  ADMIN_SET: "set by <actor>"
+  START: "starting balance"
+  IMPORT: "imported from <source>"
+
+admin:
+  given: "<prefix><#5CE1A0>Gave <white><amount></white> to <white><player></white>. New balance: <white><balance></white>."
+  taken: "<prefix><#5CE1A0>Took <white><amount></white> from <white><player></white>. New balance: <white><balance></white>."
+  set: "<prefix><#5CE1A0>Set <white><player></white>'s balance to <white><balance></white>."
+  reset: "<prefix><#5CE1A0>Reset <white><player></white>'s balance to <white><balance></white>."
+  failed: "<prefix><#FF5C7A>That didn't work: <white><reason></white>"
+  notify-changed: "<prefix><gray>Your balance was changed by staff. New balance: <white><balance></white>."
+  confirm-set: "Set <player>'s balance to <amount>?"
+  confirm-reset: "Reset <player>'s balance to <amount>?"
+  prompt-give: "<prefix><gray>How much to give <white><player></white>? <dark_gray>(type cancel to stop)"
+  prompt-take: "<prefix><gray>How much to take from <white><player></white>? <dark_gray>(type cancel to stop)"
+  prompt-set: "<prefix><gray>New balance for <white><player></white>? <dark_gray>(type cancel to stop)"
+  reloaded: "<prefix><#5CE1A0>NexusEconomy reloaded."
+  alert: "<prefix><#FFB86B>⚠ <white><text>"
+  status:
+    - "<prefix><gray>Economy in use: <white><provider></white>"
+    - "<gray>  NexusEconomy mode: <white><mode></white> <dark_gray>(<state>)"
+    - "<gray>  Accounts: <white><accounts></white> · total money: <white><total></white>"
+
+import:
+  started: "<prefix><gray>Importing balances from <white><source></white>…"
+  done: "<prefix><#5CE1A0>Imported <white><imported></white> balances from <white><source></white> <gray>(skipped <white><skipped></white> that already had a NexusEconomy balance; add <white>overwrite</white> to replace them)."
+  no-data: "<prefix><#FF5C7A>No <white><source></white> data found at <white><path></white>."
+  no-provider: "<prefix><#FF5C7A>There is no other Vault economy to import from."
+  busy: "<prefix><#FF5C7A>An import is already running."
+
+reasons:
+  INVALID_AMOUNT: "invalid amount"
+  INSUFFICIENT_FUNDS: "not enough money"
+  MAX_BALANCE: "the balance limit would be exceeded"
+  NO_ACCOUNT: "no account"
+  NO_ECONOMY: "no economy is available"
+  PROVIDER_ERROR: "the economy plugin refused it"
+
+menu:
+  provider-external: "Money is handled by <provider>."
+
+commands:
+  balance:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>Balance</bold></gradient>"
+  pay:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>Pay</bold></gradient> <dark_gray>- /pay <player> <amount>"
+  baltop:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>Baltop</bold></gradient> <dark_gray>- /baltop [page]"
+  eco:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusEconomy</bold></gradient> <dark_gray>- commands"
+    menu: { usage: "/<label> menu", description: "open the economy menu" }
+    history: { usage: "/<label> history [player] [page]", description: "transaction history" }
+    give: { usage: "/<label> give <player> <amount>", description: "add money to a player" }
+    take: { usage: "/<label> take <player> <amount>", description: "remove money from a player" }
+    set: { usage: "/<label> set <player> <amount>", description: "set a player's balance" }
+    reset: { usage: "/<label> reset <player>", description: "reset a balance to the starting balance" }
+    manage: { usage: "/<label> manage <player>", description: "open a player's account menu" }
+    import: { usage: "/<label> import <essentials|vault> [overwrite]", description: "import balances" }
+    status: { usage: "/<label> status", description: "which economy is in use" }
+    reload: { usage: "/<label> reload", description: "reload NexusEconomy" }

@@ -1,0 +1,87 @@
+# ============================================================
+#  NexusCosmetics messages (MiniMessage, hex, <prefix>, [actionbar]/[title]/[sound] lines). "" disables a message.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>COSMETICS</bold></gradient> <dark_gray>»</dark_gray> "
+
+types:
+  particle: "Particle effect"
+  trail: "Trail"
+  join: "Join effect"
+  kill: "Kill effect"
+  victory: "Victory effect"
+  pet: "Pet"
+
+equip:
+  equipped: "<prefix><gray>Equipped <white><cosmetic></white> <dark_gray>(<type>)"
+  unequipped: "<prefix><gray>Took off <white><cosmetic></white>."
+  unequipped-all: "<prefix><gray>All your cosmetics are off."
+  not-owned: "<prefix><#FF5C7A>You don't own <white><cosmetic></white> yet."
+  type-denied: "<prefix><#FF5C7A>You can't use <type> cosmetics."
+  disabled-world: "<prefix><#FF5C7A>Cosmetics are switched off in this world."
+  nothing: "<prefix><gray>You have nothing equipped there."
+  other: "<prefix><gray>Equipped <white><cosmetic></white> for <white><player></white>."
+  other-off: "<prefix><gray>Took <white><type></white> off <white><player></white>."
+
+buy:
+  confirm: "Buy <cosmetic> for <price>?"
+  bought: "<prefix><gray>You bought <white><cosmetic></white> for <#5CE1A0><price></#5CE1A0>. It is equipped."
+  not-for-sale: "<prefix><#FF5C7A><white><cosmetic></white> can't be bought. <gray><how>"
+  not-enough-money: "<prefix><#FF5C7A>You need <white><price></white> to buy <white><cosmetic></white>."
+  already-owned: "<prefix><gray>You already own <white><cosmetic></white>."
+  failed: "<prefix><#FF5C7A>The purchase failed; nothing was taken. Try again in a moment."
+  economy-unavailable: "<prefix><#FF5C7A>Buying is not possible right now (no economy)."
+
+how:
+  permission: "<gray>Unlocked by rank or event."
+  purchase: "<gray>Buy it for <white><price></white>."
+  free: "<gray>Free for everyone."
+
+preview:
+  started: "[actionbar] <#9D7BFF>Previewing <white><cosmetic></white> <gray>(only you can see it)"
+  busy: "<prefix><gray>Wait for the current preview to end."
+
+hide:
+  hidden: "<prefix><gray>Other players' cosmetics are now <white>hidden</white> for you."
+  shown: "<prefix><gray>Other players' cosmetics are now <white>shown</white> again."
+
+admin:
+  given: "<prefix><gray>Gave <white><cosmetic></white> to <white><player></white>."
+  given-target: "<prefix><gray>You unlocked <white><cosmetic></white>! <dark_gray>(/cosmetics)"
+  already-has: "<prefix><gray><white><player></white> already owns <white><cosmetic></white>."
+  taken: "<prefix><gray>Took <white><cosmetic></white> from <white><player></white>."
+  not-had: "<prefix><gray><white><player></white> doesn't own <white><cosmetic></white> (or only through a permission)."
+  victory: "<prefix><gray>Played the victory effect of <white><player></white>."
+  no-victory: "<prefix><gray><white><player></white> has no victory effect equipped."
+  info-header: "<prefix><white><player></white><gray>: <white><owned></white>/<total> owned"
+  info-line: "<dark_gray>• <gray><type>: <white><cosmetic>"
+  stats: "<prefix><gray>Effects: <white><effects></white> looping, <white><animations></white> animations, <white><pets></white> pets, <white><particles></white> particles last update (limit <limit>)."
+  reloaded: "<prefix><gray>Reloaded <white><count></white> cosmetics."
+
+unknown-cosmetic: "<prefix><#FF5C7A>There is no cosmetic called <white><id></white>."
+unknown-type: "<prefix><#FF5C7A>Unknown type <white><id></white>. Types: <types>"
+list-header: "<prefix><gray><type>: <white><owned></white>/<total> owned"
+list-line: "<dark_gray>• <state> <white><cosmetic></white> <dark_gray>(<id>)"
+none: "<dark_gray>none"
+
+state:
+  equipped: "<#5CE1A0>●"
+  owned: "<#4F8CFF>●"
+  locked: "<dark_gray>●"
+
+commands:
+  cosmetics:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusCosmetics</bold></gradient> <dark_gray>- commands"
+    menu: { usage: "/<label> [type]", description: "open the cosmetics menu" }
+    list: { usage: "/<label> list [type]", description: "list cosmetics and what you own" }
+    equip: { usage: "/<label> equip <cosmetic> [player]", description: "wear a cosmetic you own" }
+    unequip: { usage: "/<label> unequip [type|all] [player]", description: "take a cosmetic off" }
+    preview: { usage: "/<label> preview <cosmetic>", description: "see a cosmetic for a few seconds" }
+    buy: { usage: "/<label> buy <cosmetic>", description: "buy a cosmetic" }
+    hide: { usage: "/<label> hide", description: "hide or show other players' cosmetics" }
+    give: { usage: "/<label> give <player> <cosmetic>", description: "unlock a cosmetic for a player" }
+    take: { usage: "/<label> take <player> <cosmetic>", description: "lock a cosmetic again" }
+    victory: { usage: "/<label> victory <player>", description: "play a player's victory effect" }
+    info: { usage: "/<label> info <player>", description: "what a player owns and wears" }
+    stats: { usage: "/<label> stats", description: "effect engine statistics" }
+    reload: { usage: "/<label> reload", description: "reload NexusCosmetics" }

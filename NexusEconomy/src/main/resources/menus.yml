@@ -1,0 +1,228 @@
+# ============================================================
+#  NexusEconomy menus. Same format as NexusMenus' menus.yml ('.' = list slots, presets, actions).
+#  Placeholders: <player> <balance> <rank> <total> <provider> <symbol>.
+# ============================================================
+
+main:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>ECONOMY</bold></gradient> <dark_gray>› <gray><player>"
+  layout:
+    - "a###i###b"
+    - "#-P-H-T-#"
+    - "#---A---#"
+    - "b###C###a"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    'C': { preset: close }
+    '-': { preset: filler }
+    'i':
+      material: GOLD_INGOT
+      name: "<gradient:#7F5AF0:#4F8CFF><bold>Your balance</bold></gradient>"
+      lore:
+        - "<#5CE1A0><balance>"
+        - ""
+        - "<gray>Rank: <white>#<rank>"
+        - "<dark_gray><provider>"
+    'P':
+      material: EMERALD
+      name: "<#5CE1A0><bold>Pay a player"
+      lore:
+        - "<gray>Send money to someone online."
+        - ""
+        - "<#4F8CFF>Click to choose a player"
+      action: pay
+    'H':
+      material: WRITABLE_BOOK
+      name: "<#4F8CFF><bold>Transaction history"
+      lore:
+        - "<gray>Every payment, purchase and reward."
+        - ""
+        - "<#4F8CFF>Click to open"
+      action: history
+    'T':
+      material: GOLD_BLOCK
+      name: "<#FFB86B><bold>Richest players"
+      lore:
+        - "<gray>Total money: <white><total>"
+        - ""
+        - "<#4F8CFF>Click to open"
+      action: top
+    'A':
+      material: COMMAND_BLOCK
+      name: "<#FF5C7A><bold>Manage accounts"
+      lore:
+        - "<gray>Give, take or set balances."
+        - ""
+        - "<#4F8CFF>Click to choose a player"
+      action: admin
+      permission: nexuseconomy.admin.set
+      locked: { preset: filler }
+
+# Online players to pay (or, for staff, to manage).
+players:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>ECONOMY</bold></gradient> <dark_gray>› <gray><mode>"
+  layout:
+    - "a###i###b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "<##B#C##>"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    '<': { preset: previous-page, unavailable: { preset: filler } }
+    '>': { preset: next-page, unavailable: { preset: filler } }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'i':
+      material: GOLD_INGOT
+      name: "<#5CE1A0><balance>"
+      lore: ["<gray>Your balance"]
+  player-item:
+    material: PLAYER_HEAD
+    name: "<white><target>"
+    lore:
+      - "<gray>Balance: <white><target_balance>"
+      - ""
+      - "<#4F8CFF>Click to <mode>"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Nobody else is online"
+  mode-pay: "pay"
+  mode-manage: "manage"
+
+history:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>HISTORY</bold></gradient> <dark_gray>› <gray><player>"
+  layout:
+    - "a###i###b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "<##B#C##>"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    '<': { preset: previous-page, unavailable: { preset: filler } }
+    '>': { preset: next-page, unavailable: { preset: filler } }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'i':
+      material: WRITABLE_BOOK
+      name: "<#4F8CFF><bold>Transactions"
+      lore: ["<gray>Newest first. Kept <white><days></white> days."]
+  # Rows that added money use 'in', rows that removed money use 'out'.
+  in:
+    material: LIME_DYE
+    name: "<amount_colored>"
+    lore:
+      - "<gray><description>"
+      - "<dark_gray><time>"
+      - "<gray>Balance after: <white><balance>"
+  out:
+    material: RED_DYE
+    name: "<amount_colored>"
+    lore:
+      - "<gray><description>"
+      - "<dark_gray><time>"
+      - "<gray>Balance after: <white><balance>"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No transactions yet"
+  loading-item:
+    material: CLOCK
+    name: "<gray>Loading…"
+  # How many rows are loaded at most.
+  max-rows: 200
+
+top:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>RICHEST</bold></gradient> <dark_gray>› <gray>total <total>"
+  layout:
+    - "a###i###b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "<##B#C##>"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    '<': { preset: previous-page, unavailable: { preset: filler } }
+    '>': { preset: next-page, unavailable: { preset: filler } }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'i':
+      material: GOLD_BLOCK
+      name: "<#FFB86B><bold>Richest players"
+      lore:
+        - "<gray>Your rank: <white>#<rank>"
+        - "<gray>Total money: <white><total>"
+  entry:
+    material: PLAYER_HEAD
+    name: "<#FFB86B>#<position> <white><target>"
+    lore:
+      - "<#5CE1A0><target_balance>"
+  unavailable-item:
+    material: BARRIER
+    name: "<gray>Ranking not available"
+    lore: ["<dark_gray>Money is handled by <provider>."]
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Nobody has money yet"
+
+# One player's account, for staff.
+account:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>ACCOUNT</bold></gradient> <dark_gray>› <gray><target>"
+  layout:
+    - "a###i###b"
+    - "#-G-T-S-#"
+    - "#---R-H-#"
+    - "b###B#C#a"
+  items:
+    '#': { preset: filler }
+    '-': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'i':
+      material: PLAYER_HEAD
+      name: "<white><target>"
+      lore:
+        - "<gray>Balance: <#5CE1A0><target_balance>"
+    'G':
+      material: LIME_DYE
+      name: "<#5CE1A0><bold>Give money"
+      lore: ["<gray>Type the amount in chat."]
+      action: give
+      permission: nexuseconomy.admin.give
+      locked: { preset: filler }
+    'T':
+      material: RED_DYE
+      name: "<#FF5C7A><bold>Take money"
+      lore: ["<gray>Type the amount in chat."]
+      action: take
+      permission: nexuseconomy.admin.take
+      locked: { preset: filler }
+    'S':
+      material: NAME_TAG
+      name: "<#4F8CFF><bold>Set balance"
+      lore: ["<gray>Type the new balance in chat."]
+      action: set
+      permission: nexuseconomy.admin.set
+    'R':
+      material: BARRIER
+      name: "<#FF5C7A><bold>Reset balance"
+      lore: ["<gray>Back to the starting balance (<white><starting></white>)."]
+      action: reset
+      permission: nexuseconomy.admin.set
+      locked: { preset: filler }
+    'H':
+      material: WRITABLE_BOOK
+      name: "<#4F8CFF><bold>History"
+      lore: ["<gray>This player's transactions."]
+      action: history
+      permission: nexuseconomy.history.others
+      locked: { preset: filler }

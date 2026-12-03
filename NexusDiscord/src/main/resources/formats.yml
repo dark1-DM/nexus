@@ -1,0 +1,106 @@
+# ============================================================
+#  NexusDiscord: what the Discord messages look like. Each format has a 'content' (plain text) and/or an 'embed':
+#    title, description, url, color ("#RRGGBB"), author { name, icon, url }, thumbnail, image,
+#    fields: [ { name, value, inline } ], footer { text, icon }, timestamp: true
+#  Placeholders are written {name}. Values that players typed (names, chat, item names) are escaped so they can't
+#  break the formatting or ping @everyone. Every format knows {server} and {online}/{max}.
+#  Missing formats fall back to the defaults below; "" content and no embed = the message is not sent.
+# ============================================================
+
+server-name: "Nexus SMP"
+
+formats:
+  join:
+    embed:
+      author: { name: "{player} joined the server", icon: "{avatar}" }
+      color: "#5CE1A0"
+  first-join:
+    embed:
+      author: { name: "{player} joined for the first time!", icon: "{avatar}" }
+      description: "Welcome to {server}! Player #{unique}"
+      color: "#FFB86B"
+  leave:
+    embed:
+      author: { name: "{player} left the server", icon: "{avatar}" }
+      color: "#FF5C7A"
+  death:
+    embed:
+      author: { name: "{message}", icon: "{avatar}" }
+      color: "#2B2D42"
+  # Webhook chat uses the player as the sender (webhook-chat-as-player), so only the message is needed.
+  chat:
+    content: "{message}"
+  server-start:
+    embed:
+      title: "✅ {server} is online"
+      color: "#5CE1A0"
+      timestamp: true
+  server-stop:
+    embed:
+      title: "🛑 {server} is offline"
+      color: "#FF5C7A"
+      timestamp: true
+  staff-action:
+    embed:
+      title: "🛡️ {action}"
+      description: "**{actor}** → {target}\n{details}"
+      color: "#7F5AF0"
+      footer: { text: "{plugin}" }
+      timestamp: true
+  staff-note:
+    embed:
+      author: { name: "Staff note from {player}", icon: "{avatar}" }
+      description: "{message}"
+      color: "#4F8CFF"
+      timestamp: true
+  auction-listed:
+    embed:
+      author: { name: "{seller} put an item up for auction", icon: "{seller_avatar}" }
+      description: "**{amount}x {item}** for **{price}**"
+      color: "#4F8CFF"
+  auction-sold:
+    embed:
+      author: { name: "{buyer} bought from {seller}", icon: "{buyer_avatar}" }
+      description: "**{amount}x {item}** for **{price}**"
+      color: "#FFB86B"
+      timestamp: true
+  crate-win:
+    embed:
+      author: { name: "{player} opened a {crate}", icon: "{avatar}" }
+      description: "and won **{reward}** ({chance}% chance)!"
+      color: "#9D7BFF"
+  quest-complete:
+    embed:
+      author: { name: "{player} completed a quest", icon: "{avatar}" }
+      description: "**{quest}**"
+      color: "#5CE1A0"
+  status:
+    embed:
+      title: "🟢 {server}"
+      description: "**{online}/{max}** players online\n{players}"
+      color: "#5CE1A0"
+      fields:
+        - { name: "TPS", value: "{tps}", inline: true }
+        - { name: "Uptime", value: "{uptime}", inline: true }
+        - { name: "Version", value: "{version}", inline: true }
+      footer: { text: "Updated" }
+      timestamp: true
+  status-offline:
+    embed:
+      title: "🔴 {server}"
+      description: "The server is offline."
+      color: "#FF5C7A"
+      timestamp: true
+  test:
+    content: "✅ NexusDiscord test message for channel **{channel}** from {server}."
+
+# Replies to Discord commands (needs DiscordSRV). {prefix} is the command prefix.
+replies:
+  status: "**{server}**: {online}/{max} online · TPS {tps} · up {uptime}"
+  players: "**Online ({online}):** {players}"
+  players-none: "Nobody is online."
+  profile: "**{player}** · balance {balance} · playtime {playtime} · origin {origin} · quests {quests}"
+  profile-unknown: "No player named {player} has joined this server."
+  profile-usage: "Use {prefix}profile <player>"
+  not-linked: "Link your Minecraft account first (DiscordSRV: /discord link)."
+  no-role: "You don't have the role for {prefix}{command}."

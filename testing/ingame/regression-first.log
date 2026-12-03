@@ -1,0 +1,401 @@
+== a1.js
+PASS core: /nexus opens admin panel
+PASS core: panel shows MYSQL storage + EssentialsX economy
+PASS core: Vault, PlaceholderAPI, LuckPerms detected
+PASS core: Modules button opens modules menu
+PASS core: modules menu lists the Nexus modules (Phase 4 ones included)
+PASS core: back button returns to admin panel
+PASS core: debug toggle updates in place
+PASS core: reload asks for confirmation
+PASS core: confirming reloads
+PASS core: close button closes
+PASS core: /nexus info in chat
+PASS homes: /sethome base
+PASS homes: menu lists home "base"
+PASS homes: create button asks for a name in chat
+PASS homes: chat answer creates "garden"
+PASS homes: both homes listed
+PASS homes: home options menu has teleport button
+FAIL homes: menu teleport moves you to base  -- {"x":130.5,"y":-60,"z":130.5} 20/20❤                 20/20 Mana
+FAIL homes: /home base teleports after warm-up  -- {"x":130.5,"y":-60,"z":130.5} 20/20❤                 20/20 Mana
+PASS homes: delete asks for confirmation
+PASS homes: garden deleted
+PASS warps: /setwarp market
+PASS warps: menu lists market
+PASS warps: right-clicking warp teleports
+PASS warps: /warp market teleports
+PASS warps: filter button cycles
+PASS warps: sort button cycles
+PASS spawn: /spawn teleports to main
+PASS spawn: spawns menu click teleports
+== core-homes-warps-spawn: 27/29 passed
+== a2.js
+PASS shop: item opens amount menu
+PASS shop: buy gives the diamond
+PASS shop: Vault balance charged $250 (EssentialsX)
+PASS shop: right-click sells one
+PASS shop: sale paid $60
+PASS shop: /worth shows price (not Essentials)
+PASS shop: /sell hand sells whole units of 8 (Nexus, not Essentials)
+PASS shop: sell-all GUI sells coal
+PASS shop: editor opens for admins
+PASS kits: preview has claim button
+PASS kits: claiming starter gives items
+PASS kits: starter cannot be claimed twice
+PASS kits: paid kit charges $250
+PASS rewards: day 1 gives 16 bread
+PASS rewards: streak updates in the open menu
+PASS rewards: playtime submenu opens
+PASS rewards: rank submenu opens
+PASS rewards: day 1 paid $100 money
+PASS quests: mining 5 stone counts (5 -> 10)
+PASS quests: completed quest reward claimed ($100)
+PASS auction: (setup) seller holds 3 golden apples
+PASS auction: sell button prompts for price
+PASS auction: listing created
+PASS auction: other player sees listing
+PASS auction: buyer receives the apples
+PASS auction: buyer charged $300
+PASS auction: seller paid (minus any tax)
+== economy: 27/27 passed
+== a3.js
+PASS claims: /claim claims the chunk
+PASS claims: stranger cannot break blocks in the claim
+PASS claims: trusted player can break blocks
+PASS claims: claim opens its management menu
+PASS claims: flags menu opens
+PASS claims: map opens
+PASS spawn: protection stops non-op breaking blocks at spawn
+PASS papi: %nexus_...% placeholders resolve
+PASS luckperms: nexushomes.limit.1 blocks a second home
+PASS luckperms: meta nexushomes-limit 2 allows a second home
+PASS crates: physical key received
+PASS crates: right-clicking the crate with a key opens the animation
+PASS crates: prize given and key used
+PASS crates: menu shows 1 virtual key
+PASS crates: right-click previews prizes
+PASS crates: menu left-click opens with a virtual key
+PASS crates: virtual key consumed
+FAIL crates: hologram text display exists above crate  -- [21:37:02 INFO]: System chat: No entity was found
+PASS combat: hit lands outside protected areas
+PASS combat: both players tagged (papi)
+PASS combat: /spawn blocked while tagged
+PASS combat: menu shows tag timer
+PASS combat: logging out in combat is punished
+PASS combat: /pvp off refused while tagged or toggled
+== claims-combat-crates-integrations: 23/24 passed
+== a4.js
+PASS economy: /eco status reports EssentialsX as the money provider
+PASS economy: /eco set from console (through Vault)
+PASS economy: /pay moves money
+PASS economy: /eco menu opens the economy menu
+PASS economy: history menu shows the payment
+PASS economy: /baltop explains the ranking needs NexusEconomy balances (EssentialsX mode)
+PASS economy: non-admins can't use /eco give
+PASS economy: PlaceholderAPI %nexus_economy_*%
+PASS warps: /warps category moves a warp to Shops
+PASS warps: categories menu lists Shops with 1 warp
+PASS warps: clicking a category shows its warps
+PASS warps: owner sets a visit price
+PASS warps: visiting a priced player warp pays the owner
+PASS homes: homes.world-limits allows only 1 home in "world"
+PASS homes: teleport.blocked-from-worlds refuses /home
+PASS kits: /kit editor opens
+PASS kits: new kit "event" created from chat
+PASS kits: Edit items opens the kit chest
+PASS kits: closing the chest saves the items
+PASS kits: price, permission and start date set in the editor
+PASS kits: timed kit refused before its start
+PASS kits: kit made in the editor can be claimed (7 diamonds, $30)
+PASS kits: editor changes are written to kits.yml
+PASS spawn: /setspawn in the nether
+PASS spawn: /spawns world links the nether to its own spawn
+PASS spawn: /spawn in the nether goes to the nether spawn
+PASS spawn: /spawn in the overworld still goes to main
+PASS spawn: onboarding title for a brand-new player
+PASS spawn: onboarding steps follow one after another
+PASS essentials: (setup) Essentials home, warp, spawn and kit created
+PASS essentials: /homes import essentials
+PASS essentials: imported home works
+PASS essentials: /warps import essentials
+PASS essentials: imported warp works
+PASS essentials: /spawns import essentials (default group = main spawn)
+PASS essentials: /spawn goes to the imported spawn
+PASS essentials: /kit import essentials
+PASS essentials: imported kit gives the same items (enchanted sword + 12 bread)
+== phase2: 38/38 passed
+== a6.js
+PASS auction: (setup) listing created
+PASS auction: (setup) both buyers see the confirmation
+PASS auction: two buyers at once: exactly one gets the diamonds
+PASS auction: only the winner pays, the other keeps their money
+PASS auction: seller paid once
+PASS auction: category button filters listings (Weapons shows the sword)
+PASS auction: history menu lists the sale
+PASS auction: staff purge removes listings and tells the seller
+PASS auction: removed item comes back through the collection box
+PASS shop: stock and personal limit shown on the item
+PASS shop: purchase over the confirm limit asks for confirmation
+PASS shop: elytra bought
+PASS shop: stock went down to 2
+PASS shop: second elytra refused by the per-player limit
+PASS shop: /shop log shows the purchase
+PASS rewards: weekly menu opens
+PASS rewards: weekly reward claimed
+PASS rewards: weekly reward only once per week
+PASS rewards: history lists the claims
+PASS crates: editor creates a crate from chat
+PASS crates: held item added as a prize
+PASS crates: new crate saved with 1 prize and instant animation
+PASS crates: prizes from the new crate
+PASS crates: statistics count the openings
+PASS crates: statistics menu shows wins per prize
+PASS claims: /claim blocks shows base, playtime, bonus and bought chunks
+PASS claims: staff bonus adds chunks
+PASS claims: transfer asks for confirmation
+PASS claims: claim transferred and the new owner told
+PASS claims: new owner shown
+PASS claims: staff list of every claim
+PASS claims: chunk inside a WorldGuard region refused
+PASS claims: chunk inside a GriefPrevention claim refused
+PASS claims: GriefPrevention import preview changes nothing
+PASS claims: GriefPrevention claim imported
+PASS claims: imported claim keeps owner and trusted builder
+PASS claims: running the import again adds nothing
+== phase3: 37/37 passed
+== a5.js
+PASS nexus mode: /eco status shows NexusEconomy as the Vault economy
+PASS nexus mode: (setup) Essentials balances on disk
+PASS nexus mode: /eco import essentials
+PASS nexus mode: imported balance equals the Essentials balance
+PASS nexus mode: importing again skips balances that changed in NexusEconomy
+PASS nexus mode: shop purchase through Vault charges the NexusEconomy balance
+PASS nexus mode: the Essentials balance file is not touched
+PASS nexus mode: /baltop ranks players
+PASS nexus mode: history shows the import and the shop purchase
+PASS nexus mode: rank placeholders
+PASS nexus mode: /eco give with k suffix
+== nexus-economy: 11/11 passed
+== a8.js
+PASS discord: join posted to the events webhook
+PASS discord: mentions are always off
+PASS discord: player head as the author icon
+PASS discord: chat sent as the player
+PASS discord: chat escaped (no @everyone ping, markdown shown as text)
+PASS discord: /ndiscord test reaches the channel
+PASS discord: staff note
+PASS discord: admin log entry (eco give) to the staff channel
+PASS discord: auction listing announced (item name, seller)
+PASS discord: story quest completion announced
+PASS discord: status message posted
+PASS discord: status message edited in place (same message id)
+PASS discord: /ndiscord status (transport, counts, no webhook URL)
+PASS discord: placeholder %nexus_discord_transport%
+PASS discord: webhook URLs never in the log
+PASS cosmetics: menu opens
+PASS cosmetics: equip a free cosmetic
+PASS cosmetics: another player sees the particles around the wearer
+PASS cosmetics: placeholder %nexus_cosmetics_particle%
+PASS cosmetics: /cosmetics hide stops them for that player
+PASS cosmetics: trail while moving
+PASS cosmetics: buying asks for confirmation
+PASS cosmetics: bought for 2500
+PASS cosmetics: a bought cosmetic can be worn
+PASS cosmetics: locked cosmetic refused
+PASS cosmetics: preview of a locked cosmetic
+PASS cosmetics: pet follows its owner
+PASS cosmetics: the pet can't be hurt
+PASS cosmetics: unequip removes the pet
+PASS cosmetics: victory effect plays
+PASS admin: players without permission can't open the dashboard
+PASS admin: dashboard opens
+PASS admin: every section is there (plugins installed here)
+PASS admin: database tile shows MYSQL and a response time
+PASS admin: player list shows Rival
+PASS admin: player page with statistics
+PASS admin: heal
+PASS admin: inventory opens (live for ops)
+PASS admin: economy section
+PASS admin: confirmation after the prompts
+PASS admin: money given through the economy section
+PASS admin: the action is in the admin log (and reaches Discord staff)
+PASS admin: plugin list with the Phase 5 plugins running
+PASS admin: database page lists schema versions
+PASS admin: admin log shows the dashboard actions
+PASS admin: debug report written
+PASS admin: debug report has no secrets (database password, webhook URLs)
+PASS no errors in the log during the Phase 5 tests
+PASS discord: leave posted
+PASS discord: server stop posted before shutdown
+PASS discord: status message switched to offline
+== phase5: 51/51 passed
+== a7.js
+PASS origins: selection opens by itself for a player without an origin
+PASS origins: picking Dwarf in the menu
+PASS origins: Dwarf attribute applied (scale 0.8)
+PASS origins: placeholder %nexus_origins_name%
+PASS origins: locked ability refused below its level
+PASS origins: ability gives its effects (resistance)
+PASS origins: ability cooldown
+PASS jobs: join a job
+PASS quests: story quest accepted (new quests.yml format)
+PASS (setup) mined 4 stone
+FAIL skills: mining XP from breaking stone (+1 per stone)  -- 0.2 -> 1
+PASS jobs: miner XP from breaking stone (0.5 per stone)
+PASS jobs: miner paid for the stone (4 x $0.05)
+PASS quests: story quest claimed and the chain continues
+PASS quests: reward paid
+PASS quests: quest XP (100) gives quest level 2
+PASS quests: completion counted
+PASS quests: level-locked quest now unlocked (Live veteran listed)
+PASS quests: VISIT objective completes on arrival
+PASS quests: old daily/weekly quests still load next to the new ones
+PASS quests: editor menu opens for staff
+PASS items: custom item given
+PASS items: Blink ability teleports forward
+PASS items: ability cooldown
+PASS items: the eye of ender was not thrown
+PASS items: recipe menu shows the custom ingredient
+PASS combat: hit outside the safe zone lands
+PASS combat: tagged
+PASS combat: tagged player can not walk into the safe zone
+PASS combat: told why
+PASS combat: no PvP inside the config safe zone
+PASS combat: attacker told it is a safe zone
+PASS combat: WorldGuard pvp-deny region is a safe zone
+PASS combat: logging out leaves a body (broadcast)
+PASS combat: body is there with the player name
+PASS combat: body named after the player
+PASS combat: killing the body is broadcast
+PASS combat: the body dropped the player's items
+PASS combat: player told on rejoin
+PASS combat: player lost the items
+PASS combat: no errors in the log during the logout body test
+== phase4: 40/41 passed
+== a9.js
+PASS worldedit: no selection yet is explained
+PASS worldedit: preview lists the chunks (6 new) and claims nothing
+PASS worldedit: preview claimed nothing
+PASS worldedit: confirm claims every chunk at once
+PASS worldedit: one claim of 6 chunks
+PASS worldedit: selecting the same area again claims nothing new
+PASS worldedit: too big a selection refused
+PASS bluemap: warp marker appears
+PASS bluemap: warp marker at the warp with its name
+PASS bluemap: spawn marker
+PASS bluemap: claim drawn as one area with owner
+PASS bluemap: claim area covers the 3x2 chunks
+PASS bluemap: deleted warp leaves the map
+PASS decentholograms: crate hologram lines come from DecentHolograms
+PASS decentholograms: a crate reload replaces them (no duplicates)
+FAIL excellentcrates: /ncrate opens the Nexus crates menu  -- ORIGINS › Choose
+PASS excellentcrates: detected and active
+PASS auraskills: Nexus skill placeholders show the AuraSkills level
+FAIL auraskills: /nskills opens the Nexus skills menu  -- ORIGINS › Choose
+PASS auraskills: /skills stays AuraSkills (NexusSkills is /nskills)
+PASS mythicmobs: test mob spawned
+PASS mythicmobs: killing a MythicMobs mob completes the quest objective
+PASS skript: a script runs a Nexus command for the player
+PASS deluxemenus: its menu opens
+FAIL deluxemenus: its button opens the Nexus warps menu  -- ORIGINS › Choose
+PASS tab: tab list header shows a Nexus placeholder
+PASS multiverse: test world created
+PASS multiverse: warp set in the Multiverse world
+PASS multiverse: after a restart the warp leads into the Multiverse world
+FAIL no errors from Nexus or the integrations during the test  -- [21:51:01 WARN]: [Geyser-Spigot] Error whilst checking for Geyser update!
+== phase6-integrations: 26/30 passed
+== s1.js
+PASS theft: no click type takes a menu item (shift, number keys, offhand, drop, middle, double-click)
+PASS theft: the menu is unchanged afterwards
+PASS theft: shift-clicking own items into a menu is refused (items stay with the player)
+PASS theft: placing own items into a menu slot is refused and they come back on close
+PASS race: (setup) both buyers see the listing
+PASS race: two buyers at once: exactly one diamond is delivered
+PASS race: exactly one buyer is charged $200
+PASS race: a burst of payments never overdraws and never creates money
+PASS race: clicking Buy 8 times with money for one buys exactly one
+PASS race: /kit sent 6 times at once gives the kit once, the other 5 are on cooldown
+PASS race: clicking the daily reward 6 times claims it once
+PASS race: one key opens the crate once
+PASS injection: MiniMessage/click tags in a home name are refused or shown as text, never run
+PASS injection: SQL in a warp name is refused and the warps table is intact
+PASS injection: SQL in the auction search is only a search term
+PASS injection: chat tags from players do not run commands
+PASS permissions: all 38 admin commands are refused for a normal player
+PASS permissions: and nothing changed (money, keys, items, origin, op)
+PASS config: a broken YAML file on reload is reported (file and line, no stack trace) and the previous settings are kept
+PASS config: a negative price is reported and never pays the player
+PASS no unexpected errors during the security pass
+== security: 21/21 passed
+== b1.js
+PASS join: the Bedrock client joins through Geyser + Floodgate
+PASS join: Nexus join messages reach the Bedrock player
+PASS join: Nexus commands work for a Floodgate name with a dot (.BedTester)
+PASS chest: an origin is chosen by click
+PASS chest: /warps opens as a Bedrock chest with its title and named buttons
+PASS chest: /homes opens as a Bedrock chest with its title and named buttons
+PASS chest: /spawns opens as a Bedrock chest with its title and named buttons
+PASS chest: /shop opens as a Bedrock chest with its title and named buttons
+PASS chest: /ah opens as a Bedrock chest with its title and named buttons
+PASS chest: /kit opens as a Bedrock chest with its title and named buttons
+PASS chest: /rewards opens as a Bedrock chest with its title and named buttons
+PASS chest: /quests opens as a Bedrock chest with its title and named buttons
+PASS chest: /claims opens as a Bedrock chest with its title and named buttons
+PASS chest: /combat opens as a Bedrock chest with its title and named buttons
+PASS chest: /cosmetics opens as a Bedrock chest with its title and named buttons
+PASS chest: /crate opens as a Bedrock chest with its title and named buttons
+PASS chest: /eco opens as a Bedrock chest with its title and named buttons
+PASS chest: /nskills opens as a Bedrock chest with its title and named buttons
+PASS chest: /origins opens as a Bedrock chest with its title and named buttons
+PASS chest: /jobs opens as a Bedrock chest with its title and named buttons
+PASS chest: a click on the warps filter changes it in place
+PASS chest: a category click opens the category
+PASS chest: an item click opens its amount menu
+PASS chest: buying with left clicks only (Bedrock has no right-click buttons)
+PASS chest: selling with left clicks only
+PASS chest: back returns to the previous menu
+PASS chest: close closes the menu
+PASS chest: no menu button ever lands in the Bedrock inventory
+PASS chest: the bought stone is in the inventory (32 bought, 16 sold)
+PASS chest: "set a home" asks in chat with the plugin prefix filled in
+PASS chest: the typed answer creates the home
+PASS chest: a home click opens its options (Bedrock has no right-click teleport)
+PASS chest: Teleport takes the Bedrock player home
+PASS chest: a kit is claimed by click
+PASS chest: the daily reward is claimed by click
+PASS chest: PvP toggled by click
+PASS chest: a chunk is claimed by click
+PASS forms: /warps opens as a Bedrock form with buttons, not a chest
+PASS forms: /warps form text uses Bedrock colours only (no Java hex codes)
+PASS forms: /shop opens as a Bedrock form with buttons, not a chest
+PASS forms: /shop form text uses Bedrock colours only (no Java hex codes)
+PASS forms: /homes opens as a Bedrock form with buttons, not a chest
+PASS forms: /homes form text uses Bedrock colours only (no Java hex codes)
+PASS forms: /kit opens as a Bedrock form with buttons, not a chest
+PASS forms: /kit form text uses Bedrock colours only (no Java hex codes)
+PASS forms: /quests opens as a Bedrock form with buttons, not a chest
+PASS forms: /quests form text uses Bedrock colours only (no Java hex codes)
+PASS forms: /eco opens as a Bedrock form with buttons, not a chest
+PASS forms: /eco form text uses Bedrock colours only (no Java hex codes)
+PASS forms: a toggle button shows the refreshed form
+PASS forms: a category button opens the category form
+PASS forms: buying from a form costs the same as from the chest
+PASS forms: a chat prompt becomes a text-field form
+PASS forms: the text field answer creates the home
+PASS forms: a confirm menu becomes a yes/no dialog
+PASS forms: answering yes runs the action
+PASS forms: closing a form runs nothing and opens nothing
+PASS no errors from Nexus, Geyser or Floodgate during the test
+== bedrock: 58/58 passed
+== p1.js
+PASS load: all 40 players joined and none were kicked or dropped
+PASS load: players did a lot (actions, shop buys, payments)
+PASS load: every menu opened (no timeouts)
+PASS load: average tick time stays under the 50 ms a tick may take at 20 TPS
+PASS load: TPS (1-minute average, after the join wave) stays at 19.5 or more
+PASS load: main thread sampled often enough
+PASS load: no database or network call ever seen on the main thread
+PASS load: Nexus code is on the main thread in under 10% of samples
+PASS load: no errors or warnings from Nexus
+== performance: 9/9 passed
+DONE

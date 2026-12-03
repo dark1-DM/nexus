@@ -1,0 +1,30 @@
+# ============================================================
+#  NexusDiscord in-game messages (MiniMessage, hex, <prefix>). "" disables a message.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>DISCORD</bold></gradient> <dark_gray>»</dark_gray> "
+
+linked: "<prefix><gray>Your Discord account is linked: <white><discord></white>."
+not-linked: "<prefix><gray>Your Discord account is not linked. <white>/discord link</white> (DiscordSRV) links it."
+no-discordsrv: "<prefix><gray>Account linking needs DiscordSRV, which is not installed."
+staff-sent: "<prefix><gray>Sent to the staff channel."
+staff-disabled: "<prefix><#FF5C7A>The staff channel is not set up (events.staff-note / channels.staff)."
+test-sent: "<prefix><gray>Test message queued for <white><channel></white> via <white><transport></white>."
+test-no-target: "<prefix><#FF5C7A>Channel <white><channel></white> has no target for <white><transport></white>."
+unknown-channel: "<prefix><#FF5C7A>Unknown channel <white><channel></white>. Channels: <channels>"
+reloaded: "<prefix><gray>NexusDiscord reloaded (<white><transport></white>)."
+status:
+  - "<prefix><gray>Transport: <white><transport></white> <dark_gray>(mode <mode>)"
+  - "<gray>DiscordSRV: <white><discordsrv></white>"
+  - "<gray>Channels: <white><channels></white>"
+  - "<gray>Sent: <white><sent></white> · failed: <white><failed></white> · dropped: <white><dropped></white> · queued: <white><queued></white>"
+  - "<gray>Last error: <white><error></white>"
+
+commands:
+  ndiscord:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusDiscord</bold></gradient> <dark_gray>- commands"
+    link: { usage: "/<label> link", description: "is your Discord account linked?" }
+    staff: { usage: "/<label> staff <message>", description: "send a note to the staff channel" }
+    status: { usage: "/<label> status", description: "bridge status" }
+    test: { usage: "/<label> test <channel>", description: "send a test message" }
+    reload: { usage: "/<label> reload", description: "reload NexusDiscord" }

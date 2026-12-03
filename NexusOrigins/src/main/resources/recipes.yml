@@ -1,0 +1,18 @@
+# ============================================================
+#  Origin-only recipes. Add a recipe id to an origin's "recipes" list in origins.yml; only players of that origin
+#  can craft it (others see no result). Reload with /origin reload.
+#
+#  <id>:
+#    result: { material, amount, name, lore, ... }   any Nexus item
+#    shape: ["ABA", " C "]  +  ingredients: { A: ..., B: ..., C: ... }
+#    or shapeless: [ITEM, ITEM, ...]
+# ============================================================
+
+recipes:
+  elven_bread:
+    result: { material: BREAD, amount: 4, name: "<#5CE1A0>Elven Bread", lore: ["<gray>Light and filling."] }
+    shape: ["WSW"]
+    ingredients: { W: WHEAT, S: SUGAR }
+  dwarven_lantern:
+    result: { material: LANTERN, amount: 2, name: "<#C08552>Dwarven Lantern" }
+    shapeless: [IRON_INGOT, COAL, TORCH]

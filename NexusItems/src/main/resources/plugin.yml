@@ -1,0 +1,38 @@
+name: NexusItems
+version: '${project.version}'
+main: dev.nexus.items.NexusItems
+api-version: '26.3'
+description: Custom items with rarities, categories, abilities, effects, restrictions, recipes and an editor, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [ItemsAdder, MMOItems, MythicLib, MythicMobs, ModelEngine]
+
+# /nitems is registered at runtime so its name and aliases can be changed in config.yml.
+
+permissions:
+  nexusitems.browse:
+    description: Browse custom items and their recipes (/nitems, /nitems recipe).
+    default: true
+  nexusitems.bypass.cooldown:
+    description: Use custom item abilities without cooldowns.
+    default: false
+  nexusitems.bypass.restrictions:
+    description: Use items whatever their world, level and origin limits (not their own permission).
+    default: false
+  nexusitems.admin:
+    description: Every NexusItems admin permission.
+    default: op
+    children:
+      nexusitems.browse: true
+      nexusitems.admin.give: true
+      nexusitems.admin.edit: true
+      nexusitems.admin.reload: true
+  nexusitems.admin.give:
+    description: Give, get and list items, including other plugins' items by id (/nitems give, get, list).
+    default: op
+  nexusitems.admin.edit:
+    description: Create, change and delete custom items in-game (/nitems editor, /nitems create).
+    default: op
+  nexusitems.admin.reload:
+    description: Reload NexusItems (/nitems reload).
+    default: op

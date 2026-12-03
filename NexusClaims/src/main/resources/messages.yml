@@ -1,0 +1,257 @@
+# ============================================================
+#  NexusClaims messages. Same format as NexusCore's messages.yml:
+#  MiniMessage, hex (&#RRGGBB) and legacy colours, <prefix>, [actionbar]/[title]/[sound] lines.
+#  Set a message to "" to disable it.
+#  Common placeholders: <claim> <id> <owner> <world> <chunks> <location> <member_count>
+#  and, for your own actions, <used> <limit> <claim_limit> <cost> <buffer>.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>CLAIMS</bold></gradient> <dark_gray>»</dark_gray> "
+
+format:
+  unlimited: "∞"
+  unknown: "?"
+  wilderness: "Wilderness"
+  server-owner: "Server"
+  owner: "owner"
+  none: "none"
+  "on": "<#5CE1A0>on"
+  "off": "<#FF5C7A>off"
+  all-players: "all players"
+  sort-size: "largest first"
+  sort-owner: "by owner"
+  sort-newest: "newest first"
+
+level-names:
+  access: "Access"
+  container: "Container"
+  build: "Build"
+  manager: "Manager"
+
+flag-names:
+  pvp: "PvP"
+  explosions: "Explosions"
+  fire-spread: "Fire spread"
+  mob-spawning: "Monster spawning"
+  mob-griefing: "Mob griefing"
+  public-access: "Public doors & buttons"
+  public-containers: "Public containers"
+
+flag-descriptions:
+  pvp: "Players can fight each other here."
+  explosions: "Creepers and TNT break blocks here."
+  fire-spread: "Fire spreads and burns blocks here."
+  mob-spawning: "Monsters spawn naturally here."
+  mob-griefing: "Endermen and other mobs change blocks here."
+  public-access: "Everyone can use doors, buttons and levers."
+  public-containers: "Everyone can open chests and other containers."
+
+claim:
+  claimed: "<prefix><#5CE1A0>Chunk claimed! <gray>New claim <white><claim></white>. Chunks: <white><used></white><dark_gray>/</dark_gray><white><limit></white>"
+  extended: "<prefix><#5CE1A0>Chunk added to <white><claim></white>. <gray>Chunks: <white><used></white><dark_gray>/</dark_gray><white><limit></white>"
+  unclaimed: "<prefix><#5CE1A0>Chunk removed from <white><claim></white>."
+  deleted: "<prefix><#5CE1A0>Claim <white><claim></white> deleted."
+  renamed: "<prefix><#5CE1A0>Claim renamed to <white><claim></white>."
+  paid: "<prefix><gray>Paid <white><cost></white> for the chunk."
+  refunded: "<prefix><gray>Refunded <white><refund></white>."
+  showing: "<prefix><gray>Showing claim borders for <white><seconds></white> seconds."
+
+selection:
+  no-worldedit: "<prefix><#FF5C7A>Claiming a selection needs WorldEdit, which isn't installed or is turned off."
+  none: "<prefix><#FF5C7A>Select an area with WorldEdit first <gray>(//wand, then click two corners)."
+  too-big: "<prefix><#FF5C7A>Your selection covers <white><chunks></white> chunks. The most at once is <white><max></white>."
+  preview: "<prefix><gray>Your selection covers <white><chunks></white> chunks: <white><new></white> new, <white><yours></white> already yours. Price: <white><price></white>. <click:run_command:'/claim selection confirm'><#9D7BFF><u>Click here</u></#9D7BFF></click> or type <white>/claim selection confirm</white> to claim them."
+  claimed: "<prefix><#5CE1A0>Claimed <white><new></white> chunks <gray>(<white><claim></white>). Chunks: <white><used></white><dark_gray>/</dark_gray><white><limit></white>"
+  nothing-new: "<prefix><#FF5C7A>You already own every chunk in your selection."
+  blocked-at: "<prefix><gray>Nothing was claimed: the chunk at <white><x></white>, <white><z></white> can't be claimed."
+
+trust:
+  trusted: "<prefix><#5CE1A0><white><player></white> now has <white><level></white> trust in <white><claim></white>."
+  untrusted: "<prefix><#5CE1A0><white><player></white> is no longer trusted in <white><claim></white>."
+  not-trusted: "<prefix><#FF5C7A><white><player></white> isn't trusted in this claim."
+  cannot-trust-owner: "<prefix><#FF5C7A>That player owns this claim."
+  unknown-level: "<prefix><#FF5C7A>Unknown trust level <white><level></white>. Use: <white><levels>"
+  notify: "<prefix><white><player></white> <gray>gave you <white><level></white> trust in <white><claim></white> <dark_gray>(<location>)"
+
+flags:
+  set: "<prefix><gray><white><flag></white> is now <value><gray> in <white><claim></white>."
+  locked: "<prefix><#FF5C7A>Only staff can change <white><flag></white>."
+  unknown: "<prefix><#FF5C7A>Unknown flag <white><flag></white>. Flags: <white><flags>"
+  bad-value: "<prefix><#FF5C7A>Use true or false, not <white><value></white>."
+
+error:
+  world-disabled: "<prefix><#FF5C7A>You can't claim land in this world."
+  already-yours: "<prefix><#FF5C7A>You already own this chunk <gray>(<white><claim></white>)."
+  already-claimed: "<prefix><#FF5C7A>This chunk belongs to <white><owner></white>."
+  too-close: "<prefix><#FF5C7A>Too close to someone else's claim. Keep <white><buffer></white> chunk(s) between claims."
+  chunk-limit: "<prefix><#FF5C7A>You reached your limit of <white><limit></white> chunks."
+  claim-limit: "<prefix><#FF5C7A>You can have at most <white><claim_limit></white> separate claims. Claim next to one of them instead."
+  not-enough-money: "<prefix><#FF5C7A>A chunk costs <white><cost></white>. You can't afford it."
+  economy-unavailable: "<prefix><#FF5C7A>Claiming costs money but no economy plugin is available. Tell an admin."
+  not-claimed: "<prefix><#FF5C7A>Nobody has claimed this chunk."
+  not-allowed: "<prefix><#FF5C7A>You can't do that in <white><claim></white>."
+  invalid-name: "<prefix><#FF5C7A>Use letters, numbers, spaces, - and _ (max 24 characters)."
+  unknown-claim: "<prefix><#FF5C7A>You have no claim called <white><claim></white>."
+  claim-gone: "<prefix><#FF5C7A>The claim <white><claim></white> doesn't exist anymore."
+  not-in-this-claim: "<prefix><#FF5C7A>Stand inside <white><claim></white> to unclaim a chunk of it."
+  protected-area: "<prefix><#FF5C7A>This chunk overlaps <white><by></white>, so it can't be claimed."
+  database: "<prefix><#FF5C7A>The database didn't answer. Nothing changed; try again or tell an admin."
+
+# Claim blocks: how many chunks a player may claim.
+blocks:
+  info:
+    - "<prefix><gray>Claim chunks of <white><player></white>: <white><used></white> used of <white><limit></white> <dark_gray>(<left> left)"
+    - "<gray>  Base: <white><base></white> <dark_gray>|</dark_gray> Playtime: <white>+<earned></white> <dark_gray>|</dark_gray> Bonus: <white>+<bonus></white> <dark_gray>|</dark_gray> Bought: <white>+<bought>"
+  info-offline: "<prefix><gray><white><player></white> uses <white><used></white> chunks <dark_gray>(bonus +<bonus>, bought +<bought>; the full limit shows while they're online)"
+  buy-bought: "<prefix><#5CE1A0>Bought <white><amount></white> claim chunk(s) for <white><price></white>. <gray>You can claim <white><limit></white> chunks now."
+  buy-disabled: "<prefix><#FF5C7A>Claim chunks can't be bought on this server."
+  buy-max-bought: "<prefix><#FF5C7A>You can buy at most <white><max></white> chunks in total."
+  buy-not-enough-money: "<prefix><#FF5C7A><amount> chunk(s) cost <white><price></white>. You can't afford that."
+  buy-economy-unavailable: "<prefix><#FF5C7A>No economy plugin is available. Tell an admin."
+  buy-loading: "<prefix><gray>Your claim data is still loading. Try again in a moment."
+  buy-error: "<prefix><#FF5C7A>Something went wrong; your money was given back."
+  bonus-changed: "<prefix><#5CE1A0><white><player></white> now has <white><bonus></white> bonus claim chunks."
+
+transfer:
+  confirm: "Give <claim> (<chunks> chunks) to <player>?"
+  done: "<prefix><#5CE1A0><white><claim></white> now belongs to <white><player></white>."
+  received: "<prefix><#5CE1A0><white><player></white> gave you the claim <white><claim></white> (<chunks> chunks)."
+  already-owner: "<prefix><#FF5C7A><player> already owns <white><claim></white>."
+  target-limit: "<prefix><#FF5C7A><player> doesn't have room for <white><chunks></white> more chunks or another claim."
+  target-offline: "<prefix><#FF5C7A><player> must be online to receive a claim."
+
+import:
+  unknown-source: "<prefix><#FF5C7A>Unknown source <white><source></white>. Use <white>griefprevention</white>."
+  no-data: "<prefix><#FF5C7A>No GriefPrevention claim files in <white><folder></white>. <gray>(Only GriefPrevention's file storage can be imported; set compatibility.griefprevention.claim-data-folder if it's elsewhere.)"
+  reading: "<prefix><gray>Reading GriefPrevention claims from <white><folder></white>..."
+  preview:
+    - "<prefix><#FFB86B>Preview (nothing changed yet): <white><imported></white> of <white><found></white> GriefPrevention claims would be imported (<white><chunks></white> chunks)."
+    - "<gray>  Skipped: <white><already></white> imported before, <white><subdivisions></white> subdivisions, <white><too_large></white> too large, <white><no_free></white> already claimed here, <white><unreadable></white> unreadable. Unloaded worlds: <white><worlds>"
+    - "<gray>  Run <white>/claim import griefprevention confirm</white> to import. GriefPrevention's files are never changed."
+  done:
+    - "<prefix><#5CE1A0>Imported <white><imported></white> GriefPrevention claims (<white><chunks></white> chunks)."
+    - "<gray>  Skipped: <white><already></white> imported before, <white><subdivisions></white> subdivisions, <white><too_large></white> too large, <white><no_free></white> already claimed here, <white><unreadable></white> unreadable. Unloaded worlds: <white><worlds>"
+
+protection:
+  access: "[actionbar] <#FF5C7A>You need access trust from <white><owner></white> to use that."
+  container: "[actionbar] <#FF5C7A>You need container trust from <white><owner></white> to open that."
+  build: "[actionbar] <#FF5C7A>This land belongs to <white><owner></white>."
+  manager: "[actionbar] <#FF5C7A>Only <white><owner></white> and managers can do that."
+  pvp: "[actionbar] <#FF5C7A>PvP is off in <white><claim></white>."
+
+border:
+  enter: "<gray>Entering <#4F8CFF><claim></#4F8CFF> <dark_gray>(<owner>)"
+  enter-own: "<gray>Entering your claim <#5CE1A0><claim>"
+  leave: "<gray>Leaving <white><claim></white> <dark_gray>- wilderness"
+
+info:
+  wilderness: "<prefix><gray>Chunk <white><x>, <z></white> is <#5CE1A0>wilderness</#5CE1A0>. Claim it with <white>/claim</white>."
+  claim:
+    - "<prefix><#4F8CFF><bold><claim></bold> <dark_gray>#<id>"
+    - "<gray>  Owner: <white><owner></white> <dark_gray>|</dark_gray> Chunks: <white><chunks></white> <dark_gray>|</dark_gray> World: <white><world>"
+    - "<gray>  Your trust: <white><your_level>"
+    - "<gray>  Trusted: <white><members>"
+    - "<gray>  Flags on: <white><flags>"
+
+prompt:
+  rename: "<prefix><gray>Type a new name for <white><claim></white> in chat:"
+  trust: "<prefix><gray>Type the name of the player to trust in chat:"
+  transfer: "<prefix><gray>Type the name of the new owner of <white><claim></white> (or <white>server</white>), or <white>cancel</white>:"
+
+confirm:
+  delete: "Delete <claim> (<chunks> chunks)?"
+
+admin:
+  bypass-on: "<prefix><#FFB86B>Bypass on. <gray>You can build and open containers in every claim."
+  bypass-off: "<prefix><gray>Bypass off."
+  reloaded: "<prefix><#5CE1A0>NexusClaims reloaded."
+  teleported: "<prefix><gray>Teleported to <white><claim></white> <dark_gray>(<owner>)."
+  world-not-loaded: "<prefix><#FF5C7A>The world <white><world></white> of <white><claim></white> isn't loaded."
+
+command:
+  trust-usage: "<prefix><gray>Usage: <white>/<label> <player> [access|container|build|manager]"
+  untrust-usage: "<prefix><gray>Usage: <white>/<label> <player>"
+  list-header: "<prefix><gray>Claims of <white><player></white>: <white><count></white> claims, <white><chunks></white> chunks"
+  list-empty: "<gray>  <player> has no claims."
+  list-entry: "<gray>  <#4F8CFF>●</#4F8CFF> <white><claim></white> <dark_gray>#<id></dark_gray> <gray><chunks> chunks, <world> <location>"
+
+commands:
+  claim:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusClaims</bold></gradient> <dark_gray>- commands"
+    here:
+      usage: "/<label> here"
+      description: "claim the chunk you stand in"
+    selection:
+      usage: "/<label> selection [confirm]"
+      description: "claim every chunk of your WorldEdit selection"
+    menu:
+      usage: "/<label> menu"
+      description: "open your claims"
+    map:
+      usage: "/<label> map"
+      description: "map of the chunks around you"
+    info:
+      usage: "/<label> info"
+      description: "who owns this chunk"
+    list:
+      usage: "/<label> list [player]"
+      description: "list claims in chat"
+    unclaim:
+      usage: "/<label> unclaim"
+      description: "unclaim the chunk you stand in"
+    delete:
+      usage: "/<label> delete [claim]"
+      description: "delete a whole claim"
+    rename:
+      usage: "/<label> rename <name>"
+      description: "rename the claim you stand in"
+    trust:
+      usage: "/<label> trust <player> [level]"
+      description: "trust a player here"
+    untrust:
+      usage: "/<label> untrust <player>"
+      description: "remove a trusted player"
+    flag:
+      usage: "/<label> flag [flag] [true|false]"
+      description: "change the flags of this claim"
+    show:
+      usage: "/<label> show"
+      description: "show claim borders"
+    bypass:
+      usage: "/<label> bypass"
+      description: "toggle admin bypass"
+    admin:
+      usage: "/<label> admin"
+      description: "claim this chunk for the server"
+    blocks:
+      usage: "/<label> blocks [player]"
+      description: "how many chunks you can claim"
+    buy:
+      usage: "/<label> buy <chunks>"
+      description: "buy extra claim chunks"
+    bonus:
+      usage: "/<label> bonus <player> <add|take|set> <chunks>"
+      description: "give or take bonus claim chunks"
+    transfer:
+      usage: "/<label> transfer <player|server> [claim]"
+      description: "give a claim to someone else"
+    all:
+      usage: "/<label> all [player]"
+      description: "every claim on the server (staff)"
+    tp:
+      usage: "/<label> tp <claim id>"
+      description: "teleport to a claim (staff)"
+    import:
+      usage: "/<label> import griefprevention [confirm]"
+      description: "import GriefPrevention claims"
+    reload:
+      usage: "/<label> reload"
+      description: "reload NexusClaims"
+  claims:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusClaims</bold></gradient> <dark_gray>- /claims"
+  unclaim:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusClaims</bold></gradient> <dark_gray>- /unclaim"
+  trust:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusClaims</bold></gradient> <dark_gray>- /trust"
+  untrust:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusClaims</bold></gradient> <dark_gray>- /untrust"

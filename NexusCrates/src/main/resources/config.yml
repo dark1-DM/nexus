@@ -1,0 +1,68 @@
+# ============================================================
+#  NexusCrates configuration. Crates and prizes are in crates.yml, messages in messages.yml, menus in menus.yml.
+#  Reload with /crate reload or /nexus reload crates.
+# ============================================================
+
+opening:
+  # Open crates from /crate (menu or /crate open) without walking to the block.
+  allow-from-menu: true
+  # Refuse to open (key not used) when the prize's items don't fit. false = extra items drop on the floor.
+  require-inventory-space: true
+  # Sneak while opening to skip the animation.
+  sneak-to-skip: true
+  # Animation length (number of moves) and how slow the last moves are (ticks).
+  steps: 30
+  slowest-tick-delay: 8
+  # How long the prize stays on screen before the menu closes (ticks).
+  close-delay-ticks: 30
+  # A crate opening is written to the database before the animation starts. If the server stops hard (crash, kill)
+  # before the prize is given, the player gets it on their next join, recover-delay-ticks after joining.
+  # Only openings older than recover-after-seconds are delivered (so one still running on another server isn't).
+  recover-delay-ticks: 100
+  recover-after-seconds: 30
+  # Push players away from a crate block when they click it without a key. 0 = off.
+  knockback: 0.8
+
+keys:
+  # Look for key items anywhere in the inventory, not only in the hand.
+  use-keys-from-inventory: true
+  # Key type /crate givekey uses for crates that accept both when no type is given: physical or virtual.
+  default-give-type: physical
+
+statistics:
+  # Openings are kept this many days for /crate stats (0 = forever). Undelivered openings are always kept.
+  keep-days: 365
+
+editor:
+  # Weight of a prize added with the editor's "Add held item" button.
+  default-weight: 10
+
+holograms:
+  enabled: true
+  # auto: DecentHolograms holograms when DecentHolograms is installed, otherwise built-in text displays.
+  # decentholograms: same as auto. builtin: always the built-in text displays.
+  provider: auto
+  # DecentHolograms places a hologram's top line at its location, so it is lifted a bit more than built-in ones.
+  decentholograms-extra-height: 0.6
+  # Height above the crate block.
+  height: 1.3
+
+# Rarity names shown as <rarity>. Prizes pick one with "rarity: <id>".
+rarities:
+  common: "<gray>Common"
+  uncommon: "<#5CE1A0>Uncommon"
+  rare: "<#4F8CFF>Rare"
+  epic: "<#7F5AF0>Epic"
+  legendary: "<gradient:#FFB86B:#FF5C7A><bold>Legendary</bold></gradient>"
+
+sounds:
+  open: click
+  tick: click
+  win: success
+  error: error
+
+commands:
+  crate:
+    enabled: true
+    name: "crate"
+    aliases: ["crates", "ncrate"]

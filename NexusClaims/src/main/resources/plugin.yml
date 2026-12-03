@@ -1,0 +1,125 @@
+name: NexusClaims
+version: '${project.version}'
+main: dev.nexus.claims.NexusClaims
+api-version: '26.3'
+description: Chunk claims with trust levels, flags, protection, claim blocks, transfers and a GUI, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+# Load after these so their regions and claims can be checked.
+softdepend: [WorldGuard, GriefPrevention, WorldEdit, FastAsyncWorldEdit]
+
+# Commands (/claim, /claims, /unclaim, /trust, /untrust) are registered at runtime so their names and aliases
+# can be changed in config.yml.
+
+permissions:
+  nexusclaims.player:
+    description: Everything a normal player needs.
+    default: true
+    children:
+      nexusclaims.use: true
+      nexusclaims.command.claim: true
+      nexusclaims.command.selection: true
+      nexusclaims.command.unclaim: true
+      nexusclaims.command.delete: true
+      nexusclaims.command.rename: true
+      nexusclaims.command.trust: true
+      nexusclaims.command.flags: true
+      nexusclaims.command.info: true
+      nexusclaims.command.list: true
+      nexusclaims.command.map: true
+      nexusclaims.command.show: true
+      nexusclaims.command.buy: true
+      nexusclaims.command.transfer: true
+  nexusclaims.use:
+    description: Use /claim and /claims and open the claims menu.
+    default: true
+  nexusclaims.command.claim:
+    description: Claim chunks (/claim, /claim here, the map).
+    default: true
+  nexusclaims.command.selection:
+    description: Claim every chunk of your WorldEdit selection (/claim selection).
+    default: true
+  nexusclaims.command.unclaim:
+    description: Unclaim chunks of your own claims (/unclaim).
+    default: true
+  nexusclaims.command.delete:
+    description: Delete a whole claim of yours (/claim delete).
+    default: true
+  nexusclaims.command.rename:
+    description: Rename your claims.
+    default: true
+  nexusclaims.command.trust:
+    description: Trust and untrust players in your claims (/trust, /untrust).
+    default: true
+  nexusclaims.command.flags:
+    description: Change the player-editable flags of your claims.
+    default: true
+  nexusclaims.command.info:
+    description: See who owns the chunk you stand in (/claim info).
+    default: true
+  nexusclaims.command.list:
+    description: List your claims in chat.
+    default: true
+  nexusclaims.command.map:
+    description: Open the claim map.
+    default: true
+  nexusclaims.command.show:
+    description: Show claim borders with particles.
+    default: true
+  nexusclaims.command.buy:
+    description: Buy extra claim chunks (/claim buy), when claim-blocks.buy-price is set.
+    default: true
+  nexusclaims.command.transfer:
+    description: Give your claims to other online players (/claim transfer).
+    default: true
+  nexusclaims.flag.*:
+    description: Change any flag, including the ones not in flags.player-editable (e.g. nexusclaims.flag.explosions).
+    default: op
+  nexusclaims.admin:
+    description: All NexusClaims admin permissions.
+    default: op
+    children:
+      nexusclaims.admin.manage: true
+      nexusclaims.admin.bypass: true
+      nexusclaims.admin.server: true
+      nexusclaims.admin.others: true
+      nexusclaims.admin.reload: true
+      nexusclaims.admin.list: true
+      nexusclaims.admin.teleport: true
+      nexusclaims.admin.bonus: true
+      nexusclaims.admin.import: true
+      nexusclaims.chunks.unlimited: true
+      nexusclaims.claims.unlimited: true
+  nexusclaims.admin.manage:
+    description: Manage, rename, unclaim and delete any claim; ignore the buffer between claims; change any flag.
+    default: op
+  nexusclaims.admin.bypass:
+    description: Use /claim bypass to build and open containers in any claim.
+    default: op
+  nexusclaims.admin.server:
+    description: Create and manage server claims (/claim admin).
+    default: op
+  nexusclaims.admin.others:
+    description: List other players' claims and claim chunks (/claim list|blocks <player>).
+    default: op
+  nexusclaims.admin.reload:
+    description: Reload NexusClaims (/claim reload).
+    default: op
+  nexusclaims.admin.list:
+    description: See every claim on the server in a menu (/claim all [player]).
+    default: op
+  nexusclaims.admin.teleport:
+    description: Teleport to claims (/claim tp, right-click in /claim all, the claim menu).
+    default: op
+  nexusclaims.admin.bonus:
+    description: Give or take bonus claim chunks (/claim bonus).
+    default: op
+  nexusclaims.admin.import:
+    description: Import GriefPrevention claims (/claim import griefprevention).
+    default: op
+  nexusclaims.chunks.unlimited:
+    description: No limit on claimed chunks. Use nexusclaims.chunks.<n> for a number.
+    default: false
+  nexusclaims.claims.unlimited:
+    description: No limit on separate claims. Use nexusclaims.claims.<n> for a number.
+    default: false

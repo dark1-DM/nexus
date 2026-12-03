@@ -1,0 +1,267 @@
+# ============================================================
+#  NexusWarps menus. Same format as NexusCore's gui.yml (see the header of NexusHomes' menus.yml or
+#  docs/DESIGN.md): layout chars, presets, named items with slot/slots, item options and actions.
+# ============================================================
+
+# Plugin actions: cycle-filter, cycle-sort, create-warp.
+# Placeholders in frame items: <filter> <next_filter> <sort> <next_sort> <count> <owned> <limit>
+warps:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>WARPS</bold></gradient> <dark_gray>› <gray>Browse"
+  layout:
+    - "a#F#I#S#K"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<#B#N#C#>"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    '<': { preset: previous-page, unavailable: { preset: filler } }
+    '>': { preset: next-page, unavailable: { preset: filler } }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'I':
+      material: ENDER_EYE
+      name: "<gradient:#7F5AF0:#4F8CFF><bold>Warps</bold></gradient>"
+      lore:
+        - "<gray>Showing: <white><filter></white> (<white><count></white>)"
+        - "<gray>Your player warps: <white><owned></white><dark_gray>/</dark_gray><white><limit>"
+    'F':
+      material: HOPPER
+      name: "<#4F8CFF>Filter: <white><filter>"
+      lore:
+        - "<gray>Next: <white><next_filter>"
+        - ""
+        - "<#4F8CFF>Click to change"
+      action: cycle-filter
+    'S':
+      material: COMPARATOR
+      name: "<#7F5AF0>Sort: <white><sort>"
+      lore:
+        - "<gray>Next: <white><next_sort>"
+        - ""
+        - "<#7F5AF0>Click to change"
+      action: cycle-sort
+    'N':
+      material: LIME_DYE
+      name: "<#5CE1A0><bold>+ Create a warp here"
+      lore:
+        - "<gray>Your player warps: <white><owned></white><dark_gray>/</dark_gray><white><limit>"
+        - ""
+        - "<#5CE1A0>Click and type a name in chat"
+      action: create-warp
+    'K':
+      material: BOOKSHELF
+      name: "<#FFB86B>Category: <white><category_name>"
+      lore:
+        - "<gray>Browse warps by category."
+        - ""
+        - "<#FFB86B>Click to choose"
+      action: categories
+  # Material is replaced by the warp's icon.
+  # Placeholders: <warp> <owner> <description> <visits> <world> <x> <y> <z> <type> <visibility> <permission>
+  #               <category> <category_name> <cost> <click_hint>
+  server-warp-item:
+    material: NETHER_STAR
+    name: "<#7F5AF0><bold><warp>"
+    lore:
+      - "<type> <dark_gray>· <category_name>"
+      - "<gray><description>"
+      - ""
+      - "<gray>Visits: <white><visits></white> <dark_gray>· <gray>Price: <white><cost>"
+      - ""
+      - "<click_hint>"
+  player-warp-item:
+    material: ENDER_PEARL
+    name: "<#4F8CFF><bold><warp>"
+    lore:
+      - "<type> <dark_gray>by <white><owner></white> · <category_name>"
+      - "<gray><description>"
+      - ""
+      - "<gray>Visits: <white><visits></white> <dark_gray>· <visibility>"
+      - "<gray>Price: <white><cost>"
+      - ""
+      - "<click_hint>"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No warps here"
+    lore:
+      - "<dark_gray>Nothing matches <filter>"
+
+# Opened by clicking a warp you can manage.
+# Plugin actions: teleport, rename, set-description, change-icon, toggle-visibility, move-here, delete, set-permission,
+# set-category, set-price.
+# 'V' (visibility) is replaced by unavailable-item on server warps, 'K' (permission) on player warps.
+warp-options:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>WARPS</bold></gradient> <dark_gray>› <gray><warp>"
+  layout:
+    - "a###i###b"
+    - "#T#R#E#P#"
+    - "#V#M#K#D#"
+    - "###G#$###"
+    - "b#B###C#a"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'i':
+      material: ENDER_PEARL
+      name: "<#4F8CFF><bold><warp>"
+      lore:
+        - "<type> <dark_gray>· <visibility>"
+        - "<gray>Owner: <white><owner>"
+        - "<gray><description>"
+        - "<gray>Location: <white><world> <x>, <y>, <z>"
+        - "<gray>Visits: <white><visits>"
+    'T':
+      material: ENDER_PEARL
+      name: "<#5CE1A0><bold>Teleport"
+      lore:
+        - "<gray>Go to <white><warp>"
+        - ""
+        - "<#5CE1A0>Click to teleport"
+      action: teleport
+    'R':
+      material: NAME_TAG
+      name: "<#4F8CFF>Rename"
+      lore:
+        - "<#4F8CFF>Click and type in chat"
+      action: rename
+    'E':
+      material: WRITABLE_BOOK
+      name: "<#4F8CFF>Description"
+      lore:
+        - "<gray><description>"
+        - ""
+        - "<#4F8CFF>Click and type in chat"
+      action: set-description
+    'P':
+      material: PAINTING
+      name: "<#4F8CFF>Change icon"
+      lore:
+        - "<#4F8CFF>Click to choose"
+      action: change-icon
+    'G':
+      material: BOOKSHELF
+      name: "<#FFB86B>Category: <white><category_name>"
+      lore:
+        - "<#FFB86B>Click to choose"
+      action: set-category
+    '$':
+      material: GOLD_NUGGET
+      name: "<#FFB86B>Visit price: <white><cost>"
+      lore:
+        - "<gray>What visitors pay to use this warp."
+        - ""
+        - "<#FFB86B>Click and type in chat"
+      action: set-price
+    'V':
+      material: SPYGLASS
+      name: "<#7F5AF0>Visibility: <visibility>"
+      lore:
+        - "<gray>Public warps are listed for everyone."
+        - ""
+        - "<#7F5AF0>Click to toggle"
+      action: toggle-visibility
+    'M':
+      material: COMPASS
+      name: "<#7F5AF0>Move here"
+      lore:
+        - "<gray>Move this warp to"
+        - "<gray>where you are standing."
+        - ""
+        - "<#7F5AF0>Click to move"
+      action: move-here
+    'K':
+      material: TRIPWIRE_HOOK
+      name: "<#7F5AF0>Permission"
+      lore:
+        - "<gray>Needed to use: <white><permission>"
+        - ""
+        - "<#7F5AF0>Click and type in chat"
+      action: set-permission
+    'D':
+      material: BARRIER
+      name: "<#FF5C7A><bold>Delete warp"
+      lore:
+        - "<gray>Removes <white><warp></white> forever."
+        - ""
+        - "<#FF5C7A>Click to delete"
+      action: delete
+  unavailable-item: { preset: filler }
+
+icon-picker:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>WARPS</bold></gradient> <dark_gray>› <gray>Icon for <warp>"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "<##B#C##>"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    '<': { preset: previous-page, unavailable: { preset: filler } }
+    '>': { preset: next-page, unavailable: { preset: filler } }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'C': { preset: close }
+  icon-item:
+    material: STONE
+    name: "<white><icon>"
+    lore:
+      - "<#4F8CFF>Click to use this icon"
+  selected-item:
+    material: STONE
+    name: "<#5CE1A0><icon> <gray>(current)"
+    lore:
+      - "<dark_gray>This icon is in use"
+  icons: [NETHER_STAR, ENDER_PEARL, ENDER_EYE, BEACON, COMPASS, MAP, GRASS_BLOCK, OAK_SAPLING, CHERRY_SAPLING, STONE_BRICKS,
+          BRICKS, QUARTZ_BLOCK, SAND, SNOW_BLOCK, ICE, NETHERRACK, END_STONE, CHEST, ENCHANTING_TABLE, ANVIL, BREWING_STAND,
+          LANTERN, CAMPFIRE, WHEAT, PUMPKIN, DIAMOND_SWORD, BOW, TRIDENT, FISHING_ROD, DIAMOND_PICKAXE, DIAMOND, EMERALD,
+          GOLD_INGOT, AMETHYST_SHARD, HEART_OF_THE_SEA, ELYTRA, SADDLE, MINECART, OAK_BOAT, SPAWNER, DRAGON_HEAD, TOTEM_OF_UNDYING]
+
+# Warp categories. 'category-item' when browsing (click = show its warps), 'pick-item' when choosing a category
+# for a warp. Placeholders: <category> <category_name> <description> <count> <warp>. Material = category icon.
+categories:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>WARPS</bold></gradient> <dark_gray>› <gray>Categories"
+  layout:
+    - "a###i###b"
+    - "#.......#"
+    - "#.......#"
+    - "<##B#C##>"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    '<': { preset: previous-page, unavailable: { preset: filler } }
+    '>': { preset: next-page, unavailable: { preset: filler } }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'i':
+      material: BOOKSHELF
+      name: "<#FFB86B><bold>Categories"
+      lore:
+        - "<gray>Choose a category."
+  category-item:
+    material: COMPASS
+    name: "<category_name>"
+    lore:
+      - "<gray><description>"
+      - ""
+      - "<gray>Warps: <white><count>"
+      - "<#4F8CFF>Click to browse"
+  pick-item:
+    material: COMPASS
+    name: "<category_name>"
+    lore:
+      - "<gray><description>"
+      - ""
+      - "<#5CE1A0>Click to move <white><warp></white> here"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No categories"

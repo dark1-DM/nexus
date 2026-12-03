@@ -1,0 +1,166 @@
+# ============================================================
+#  NexusClaims configuration
+#  Messages are in messages.yml, menus in menus.yml.
+#  Reload with /claim reload or /nexus reload claims.
+# ============================================================
+
+claims:
+  # Chunks a player may claim in total when no nexusclaims.chunks.<n> permission or "nexusclaims-chunks"
+  # LuckPerms meta is set. The highest nexusclaims.chunks.<n> wins; nexusclaims.chunks.unlimited removes the limit.
+  default-chunk-limit: 64
+  # Separate (not touching) claims a player may have. Permission nexusclaims.claims.<n>, meta "nexusclaims-claims".
+  default-claim-limit: 3
+  # Price of one chunk (needs an economy through Vault). 0 = free.
+  cost-per-chunk: 0
+  # Percentage of the price paid back when a chunk is unclaimed or a claim is deleted.
+  refund-percent: 50
+  # Worlds where players can't claim (admins can still make server claims there).
+  disabled-worlds: []
+  # Wilderness chunks that must stay between your claim and someone else's (0 = claims may touch).
+  # nexusclaims.admin.manage ignores this.
+  buffer-chunks: 1
+  # Name of new claims: "<default-name> <number>". Players can rename them.
+  default-name: "Claim"
+  server-name: "Server claim"
+  max-name-length: 24
+  # After /claim transfer, keep the old owner in the claim as a manager (false = they lose access).
+  transfer-keep-old-owner: false
+
+# /claim selection: claim every chunk touched by your WorldEdit selection (needs WorldEdit or FastAsyncWorldEdit).
+# All or nothing: if one chunk can't be claimed, none are. Costs cost-per-chunk for each new chunk.
+worldedit:
+  enabled: true
+  # Most chunks one selection may cover.
+  max-chunks: 64
+
+# Web map (BlueMap): claims as coloured areas. Needs BlueMap.
+bluemap:
+  enabled: true
+  label: "Claims"
+  default-hidden: false
+  label-format: "<claim> (<owner>)"
+  owner-prefix: "Owner: "
+  chunks-prefix: "Chunks: "
+  # Height the areas are drawn at.
+  height: 64
+  line-color: "#7F5AF0"
+  fill-color: "rgba(127,90,240,0.2)"
+  server-claims: true
+  server-line-color: "#4F8CFF"
+  server-fill-color: "rgba(79,140,255,0.2)"
+
+# Claim blocks: extra chunks on top of default-chunk-limit / nexusclaims.chunks.<n>. Players see theirs with
+# /claim blocks. Players with nexusclaims.chunks.unlimited don't need them.
+claim-blocks:
+  # Chunks earned per hour of playtime (NexusCore playtime), up to max-earned. 0 = off.
+  chunks-per-hour: 1
+  max-earned: 32
+  # Price of one chunk bought with /claim buy <chunks> (needs an economy). 0 = buying is off.
+  buy-price: 0
+  # Most chunks a player may buy in total. 0 = no limit.
+  max-bought: 64
+
+# Other land-protection plugins. NexusClaims never claims land they protect, and never replaces them.
+compatibility:
+  worldguard:
+    # Players can't claim a chunk that overlaps a WorldGuard region (__global__ is ignored).
+    respect-regions: true
+    # Region ids players may claim inside anyway.
+    allowed-regions: []
+  griefprevention:
+    # Players can't claim a chunk that overlaps a GriefPrevention claim.
+    respect-claims: true
+    # Where /claim import griefprevention reads claims (GriefPrevention's file storage), relative to the server folder.
+    claim-data-folder: "plugins/GriefPreventionData/ClaimData"
+    # GriefPrevention claims bigger than this many chunks are not imported (a warning names them).
+    max-chunks-per-claim: 1024
+
+# Flags of new claims. Existing claims keep their own values.
+flags:
+  defaults:
+    pvp: false
+    explosions: false
+    fire-spread: false
+    mob-spawning: true
+    mob-griefing: false
+    public-access: false
+    public-containers: false
+  # Flags owners and managers may change. Others need nexusclaims.flag.<flag> or nexusclaims.admin.manage.
+  player-editable: [pvp, mob-spawning, public-access, public-containers]
+
+protection:
+  # Blocks anyone may right-click inside any claim (material names, * is a wildcard).
+  always-allowed-blocks: [CRAFTING_TABLE, ENDER_CHEST, ENCHANTING_TABLE, STONECUTTER, CARTOGRAPHY_TABLE, LOOM,
+                          GRINDSTONE, SMITHING_TABLE]
+  # Right-clicking these changes the world, so it needs BUILD trust.
+  build-blocks: [REPEATER, COMPARATOR, DAYLIGHT_DETECTOR, NOTE_BLOCK, REDSTONE_WIRE, FLOWER_POT, "POTTED_*",
+                 RESPAWN_ANCHOR, SWEET_BERRY_BUSH, CAVE_VINES, CAVE_VINES_PLANT, DRAGON_EGG, "*_SIGN", "*_CANDLE",
+                 CANDLE, "*_CANDLE_CAKE", CAKE, CAMPFIRE, SOUL_CAMPFIRE, COMPOSTER, "*CAULDRON", BEEHIVE, BEE_NEST,
+                 JUKEBOX, VAULT, "*_COPPER_GOLEM_STATUE"]
+  # Right-clicking these needs CONTAINER trust (blocks with an inventory are always included).
+  container-blocks: [LECTERN, CHISELED_BOOKSHELF, DECORATED_POT, BEACON, "*ANVIL", CRAFTER, "*_SHELF"]
+  # Using these items on a block in a claim needs BUILD trust (both at the block and where the item lands).
+  build-items: ["*_HOE", "*_AXE", "*_SHOVEL", BONE_MEAL, FLINT_AND_STEEL, FIRE_CHARGE, "*_SPAWN_EGG", ARMOR_STAND,
+                "*_BOAT", "*_CHEST_BOAT", "*_RAFT", "*_CHEST_RAFT", "*MINECART", END_CRYSTAL, HONEYCOMB, BRUSH,
+                SHEARS, ITEM_FRAME, GLOW_ITEM_FRAME, PAINTING, INK_SAC, GLOW_INK_SAC,
+                "*_DYE", WIND_CHARGE]
+  # Animals need CONTAINER trust to hurt, shear, milk, leash, breed or bucket.
+  animals: true
+  # Villagers and wandering traders need CONTAINER trust to trade with or hurt.
+  villagers: true
+  # Stop water/lava flowing and pistons pushing from outside into a claim (or between claims of different owners).
+  block-liquids-across-borders: true
+  block-pistons-across-borders: true
+  # Minimum time between "you can't do that here" messages.
+  deny-message-cooldown-ms: 1500
+
+visuals:
+  # Message when walking into or out of a claim.
+  enter-leave-messages: true
+  # "actionbar" or "chat".
+  enter-leave-display: actionbar
+  # Particle for /claim show (Bukkit particle name).
+  particle: HAPPY_VILLAGER
+  show-seconds: 15
+
+menu:
+  date-format: "yyyy-MM-dd"
+  # Map: how many chunks the arrows move the view (1-4).
+  map-radius: 4
+  # Trust level of players added through the members menu.
+  default-trust-level: build
+  # Show members as their player heads (Bedrock clients show a default head).
+  player-heads: true
+
+commands-behaviour:
+  # /claim without arguments: "claim" (claim the chunk you stand in) or "menu" (open your claims).
+  claim-without-arguments: claim
+
+# NexusCore sound names or Minecraft sound keys.
+sounds:
+  success: success
+  error: error
+  denied: error
+
+# Command names and aliases. Set enabled: false to turn a command off (restart or /claim reload).
+commands:
+  claim:
+    enabled: true
+    name: "claim"
+    aliases: ["land", "nclaim"]
+  claims:
+    enabled: true
+    name: "claims"
+    aliases: ["lands"]
+  unclaim:
+    enabled: true
+    name: "unclaim"
+    aliases: ["abandonclaim"]
+  trust:
+    enabled: true
+    name: "trust"
+    aliases: []
+  untrust:
+    enabled: true
+    name: "untrust"
+    aliases: []

@@ -1,0 +1,162 @@
+# ============================================================
+#  NexusHomes menus. Same format as NexusCore's gui.yml:
+#  - layout: one string per row (9 chars). Each char is a slot; items below are keyed by that char.
+#  - '.' marks slots that hold homes/icons (pages are added automatically).
+#  - items can use `preset: <name>` from NexusCore's gui.yml (filler, back, close, previous-page, ...),
+#    or named keys with `slot:`/`slots:` instead of a layout char.
+#  - Every item supports material, name, lore, amount, glow, custom-model-data, item-model, tooltip-style,
+#    hide-tooltip, skull-owner/skull-texture and action.
+#  - Built-in actions: close, back, previous-page, next-page, refresh, command:<cmd>.
+#    Plugin actions are listed next to each menu.
+# ============================================================
+
+homes:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>HOMES</bold></gradient> <dark_gray>› <gray><player>"
+  layout:
+    - "a###I###b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<#B#S#C#>"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    '<': { preset: previous-page, unavailable: { preset: filler } }
+    '>': { preset: next-page, unavailable: { preset: filler } }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'I':
+      material: RED_BED
+      name: "<gradient:#7F5AF0:#4F8CFF><bold>Homes</bold></gradient> <gray>of <white><player>"
+      lore:
+        - "<gray>Homes: <white><count></white><dark_gray>/</dark_gray><white><limit>"
+        - ""
+        - "<dark_gray>Click a home for its options"
+    'S':
+      material: LIME_DYE
+      name: "<#5CE1A0><bold>+ Set a home here"
+      lore:
+        - "<gray>Creates a new home where"
+        - "<gray>you are standing."
+        - ""
+        - "<#5CE1A0>Click and type a name in chat"
+      action: set-home       # plugin action
+  # One item per home. The material is replaced by the home's icon.
+  # Placeholders: <home> <world> <x> <y> <z> <created>
+  home-item:
+    material: RED_BED
+    name: "<#4F8CFF><bold><home>"
+    lore:
+      - "<gray>World: <white><world>"
+      - "<gray>Location: <white><x>, <y>, <z>"
+      - "<gray>Created: <white><created>"
+      - ""
+      - "<#4F8CFF>Click <gray>for options"
+      - "<#7F5AF0>Right-click <gray>to teleport (Java)"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No homes yet"
+    lore:
+      - "<dark_gray>Use the green button below"
+      - "<dark_gray>or /sethome <name>"
+
+# Opened by clicking a home. Plugin actions: teleport, rename, change-icon, move-here, delete.
+# 'i' shows the home with its own icon.
+home-options:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>HOMES</bold></gradient> <dark_gray>› <gray><home>"
+  layout:
+    - "a###i###b"
+    - "#T#R#P#M#"
+    - "####D####"
+    - "b#B###C#a"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'i':
+      material: RED_BED
+      name: "<#4F8CFF><bold><home>"
+      lore:
+        - "<gray>Owner: <white><player>"
+        - "<gray>World: <white><world>"
+        - "<gray>Location: <white><x>, <y>, <z>"
+        - "<gray>Created: <white><created>"
+    'T':
+      material: ENDER_PEARL
+      name: "<#5CE1A0><bold>Teleport"
+      lore:
+        - "<gray>Go to <white><home>"
+        - ""
+        - "<#5CE1A0>Click to teleport"
+      action: teleport
+    'R':
+      material: NAME_TAG
+      name: "<#4F8CFF>Rename"
+      lore:
+        - "<gray>Give this home a new name."
+        - ""
+        - "<#4F8CFF>Click and type in chat"
+      action: rename
+    'P':
+      material: PAINTING
+      name: "<#4F8CFF>Change icon"
+      lore:
+        - "<gray>Pick the item shown"
+        - "<gray>for this home."
+        - ""
+        - "<#4F8CFF>Click to choose"
+      action: change-icon
+    'M':
+      material: COMPASS
+      name: "<#7F5AF0>Move here"
+      lore:
+        - "<gray>Move this home to"
+        - "<gray>where you are standing."
+        - ""
+        - "<#7F5AF0>Click to move"
+      action: move-here
+    'D':
+      material: BARRIER
+      name: "<#FF5C7A><bold>Delete home"
+      lore:
+        - "<gray>Removes <white><home></white> forever."
+        - ""
+        - "<#FF5C7A>Click to delete"
+      action: delete
+
+# Icon chooser for a home. Same keys as NexusCore's gui.yml menus.icon-picker; <home> is available.
+icon-picker:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>HOMES</bold></gradient> <dark_gray>› <gray>Icon for <home>"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "<##B#C##>"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    '<': { preset: previous-page, unavailable: { preset: filler } }
+    '>': { preset: next-page, unavailable: { preset: filler } }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'C': { preset: close }
+  icon-item:
+    material: STONE
+    name: "<white><icon>"
+    lore:
+      - "<#4F8CFF>Click to use this icon"
+  selected-item:
+    material: STONE
+    name: "<#5CE1A0><icon> <gray>(current)"
+    lore:
+      - "<dark_gray>This icon is in use"
+  icons: [RED_BED, WHITE_BED, BLUE_BED, PURPLE_BED, GRASS_BLOCK, OAK_LOG, SPRUCE_LOG, STONE_BRICKS, BRICKS, DEEPSLATE_BRICKS,
+          SAND, SNOW_BLOCK, MOSS_BLOCK, CHERRY_LEAVES, NETHERRACK, END_STONE, CHEST, ENDER_CHEST, CRAFTING_TABLE, FURNACE,
+          ANVIL, ENCHANTING_TABLE, BREWING_STAND, BEACON, LANTERN, CAMPFIRE, WHEAT, PUMPKIN, MELON, SUGAR_CANE,
+          IRON_PICKAXE, DIAMOND_PICKAXE, DIAMOND_SWORD, BOW, FISHING_ROD, SHIELD, DIAMOND, EMERALD, GOLD_INGOT,
+          AMETHYST_SHARD, NETHER_STAR, ENDER_PEARL, HEART_OF_THE_SEA, COMPASS, MAP]

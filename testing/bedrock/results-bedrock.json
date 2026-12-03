@@ -1,0 +1,292 @@
+[
+ {
+  "name": "join: the Bedrock client joins through Geyser + Floodgate",
+  "ok": true,
+  "detail": "0-0000-000000000000)\n[21:56:00 INFO]: System chat: WELCOME .BedTester joined for the first time! (#1)\n[21:56:00 INFO]: .BedTester[/127.0.0.1:0] logged in with entity id 4 at ([minecraft:overworld]0.5, -60.0, 0.5)\n[21:56:00 INFO]: System chat: .BedTester has made the advancement [Getting an Upgrade]\n"
+ },
+ {
+  "name": "join: Nexus join messages reach the Bedrock player",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "join: Nexus commands work for a Floodgate name with a dot (.BedTester)",
+  "ok": true,
+  "detail": "ECONOMY » Your balance was changed by staff. New balance: $1,000.00.\nECONOMY » Balance: $1,000.00"
+ },
+ {
+  "name": "chest: an origin is chosen by click",
+  "ok": true,
+  "detail": "SPAWN » This is spawn. Type /spawn any time to come back here.\nORIGINS » You are now Elf!"
+ },
+ {
+  "name": "chest: /warps opens as a Bedrock chest with its title and named buttons",
+  "ok": true,
+  "detail": "true \"WARPS › Browse\" Filter: All warps | Warps | Sort: Name | No warps here | + Create a warp here | ✕ Close"
+ },
+ {
+  "name": "chest: /homes opens as a Bedrock chest with its title and named buttons",
+  "ok": true,
+  "detail": "true \"HOMES › .BedTester\" Homes of .BedTester | No homes yet | + Set a home here | ✕ Close"
+ },
+ {
+  "name": "chest: /spawns opens as a Bedrock chest with its title and named buttons",
+  "ok": true,
+  "detail": "true \"SPAWNS › .BedTester\" main | ✕ Close"
+ },
+ {
+  "name": "chest: /shop opens as a Bedrock chest with its title and named buttons",
+  "ok": true,
+  "detail": "true \"SHOP › Categories\" Server Shop | Building Blocks | Ores & Minerals | Farming | Mob Drops | Special | Sell all | ✕ Close"
+ },
+ {
+  "name": "chest: /ah opens as a Bedrock chest with its title and named buttons",
+  "ok": true,
+  "detail": "true \"AUCTION › Browse\" Category: All | Sort: Newest | Auction House | Search | No listings yet | My listings | History | ✕ Close | Collection box | + Sell item in hand"
+ },
+ {
+  "name": "chest: /kit opens as a Bedrock chest with its title and named buttons",
+  "ok": true,
+  "detail": "true \"KITS › .BedTester\" Kits | Starter | Daily | Tools | VIP | Builder | ✕ Close"
+ },
+ {
+  "name": "chest: /rewards opens as a Bedrock chest with its title and named buttons",
+  "ok": true,
+  "detail": "true \"REWARDS › Daily\" Daily rewards | Day 1 ★ Today | Day 2 | Day 3 | Day 4 | Day 5 | Day 6 | Day 7 | Playtime rewards | Weekly rewards | History | ✕ Close | Monthly rewards | Rank rewards"
+ },
+ {
+  "name": "chest: /quests opens as a Bedrock chest with its title and named buttons",
+  "ok": true,
+  "detail": "true \"QUESTS › .BedTester\" Quests | Daily quests | Weekly quests | Permanent quests | ✕ Close"
+ },
+ {
+  "name": "chest: /claims opens as a Bedrock chest with its title and named buttons",
+  "ok": true,
+  "detail": "true \"CLAIMS › .BedTester\" Your land | No claims yet | + Claim this chunk | Claim map | Show borders | Trusted in"
+ },
+ {
+  "name": "chest: /combat opens as a Bedrock chest with its title and named buttons",
+  "ok": true,
+  "detail": "true \"COMBAT › .BedTester\" Not in combat | PvP: on | New-player protection | ✕ Close"
+ },
+ {
+  "name": "chest: /cosmetics opens as a Bedrock chest with its title and named buttons",
+  "ok": true,
+  "detail": "true \"COSMETICS › .BedTester\" Your cosmetics | Particle effects | Trails | Join effects | Kill effects | Victory effects | Pets | Others' cosmetics: shown | Take everything off | ✕ Close"
+ },
+ {
+  "name": "chest: /crate opens as a Bedrock chest with its title and named buttons",
+  "ok": true,
+  "detail": "true \"CRATES › .BedTester\" Vote Crate | Rare Crate | Legendary Crate | Livecrate Crate | ✕ Close"
+ },
+ {
+  "name": "chest: /eco opens as a Bedrock chest with its title and named buttons",
+  "ok": true,
+  "detail": "true \"ECONOMY › .BedTester\" Your balance | Pay a player | Transaction history | Richest players | ✕ Close"
+ },
+ {
+  "name": "chest: /nskills opens as a Bedrock chest with its title and named buttons",
+  "ok": true,
+  "detail": "true \"SKILLS › .BedTester\" Your skills | Mining Level 0/100 | Farming Level 0/100 | Combat Level 0/100 | Fishing Level 0/100 | Excavation Level 0/100 | Foraging Level 0/100 | Woodcutting Level 0/100 | Archery Level 0/100 | Defense Level 0/100 | Leaderboards | ✕ Close | Statistics"
+ },
+ {
+  "name": "chest: /origins opens as a Bedrock chest with its title and named buttons",
+  "ok": true,
+  "detail": "true \"ORIGINS › Elf\" Elf Level 1/30 | Forest Leap (Leap) | Level rewards | ← Back | This is your origin | ✕ Close"
+ },
+ {
+  "name": "chest: /jobs opens as a Bedrock chest with its title and named buttons",
+  "ok": true,
+  "detail": "true \"JOBS › .BedTester\" Your jobs (0/2) | Miner Level 1/50 | Farmer Level 1/50 | Hunter Level 1/50 | Fisherman Level 1/50 | Builder Level 1/50 | Woodcutter Level 1/50 | Explorer Level 1/50 | Blacksmith Level 1/50 | Leaderboards | ✕ Close | Statistics"
+ },
+ {
+  "name": "chest: a click on the warps filter changes it in place",
+  "ok": true,
+  "detail": "Filter: Server warps | Warps | Sort: Name | No warps here | + Create a warp here | ✕ Close"
+ },
+ {
+  "name": "chest: a category click opens the category",
+  "ok": true,
+  "detail": "SHOP › Building Blocks"
+ },
+ {
+  "name": "chest: an item click opens its amount menu",
+  "ok": true,
+  "detail": "SHOP › Stone"
+ },
+ {
+  "name": "chest: buying with left clicks only (Bedrock has no right-click buttons)",
+  "ok": true,
+  "detail": "SPAWN » Found a nice place? /sethome saves it and /home brings you back.\nSPAWN » Visit shops, farms and builds with /warps.\nSPAWN » Check your money with /balance and pay friends with /pay.\nSHOP » Bought 32× Stone for $32."
+ },
+ {
+  "name": "chest: selling with left clicks only",
+  "ok": true,
+  "detail": "SHOP » Sold 16× Stone for $4."
+ },
+ {
+  "name": "chest: back returns to the previous menu",
+  "ok": true,
+  "detail": "SHOP › Building Blocks"
+ },
+ {
+  "name": "chest: close closes the menu",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "chest: no menu button ever lands in the Bedrock inventory",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "chest: the bought stone is in the inventory (32 bought, 16 sold)",
+  "ok": true,
+  "detail": "1x16"
+ },
+ {
+  "name": "chest: \"set a home\" asks in chat with the plugin prefix filled in",
+  "ok": true,
+  "detail": "HOMES » Type a name for your new home in chat:\nType your answer in chat, or cancel to cancel. (30s)"
+ },
+ {
+  "name": "chest: the typed answer creates the home",
+  "ok": true,
+  "detail": "HOMES » Home bedbase set! (limit 3)"
+ },
+ {
+  "name": "chest: a home click opens its options (Bedrock has no right-click teleport)",
+  "ok": true,
+  "detail": "HOMES › bedbase"
+ },
+ {
+  "name": "chest: Teleport takes the Bedrock player home",
+  "ok": true,
+  "detail": "[130,-60,130]"
+ },
+ {
+  "name": "chest: a kit is claimed by click",
+  "ok": true,
+  "detail": "KITS » You claimed the Daily kit!\nchat.type.advancement.task"
+ },
+ {
+  "name": "chest: the daily reward is claimed by click",
+  "ok": true,
+  "detail": "REWARDS » You claimed Day 1! Streak: 1 day(s)."
+ },
+ {
+  "name": "chest: PvP toggled by click",
+  "ok": true,
+  "detail": "COMBAT » PvP is now off. Players can't attack you, and you can't attack them."
+ },
+ {
+  "name": "chest: a chunk is claimed by click",
+  "ok": true,
+  "detail": "CLAIMS » Chunk claimed! New claim Claim 1. Chunks: 1/64"
+ },
+ {
+  "name": "forms: /warps opens as a Bedrock form with buttons, not a chest",
+  "ok": true,
+  "detail": "true \"WARPS › Browse\" Filter: All warps\nNext: Server warps | Sort: Name\nNext: Most visited | + Create a warp here\nYour player warps: 0/1 | ✕ Close\nClose this menu"
+ },
+ {
+  "name": "forms: /warps form text uses Bedrock colours only (no Java hex codes)",
+  "ok": true,
+  "detail": "{\"id\":0,\"title\":\"§9§lW§9§lA§9§lR§9§lP§9§lS§r §8› §7Browse\",\"content\":\"§f§9§lW§9§la§9§lr§9§lp§9§ls\\n  §7Showing: All warps (0)\\n  §7Your player warps: 0/1\\n§f§7No warps here\\n  §7Nothing matches All wa"
+ },
+ {
+  "name": "forms: /shop opens as a Bedrock form with buttons, not a chest",
+  "ok": true,
+  "detail": "true \"SHOP › Categories\" Building Blocks\n14 items | Ores & Minerals\n11 items | Farming\n11 items | Mob Drops\n8 items | Special\n5 items | Sell all\nSell everything the shop buys | ✕ Close\nClose this menu"
+ },
+ {
+  "name": "forms: /shop form text uses Bedrock colours only (no Java hex codes)",
+  "ok": true,
+  "detail": "{\"id\":1,\"title\":\"§9§lS§9§lH§9§lO§9§lP§r §8› §7Categories\",\"content\":\"§f§9§lS§9§le§9§lr§9§lv§9§le§9§lr§9§l §9§lS§9§lh§9§lo§9§lp\\n  §7Your balance: $1,072\\n  §7Pick a category below\",\"buttons\":[{\"text\":"
+ },
+ {
+  "name": "forms: /homes opens as a Bedrock form with buttons, not a chest",
+  "ok": true,
+  "detail": "true \"HOMES › .BedTester\" bedbase\nWorld: world | + Set a home here\nCreates a new home where | ✕ Close\nClose this menu"
+ },
+ {
+  "name": "forms: /homes form text uses Bedrock colours only (no Java hex codes)",
+  "ok": true,
+  "detail": "{\"id\":2,\"title\":\"§9§lH§9§lO§9§lM§9§lE§9§lS§r §8› §7.BedTester\",\"content\":\"§f§9§lH§9§lo§9§lm§9§le§9§ls§r §7of §f.BedTester\\n  §7Homes: 1/3\\n  §7Click a home for its options\",\"buttons\":[{\"text\":\"§9§lbed"
+ },
+ {
+  "name": "forms: /kit opens as a Bedrock form with buttons, not a chest",
+  "ok": true,
+  "detail": "true \"KITS › .BedTester\" Starter\nBasic tools to get going. | Daily\nFood and a few useful bits, | Tools\nA full set of iron tools. | VIP\nDiamond armour and money. | Builder\nBuilding blocks for sale. | ✕ Close\nClose this menu"
+ },
+ {
+  "name": "forms: /kit form text uses Bedrock colours only (no Java hex codes)",
+  "ok": true,
+  "detail": "{\"id\":3,\"title\":\"§9§lK§9§lI§9§lT§9§lS§r §8› §7.BedTester\",\"content\":\"§f§9§lK§9§li§9§lt§9§ls\\n  §7Ready to claim: 1\\n  §7Click a kit to preview it\",\"buttons\":[{\"text\":\"§b§lStarter\\n§7Basic tools to get"
+ },
+ {
+  "name": "forms: /quests opens as a Bedrock form with buttons, not a chest",
+  "ok": true,
+  "detail": "true \"QUESTS › .BedTester\" Daily quests\nDone: 0/3 | Weekly quests\nDone: 0/2 | Permanent quests\nDone: 0/3 | ✕ Close\nClose this menu"
+ },
+ {
+  "name": "forms: /quests form text uses Bedrock colours only (no Java hex codes)",
+  "ok": true,
+  "detail": "{\"id\":4,\"title\":\"§9§lQ§9§lU§9§lE§9§lS§9§lT§9§lS§r §8› §7.BedTester\",\"content\":\"§f§9§lQ§9§lu§9§le§9§ls§9§lt§9§ls\\n  §7Rewards to claim: 0\",\"buttons\":[{\"text\":\"§9§lDaily quests\\n§7Done: 0/3\"},{\"text\":\"§"
+ },
+ {
+  "name": "forms: /eco opens as a Bedrock form with buttons, not a chest",
+  "ok": true,
+  "detail": "true \"ECONOMY › .BedTester\" Pay a player\nSend money to someone online. | Transaction history\nEvery payment, purchase and reward. | Richest players\nTotal money: - | ✕ Close\nClose this menu"
+ },
+ {
+  "name": "forms: /eco form text uses Bedrock colours only (no Java hex codes)",
+  "ok": true,
+  "detail": "{\"id\":5,\"title\":\"§9§lE§9§lC§9§lO§9§lN§9§lO§9§lM§9§lY§r §8› §7.BedTester\",\"content\":\"§f§9§lY§9§lo§9§lu§9§lr§9§l §9§lb§9§la§9§ll§9§la§9§ln§9§lc§9§le\\n  §7$1,072.00\\n  §7Rank: #-\\n  §7EssentialsX Economy"
+ },
+ {
+  "name": "forms: a toggle button shows the refreshed form",
+  "ok": true,
+  "detail": "Filter: Server warps\nNext: Player warps | Sort: Name\nNext: Most visited | + Create a warp here\nYour player warps: 0/1 | ✕ Close\nClose this menu"
+ },
+ {
+  "name": "forms: a category button opens the category form",
+  "ok": true,
+  "detail": "SHOP › Building Blocks"
+ },
+ {
+  "name": "forms: buying from a form costs the same as from the chest",
+  "ok": true,
+  "detail": "1072 -> 1056 SHOP » Bought 16× Stone for $16."
+ },
+ {
+  "name": "forms: a chat prompt becomes a text-field form",
+  "ok": true,
+  "detail": "{\"id\":13,\"title\":\"Nexus\",\"content\":[{\"placeholder\":\"\",\"default\":\"\",\"type\":\"input\",\"text\":\"§9§lH§9§lO§9§lM§9§lE§9§lS§r §8»§r §7Type a name for your new home in chat:\"}],\"type\":\"custom_form\"}"
+ },
+ {
+  "name": "forms: the text field answer creates the home",
+  "ok": true,
+  "detail": "HOMES » Home formhome set! (limit 3)"
+ },
+ {
+  "name": "forms: a confirm menu becomes a yes/no dialog",
+  "ok": true,
+  "detail": "{\"id\":17,\"title\":\"§8Confirm › §9Are you sure?\",\"content\":\"Delete the home formhome?\",\"button1\":\"§aConfirm\",\"button2\":\"§cCancel\",\"type\":\"modal\"}"
+ },
+ {
+  "name": "forms: answering yes runs the action",
+  "ok": true,
+  "detail": "HOMES » Home formhome deleted."
+ },
+ {
+  "name": "forms: closing a form runs nothing and opens nothing",
+  "ok": true,
+  "detail": "bedbase\nWorld: world | + Set a home here\nCreates a new home where | ✕ Close\nClose this menu"
+ },
+ {
+  "name": "no errors from Nexus, Geyser or Floodgate during the test",
+  "ok": true,
+  "detail": ""
+ }
+]

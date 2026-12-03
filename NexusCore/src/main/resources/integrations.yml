@@ -1,0 +1,46 @@
+# ============================================================
+#  Nexus integrations
+#
+#  Every integration is optional. For each plugin:
+#    auto  - use it when it is installed (default)
+#    true  - same as auto, but warn at startup when it is missing (you expect it to be there)
+#    false - never use it, even if installed
+#  A section form also lets you change the lowest supported version:
+#    WorldGuard:
+#      mode: auto
+#      min-version: "7.0.9"
+#
+#  /nexus integrations shows what was detected, the versions, and why a hook is off.
+# ============================================================
+integrations:
+  Vault: auto             # also matches VaultUnlocked
+  PlaceholderAPI: auto
+  LuckPerms: auto
+  floodgate: auto
+  Geyser-Spigot: auto
+  EssentialsX: auto
+  TAB: auto
+  CoreProtect: auto
+  spark: auto
+  DiscordSRV: auto
+  AuraSkills: auto
+  MythicMobs: auto
+  MythicLib: auto
+  MMOItems: auto
+  Skript: auto
+  GriefPrevention: auto
+  WorldGuard: auto
+  WorldEdit: auto         # also matches FastAsyncWorldEdit
+  Chunky: auto
+  JobsReborn: auto
+  Shopkeepers: auto
+  AuctionHouse: auto
+  ExcellentCrates: auto
+  ItemsAdder: auto
+  ModelEngine: auto
+  DeluxeMenus: auto
+  Citizens: auto
+  DecentHolograms: auto
+  Quests: auto
+  Multiverse-Core: auto
+  BlueMap: auto

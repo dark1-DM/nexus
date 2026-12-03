@@ -1,0 +1,54 @@
+# ============================================================
+#  NexusAdmin messages (MiniMessage, hex, <prefix>). "" disables a message.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>ADMIN</bold></gradient> <dark_gray>»</dark_gray> "
+
+not-installed: "<prefix><#FF5C7A><plugin> is not installed."
+player-offline: "<prefix><#FF5C7A><player> is not online."
+player-unknown: "<prefix><#FF5C7A>No player named <white><player></white> has joined this server."
+teleported: "<prefix><gray>Teleported to <white><player></white>."
+brought: "<prefix><gray>Brought <white><player></white> to you."
+healed: "<prefix><gray>Healed <white><player></white>."
+kicked: "<prefix><gray>Kicked <white><player></white>."
+kick-reason-default: "Kicked by an administrator."
+module-reloaded: "<prefix><gray>Reloaded <white><module></white>."
+module-reload-failed: "<prefix><#FF5C7A>Reloading <white><module></white> failed; see the console."
+report-written: "<prefix><gray>Debug report written to <white><file></white>."
+report-failed: "<prefix><#FF5C7A>Could not write the debug report: <error>"
+reloaded: "<prefix><gray>NexusAdmin reloaded."
+empty-input: "<prefix><#FF5C7A>Nothing entered; cancelled."
+bad-input: "<prefix><#FF5C7A>'<input>' can't be used here (letters, numbers, - _ . only)."
+yes: "<#5CE1A0>yes"
+online: "<#5CE1A0>online"
+offline: "<gray>offline"
+no: "<#FF5C7A>no"
+
+# Chat prompts used by buttons (prompts: [...] in menus.yml). Type 'cancel' to stop.
+prompt:
+  player: "<prefix><gray>Type a player name in chat, or <white>cancel</white>."
+  amount: "<prefix><gray>Type the amount in chat, or <white>cancel</white>."
+  origin: "<prefix><gray>Type the origin id in chat, or <white>cancel</white>."
+  job: "<prefix><gray>Type the job id in chat, or <white>cancel</white>."
+  level: "<prefix><gray>Type the level in chat, or <white>cancel</white>."
+  quest: "<prefix><gray>Type the quest id in chat, or <white>cancel</white>."
+  crate: "<prefix><gray>Type the crate id in chat, or <white>cancel</white>."
+  warp: "<prefix><gray>Type the warp name in chat, or <white>cancel</white>."
+  streak: "<prefix><gray>Type the streak in chat, or <white>cancel</white>."
+  kick-reason: "<prefix><gray>Type the kick reason in chat, <white>-</white> for the default, or <white>cancel</white>."
+  search: "<prefix><gray>Type the name of a player (online or offline), or <white>cancel</white>."
+  log-filter: "<prefix><gray>Type a player name to filter the log, <white>-</white> for everything, or <white>cancel</white>."
+
+confirm:
+  kick: "Kick <player>?"
+  reload-all: "Reload every Nexus plugin?"
+  reload-module: "Reload <module>?"
+  command: "Run /<command>?"
+
+commands:
+  nadmin:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusAdmin</bold></gradient> <dark_gray>- commands"
+    open: { usage: "/<label> [section]", description: "open the admin dashboard (or one section)" }
+    player: { usage: "/<label> player <name>", description: "open a player's admin page" }
+    debug: { usage: "/<label> debug", description: "write a debug report" }
+    reload: { usage: "/<label> reload", description: "reload NexusAdmin" }

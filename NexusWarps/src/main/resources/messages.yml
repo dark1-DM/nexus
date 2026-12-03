@@ -1,0 +1,168 @@
+# ============================================================
+#  NexusWarps messages. Same format as NexusCore's messages.yml:
+#  MiniMessage, hex (&#RRGGBB) and legacy colours, <prefix>, [actionbar]/[title]/[sound] lines.
+#  Set a message to "" to disable it.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>WARPS</bold></gradient> <dark_gray>»</dark_gray> "
+unlimited: "∞"
+server-owner: "Server"
+free: "Free"
+category:
+  all: "All categories"
+no-description: "No description"
+# Typing this as a description removes it.
+clear-word: "clear"
+
+type:
+  server: "<#7F5AF0>Server warp"
+  player: "<#4F8CFF>Player warp"
+visibility:
+  public: "<#5CE1A0>Public"
+  private: "<#FF5C7A>Private"
+filter:
+  all: "All warps"
+  server: "Server warps"
+  player: "Player warps"
+  mine: "My warps"
+sort:
+  name: "Name"
+  visits: "Most visited"
+  newest: "Newest"
+hint:
+  teleport: "<#4F8CFF>Click to teleport"
+  manage: "<#4F8CFF>Click for options <dark_gray>· <#7F5AF0>Right-click to teleport"
+
+warp:
+  created: "<prefix><#5CE1A0>Warp <white><warp></white> created!"
+  moved: "<prefix><#5CE1A0>Warp <white><warp></white> moved to your location."
+  deleted: "<prefix><#5CE1A0>Warp <white><warp></white> deleted."
+  renamed: "<prefix><#5CE1A0>Warp <white><warp></white> renamed to <white><value></white>."
+  icon-changed: "<prefix><#5CE1A0>Icon of <white><warp></white> changed to <white><value></white>."
+  description-changed: "<prefix><#5CE1A0>Description of <white><warp></white> updated."
+  made-public: "<prefix><#5CE1A0>Warp <white><warp></white> is now public."
+  made-private: "<prefix><#5CE1A0>Warp <white><warp></white> is now private."
+  permission-changed: "<prefix><#5CE1A0>Permission of <white><warp></white> set to <white><value></white>."
+  teleported: "<prefix><gray>Warped to <#4F8CFF><warp></#4F8CFF>."
+  category-changed: "<prefix><#5CE1A0>Warp <white><warp></white> is now in <white><value></white>."
+  cost-changed: "<prefix><#5CE1A0>A visit to <white><warp></white> now costs <white><value></white>."
+  paid: "<prefix><gray>Paid <white><price></white> for the warp."
+
+error:
+  invalid-name: "<prefix><#FF5C7A>That name isn't allowed. Use letters, numbers, - and _ (max 16)."
+  already-exists: "<prefix><#FF5C7A>A warp called <white><warp></white> already exists."
+  not-found: "<prefix><#FF5C7A>No warp called <white><warp></white>."
+  not-allowed: "<prefix><#FF5C7A>You can't change the warp <white><warp></white>."
+  no-access: "<prefix><#FF5C7A>You don't have access to <white><warp></white>."
+  limit-reached: "<prefix><#FF5C7A>You reached your limit of <white><limit></white> player warps."
+  world-disabled: "<prefix><#FF5C7A>Player warps can't be created in this world."
+  player-warps-disabled: "<prefix><#FF5C7A>Player warps are disabled on this server."
+  description-too-long: "<prefix><#FF5C7A>Descriptions can be at most <white><max></white> characters."
+  not-enough-money: "<prefix><#FF5C7A>Creating a warp costs <white><cost></white>."
+  not-a-server-warp: "<prefix><#FF5C7A>Only server warps can have a permission."
+  world-missing: "<prefix><#FF5C7A>The world of <white><warp></white> (<world>) doesn't exist anymore."
+  unknown-category: "<prefix><#FF5C7A>There is no category called <white><value></white>."
+  cost-too-high: "<prefix><#FF5C7A>The highest visit price is <white><max_price></white>."
+  invalid-cost: "<prefix><#FF5C7A><white><value></white> isn't a valid price."
+  blocked-world: "<prefix><#FF5C7A>You can't use warps in <white><world></white>."
+  cannot-afford: "<prefix><#FF5C7A>Using <white><warp></white> costs <white><price></white>."
+
+prompt:
+  create: "<prefix><gray>Type a name for your new warp in chat:"
+  rename: "<prefix><gray>Type a new name for <white><warp></white> in chat:"
+  description: "<prefix><gray>Type a description for <white><warp></white> in chat (or <white>clear</white>):"
+  permission: "<prefix><gray>Type the permission needed for <white><warp></white> (or <white>none</white>):"
+  price: "<prefix><gray>Type the price of one visit to <white><warp></white> (<white>0</white> = free):"
+
+confirm:
+  delete: "Delete the warp <warp>?"
+  move: "Move <warp> to where you stand?"
+
+command:
+  reloaded:
+    - "<prefix><#5CE1A0>NexusWarps reloaded in <ms>ms."
+    - "[sound] success"
+  setwarp-usage: "<prefix><gray>Usage: <white>/<label> <name>"
+  delwarp-usage: "<prefix><gray>Usage: <white>/<label> <warp>"
+  list-header: "<prefix><gray><filter> (<white><count></white>):"
+  list-empty: "<gray>  No warps to show."
+  list-entry-server: "<gray>  <#7F5AF0>★</#7F5AF0> <white><warp></white> <dark_gray>- <gray><description>"
+  list-entry-player: "<gray>  <#4F8CFF>●</#4F8CFF> <white><warp></white> <dark_gray>by <owner> - <gray><description> <dark_gray>(<visits> visits)"
+  info:
+    - "<prefix><white><bold><warp></bold></white> <dark_gray>- <type>"
+    - "<gray>  Owner: <white><owner></white> <dark_gray>· <visibility>"
+    - "<gray>  Description: <white><description>"
+    - "<gray>  Location: <white><world> <x>, <y>, <z>"
+    - "<gray>  Visits: <white><visits>"
+
+commands:
+  warps:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusWarps</bold></gradient> <dark_gray>- commands"
+    menu:
+      usage: "/<label> menu [all|server|player|mine]"
+      description: "open the warps menu"
+    create:
+      usage: "/<label> create <name>"
+      description: "create a player warp where you stand"
+    server:
+      usage: "/<label> server <name>"
+      description: "create a server warp where you stand"
+    delete:
+      usage: "/<label> delete <warp>"
+      description: "delete a warp"
+    rename:
+      usage: "/<label> rename <warp> <new name>"
+      description: "rename a warp"
+    desc:
+      usage: "/<label> desc <warp> <text|clear>"
+      description: "set a warp's description"
+    icon:
+      usage: "/<label> icon <warp>"
+      description: "choose a warp's menu icon"
+    category:
+      usage: "/<label> category <warp> <category>"
+      description: "put a warp in a category"
+    price:
+      usage: "/<label> price <warp> <amount|free>"
+      description: "set what one visit costs"
+    categories:
+      usage: "/<label> categories"
+      description: "browse warps by category"
+    public:
+      usage: "/<label> public <warp>"
+      description: "list your warp for everyone"
+    private:
+      usage: "/<label> private <warp>"
+      description: "hide your warp from others"
+    move:
+      usage: "/<label> move <warp>"
+      description: "move a warp to where you stand"
+    setperm:
+      usage: "/<label> setperm <warp> <permission|none>"
+      description: "require a permission for a server warp"
+    edit:
+      usage: "/<label> edit <warp>"
+      description: "open a warp's options menu"
+    info:
+      usage: "/<label> info <warp>"
+      description: "show details of a warp"
+    list:
+      usage: "/<label> list [all|server|player|mine]"
+      description: "list warps in chat"
+    tp:
+      usage: "/<label> tp <warp>"
+      description: "teleport to a warp"
+    import:
+      usage: "/<label> import essentials [overwrite]"
+      description: "copy warps from EssentialsX"
+    reload:
+      usage: "/<label> reload"
+      description: "reload NexusWarps"
+
+# /warps import essentials [overwrite]
+import:
+  started: "<prefix><gray>Importing warps from EssentialsX..."
+  busy: "<prefix><#FF5C7A>An import is already running."
+  no-data: "<prefix><#FF5C7A>No EssentialsX warps found at <white><path></white>."
+  failed: "<prefix><#FF5C7A>The import failed: <white><reason></white>. See the console."
+  done: "<prefix><#5CE1A0>Imported <white><imported></white> warps. <gray>Skipped <white><existing></white> that already exist and <white><invalid></white> with an invalid name or world."

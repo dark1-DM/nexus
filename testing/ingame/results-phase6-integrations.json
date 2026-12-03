@@ -1,0 +1,152 @@
+[
+ {
+  "name": "worldedit: no selection yet is explained",
+  "ok": true,
+  "detail": "CLAIMS » Select an area with WorldEdit first (//wand, then click two corners).\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana"
+ },
+ {
+  "name": "worldedit: preview lists the chunks (6 new) and claims nothing",
+  "ok": true,
+  "detail": "CLAIMS » Your selection covers 6 chunks: 6 new, 0 already yours. Price: $0. Click here or type /claim selection confirm to claim them.\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤         "
+ },
+ {
+  "name": "worldedit: preview claimed nothing",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "worldedit: confirm claims every chunk at once",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\nCLAIMS » Claimed 6 chunks (Claim 1). Chunks: "
+ },
+ {
+  "name": "worldedit: one claim of 6 chunks",
+  "ok": true,
+  "detail": "6 1"
+ },
+ {
+  "name": "worldedit: selecting the same area again claims nothing new",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\nSPAWN » Found a nice place? /sethome saves it and /home brings you back.\n20/20❤                 20/20 Mana\nAB:20/20❤"
+ },
+ {
+  "name": "worldedit: too big a selection refused",
+  "ok": true,
+  "detail": "CLAIMS » Your selection covers 676 chunks. The most at once is 64.\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤      "
+ },
+ {
+  "name": "bluemap: warp marker appears",
+  "ok": true,
+  "detail": "nexus-warps,nexus-claims,nexus-spawns"
+ },
+ {
+  "name": "bluemap: warp marker at the warp with its name",
+  "ok": true,
+  "detail": "{\"classes\":[],\"detail\":\"<b>mapwarp</b><br><i>/warp mapwarp</i>\",\"icon\":\"assets/poi.svg\",\"anchor\":{\"x\":25,\"y\":45},\"minDistance\":0,\"maxDistance\":10000000,\"type\":\"poi\",\"label\":\"mapwarp\",\"position\":{\"x\":2020.5,\"y\":-59,\"z\":2050.5},\"sorting\":0,\"listed\":true}"
+ },
+ {
+  "name": "bluemap: spawn marker",
+  "ok": true,
+  "detail": "nexus-warps,nexus-claims,nexus-spawns"
+ },
+ {
+  "name": "bluemap: claim drawn as one area with owner",
+  "ok": true,
+  "detail": "[{\"shape\":[{\"x\":2000,\"z\":2000},{\"x\":2048,\"z\":2000},{\"x\":2048,\"z\":2032},{\"x\":2000,\"z\":2032}],\"holes\":[],\"shapeY\":64,\"depthTest\":false,\"lineWidth\":2,\"lineColor\":{\"r\":127,\"g\":90,\"b\":240,\"a\":1},\"fillColor\":{\"r\":127,\"g\":90,\"b\":240,\"a\":0.20000000298023224},\"detail\":\"<b>Claim 1</b><br>Owner: Tester<br>Chun"
+ },
+ {
+  "name": "bluemap: claim area covers the 3x2 chunks",
+  "ok": true,
+  "detail": "[{\"x\":2000,\"z\":2000},{\"x\":2048,\"z\":2000},{\"x\":2048,\"z\":2032},{\"x\":2000,\"z\":2032}]"
+ },
+ {
+  "name": "bluemap: deleted warp leaves the map",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "decentholograms: crate hologram lines come from DecentHolograms",
+  "ok": true,
+  "detail": "armor_stand,armor_stand,armor_stand"
+ },
+ {
+  "name": "decentholograms: a crate reload replaces them (no duplicates)",
+  "ok": true,
+  "detail": "armor_stand,armor_stand,armor_stand"
+ },
+ {
+  "name": "excellentcrates: /ncrate opens the Nexus crates menu",
+  "ok": true,
+  "detail": "CRATES › Tester"
+ },
+ {
+  "name": "excellentcrates: detected and active",
+  "ok": true,
+  "detail": "[22:26:43 INFO]: NEXUS ? Integrations (19 active of 31 known):\n[22:26:43 INFO]:   ? Vault 1.7.3-b131 ? economy provider bridge (NexusEconomy registers with it)\n[22:26:43 INFO]:   ? PlaceholderAPI 2.12.3 ? %nexus_...% placeholders, placeholders in messages\n[22:26:43 INFO]:   ? LuckPerms 5.5.71 ? perm"
+ },
+ {
+  "name": "auraskills: Nexus skill placeholders show the AuraSkills level",
+  "ok": true,
+  "detail": "7"
+ },
+ {
+  "name": "auraskills: /nskills opens the Nexus skills menu",
+  "ok": true,
+  "detail": "SKILLS › Tester"
+ },
+ {
+  "name": "auraskills: /skills stays AuraSkills (NexusSkills is /nskills)",
+  "ok": true,
+  "detail": "[22:26:49 INFO]: Error: Console may not execute this command.\n"
+ },
+ {
+  "name": "mythicmobs: test mob spawned",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "mythicmobs: killing a MythicMobs mob completes the quest objective",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤  "
+ },
+ {
+  "name": "skript: a script runs a Nexus command for the player",
+  "ok": true,
+  "detail": "ECONOMY » Balance: $10,000.00\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana"
+ },
+ {
+  "name": "deluxemenus: its menu opens",
+  "ok": true,
+  "detail": "DM Nexus test"
+ },
+ {
+  "name": "deluxemenus: its button opens the Nexus warps menu",
+  "ok": true,
+  "detail": "WARPS › Browse"
+ },
+ {
+  "name": "tab: tab list header shows a Nexus placeholder",
+  "ok": true,
+  "detail": "Nexus chunks: 6\n                                                \nServer name\n>> W_ Tester! <<\nOnline players: 1\nOnline staff: 1\n"
+ },
+ {
+  "name": "multiverse: test world created",
+  "ok": true,
+  "detail": "test with the following properties:\n[22:27:04 INFO]: - Environment: NORMAL\n[22:27:04 INFO]: - Seed: RANDOM\n[22:27:04 INFO]: - World Type: FLAT\n[22:27:04 INFO]: - Adjust Spawn: true\n[22:27:04 INFO]: - Structures: true\n[22:27:04 INFO]: Creating world...\n[22:27:04 INFO]: World 'mvtest' already exists!\n"
+ },
+ {
+  "name": "multiverse: warp set in the Multiverse world",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤  "
+ },
+ {
+  "name": "multiverse: after a restart the warp leads into the Multiverse world",
+  "ok": true,
+  "detail": "NFO]: [Essentials] CONSOLE issued server command: /getpos Tester\n[22:28:07 INFO]: Current World: mvtest\n[22:28:07 INFO]: X: 0 (+East <-> -West)\n[22:28:07 INFO]: Y: -60 (+Up <-> -Down)\n[22:28:07 INFO]: Z: 0 (+South <-> -North)\n[22:28:07 INFO]: Yaw: 0 (Rotation)\n[22:28:07 INFO]: Pitch: 0 (Head angle)\n"
+ },
+ {
+  "name": "no errors from Nexus or the integrations during the test",
+  "ok": true,
+  "detail": ""
+ }
+]

@@ -1,0 +1,165 @@
+# ============================================================
+#  NexusRewards. Every "rewards:" section uses the shared Nexus reward format:
+#    items: [ { material: DIAMOND, amount: 2, name: "...", lore: [...], enchantments: { sharpness: 1 } } ]
+#    money: 100   xp-levels: 5   xp: 50
+#    commands: ["lp user {player} permission settemp some.perm true 1d"]   (console)
+#    player-commands: [...]   messages: ["<green>..."]   broadcast: ["<gold>{player} ..."]
+#  name, icon and lore set how the reward looks in the menus.
+# ============================================================
+
+daily:
+  # "calendar": a new reward every calendar day (midnight in the time zone below).
+  # "rolling": a new reward 24 hours after the last claim.
+  reset: calendar
+  # Java time zone id such as "Europe/Amsterdam" or "America/New_York", or "server".
+  timezone: server
+  # Missing a day resets the streak to day 1.
+  reset-streak-on-miss: true
+  # After the last day, start again at day 1 (true) or keep giving the last day (false).
+  cycle: true
+  # Extra money for long streaks: the day's money plus <percent-per-day> % for every streak day after the first,
+  # up to <max-percent> %. Example: 5 and 50 give +5 % on day 2, +25 % on day 6 and +50 % from day 11. 0 turns it off.
+  streak-bonus:
+    percent-per-day: 5
+    max-percent: 50
+  # Days of the cycle, numbered from 1. The streak counter keeps growing across cycles.
+  days:
+    1:
+      name: "<#4F8CFF>Day 1"
+      icon: BREAD
+      lore: ["<gray>16 bread and 100 money"]
+      rewards:
+        items: [ { material: BREAD, amount: 16 } ]
+        money: 100
+    2:
+      name: "<#4F8CFF>Day 2"
+      icon: IRON_INGOT
+      lore: ["<gray>16 iron ingots"]
+      rewards:
+        items: [ { material: IRON_INGOT, amount: 16 } ]
+    3:
+      name: "<#4F8CFF>Day 3"
+      icon: EXPERIENCE_BOTTLE
+      lore: ["<gray>16 bottles o' enchanting"]
+      rewards:
+        items: [ { material: EXPERIENCE_BOTTLE, amount: 16 } ]
+    4:
+      name: "<#4F8CFF>Day 4"
+      icon: GOLDEN_CARROT
+      lore: ["<gray>32 golden carrots and 250 money"]
+      rewards:
+        items: [ { material: GOLDEN_CARROT, amount: 32 } ]
+        money: 250
+    5:
+      name: "<#4F8CFF>Day 5"
+      icon: GOLD_INGOT
+      lore: ["<gray>16 gold ingots"]
+      rewards:
+        items: [ { material: GOLD_INGOT, amount: 16 } ]
+    6:
+      name: "<#4F8CFF>Day 6"
+      icon: DIAMOND
+      lore: ["<gray>3 diamonds"]
+      rewards:
+        items: [ { material: DIAMOND, amount: 3 } ]
+    7:
+      name: "<gradient:#7F5AF0:#4F8CFF><bold>Day 7</bold></gradient>"
+      icon: NETHER_STAR
+      lore: ["<gray>A golden apple, 5 levels", "<gray>and 1,000 money"]
+      rewards:
+        items: [ { material: GOLDEN_APPLE, amount: 1 } ]
+        xp-levels: 5
+        money: 1000
+
+# Extra rewards when a streak reaches a length (given together with that day's reward).
+streak-milestones:
+  7:
+    name: "<#FFB86B>One week streak"
+    rewards:
+      items: [ { material: DIAMOND, amount: 5 } ]
+      broadcast: ["<white>{player}</white> <gray>reached a <#FFB86B>7 day</#FFB86B> reward streak!"]
+  30:
+    name: "<#FFB86B>One month streak"
+    rewards:
+      items: [ { material: NETHERITE_INGOT, amount: 1 } ]
+      broadcast: ["<white>{player}</white> <gray>reached a <#FFB86B>30 day</#FFB86B> reward streak!"]
+
+# Rewards for total playtime (NexusCore tracks playtime). repeat: true can be claimed again every <minutes>.
+playtime:
+  first-hour:
+    name: "<#5CE1A0>First hour"
+    icon: CLOCK
+    minutes: 60
+    lore: ["<gray>Play for 1 hour"]
+    rewards:
+      items: [ { material: IRON_INGOT, amount: 16 } ]
+      money: 250
+  ten-hours:
+    name: "<#5CE1A0>Ten hours"
+    icon: DIAMOND
+    minutes: 600
+    lore: ["<gray>Play for 10 hours"]
+    rewards:
+      items: [ { material: DIAMOND, amount: 5 } ]
+      money: 1000
+  every-two-hours:
+    name: "<#4F8CFF>Every 2 hours"
+    icon: EMERALD
+    minutes: 120
+    repeat: true
+    lore: ["<gray>Claim again for every", "<gray>2 hours you play"]
+    rewards:
+      money: 200
+
+# Rewards for players with a permission (ranks), claimable once per cooldown.
+rank-rewards:
+  vip:
+    name: "<gradient:#7F5AF0:#4F8CFF><bold>VIP daily</bold></gradient>"
+    icon: GOLD_BLOCK
+    permission: "nexusrewards.rank.vip"
+    cooldown-seconds: 86400
+    lore: ["<gray>Extra daily bonus for VIPs"]
+    rewards:
+      items: [ { material: GOLDEN_APPLE, amount: 2 } ]
+      money: 500
+  mvp:
+    name: "<gradient:#FFB86B:#FF5C7A><bold>MVP weekly</bold></gradient>"
+    icon: DIAMOND_BLOCK
+    permission: "nexusrewards.rank.mvp"
+    cooldown-seconds: 604800
+    lore: ["<gray>Weekly bonus for MVPs"]
+    rewards:
+      items: [ { material: DIAMOND_BLOCK, amount: 1 } ]
+      money: 2500
+
+# First day of the week for weekly rewards (MONDAY ... SUNDAY). Weeks and months start at midnight in the daily
+# time zone above.
+week-starts: MONDAY
+
+# Weekly rewards: each can be claimed once per calendar week. "permission" is optional (empty = everyone).
+weekly:
+  weekly-supplies:
+    name: "<#4F8CFF><bold>Weekly supplies"
+    icon: BARREL
+    lore: ["<gray>32 steak, 16 torches and 750 money"]
+    rewards:
+      items: [ { material: COOKED_BEEF, amount: 32 }, { material: TORCH, amount: 16 } ]
+      money: 750
+  vip-weekly:
+    name: "<gradient:#7F5AF0:#4F8CFF><bold>VIP weekly</bold></gradient>"
+    icon: EMERALD_BLOCK
+    permission: "nexusrewards.rank.vip"
+    lore: ["<gray>Weekly bonus for VIPs"]
+    rewards:
+      items: [ { material: EMERALD, amount: 16 } ]
+      money: 1500
+
+# Monthly rewards: each can be claimed once per calendar month.
+monthly:
+  monthly-chest:
+    name: "<gradient:#FFB86B:#FF5C7A><bold>Monthly chest</bold></gradient>"
+    icon: ENDER_CHEST
+    lore: ["<gray>A diamond block, 3 golden apples and 5,000 money"]
+    rewards:
+      items: [ { material: DIAMOND_BLOCK, amount: 1 }, { material: GOLDEN_APPLE, amount: 3 } ]
+      money: 5000

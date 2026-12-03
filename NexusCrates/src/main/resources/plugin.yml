@@ -1,0 +1,37 @@
+name: NexusCrates
+version: '${project.version}'
+main: dev.nexus.crates.NexusCrates
+api-version: '26.3'
+description: Crates with weighted prizes, physical and virtual keys, opening animations, previews, an in-game editor and statistics, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+# Loads after ExcellentCrates when both are installed, so ExcellentCrates keeps /crate and Nexus uses /ncrate.
+softdepend: [ExcellentCrates, DecentHolograms]
+
+permissions:
+  nexuscrates.use:
+    description: Use /crate, the crates menu, previews and crate blocks.
+    default: true
+  nexuscrates.bypass.permission:
+    description: Open crates that have their own permission.
+    default: op
+  nexuscrates.admin:
+    description: All NexusCrates admin permissions.
+    default: op
+    children:
+      nexuscrates.admin.keys: true
+      nexuscrates.admin.edit: true
+      nexuscrates.admin.stats: true
+      nexuscrates.admin.reload: true
+  nexuscrates.admin.keys:
+    description: Give and take keys, see other players' keys.
+    default: op
+  nexuscrates.admin.edit:
+    description: Create, edit and delete crates (editor menu and commands), place/remove crate blocks, edit prizes.
+    default: op
+  nexuscrates.admin.stats:
+    description: See crate statistics (/crate stats).
+    default: op
+  nexuscrates.admin.reload:
+    description: Reload NexusCrates.
+    default: op

@@ -1,0 +1,150 @@
+# ============================================================
+#  NexusQuests messages (MiniMessage, hex, <prefix>, [actionbar]/[title]/[sound] lines). "" disables a message.
+#  Quest placeholders: <quest> (id), <quest_name>, <category>.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>QUESTS</bold></gradient> <dark_gray>»</dark_gray> "
+
+categories:
+  daily: "Daily"
+  weekly: "Weekly"
+  story: "Story"
+  repeatable: "Repeatable"
+  permanent: "Side"
+
+states:
+  in-progress: "in progress"
+  completed: "completed - claim it!"
+  claimed: "done"
+  available: "available"
+
+format:
+  items: "items"
+  levels: "levels"
+  never: "never"
+  all-quests: "all quests"
+
+# Objective text when the objective has no description: <amount> and <target>.
+objectives:
+  kill: "Kill <amount> <target>"
+  mine: "Mine <amount> <target>"
+  farm: "Harvest <amount> <target>"
+  fish: "Catch <amount> <target>"
+  craft: "Craft <amount> <target>"
+  breed: "Breed <amount> <target>"
+  place: "Place <amount> <target>"
+  break: "Break <amount> <target>"
+  smelt: "Smelt <amount> <target>"
+  tame: "Tame <amount> <target>"
+  consume: "Eat <amount> <target>"
+  enchant: "Spend <amount> levels enchanting <target>"
+  collect: "Bring <amount> <target>"
+  visit: "Travel to <target>"
+  npc: "Talk to <target>"
+  complete: "Complete <target> <amount> times"
+  anything: "of anything"
+  any-quest: "quests"
+
+quest:
+  progress: "<#4F8CFF><quest_name> <dark_gray>» <gray><objective> <white><current>/<amount>"
+  completed:
+    - "<prefix><#5CE1A0>Quest completed: <quest_name><#5CE1A0>! <gray>Claim your reward in <white>/quests</white>."
+    - "[title] <#5CE1A0>Quest completed|<quest_name>"
+  completed-npc:
+    - "<prefix><#5CE1A0>Quest completed: <quest_name><#5CE1A0>! <gray>Return to the quest giver for your reward."
+    - "[title] <#5CE1A0>Quest completed|<quest_name>"
+  claimed: "<prefix><#5CE1A0>You claimed the reward for <quest_name><#5CE1A0>."
+  accepted:
+    - "<prefix><#4F8CFF>Quest started: <quest_name>"
+    - "[sound] item.book.page_turn|1|1"
+  abandoned: "<prefix><gray>You gave up <quest_name><gray>."
+  unlocked: "<prefix><#FFB86B>New quest available: <quest_name><#FFB86B>! <gray>See <white>/quests</white>."
+  chain-next: "<prefix><#FFB86B>Next: <quest_name>"
+  reminder: "<prefix><gray>You have <white><count></white> quest rewards to claim in <white>/quests</white>."
+  bossbar: "<#4F8CFF><quest_name> <dark_gray>» <gray><objective> <white><current>/<amount>"
+  new-period: "<prefix><gray>New quests are available in <white>/quests</white>."
+
+level:
+  up:
+    - "<prefix><#FFB86B>Quest level <white><level></white>!"
+    - "[sound] entity.player.levelup|0.7|1.1"
+  info: "<prefix><gray>Quest level <white><level></white> <dark_gray>(<xp>/<xp_needed> XP)</dark_gray> <gray>- <white><completions></white> quests completed."
+
+top:
+  header: "<prefix><gray>Most quests completed:"
+  line: "<gray>  <white><rank>.</white> <player> <dark_gray>-</dark_gray> <white><completions></white>"
+
+npc:
+  nothing: "<prefix><gray>This NPC has no quests for you right now."
+
+error:
+  not-completed: "<prefix><#FF5C7A><quest_name><#FF5C7A> isn't completed yet."
+  already-claimed: "<prefix><#FF5C7A>You already claimed <quest_name><#FF5C7A>."
+  no-space: "<prefix><#FF5C7A>Make room in your inventory first."
+  not-active: "<prefix><#FF5C7A><quest_name><#FF5C7A> isn't one of your quests right now."
+  not-loaded: "<prefix><#FF5C7A>Your quests are still loading."
+  unknown-quest: "<prefix><#FF5C7A>There is no quest called <white><quest></white>."
+  already-active: "<prefix><#FF5C7A>You already have <quest_name><#FF5C7A>."
+  locked: "<prefix><#FF5C7A><quest_name> <#FF5C7A>isn't unlocked yet."
+  cooldown: "<prefix><#FF5C7A>You can do <quest_name> <#FF5C7A>again in <white><time></white>."
+  at-npc: "<prefix><#FF5C7A>Visit the quest giver for <quest_name><#FF5C7A>."
+  database: "<prefix><#FF5C7A>The database could not be reached. See the console."
+
+list:
+  header: "<prefix><white><category></white> <gray>quests (<white><count></white>):"
+  entry: "<gray>  <#4F8CFF>●</#4F8CFF> <quest_name> <dark_gray>(<quest>)</dark_gray> <white><progress></white> <gray>- <state>"
+
+admin:
+  completed: "<prefix><#5CE1A0>Completed <quest_name><#5CE1A0> for <white><player></white>."
+  rerolled: "<prefix><#5CE1A0>New daily and weekly quests for <white><player></white>."
+  reset: "<prefix><#5CE1A0>Reset <white><quest></white> for <white><player></white>."
+  reloaded: "<prefix><#5CE1A0>NexusQuests reloaded with <white><count></white> quests."
+  xp: "<prefix><#5CE1A0>Gave <white><amount></white> quest XP to <white><player></white> <gray>(level <level>)."
+
+editor:
+  prompt-new-quest: "<prefix><gray>Type an id and a type, e.g. <white>dragon-slayer story</white> (daily, weekly, story, repeatable, permanent), or <white>cancel</white>."
+  prompt-name: "<prefix><gray>Type the new name (MiniMessage allowed), or <white>cancel</white>."
+  prompt-weight: "<prefix><gray>Type the weight (how likely a daily/weekly quest is picked), or <white>cancel</white>."
+  prompt-min-level: "<prefix><gray>Type the quest level needed (0 for none), or <white>cancel</white>."
+  prompt-quest-xp: "<prefix><gray>Type the quest XP it gives, or <white>cancel</white>."
+  prompt-cooldown: "<prefix><gray>Type the cooldown in seconds (repeatable quests), or <white>cancel</white>."
+  prompt-money: "<prefix><gray>Type the money reward, or <white>cancel</white>."
+  prompt-permission: "<prefix><gray>Type the permission needed, <white>none</white> for everyone, or <white>cancel</white>."
+  prompt-next: "<prefix><gray>Type the id of the quest that follows, <white>none</white>, or <white>cancel</white>."
+  prompt-npc: "<prefix><gray>Type the Citizens NPC id or name, <white>none</white>, or <white>cancel</white>. Tip: <white>/quests npc <quest></white> while looking at it."
+  prompt-objective: "<prefix><gray>Type <white>TYPE amount targets</white>, e.g. <white>MINE 20 IRON_ORE</white>, <white>COLLECT 5 nexus:ruby</white>, <white>NPC 1 12</white>, or <white>cancel</white>."
+  prompt-radius: "<prefix><gray>Type the radius around where you stand (1-10000), or <white>cancel</white>."
+  prompt-amount: "<prefix><gray>Type the new amount, or <white>cancel</white>."
+  saved: "<prefix><#5CE1A0>Saved."
+  bad-value: "<prefix><#FF5C7A>That value is not valid; nothing was changed."
+  created: "<prefix><#5CE1A0>Created quest <white><quest></white>."
+  deleted: "<prefix><#5CE1A0>Deleted quest <white><quest></white>. Saved progress stays in the database."
+  delete-question: "Delete quest <quest_name>?"
+  objective-delete-question: "Remove objective <index>?"
+  look-at-npc: "<prefix><#FF5C7A>Look at a Citizens NPC (or give its id or name)."
+  npc-set: "<prefix><#5CE1A0>Quest <white><quest></white> is now given by NPC <white><npc></white>."
+  state-on: "<#5CE1A0>On"
+  state-off: "<#FF5C7A>Off"
+  state-invalid: "<#FFB86B>On, but has errors (see console)"
+
+commands:
+  quests:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusQuests</bold></gradient> <dark_gray>- commands"
+    daily: { usage: "/<label> daily", description: "your daily quests" }
+    weekly: { usage: "/<label> weekly", description: "your weekly quests" }
+    story: { usage: "/<label> story", description: "story quests" }
+    repeatable: { usage: "/<label> repeatable", description: "repeatable quests" }
+    permanent: { usage: "/<label> permanent", description: "side quests" }
+    accept: { usage: "/<label> accept <quest>", description: "start a quest" }
+    abandon: { usage: "/<label> abandon <quest>", description: "give up a quest you started" }
+    level: { usage: "/<label> level", description: "your quest level" }
+    top: { usage: "/<label> top", description: "most quests completed" }
+    list: { usage: "/<label> list", description: "quest progress in chat" }
+    claim: { usage: "/<label> claim <quest>", description: "claim a completed quest's reward" }
+    complete: { usage: "/<label> complete <player> <quest>", description: "complete a quest for a player" }
+    reroll: { usage: "/<label> reroll <player>", description: "new daily and weekly quests" }
+    reset: { usage: "/<label> reset <player> [quest]", description: "reset quest progress" }
+    xp: { usage: "/<label> xp <player> <amount>", description: "give quest XP" }
+    editor: { usage: "/<label> editor [quest]", description: "create and change quests in-game" }
+    npc: { usage: "/<label> npc <quest> [npc]", description: "let an NPC give a quest (look at it)" }
+    reload: { usage: "/<label> reload", description: "reload NexusQuests" }

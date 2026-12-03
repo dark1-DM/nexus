@@ -1,0 +1,29 @@
+# ============================================================
+#  NexusKits configuration. Kits are defined in kits.yml, messages in messages.yml, menus in menus.yml.
+#  Reload with /kit reload or /nexus reload kits.
+# ============================================================
+
+kits:
+  # When the kit doesn't fit in the inventory: "refuse" (nothing is given, no cooldown) or "drop" (extra items
+  # fall at the player's feet).
+  when-inventory-full: refuse
+  # Time zone for kits' available-from / available-until, e.g. "Europe/Amsterdam". "server" = the server's zone.
+  time-zone: server
+
+menu:
+  # A click on a kit: "preview" (open the preview, which has a claim button) or "claim".
+  # Right/shift-click does the other one. Bedrock players always get the preview.
+  click-action: preview
+  # Show kits the player has no permission for (as locked). false hides them from the menu, /kit list and tab completion.
+  show-locked-kits: true
+  close-after-claim: true
+
+sounds:
+  claim: success
+  error: error
+
+commands:
+  kit:
+    enabled: true
+    name: "kit"
+    aliases: ["kits", "nkit"]

@@ -1,0 +1,43 @@
+name: NexusQuests
+version: '${project.version}'
+main: dev.nexus.quests.NexusQuests
+api-version: '26.3'
+description: Daily, weekly, story, repeatable and side quests with NPCs, chains and quest levels, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [Citizens, MythicMobs]
+
+# /quests is registered at runtime so its name and aliases can be changed in config.yml.
+
+permissions:
+  nexusquests.use:
+    description: Use /quests, the quest menus and claim quest rewards.
+    default: true
+  nexusquests.admin:
+    description: All NexusQuests admin permissions.
+    default: op
+    children:
+      nexusquests.admin.complete: true
+      nexusquests.admin.reroll: true
+      nexusquests.admin.reset: true
+      nexusquests.admin.reload: true
+      nexusquests.admin.xp: true
+      nexusquests.admin.edit: true
+  nexusquests.admin.complete:
+    description: Complete a quest for a player (/quests complete).
+    default: op
+  nexusquests.admin.reroll:
+    description: Give a player new daily and weekly quests (/quests reroll).
+    default: op
+  nexusquests.admin.reset:
+    description: Reset a player's quest progress (/quests reset).
+    default: op
+  nexusquests.admin.xp:
+    description: Give quest XP (/quests xp).
+    default: op
+  nexusquests.admin.edit:
+    description: Create, change and delete quests in-game and bind NPCs (/quests editor, /quests npc).
+    default: op
+  nexusquests.admin.reload:
+    description: Reload NexusQuests.
+    default: op

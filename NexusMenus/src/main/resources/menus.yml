@@ -1,0 +1,285 @@
+# ============================================================
+#  Nexus GUI theme and shared menus
+#
+#  Design language: dark charcoal/navy panes, purple (#7F5AF0) and blue (#4F8CFF) accents,
+#  green (#5CE1A0) for confirm/success, red (#FF5C7A) for cancel/danger.
+#
+#  Every Nexus plugin's menus can use these presets with "preset: <name>" and override any key:
+#    'B': { preset: back }
+#    'X': { preset: close, name: "<red>Leave" }
+#
+#  Item keys: material, amount, name, lore, glow, custom-model-data, item-model, tooltip-style,
+#  hide-tooltip, skull-texture, skull-owner, hide-attributes, action, slot / slots,
+#  show-when-unavailable, unavailable.
+#  Actions: close, back, previous-page, next-page, refresh, command:<command>, plus plugin actions.
+#
+#  Bedrock (Geyser) players see these as normal chest menus. Every action works with a single tap
+#  (left click); Nexus never requires right-click, shift-click or drag to use a menu.
+# ============================================================
+
+sounds:
+  # Names from NexusCore config.yml "sounds" (or raw sound keys). "" for none.
+  open: "menu-open"
+  click: "click"
+  error: "error"
+
+# Shown for on/off values in menus.
+status:
+  "on": "<#5CE1A0>● Enabled"
+  "off": "<#FF5C7A>● Disabled"
+
+presets:
+  filler:
+    material: BLACK_STAINED_GLASS_PANE
+    name: " "
+    hide-tooltip: true
+  border:
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+    hide-tooltip: true
+  accent-purple:
+    material: PURPLE_STAINED_GLASS_PANE
+    name: " "
+    hide-tooltip: true
+  accent-blue:
+    material: BLUE_STAINED_GLASS_PANE
+    name: " "
+    hide-tooltip: true
+  back:
+    material: ARROW
+    name: "<#9D7BFF>← Back"
+    lore:
+      - "<dark_gray>Return to the previous menu"
+    action: back
+  close:
+    material: BARRIER
+    name: "<#FF5C7A>✕ Close"
+    lore:
+      - "<dark_gray>Close this menu"
+    action: close
+  previous-page:
+    material: SPECTRAL_ARROW
+    name: "<#4F8CFF>← Previous page"
+    lore:
+      - "<gray>Page <white><page></white><dark_gray>/</dark_gray><white><pages>"
+    action: previous-page
+  next-page:
+    material: SPECTRAL_ARROW
+    name: "<#4F8CFF>Next page →"
+    lore:
+      - "<gray>Page <white><page></white><dark_gray>/</dark_gray><white><pages>"
+    action: next-page
+  confirm:
+    material: LIME_STAINED_GLASS_PANE
+    name: "<#5CE1A0><bold>✔ Confirm"
+    lore:
+      - "<gray><question>"
+      - ""
+      - "<#5CE1A0>Click to confirm"
+    action: confirm
+  cancel:
+    material: RED_STAINED_GLASS_PANE
+    name: "<#FF5C7A><bold>✕ Cancel"
+    lore:
+      - "<gray>Go back without changes"
+    action: cancel
+  # Shown while a menu waits for data (history, statistics...).
+  loading:
+    material: CLOCK
+    name: "<#4F8CFF>Loading…"
+    lore:
+      - "<dark_gray>One moment"
+  # Shown when a list is empty.
+  empty:
+    material: STRUCTURE_VOID
+    name: "<gray>Nothing here yet"
+
+menus:
+  confirm:
+    title: "<dark_gray>Confirm › <#7F5AF0>Are you sure?"
+    open-sound: "confirm"
+    layout:
+      - "a#######b"
+      - "#YYYiNNN#"
+      - "b#######a"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      'Y': { preset: confirm }
+      'N': { preset: cancel }
+      'i':
+        material: PAPER
+        name: "<white><question>"
+        lore:
+          - "<dark_gray>Choose confirm or cancel"
+
+  admin:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>NEXUS</bold></gradient> <dark_gray>› <gray>Admin panel"
+    permission: "nexus.command.menu"
+    layout:
+      - "a#######b"
+      - "#I#N#M#R#"
+      - "####D####"
+      - "b###C###a"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      'C': { preset: close }
+      'I':
+        material: NETHER_STAR
+        name: "<gradient:#7F5AF0:#4F8CFF><bold>NexusCore</bold></gradient> <gray>v<version>"
+        lore:
+          - "<gray>Storage: <white><storage>"
+          - "<gray>Economy: <white><economy>"
+          - "<gray>Modules: <white><modules>"
+          - "<gray>Players online: <white><online>"
+      'N':
+        material: COMPARATOR
+        name: "<#4F8CFF>Integrations"
+        lore:
+          - "<gray>Vault: <vault>"
+          - "<gray>PlaceholderAPI: <placeholderapi>"
+          - "<gray>LuckPerms: <luckperms>"
+          - "<gray>Floodgate: <floodgate>"
+          - "<gray>Geyser: <geyser>"
+      'M':
+        material: CHEST
+        name: "<#7F5AF0>Modules"
+        lore:
+          - "<gray><white><modules></white> Nexus plugins installed"
+          - ""
+          - "<#4F8CFF>Click to view"
+        action: open-modules
+      'R':
+        material: CLOCK
+        name: "<#4F8CFF>Reload everything"
+        lore:
+          - "<gray>Reload NexusCore and every module"
+          - ""
+          - "<#4F8CFF>Click to reload"
+        action: reload-all
+      'D':
+        material: REDSTONE_TORCH
+        name: "<#7F5AF0>Debug logging"
+        lore:
+          - "<gray>Status: <debug>"
+          - ""
+          - "<#4F8CFF>Click to toggle"
+        action: toggle-debug
+
+  modules:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>NEXUS</bold></gradient> <dark_gray>› <gray>Modules"
+    permission: "nexus.command.modules"
+    layout:
+      - "a#######b"
+      - "#.......#"
+      - "#.......#"
+      - "b#######a"
+      - "<##B#C##>"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      '<': { preset: previous-page, unavailable: { preset: filler } }
+      '>': { preset: next-page, unavailable: { preset: filler } }
+      'B': { preset: back, unavailable: { preset: filler } }
+      'C': { preset: close }
+    module-item:
+      material: ENCHANTED_BOOK
+      name: "<#7F5AF0><name>"
+      lore:
+        - "<gray>Version: <white><version>"
+        - "<gray>Id: <white><id>"
+        - ""
+        - "<#4F8CFF>Click to reload"
+    empty-item:
+      material: STRUCTURE_VOID
+      name: "<gray>No Nexus modules installed yet"
+      lore:
+        - "<dark_gray>Install NexusHomes, NexusWarps and more"
+
+  icon-picker:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>NEXUS</bold></gradient> <dark_gray>› <gray>Choose an icon"
+    layout:
+      - "a#######b"
+      - "#.......#"
+      - "#.......#"
+      - "#.......#"
+      - "<##B#C##>"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      '<': { preset: previous-page, unavailable: { preset: filler } }
+      '>': { preset: next-page, unavailable: { preset: filler } }
+      'B': { preset: back, unavailable: { preset: filler } }
+      'C': { preset: close }
+    icon-item:
+      material: STONE        # replaced by each icon's material
+      name: "<white><icon>"
+      lore:
+        - "<#4F8CFF>Click to use this icon"
+    selected-item:
+      material: STONE
+      name: "<#5CE1A0><icon> <gray>(current)"
+      lore:
+        - "<dark_gray>This icon is in use"
+    icons:
+      - GRASS_BLOCK
+      - OAK_LOG
+      - STONE_BRICKS
+      - BRICKS
+      - SAND
+      - SNOW_BLOCK
+      - NETHERRACK
+      - END_STONE
+      - RED_BED
+      - CHEST
+      - CRAFTING_TABLE
+      - FURNACE
+      - ANVIL
+      - ENCHANTING_TABLE
+      - BREWING_STAND
+      - BEACON
+      - LANTERN
+      - CAMPFIRE
+      - WHEAT
+      - CARROT
+      - PUMPKIN
+      - MELON
+      - SUGAR_CANE
+      - CACTUS
+      - IRON_PICKAXE
+      - DIAMOND_PICKAXE
+      - DIAMOND_SWORD
+      - BOW
+      - FISHING_ROD
+      - SHIELD
+      - DIAMOND
+      - EMERALD
+      - GOLD_INGOT
+      - IRON_INGOT
+      - REDSTONE
+      - LAPIS_LAZULI
+      - AMETHYST_SHARD
+      - NETHER_STAR
+      - ENDER_PEARL
+      - BLAZE_ROD
+      - SLIME_BALL
+      - HONEYCOMB
+      - COMPASS
+      - CLOCK
+      - MAP
+      - BOOK
+      - NAME_TAG
+      - SADDLE
+      - OAK_BOAT
+      - MINECART
+      - TOTEM_OF_UNDYING
+      - HEART_OF_THE_SEA
+      - DRAGON_EGG
+      - ELYTRA
+      - TRIDENT
+      - SPYGLASS

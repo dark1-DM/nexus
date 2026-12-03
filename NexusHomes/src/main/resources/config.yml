@@ -1,0 +1,70 @@
+# ============================================================
+#  NexusHomes configuration
+#  Messages are in messages.yml, menus in menus.yml.
+#  Reload with /homes reload or /nexus reload homes.
+# ============================================================
+
+homes:
+  # Homes a player may have when no nexushomes.limit.<n> permission or "nexushomes-limit" LuckPerms meta is set.
+  # The highest nexushomes.limit.<n> a player has wins; nexushomes.limit.unlimited removes the limit.
+  default-limit: 3
+  # Name used by /sethome and /homes set without a name.
+  default-name: "home"
+  # Allowed home names (Java regular expression).
+  name-pattern: "[A-Za-z0-9_-]{1,16}"
+  # Names that can't be used (case-insensitive). "help" clashes with /home help.
+  blocked-names: ["help", "?"]
+  # Setting a home with an existing name moves it (true) or fails with an error (false).
+  allow-overwrite: true
+  # Worlds where homes can't be set (nexushomes.bypass.disabled-worlds ignores this).
+  disabled-worlds: []
+  # Most homes a player may have in one world, on top of the overall limit.
+  # nexushomes.bypass.world-limits ignores this. Example:
+  #   world-limits:
+  #     world_nether: 1
+  #     world_the_end: 1
+  world-limits: {}
+  # Menu icon of a new home.
+  default-icon: RED_BED
+
+teleport:
+  # Warm-up in seconds. -1 uses NexusCore's teleport.delay-seconds.
+  delay-seconds: -1
+  # Seconds before a player can teleport home again.
+  cooldown-seconds: 5
+  cancel-on-move: true
+  cancel-on-damage: true
+  check-safe-destination: true
+  # Players standing in these worlds can't use /home (e.g. an event or arena world).
+  # nexushomes.bypass.blocked-worlds ignores this.
+  blocked-from-worlds: []
+
+menu:
+  # What a normal click on a home in the homes menu does: "options" (open the home's options) or "teleport".
+  # Right/shift-click does the other one. Bedrock players always get the options menu, which has a teleport button.
+  click-action: options
+  date-format: "yyyy-MM-dd"
+
+commands-behaviour:
+  # /home without a name: "menu" (teleport if the player has exactly one home, otherwise open the menu),
+  # "menu-always" (always open the menu) or "default" (go to the default-name home if it exists, else as "menu").
+  home-without-name: menu
+
+# Command names and aliases. Set enabled: false to turn a command off (restart or /homes reload).
+commands:
+  homes:
+    enabled: true
+    name: "homes"
+    aliases: ["nhomes"]
+  home:
+    enabled: true
+    name: "home"
+    aliases: ["h"]
+  sethome:
+    enabled: true
+    name: "sethome"
+    aliases: ["createhome"]
+  delhome:
+    enabled: true
+    name: "delhome"
+    aliases: ["deletehome", "remhome"]

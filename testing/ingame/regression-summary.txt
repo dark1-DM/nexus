@@ -1,0 +1,24 @@
+== a1.js
+== core-homes-warps-spawn: 27/29 passed
+== a2.js
+== economy: 27/27 passed
+== a3.js
+== claims-combat-crates-integrations: 23/24 passed
+== a4.js
+== phase2: 38/38 passed
+== a6.js
+== phase3: 37/37 passed
+== a5.js
+== nexus-economy: 11/11 passed
+== a8.js
+== phase5: 51/51 passed
+== a7.js
+== phase4: 40/41 passed
+== a9.js
+== phase6-integrations: 26/30 passed
+== s1.js
+== security: 21/21 passed
+== b1.js
+== bedrock: 58/58 passed
+== p1.js
+== performance: 9/9 passed

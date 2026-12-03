@@ -1,0 +1,907 @@
+# ============================================================
+#  NexusAdmin menus. Same format as every Nexus menu (see NexusMenus menus.yml), plus:
+#
+#    requires: NexusCrates      (on a menu) the menu only opens when that plugin is enabled
+#    requires: NexusCrates      (on a button) the button only works when that plugin is enabled; otherwise 'not-installed' is shown
+#    action: open:<menu>        opens another menu from this file
+#    action: run:<command>      runs a command as the admin (so that plugin's own permission and admin log apply).
+#                               {target} = the player whose page is open, {1} {2} ... = answers to 'prompts'
+#    prompts: [player, amount]  asks these questions in chat first (texts in messages.yml prompt.*)
+#    confirm: true              asks for confirmation first
+#    Built-in actions: players, search, plugins, integrations, database, log, reload-all, toggle-debug, debug-report,
+#    and on a player's page: teleport, bring, inventory, enderchest, heal, kick.
+#
+#  Text can show any Nexus placeholder as <ph_name> (without %): <ph_admin_online>, <ph_economy_total>, ...
+#  On a player's page they are that player's values (<ph_core_playtime_formatted>).
+# ============================================================
+
+# Shown instead of a button whose plugin is not installed.
+not-installed:
+  material: GRAY_STAINED_GLASS_PANE
+  name: "<dark_gray><plugin>"
+  lore:
+    - "<gray>Not installed"
+
+# Titles of the inventory / ender chest copies (read-only).
+inventory-title: "<gray>Inventory of <white>{player}"
+enderchest-title: "<gray>Ender chest of <white>{player}"
+
+menus:
+  dashboard:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>NEXUS</bold></gradient> <dark_gray>› <gray>Admin dashboard"
+    permission: "nexusadmin.use"
+    layout:
+      - "a#######b"
+      - "#P#E#W#K#"
+      - "#Q#O#J#L#"
+      - "#R#M#I#D#"
+      - "##G#X#T##"
+      - "b###Z###a"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      'Z': { preset: close }
+      'P':
+        material: PLAYER_HEAD
+        name: "<#7F5AF0><bold>Players"
+        lore:
+          - "<gray>Online: <white><ph_admin_online></white>/<white><ph_admin_max_players>"
+          - "<gray>Ever joined: <white><ph_admin_players_total>"
+          - ""
+          - "<#4F8CFF>Click to browse · statistics and actions"
+        permission: "nexusadmin.players"
+        locked: { preset: filler }
+        action: players
+      'E':
+        material: GOLD_INGOT
+        name: "<#FFB86B><bold>Economy"
+        lore:
+          - "<gray>Provider: <white><ph_admin_economy_provider>"
+          - "<gray>Money in circulation: <white><ph_admin_economy_total>"
+          - ""
+          - "<#4F8CFF>Click to open"
+        permission: "nexusadmin.section.economy"
+        locked: { preset: filler }
+        requires: NexusEconomy
+        action: "open:economy"
+      'W':
+        material: ENDER_PEARL
+        name: "<#4F8CFF><bold>Warps"
+        lore:
+          - "<gray>Warps: <white><ph_admin_warps>"
+          - ""
+          - "<#4F8CFF>Click to open"
+        permission: "nexusadmin.section.warps"
+        locked: { preset: filler }
+        requires: NexusWarps
+        action: "open:warps"
+      'K':
+        material: CHEST
+        name: "<#9D7BFF><bold>Crates"
+        lore:
+          - "<gray>Crates: <white><ph_admin_crates>"
+          - ""
+          - "<#4F8CFF>Click to open"
+        permission: "nexusadmin.section.crates"
+        locked: { preset: filler }
+        requires: NexusCrates
+        action: "open:crates"
+      'Q':
+        material: WRITABLE_BOOK
+        name: "<#5CE1A0><bold>Quests"
+        lore:
+          - "<gray>Quests: <white><ph_admin_quests>"
+          - ""
+          - "<#4F8CFF>Click to open"
+        permission: "nexusadmin.section.quests"
+        locked: { preset: filler }
+        requires: NexusQuests
+        action: "open:quests"
+      'O':
+        material: TOTEM_OF_UNDYING
+        name: "<#FFB86B><bold>Origins"
+        lore:
+          - "<gray>Origins: <white><ph_admin_origins>"
+          - ""
+          - "<#4F8CFF>Click to open"
+        permission: "nexusadmin.section.origins"
+        locked: { preset: filler }
+        requires: NexusOrigins
+        action: "open:origins"
+      'J':
+        material: IRON_PICKAXE
+        name: "<#4F8CFF><bold>Jobs"
+        lore:
+          - "<gray>Jobs: <white><ph_admin_jobs>"
+          - ""
+          - "<#4F8CFF>Click to open"
+        permission: "nexusadmin.section.jobs"
+        locked: { preset: filler }
+        requires: NexusJobs
+        action: "open:jobs"
+      'L':
+        material: GOLDEN_SHOVEL
+        name: "<#5CE1A0><bold>Claims"
+        lore:
+          - "<gray>Claims: <white><ph_admin_claims></white> · chunks: <white><ph_admin_claim_chunks>"
+          - ""
+          - "<#4F8CFF>Click to open"
+        permission: "nexusadmin.section.claims"
+        locked: { preset: filler }
+        requires: NexusClaims
+        action: "open:claims"
+      'R':
+        material: SUNFLOWER
+        name: "<#FFB86B><bold>Rewards"
+        lore:
+          - "<gray>Daily, streak and playtime rewards"
+          - ""
+          - "<#4F8CFF>Click to open"
+        permission: "nexusadmin.section.rewards"
+        locked: { preset: filler }
+        requires: NexusRewards
+        action: "open:rewards"
+      'M':
+        material: ENCHANTED_BOOK
+        name: "<#7F5AF0><bold>Plugins"
+        lore:
+          - "<gray>Nexus plugins running: <white><ph_admin_modules></white>/<white><ph_admin_plugins>"
+          - ""
+          - "<#4F8CFF>Click for status · reload one"
+        permission: "nexusadmin.plugins"
+        locked: { preset: filler }
+        action: plugins
+      'I':
+        material: COMPARATOR
+        name: "<#4F8CFF><bold>Integrations"
+        lore:
+          - "<gray>Active: <white><ph_admin_integrations_active></white>/<white><ph_admin_integrations>"
+          - ""
+          - "<#4F8CFF>Click for details"
+        permission: "nexusadmin.integrations"
+        locked: { preset: filler }
+        action: integrations
+      'D':
+        material: BOOKSHELF
+        name: "<#7F5AF0><bold>Database"
+        lore:
+          - "<gray>Type: <white><ph_admin_db_type>"
+          - "<gray>Response time: <white><ph_admin_db_ping> ms"
+          - ""
+          - "<#4F8CFF>Click for details"
+        permission: "nexusadmin.database"
+        locked: { preset: filler }
+        action: database
+      'G':
+        material: BOOK
+        name: "<#4F8CFF><bold>Admin log"
+        lore:
+          - "<gray>Who gave money, deleted warps, ..."
+          - ""
+          - "<#4F8CFF>Left-click: everything"
+          - "<#4F8CFF>Right-click: filter by player"
+        permission: "nexusadmin.log"
+        locked: { preset: filler }
+        action: log
+      'X':
+        material: CLOCK
+        name: "<#FFB86B><bold>Reload everything"
+        lore:
+          - "<gray>Reload NexusCore and every Nexus plugin"
+          - ""
+          - "<#4F8CFF>Click to reload"
+        permission: "nexusadmin.reload"
+        locked: { preset: filler }
+        action: reload-all
+      'T':
+        material: REDSTONE_TORCH
+        name: "<#FF5C7A><bold>Debug tools"
+        lore:
+          - "<gray>TPS: <white><ph_admin_tps></white> · memory: <white><ph_admin_memory_used></white>/<white><ph_admin_memory_max> MB"
+          - ""
+          - "<#4F8CFF>Click to open"
+        permission: "nexusadmin.debug"
+        locked: { preset: filler }
+        action: "open:debug"
+
+  player:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>ADMIN</bold></gradient> <dark_gray>› <gray><target>"
+    permission: "nexusadmin.players"
+    layout:
+      - "a###S###b"
+      - "#T#B#V#N#"
+      - "#H#X#$#O#"
+      - "#J#Q#R#C#"
+      - "b##<#Z##a"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      'Z': { preset: close }
+      '<': { preset: back, unavailable: { preset: filler } }
+      'S':
+        material: PLAYER_HEAD
+        skull-owner: "{target}"
+        name: "<#7F5AF0><bold><target></bold> <dark_gray>(<status>)"
+        lore:
+          - "<gray>First joined: <white><ph_core_first_join>"
+          - "<gray>Playtime: <white><ph_core_playtime_formatted>"
+          - "<gray>Balance: <white><ph_core_balance_formatted>"
+          - "<gray>Origin: <white><ph_origins_name></white> (level <ph_origins_level>)"
+          - "<gray>Jobs: <white><ph_jobs_list>"
+          - "<gray>Skill power: <white><ph_skills_power_level>"
+          - "<gray>Quests done: <white><ph_quests_completions></white> · quest level <ph_quests_level>"
+          - "<gray>Claims: <white><ph_claims_count></white> · homes: <white><ph_homes_count>"
+          - "<gray>Daily streak: <white><ph_rewards_streak>"
+          - "<gray>Cosmetics owned: <white><ph_cosmetics_owned>"
+          - "<gray>Discord linked: <white><ph_discord_linked>"
+      'T':
+        material: ENDER_EYE
+        name: "<#4F8CFF>Teleport to <target>"
+        permission: "nexusadmin.player.teleport"
+        locked: { preset: filler }
+        action: teleport
+      'B':
+        material: LEAD
+        name: "<#4F8CFF>Bring <target> here"
+        permission: "nexusadmin.player.bring"
+        locked: { preset: filler }
+        action: bring
+      'V':
+        material: CHEST
+        name: "<#7F5AF0>Inventory"
+        lore:
+          - "<gray>A copy; with the edit permission the live one"
+        permission: "nexusadmin.player.inventory"
+        locked: { preset: filler }
+        action: inventory
+      'N':
+        material: ENDER_CHEST
+        name: "<#7F5AF0>Ender chest"
+        lore:
+          - "<gray>A copy; with the edit permission the live one"
+        permission: "nexusadmin.player.enderchest"
+        locked: { preset: filler }
+        action: enderchest
+      'H':
+        material: GOLDEN_APPLE
+        name: "<#5CE1A0>Heal and feed"
+        permission: "nexusadmin.player.heal"
+        locked: { preset: filler }
+        action: heal
+      'X':
+        material: BARRIER
+        name: "<#FF5C7A>Kick"
+        lore:
+          - "<gray>Asks for a reason"
+        permission: "nexusadmin.player.kick"
+        locked: { preset: filler }
+        action: kick
+      '$':
+        material: GOLD_INGOT
+        name: "<#FFB86B>Economy account"
+        lore:
+          - "<gray>Balance: <white><ph_core_balance_formatted>"
+          - ""
+          - "<#4F8CFF>Click to manage (give, take, set, history)"
+        requires: NexusEconomy
+        action: "run:eco manage {target}"
+      'O':
+        material: TOTEM_OF_UNDYING
+        name: "<#FFB86B>Set origin"
+        lore:
+          - "<gray>Now: <white><ph_origins_name>"
+          - ""
+          - "<#4F8CFF>Click and type the origin id"
+        requires: NexusOrigins
+        prompts: [origin]
+        action: "run:origin set {target} {1}"
+      'J':
+        material: IRON_PICKAXE
+        name: "<#4F8CFF>Set a job level"
+        lore:
+          - "<gray>Jobs: <white><ph_jobs_list>"
+          - ""
+          - "<#4F8CFF>Click, then type the job and level"
+        requires: NexusJobs
+        prompts: [job, level]
+        action: "run:jobs setlevel {target} {1} {2}"
+      'Q':
+        material: WRITABLE_BOOK
+        name: "<#5CE1A0>Reset quests"
+        lore:
+          - "<gray>Completed: <white><ph_quests_completions>"
+          - ""
+          - "<#FF5C7A>Click to reset all quest progress"
+        requires: NexusQuests
+        confirm: true
+        action: "run:quests reset {target}"
+      'R':
+        material: SUNFLOWER
+        name: "<#FFB86B>Reset daily rewards"
+        lore:
+          - "<gray>Streak: <white><ph_rewards_streak>"
+          - ""
+          - "<#FF5C7A>Click to reset"
+        requires: NexusRewards
+        confirm: true
+        action: "run:rewards reset {target}"
+      'C':
+        material: GOLDEN_SHOVEL
+        name: "<#5CE1A0>Claims of <target>"
+        lore:
+          - "<gray>Claims: <white><ph_claims_count></white> · chunks: <white><ph_claims_chunks>"
+          - ""
+          - "<#4F8CFF>Click to list"
+        requires: NexusClaims
+        action: "run:claim list {target}"
+
+  players:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>ADMIN</bold></gradient> <dark_gray>› <gray>Players <dark_gray>(<page>/<pages>)"
+    permission: "nexusadmin.players"
+    layout:
+      - "a#######b"
+      - "#.......#"
+      - "#.......#"
+      - "#.......#"
+      - "b#######a"
+      - "<#B#S#Z#>"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      '<': { preset: previous-page, unavailable: { preset: filler } }
+      '>': { preset: next-page, unavailable: { preset: filler } }
+      'B': { preset: back, unavailable: { preset: filler } }
+      'Z': { preset: close }
+      'S':
+        material: SPYGLASS
+        name: "<#4F8CFF>Find a player"
+        lore:
+          - "<gray>Online or offline, by name"
+        action: search
+    player-item:
+      material: PLAYER_HEAD
+      skull-owner: "{player}"
+      name: "<#7F5AF0><player>"
+      lore:
+        - "<gray>World: <white><world></white> · ping <white><ping> ms"
+        - "<gray>Health: <white><health></white> · <white><gamemode>"
+        - ""
+        - "<#4F8CFF>Click for statistics and actions"
+    empty-item:
+      material: STRUCTURE_VOID
+      name: "<gray>Nobody is online"
+
+  economy:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>ADMIN</bold></gradient> <dark_gray>› <gray>Economy"
+    permission: "nexusadmin.section.economy"
+    requires: NexusEconomy
+    layout:
+      - "a###I###b"
+      - "#G#T#M#L#"
+      - "##S#H#R##"
+      - "b##<#Z##a"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      'Z': { preset: close }
+      '<': { preset: back, unavailable: { preset: filler } }
+      'I':
+        material: GOLD_BLOCK
+        name: "<#FFB86B><bold>Economy"
+        lore:
+          - "<gray>Provider: <white><ph_admin_economy_provider>"
+          - "<gray>Money in circulation: <white><ph_admin_economy_total>"
+      'G':
+        material: LIME_DYE
+        name: "<#5CE1A0>Give money"
+        lore: ["<gray>Asks for the player and the amount"]
+        prompts: [player, amount]
+        confirm: true
+        action: "run:eco give {1} {2}"
+      'T':
+        material: RED_DYE
+        name: "<#FF5C7A>Take money"
+        lore: ["<gray>Asks for the player and the amount"]
+        prompts: [player, amount]
+        confirm: true
+        action: "run:eco take {1} {2}"
+      'M':
+        material: NAME_TAG
+        name: "<#4F8CFF>Manage an account"
+        lore: ["<gray>Balance, history, set and reset"]
+        prompts: [player]
+        action: "run:eco manage {1}"
+      'L':
+        material: PAPER
+        name: "<#4F8CFF>Richest players"
+        action: "run:baltop"
+      'S':
+        material: COMPARATOR
+        name: "<#7F5AF0>Economy status"
+        lore: ["<gray>Provider, Vault, database"]
+        action: "run:eco status"
+      'H':
+        material: BOOK
+        name: "<#7F5AF0>Money log"
+        lore: ["<gray>Recent admin money actions"]
+        action: "log:eco"
+      'R':
+        material: CLOCK
+        name: "<#FFB86B>Reload NexusEconomy"
+        action: "run:eco reload"
+
+  warps:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>ADMIN</bold></gradient> <dark_gray>› <gray>Warps"
+    permission: "nexusadmin.section.warps"
+    requires: NexusWarps
+    layout:
+      - "a###I###b"
+      - "##M#S#D##"
+      - "b##<R>Z#a"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      'Z': { preset: close }
+      '<': { preset: back, unavailable: { preset: filler } }
+      '>': { preset: filler }
+      'I':
+        material: ENDER_PEARL
+        name: "<#4F8CFF><bold>Warps"
+        lore:
+          - "<gray>Warps: <white><ph_admin_warps></white> · server warps: <white><ph_admin_server_warps>"
+      'M':
+        material: COMPASS
+        name: "<#4F8CFF>All warps"
+        lore: ["<gray>Open, edit and delete warps"]
+        action: "run:warps menu all"
+      'S':
+        material: BEACON
+        name: "<#7F5AF0>Server warps"
+        action: "run:warps menu server"
+      'D':
+        material: BARRIER
+        name: "<#FF5C7A>Delete a warp"
+        lore: ["<gray>Asks for the warp name"]
+        prompts: [warp]
+        confirm: true
+        action: "run:warps delete {1}"
+      'R':
+        material: CLOCK
+        name: "<#FFB86B>Reload NexusWarps"
+        action: "run:warps reload"
+
+  crates:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>ADMIN</bold></gradient> <dark_gray>› <gray>Crates"
+    permission: "nexusadmin.section.crates"
+    requires: NexusCrates
+    layout:
+      - "a###I###b"
+      - "#E#S#K#L#"
+      - "b##<R>Z#a"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      'Z': { preset: close }
+      '<': { preset: back, unavailable: { preset: filler } }
+      '>': { preset: filler }
+      'I':
+        material: ENDER_CHEST
+        name: "<#9D7BFF><bold>Crates"
+        lore: ["<gray>Crates: <white><ph_admin_crates>"]
+      'E':
+        material: ANVIL
+        name: "<#9D7BFF>Crate editor"
+        lore: ["<gray>Create crates, rewards and chances"]
+        action: "run:crate editor"
+      'S':
+        material: MAP
+        name: "<#4F8CFF>Opening statistics"
+        action: "run:crate stats"
+      'K':
+        material: TRIPWIRE_HOOK
+        name: "<#5CE1A0>Give keys"
+        lore: ["<gray>Asks for the player, crate and amount"]
+        prompts: [player, crate, amount]
+        action: "run:crate givekey {1} {2} {3}"
+      'L':
+        material: PAPER
+        name: "<#4F8CFF>List crates"
+        action: "run:crate list"
+      'R':
+        material: CLOCK
+        name: "<#FFB86B>Reload NexusCrates"
+        action: "run:crate reload"
+
+  quests:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>ADMIN</bold></gradient> <dark_gray>› <gray>Quests"
+    permission: "nexusadmin.section.quests"
+    requires: NexusQuests
+    layout:
+      - "a###I###b"
+      - "#E#C#X#T#"
+      - "b##<R>Z#a"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      'Z': { preset: close }
+      '<': { preset: back, unavailable: { preset: filler } }
+      '>': { preset: filler }
+      'I':
+        material: WRITABLE_BOOK
+        name: "<#5CE1A0><bold>Quests"
+        lore:
+          - "<gray>Quests: <white><ph_admin_quests>"
+          - "<gray>Daily <white><ph_admin_quests_daily></white> · weekly <white><ph_admin_quests_weekly></white> · story <white><ph_admin_quests_story>"
+      'E':
+        material: ANVIL
+        name: "<#5CE1A0>Quest editor"
+        action: "run:quests editor"
+      'C':
+        material: LIME_DYE
+        name: "<#5CE1A0>Complete a quest for a player"
+        prompts: [player, quest]
+        action: "run:quests complete {1} {2}"
+      'X':
+        material: BARRIER
+        name: "<#FF5C7A>Reset a player's quests"
+        prompts: [player]
+        confirm: true
+        action: "run:quests reset {1}"
+      'T':
+        material: PAPER
+        name: "<#4F8CFF>Quest leaderboard"
+        action: "run:quests top"
+      'R':
+        material: CLOCK
+        name: "<#FFB86B>Reload NexusQuests"
+        action: "run:quests reload"
+
+  origins:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>ADMIN</bold></gradient> <dark_gray>› <gray>Origins"
+    permission: "nexusadmin.section.origins"
+    requires: NexusOrigins
+    layout:
+      - "a###I###b"
+      - "#E#S#O#X#"
+      - "b##<R>Z#a"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      'Z': { preset: close }
+      '<': { preset: back, unavailable: { preset: filler } }
+      '>': { preset: filler }
+      'I':
+        material: TOTEM_OF_UNDYING
+        name: "<#FFB86B><bold>Origins"
+        lore: ["<gray>Origins: <white><ph_admin_origins>"]
+      'E':
+        material: ANVIL
+        name: "<#FFB86B>Origin editor"
+        action: "run:origin editor"
+      'S':
+        material: MAP
+        name: "<#4F8CFF>Server totals"
+        lore: ["<gray>Players per origin"]
+        action: "run:origin server"
+      'O':
+        material: NAME_TAG
+        name: "<#5CE1A0>Set a player's origin"
+        prompts: [player, origin]
+        action: "run:origin set {1} {2}"
+      'X':
+        material: BARRIER
+        name: "<#FF5C7A>Reset a player's origin"
+        prompts: [player]
+        confirm: true
+        action: "run:origin reset {1}"
+      'R':
+        material: CLOCK
+        name: "<#FFB86B>Reload NexusOrigins"
+        action: "run:origin reload"
+
+  jobs:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>ADMIN</bold></gradient> <dark_gray>› <gray>Jobs"
+    permission: "nexusadmin.section.jobs"
+    requires: NexusJobs
+    layout:
+      - "a###I###b"
+      - "#E#S#L#X#"
+      - "b##<R>Z#a"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      'Z': { preset: close }
+      '<': { preset: back, unavailable: { preset: filler } }
+      '>': { preset: filler }
+      'I':
+        material: IRON_PICKAXE
+        name: "<#4F8CFF><bold>Jobs"
+        lore: ["<gray>Jobs: <white><ph_admin_jobs>"]
+      'E':
+        material: ANVIL
+        name: "<#4F8CFF>Job editor"
+        action: "run:jobs editor"
+      'S':
+        material: MAP
+        name: "<#4F8CFF>Server totals"
+        lore: ["<gray>Workers and money paid per job"]
+        action: "run:jobs server"
+      'L':
+        material: EXPERIENCE_BOTTLE
+        name: "<#5CE1A0>Set a job level"
+        prompts: [player, job, level]
+        action: "run:jobs setlevel {1} {2} {3}"
+      'X':
+        material: BARRIER
+        name: "<#FF5C7A>Reset a player's jobs"
+        prompts: [player]
+        confirm: true
+        action: "run:jobs reset {1}"
+      'R':
+        material: CLOCK
+        name: "<#FFB86B>Reload NexusJobs"
+        action: "run:jobs reload"
+
+  claims:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>ADMIN</bold></gradient> <dark_gray>› <gray>Claims"
+    permission: "nexusadmin.section.claims"
+    requires: NexusClaims
+    layout:
+      - "a###I###b"
+      - "#A#B#L#M#"
+      - "b##<R>Z#a"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      'Z': { preset: close }
+      '<': { preset: back, unavailable: { preset: filler } }
+      '>': { preset: filler }
+      'I':
+        material: GOLDEN_SHOVEL
+        name: "<#5CE1A0><bold>Claims"
+        lore:
+          - "<gray>Claims: <white><ph_admin_claims></white> · chunks: <white><ph_admin_claim_chunks>"
+          - "<gray>Server claims: <white><ph_admin_server_claims>"
+      'A':
+        material: BEACON
+        name: "<#7F5AF0>Server claim here"
+        lore: ["<gray>Claim this chunk for the server"]
+        action: "run:claim admin"
+      'B':
+        material: TRIPWIRE_HOOK
+        name: "<#FFB86B>Toggle bypass"
+        lore: ["<gray>Build and open containers in every claim"]
+        action: "run:claim bypass"
+      'L':
+        material: PAPER
+        name: "<#4F8CFF>A player's claims"
+        prompts: [player]
+        action: "run:claim list {1}"
+      'M':
+        material: FILLED_MAP
+        name: "<#4F8CFF>Claim map"
+        action: "run:claim map"
+      'R':
+        material: CLOCK
+        name: "<#FFB86B>Reload NexusClaims"
+        action: "run:claim reload"
+
+  rewards:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>ADMIN</bold></gradient> <dark_gray>› <gray>Rewards"
+    permission: "nexusadmin.section.rewards"
+    requires: NexusRewards
+    layout:
+      - "a###I###b"
+      - "##X#S#M##"
+      - "b##<R>Z#a"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      'Z': { preset: close }
+      '<': { preset: back, unavailable: { preset: filler } }
+      '>': { preset: filler }
+      'I':
+        material: SUNFLOWER
+        name: "<#FFB86B><bold>Rewards"
+        lore: ["<gray>Daily, weekly, monthly, streak and playtime rewards"]
+      'X':
+        material: BARRIER
+        name: "<#FF5C7A>Reset a player's rewards"
+        prompts: [player]
+        confirm: true
+        action: "run:rewards reset {1}"
+      'S':
+        material: BLAZE_POWDER
+        name: "<#5CE1A0>Set a player's streak"
+        prompts: [player, streak]
+        action: "run:rewards setstreak {1} {2}"
+      'M':
+        material: CHEST
+        name: "<#4F8CFF>Rewards menu"
+        lore: ["<gray>What players see"]
+        action: "run:rewards"
+      'R':
+        material: CLOCK
+        name: "<#FFB86B>Reload NexusRewards"
+        action: "run:rewards reload"
+
+  debug:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>ADMIN</bold></gradient> <dark_gray>› <gray>Debug tools"
+    permission: "nexusadmin.debug"
+    layout:
+      - "a###I###b"
+      - "##D#W#F##"
+      - "b##<#Z##a"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      'Z': { preset: close }
+      '<': { preset: back, unavailable: { preset: filler } }
+      'I':
+        material: REDSTONE
+        name: "<#FF5C7A><bold>Server"
+        lore:
+          - "<gray>TPS: <white><ph_admin_tps></white> · MSPT: <white><ph_admin_mspt>"
+          - "<gray>Memory: <white><ph_admin_memory_used></white>/<white><ph_admin_memory_max> MB"
+          - "<gray>Uptime: <white><ph_admin_uptime>"
+          - "<gray>Worlds: <white><ph_admin_worlds></white> · chunks: <white><ph_admin_chunks></white> · entities: <white><ph_admin_entities>"
+          - "<gray>Version: <white><ph_admin_version>"
+      'D':
+        material: REDSTONE_TORCH
+        name: "<#FF5C7A>Debug logging"
+        lore:
+          - "<gray>Now: <debug>"
+          - ""
+          - "<#4F8CFF>Click to toggle"
+        action: toggle-debug
+      'W':
+        material: WRITABLE_BOOK
+        name: "<#4F8CFF>Write a debug report"
+        lore:
+          - "<gray>Versions, plugins, integrations, database"
+          - "<gray>and settings in one file (secrets masked)"
+        action: debug-report
+      'F':
+        material: SPYGLASS
+        name: "<#7F5AF0>Integration details"
+        action: integrations
+
+  plugins:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>ADMIN</bold></gradient> <dark_gray>› <gray>Plugins <dark_gray>(<page>/<pages>)"
+    permission: "nexusadmin.plugins"
+    layout:
+      - "a#######b"
+      - "#.......#"
+      - "#.......#"
+      - "#.......#"
+      - "b#######a"
+      - "<##B#Z##>"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      '<': { preset: previous-page, unavailable: { preset: filler } }
+      '>': { preset: next-page, unavailable: { preset: filler } }
+      'B': { preset: back, unavailable: { preset: filler } }
+      'Z': { preset: close }
+    running-item:
+      material: LIME_DYE
+      name: "<#5CE1A0><name> <gray>v<version>"
+      lore:
+        - "<gray>Status: <#5CE1A0>running"
+        - "<gray>Module id: <white><id>"
+        - ""
+        - "<#4F8CFF>Click to reload"
+    disabled-item:
+      material: GRAY_DYE
+      name: "<#FF5C7A><name> <gray>v<version>"
+      lore:
+        - "<gray>Status: <#FF5C7A>disabled"
+        - "<gray>Check the console for why it did not start"
+
+  integrations:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>ADMIN</bold></gradient> <dark_gray>› <gray>Integrations <dark_gray>(<page>/<pages>)"
+    permission: "nexusadmin.integrations"
+    layout:
+      - "a#######b"
+      - "#.......#"
+      - "#.......#"
+      - "#.......#"
+      - "b#######a"
+      - "<##B#Z##>"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      '<': { preset: previous-page, unavailable: { preset: filler } }
+      '>': { preset: next-page, unavailable: { preset: filler } }
+      'B': { preset: back, unavailable: { preset: filler } }
+      'Z': { preset: close }
+    integration-item:
+      material: COMPARATOR
+      name: "<state-color><name>"
+      lore:
+        - "<gray>State: <state-color><state>"
+        - "<gray>Plugin: <white><plugin></white> <version>"
+        - "<gray>Needs: <white><min-version>"
+        - "<gray>Mode: <white><mode>"
+        - "<gray><purpose>"
+    state-colors:
+      ACTIVE: "<#5CE1A0>"
+      DISABLED: "<gray>"
+      OUTDATED: "<#FFB86B>"
+      MISSING: "<dark_gray>"
+
+  database:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>ADMIN</bold></gradient> <dark_gray>› <gray>Database"
+    permission: "nexusadmin.database"
+    layout:
+      - "a#######b"
+      - "#I......#"
+      - "b##<#Z##a"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      'Z': { preset: close }
+      '<': { preset: back, unavailable: { preset: filler } }
+      'I':
+        material: BOOKSHELF
+        name: "<#7F5AF0><bold>Database"
+        lore:
+          - "<gray>Type: <white><ph_admin_db_type>"
+          - "<gray>Response time: <white><ph_admin_db_ping> ms"
+          - "<gray>Admin log entries: <white><ph_admin_log_entries>"
+          - ""
+          - "<#4F8CFF>Click to measure again"
+        action: refresh-stats
+    schema-item:
+      material: PAPER
+      name: "<#4F8CFF><namespace>"
+      lore:
+        - "<gray>Schema version: <white><version>"
+
+  log:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>ADMIN</bold></gradient> <dark_gray>› <gray>Admin log: <filter> <dark_gray>(<page>/<pages>)"
+    permission: "nexusadmin.log"
+    layout:
+      - "a#######b"
+      - "#.......#"
+      - "#.......#"
+      - "#.......#"
+      - "b#######a"
+      - "<##B#Z##>"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      '<': { preset: previous-page, unavailable: { preset: filler } }
+      '>': { preset: next-page, unavailable: { preset: filler } }
+      'B': { preset: back, unavailable: { preset: filler } }
+      'Z': { preset: close }
+    entry-item:
+      material: PAPER
+      name: "<#7F5AF0><action>"
+      lore:
+        - "<gray>By: <white><actor></white> <dark_gray>(<plugin>)"
+        - "<gray>Target: <white><target>"
+        - "<gray>Details: <white><details>"
+        - "<gray><time>"
+    empty-item:
+      material: STRUCTURE_VOID
+      name: "<gray>Nothing logged"
+    loading-item:
+      material: CLOCK
+      name: "<gray>Loading..."

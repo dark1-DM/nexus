@@ -1,0 +1,107 @@
+[
+ {
+  "name": "theft: no click type takes a menu item (shift, number keys, offhand, drop, middle, double-click)",
+  "ok": true,
+  "detail": "inv stonex10 dropped 0"
+ },
+ {
+  "name": "theft: the menu is unchanged afterwards",
+  "ok": true,
+  "detail": " | | | |Server Shop| | | | | | | | | | | | | | |Building Blocks|Ores & Minerals|Farming| | |Mob Drops|Special| | | | | | | | | | | | | |Sell all| |✕ Close| | | "
+ },
+ {
+  "name": "theft: shift-clicking own items into a menu is refused (items stay with the player)",
+  "ok": true,
+  "detail": "stonex10"
+ },
+ {
+  "name": "theft: placing own items into a menu slot is refused and they come back on close",
+  "ok": true,
+  "detail": "stonex10"
+ },
+ {
+  "name": "race: (setup) both buyers see the listing",
+  "ok": true,
+  "detail": "Category: All| |Sort: Newest| |Auction House| |Search| | | |diamond| | | | | | | | |My listings| |History|✕ Close|Collection box| |+ Sell item in hand| "
+ },
+ {
+  "name": "race: two buyers at once: exactly one diamond is delivered",
+  "ok": true,
+  "detail": "thief 0 buyer 1 SPAWN » This is spawn. Type /spawn any time to come back here.\nSPAWN » Found a nice place? /sethome saves it and /home brings you back.\nSPAWN » Visit shops, farms and builds with /warps.\nVictim has made the advancement [Diamonds!]\nSPAWN » Check your money with /balance and pay friends with /pay.\nAUCTION » That listing is being processed, try again in a moment.\nBuyer has made the ad"
+ },
+ {
+  "name": "race: exactly one buyer is charged $200",
+  "ok": true,
+  "detail": "{\"b0\":{\"thief\":1000,\"buyer\":1000,\"victim\":1000},\"b1\":{\"thief\":1000,\"buyer\":800,\"victim\":1190}}"
+ },
+ {
+  "name": "race: a burst of payments never overdraws and never creates money",
+  "ok": true,
+  "detail": "100 + 900"
+ },
+ {
+  "name": "race: clicking Buy 8 times with money for one buys exactly one",
+  "ok": true,
+  "detail": "stonex16 $4"
+ },
+ {
+  "name": "race: /kit sent 6 times at once gives the kit once, the other 5 are on cooldown",
+  "ok": true,
+  "detail": "KITS » You claimed the Daily kit!\nKITS » You can claim Daily again in 1d.\nKITS » You can claim Daily again in 1d.\nKITS » You can claim Daily again in 1d.\nKITS » You can claim Daily again in 1d.\nKITS » You can claim Daily again in 1d.\nVictim has made the advancement [Acquire Hardware]"
+ },
+ {
+  "name": "race: clicking the daily reward 6 times claims it once",
+  "ok": true,
+  "detail": "REWARDS » You claimed Day 1! Streak: 1 day(s).\nSUB:Streak: 1\nTITLE:Daily reward"
+ },
+ {
+  "name": "race: one key opens the crate once",
+  "ok": true,
+  "detail": "keys 0 CRATES » You're already opening a crate.\nCRATES » You're already opening a crate.\nCRATES » You won $500 (Uncommon, 20.0%) from the Vote Crate!"
+ },
+ {
+  "name": "injection: MiniMessage/click tags in a home name are refused or shown as text, never run",
+  "ok": true,
+  "detail": "HOMES » That name isn't allowed. Use letters, numbers, - and _ (max 16). |  | | | |Homes of Thief| | | | | | | |No homes yet| | | | | | | | | | | | | | | | |+ Set a home here| |✕ Close| | "
+ },
+ {
+  "name": "injection: SQL in a warp name is refused and the warps table is intact",
+  "ok": true,
+  "detail": "WARPS » That name isn't allowed. Use letters, numbers, - and _ (max 16)."
+ },
+ {
+  "name": "injection: SQL in the auction search is only a search term",
+  "ok": true,
+  "detail": "AUCTION › Browse AUCTION » Type an item or player name to search for:\nType your answer in chat, or cancel to cancel. (30s)"
+ },
+ {
+  "name": "injection: chat tags from players do not run commands",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "permissions: all 38 admin commands are refused for a normal player",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "permissions: and nothing changed (money, keys, items, origin, op)",
+  "ok": true,
+  "detail": "bal 0 keys 0 items  origin human"
+ },
+ {
+  "name": "config: a broken YAML file on reload is reported (file and line, no stack trace) and the previous settings are kept",
+  "ok": true,
+  "detail": "[21:54:15 ERROR]: [NexusWarps] Invalid YAML in config.yml (line 123, column 9: - : :); keeping the settings loaded before. Fix the file and reload. / [21:54:15 INFO]: NEXUS ? Reloaded NexusWarps, but these files have errors and kept their previous settings: config.yml (line 123, column 9: - : :)"
+ },
+ {
+  "name": "config: a negative price is reported and never pays the player",
+  "ok": true,
+  "detail": "[21:54:20 WARN]: [NexusShop] categories.blocks.items.stone: buy price -50 is not a valid price; buying is off for this item (use -1 or leave it out on purpose). |  Sell: $4  Click to choose an amount Right-click sell 1 · Shift+Right sell all"
+ },
+ {
+  "name": "no unexpected errors during the security pass",
+  "ok": true,
+  "detail": ""
+ }
+]

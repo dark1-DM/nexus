@@ -1,0 +1,116 @@
+# ============================================================
+#  NexusCombat configuration. Messages are in messages.yml, the status menu in menus.yml.
+#  Reload with /combat reload or /nexus reload combat.
+# ============================================================
+
+combat:
+  # How long a tag lasts after the last hit (seconds). Every hit restarts the timer.
+  tag-seconds: 15
+  # Tag the victim as well as the attacker.
+  tag-victim: true
+  # Hits from arrows, tridents, snowballs etc. tag the shooter.
+  tag-on-projectiles: true
+  # Fighting monsters (either way) also tags.
+  tag-on-mob-damage: false
+  # Tag length after fighting monsters (seconds). 0 = same as tag-seconds.
+  mob-tag-seconds: 0
+  # Worlds where nobody is tagged and PvP toggles/protection don't apply.
+  disabled-worlds: []
+
+while-tagged:
+  block-commands: true
+  # "blacklist": the commands below are blocked. "whitelist": only the commands below are allowed.
+  # An entry matches the command and its aliases; "home" also matches "home base". "kit claim" only matches that sub-command.
+  command-mode: blacklist
+  commands: [spawn, home, homes, warp, warps, tpa, tpaccept, tpahere, back, rtp, wild, kit, ah, auction, shop, ec, enderchest, claim, trust, fly, gamemode]
+  # Block Nexus teleports (homes, warps, spawn) and /tp style teleports.
+  block-teleports: true
+  allow-ender-pearls: true
+  # Stop flying when tagged and while tagged.
+  disable-flight: true
+  disable-elytra: false
+  # Items that can't be used while tagged (right-click or eat), e.g. CHORUS_FRUIT to stop random teleports.
+  blocked-items: [CHORUS_FRUIT]
+  # Ender pearl cooldown while tagged (seconds). 0 = vanilla (1 second).
+  ender-pearl-cooldown-seconds: 0
+
+combat-log:
+  # Punish players who log out while tagged.
+  punish: true
+  # Kill them (their items drop where they logged out).
+  kill: true
+  # Also punish players who were kicked (by staff or the anti-cheat) while tagged.
+  punish-when-kicked: false
+  # Console commands run when someone combat-logs. <player> and <opponent> are replaced.
+  commands: []
+  # Never punished: logging out while the server shuts down or restarts.
+  # Leave a body instead of killing at once. The body (a mob with no AI, the player's name and armour) stays for
+  # 'seconds'. Killing it drops the player's items and XP there and the player loses them on their next join.
+  # If it survives, or the player comes back first, they keep everything. Bodies are never saved with the world.
+  npc:
+    enabled: false
+    seconds: 30
+    # Any living mob type; VILLAGER, ZOMBIE, HUSK, PIGLIN look closest to a player.
+    entity: VILLAGER
+
+display:
+  # Countdown in the action bar while tagged.
+  actionbar: true
+  # Countdown as a boss bar while tagged.
+  bossbar: false
+  # PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE
+  bossbar-color: RED
+  # PROGRESS, NOTCHED_6, NOTCHED_10, NOTCHED_12, NOTCHED_20
+  bossbar-style: PROGRESS
+
+safe-zones:
+  enabled: true
+  # No PvP inside safe zones (also for players with PvP on). Hits from or into a safe zone are blocked.
+  block-pvp: true
+  # Tagged players can't walk, ride or teleport into a safe zone until their tag ends.
+  block-entry-while-tagged: true
+  # Your own safe zones: a box (from/to corners) or a sphere (x, y, z, radius).
+  zones: {}
+  #  spawn:
+  #    world: world
+  #    from: [-50, -64, -50]
+  #    to: [50, 320, 50]
+  #  market:
+  #    world: world
+  #    x: 200
+  #    y: 70
+  #    z: -40
+  #    radius: 25
+  # WorldGuard regions (used when WorldGuard is installed; not required).
+  worldguard:
+    enabled: true
+    # Where the WorldGuard 'pvp' flag is deny, it is a safe zone.
+    pvp-deny-is-safe: true
+    # Extra region ids that are safe zones, whatever their flags.
+    regions: []
+
+pvp-toggle:
+  # Lets players turn their own PvP off with /pvp. Players with PvP off can't hit or be hit by players.
+  enabled: true
+  # Seconds between toggles.
+  cooldown-seconds: 60
+
+newbie-protection:
+  # New players can't fight (either way) until they have played this many minutes. 0 disables.
+  # They can end it early with /pvp on or from the /combat menu.
+  minutes: 30
+
+sounds:
+  tagged: error
+  untagged: success
+  toggle: click
+
+commands:
+  combat:
+    enabled: true
+    name: "combat"
+    aliases: ["ct", "combattag"]
+  pvp:
+    enabled: true
+    name: "pvp"
+    aliases: ["togglepvp"]

@@ -1,0 +1,165 @@
+# ============================================================
+#  NexusItems custom items. Change them here or in-game with /nitems editor.
+#
+#  material, name, lore            the base item; MiniMessage text
+#  rarity, category                from config.yml
+#  item-model / custom-model-data  resource-pack models (ItemsAdder, Oraxen, ModelEngine packs, your own pack)
+#  glow, unbreakable, stack-size (1-99), durability, placeable (blocks), vanilla-crafting (use in vanilla recipes)
+#  enchantments: { sharpness: 5 }
+#  attributes:   attack_damage: 6 | movement_speed: "10%" | max_health: { amount: 4, slot: chest }
+#                 (slots: mainhand, offhand, hand, head, chest, legs, feet, armor, any)
+#  abilities:    <id>: { name, description, trigger, type, cooldown, chance, ...type settings }
+#                 triggers: RIGHT_CLICK LEFT_CLICK SNEAK_RIGHT_CLICK SNEAK_LEFT_CLICK HIT KILL BLOCK_BREAK CONSUME
+#                 types: DASH LEAP HEAL EFFECTS FIREBALL BLINK SHOCKWAVE LIGHTNING TARGET_EFFECTS COMMAND MYTHIC_SKILL
+#  effects:      [ { effect: speed, amplifier: 0, where: hand|main_hand|off_hand|worn } ]
+#  restrictions: { permission, worlds: [], min-level, origins: [elf] }
+#  recipe:       { type: shaped|shapeless|furnace, shape, ingredients, input, amount, permission }
+#                 ingredients may be custom items: "nexus:ruby", "itemsadder:myitems:ruby", "mmoitems:MATERIAL:ORE"
+#  enabled: false  keeps the entry but doesn't load it
+# ============================================================
+
+items:
+  ruby:
+    material: RED_DYE
+    name: "Ruby"
+    rarity: uncommon
+    category: materials
+    lore: ["<gray>A deep red gem."]
+    custom-model-data: 1001
+    stack-size: 64
+
+  ruby_blade:
+    material: DIAMOND_SWORD
+    name: "Ruby Blade"
+    rarity: epic
+    category: weapons
+    lore: ["<gray>Forged from rubies."]
+    custom-model-data: 1002
+    attributes:
+      attack_damage: { amount: 8, slot: mainhand }
+      attack_speed: { amount: -2.4, slot: mainhand }
+    enchantments: { unbreaking: 3 }
+    abilities:
+      flame_burst:
+        name: "<#FF5C7A>Flame Burst"
+        description: ["Shoots a fireball."]
+        trigger: RIGHT_CLICK
+        type: FIREBALL
+        speed: 1.4
+        cooldown: 8
+      wither_touch:
+        name: "<#9D7BFF>Wither Touch"
+        description: ["Withers what you hit."]
+        trigger: HIT
+        type: TARGET_EFFECTS
+        chance: 25
+        effects: [ { effect: wither, amplifier: 0, seconds: 4 } ]
+    recipe:
+      type: shaped
+      shape: [" R ", " R ", " S "]
+      ingredients: { R: "nexus:ruby", S: STICK }
+
+  storm_hammer:
+    material: NETHERITE_AXE
+    name: "Storm Hammer"
+    rarity: legendary
+    category: weapons
+    lore: ["<gray>Thunder answers its call."]
+    attributes:
+      attack_damage: { amount: 10, slot: mainhand }
+      attack_speed: { amount: -3.0, slot: mainhand }
+    abilities:
+      thunder:
+        name: "<#4F8CFF>Thunder"
+        description: ["Strikes lightning where you look."]
+        trigger: RIGHT_CLICK
+        type: LIGHTNING
+        damage: 6
+        range: 24
+        cooldown: 15
+      quake:
+        name: "<#FFB86B>Quake"
+        description: ["Knocks back everything around you."]
+        trigger: SNEAK_RIGHT_CLICK
+        type: SHOCKWAVE
+        radius: 5
+        damage: 4
+        knockback: 1.4
+        cooldown: 25
+    restrictions:
+      min-level: 20
+
+  swift_boots:
+    material: LEATHER_BOOTS
+    name: "Swift Boots"
+    rarity: rare
+    category: armour
+    lore: ["<gray>Light as a feather."]
+    attributes:
+      armor: { amount: 2, slot: feet }
+      movement_speed: { amount: "15%", slot: feet }
+    effects:
+      - { effect: jump_boost, amplifier: 0, where: worn }
+    recipe:
+      type: shaped
+      shape: ["F F", "L L"]
+      ingredients: { F: FEATHER, L: LEATHER }
+
+  miners_charm:
+    material: AMETHYST_SHARD
+    name: "Miner's Charm"
+    rarity: rare
+    category: tools
+    lore: ["<gray>Hold it in your off hand while mining."]
+    effects:
+      - { effect: haste, amplifier: 1, where: off_hand }
+    restrictions:
+      origins: [dwarf, human]
+
+  blink_pearl:
+    material: ENDER_EYE
+    name: "Blink Pearl"
+    rarity: epic
+    category: misc
+    lore: ["<gray>Step through space."]
+    glow: true
+    abilities:
+      blink:
+        name: "<#9D7BFF>Blink"
+        description: ["Teleports you up to 12 blocks."]
+        trigger: RIGHT_CLICK
+        type: BLINK
+        distance: 12
+        cooldown: 10
+
+  healing_draught:
+    material: HONEY_BOTTLE
+    name: "Healing Draught"
+    rarity: uncommon
+    category: consumables
+    lore: ["<gray>Tastes of honey and herbs."]
+    abilities:
+      mend:
+        name: "<#5CE1A0>Mend"
+        description: ["Regeneration II and Absorption."]
+        trigger: CONSUME
+        type: EFFECTS
+        effects: [ { effect: regeneration, amplifier: 1, seconds: 8 }, { effect: absorption, amplifier: 0, seconds: 60 } ]
+    recipe:
+      type: shapeless
+      ingredients: [HONEY_BOTTLE, GLISTERING_MELON_SLICE, "nexus:ruby"]
+
+  # Uses a MythicMobs skill by its id (needs MythicMobs; turned off until you set your own skill id).
+  cursed_tome:
+    enabled: false
+    material: ENCHANTED_BOOK
+    name: "Cursed Tome"
+    rarity: mythic
+    category: misc
+    abilities:
+      curse:
+        name: "<#FF5C7A>Curse"
+        trigger: RIGHT_CLICK
+        type: MYTHIC_SKILL
+        skill: "YourSkillId"
+        cooldown: 30

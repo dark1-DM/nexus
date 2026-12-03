@@ -1,0 +1,134 @@
+# ============================================================
+#  NexusOrigins messages (MiniMessage, hex, <prefix>, [actionbar]/[title]/[sound] lines). "" disables a message.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>ORIGINS</bold></gradient> <dark_gray>»</dark_gray> "
+
+choose:
+  question: "Become <origin>? (<cost>)"
+  picked:
+    - "<prefix><gray>You are now <origin><gray>!"
+    - "[title] <origin>|<gray>Your journey begins"
+    - "[sound] block.beacon.activate|0.8|1.2"
+  switched:
+    - "<prefix><gray>You are now <origin><gray>."
+    - "[sound] block.beacon.power_select|0.8|1.0"
+  paid: "<prefix><gray>Switching cost <white><cost></white>."
+  same: "<prefix><#FFB86B>You already are <origin><#FFB86B>."
+  no-permission: "<prefix><#FF5C7A>You can't become <origin><#FF5C7A>."
+  switching-off: "<prefix><#FF5C7A>You can't switch origin."
+  cooldown: "<prefix><#FF5C7A>You can switch origin again in <white><time></white>."
+  no-money: "<prefix><#FF5C7A>Switching costs <white><cost></white>."
+  set-by-admin: "<prefix><gray>An admin made you <origin><gray>."
+
+ability:
+  used: "[actionbar] <#5CE1A0>✦ <ability>"
+  cooldown: "[actionbar] <#FF5C7A><ability> <gray>is ready in <white><time>"
+  locked: "<prefix><#FF5C7A><ability> <#FF5C7A>unlocks at origin level <white><level></white>."
+  failed: "[actionbar] <#FFB86B><ability> <gray>has nothing to do here"
+  disabled-world: "[actionbar] <#FF5C7A>Abilities don't work in this world"
+  no-origin: "<prefix><#FF5C7A>Pick an origin first with <white>/<label></white>."
+  unknown: "<prefix><#FF5C7A>Your origin has no ability <white><ability></white>."
+
+passive:
+  forbidden-food: "[actionbar] <#FF5C7A>As <origin> <#FF5C7A>you can't eat that"
+
+level-up:
+  message:
+    - "<prefix><origin> <gray>level <#5CE1A0><level></#5CE1A0>!"
+    - "[sound] entity.player.levelup|0.7|0.9"
+  ability-unlocked: "<prefix><#5CE1A0>New ability: <ability><#5CE1A0>! <gray>(sneak + swap hands)"
+
+status:
+  current: "<#5CE1A0>✔ Your origin"
+  can-pick: "<#4F8CFF>Click for details"
+  locked: "<#FF5C7A>Not available to you"
+
+ability-state:
+  ready: "<#5CE1A0>Ready <dark_gray>- click to use"
+  cooldown: "<#FFB86B>Ready in <time>"
+  locked: "<#FF5C7A>Unlocks at level <level>"
+  preview: "<dark_gray>Pick this origin to use it"
+
+ability-types:
+  DASH: "Dash"
+  LEAP: "Leap"
+  HEAL: "Heal"
+  EFFECTS: "Effects"
+  FIREBALL: "Fireball"
+  BLINK: "Blink"
+  SHOCKWAVE: "Shockwave"
+
+menu:
+  strengths-header: ["", "<#5CE1A0>Strengths:"]
+  strength-line: "<#5CE1A0>+ <gray><line>"
+  weaknesses-header: ["", "<#FF5C7A>Weaknesses:"]
+  weakness-line: "<#FF5C7A>- <gray><line>"
+  reward-line: "<dark_gray>• <line>"
+  free: "free"
+
+placeholder:
+  none: "none"
+
+info:
+  line: "<prefix><white><player></white> <gray>is <origin> <gray>level <white><level></white><dark_gray>/<max_level> <gray>(<xp>/<needed> XP, <percent>%), <white><switches></white> switch(es)"
+  ability: "<gray>  • <ability> <dark_gray>- <gray><cooldown>"
+  ability-locked: "<gray>  • <ability> <dark_gray>- <gray>unlocks at level <unlock_level>"
+  ready: "ready"
+  none: "<prefix><white><player></white> <gray>has no origin yet."
+
+server-stats:
+  header: "<prefix><gray>Origins on this server:"
+  line: "<gray>• <origin><gray>: <white><members></white> members, highest level <white><highest></white>, <white><ability_uses></white> abilities used, <white><time></white> played"
+
+editor:
+  prompt-name: "<prefix><gray>Type the new name (MiniMessage allowed), or <white>cancel</white>."
+  prompt-permission: "<prefix><gray>Type the permission needed to pick it, <white>none</white> for everyone, or <white>cancel</white>."
+  prompt-impact: "<prefix><gray>Type the impact label (e.g. <white><#FF5C7A>High</white>), or <white>cancel</white>."
+  prompt-max-level: "<prefix><gray>Type the highest level (1-10000), or <white>cancel</white>."
+  prompt-new-origin: "<prefix><gray>Type an id for the new origin (a-z, 0-9, _ and -), or <white>cancel</white>."
+  prompt-attribute: "<prefix><gray>Type <white>attribute value</white>, e.g. <white>max_health 4</white> or <white>movement_speed 10%</white>, or <white>cancel</white>."
+  prompt-attribute-value: "<prefix><gray>Type the new value (a number or a percentage like <white>10%</white>), or <white>cancel</white>."
+  prompt-cooldown: "<prefix><gray>Type the cooldown in seconds, or <white>cancel</white>."
+  prompt-unlock-level: "<prefix><gray>Type the level that unlocks it, or <white>cancel</white>."
+  saved: "<prefix><#5CE1A0>Saved."
+  bad-value: "<prefix><#FF5C7A>That value is not valid; nothing was changed."
+  created: "<prefix><#5CE1A0>Created origin <white><origin></white>. Describe it in origins.yml or the editor."
+  deleted: "<prefix><#5CE1A0>Deleted origin <white><origin></white>. Players who had it pick again and keep their saved progress."
+  delete-question: "Delete origin <origin>?"
+  attribute-delete-question: "Remove <attribute>?"
+  state-on: "<#5CE1A0>On"
+  state-off: "<#FF5C7A>Off"
+  state-invalid: "<#FFB86B>On, but has errors (see console)"
+
+error:
+  unknown-origin: "<prefix><#FF5C7A>Unknown origin <white><origin></white>."
+  no-origin: "<prefix><#FF5C7A><white><player></white> has no origin."
+  bad-number: "<prefix><#FF5C7A><white><value></white> is not a valid amount."
+  bad-level: "<prefix><#FF5C7A>Level must be between 1 and <white><max></white>."
+  not-loaded: "<prefix><#FF5C7A>Still loading. Try again in a moment."
+  cancelled: "<prefix><#FF5C7A>Another plugin stopped that."
+  database: "<prefix><#FF5C7A>The database could not be reached. See the console."
+
+admin:
+  set: "<prefix><#5CE1A0><white><player></white> is now <origin><#5CE1A0>."
+  reset: "<prefix><#5CE1A0>Reset the origin of <white><player></white>; they pick again."
+  level-set: "<prefix><#5CE1A0>Set <white><player></white>'s <origin> <#5CE1A0>level to <white><level></white>."
+  xp-given: "<prefix><#5CE1A0>Gave <white><amount></white> <origin> <#5CE1A0>XP to <white><player></white> <gray>(level <level>)."
+  reloaded: "<prefix><#5CE1A0>NexusOrigins reloaded <gray>(<count> origins, <recipes> recipes)."
+
+commands:
+  origin:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusOrigins</bold></gradient> <dark_gray>- commands"
+    select: { usage: "/<label> select", description: "browse and pick origins" }
+    choose: { usage: "/<label> choose <origin>", description: "pick or switch origin" }
+    ability: { usage: "/<label> ability [ability]", description: "use an ability (also sneak + swap hands)" }
+    info: { usage: "/<label> info [player]", description: "origin, level and abilities in chat" }
+    stats: { usage: "/<label> stats [player]", description: "origin statistics" }
+    server: { usage: "/<label> server", description: "server-wide origin statistics" }
+    set: { usage: "/<label> set <player> <origin>", description: "set a player's origin" }
+    reset: { usage: "/<label> reset <player>", description: "remove a player's origin (online or offline)" }
+    setlevel: { usage: "/<label> setlevel <player> <level>", description: "set an origin level" }
+    xp: { usage: "/<label> xp <player> <amount>", description: "give origin XP" }
+    editor: { usage: "/<label> editor [origin]", description: "create and change origins in-game" }
+    reload: { usage: "/<label> reload", description: "reload NexusOrigins" }

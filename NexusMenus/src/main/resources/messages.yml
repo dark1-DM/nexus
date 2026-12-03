@@ -1,0 +1,9 @@
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>NEXUS</bold></gradient> <dark_gray>» "
+
+gui:
+  no-access:
+    - "<prefix><#FF5C7A>You can't open that menu."
+    - "[sound] error"
+  confirm-reload-all: "Reload all Nexus plugins?"
+  confirm-reload-module: "Reload <module>?"
+  loading: "<gray>Loading…"

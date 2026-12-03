@@ -1,0 +1,207 @@
+[
+ {
+  "name": "origins: selection opens by itself for a player without an origin",
+  "ok": true,
+  "detail": "ORIGINS › Choose"
+ },
+ {
+  "name": "origins: picking Dwarf in the menu",
+  "ok": true,
+  "detail": "SUB:Have fun, Rival!\nTITLE:Welcome\nWelcome to the server, Rival! Type /kit starter to get started.\nWELCOME Rival joined for the first time! (#2)\nWelcome! Use /kit to see other kits.\nKITS » Here is your Starter kit. Welcome!\nRival has made the advancement [Getting an Upgrade]\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\nWelcome Rival to the server!\n20/20❤                 2"
+ },
+ {
+  "name": "origins: Dwarf attribute applied (scale 0.8)",
+  "ok": true,
+  "detail": "[22:23:06 INFO]: System chat: The value of attribute Scale for entity Rival is 0.8"
+ },
+ {
+  "name": "origins: placeholder %nexus_origins_name%",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "origins: locked ability refused below its level",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤  "
+ },
+ {
+  "name": "origins: ability gives its effects (resistance)",
+  "ok": true,
+  "detail": "[22:23:11 INFO]: System chat: Rival has the following entity data: [{id: \"minecraft:resistance\", duration: 175, amplifier: 1b, show_icon: 1b}]"
+ },
+ {
+  "name": "origins: ability cooldown",
+  "ok": true,
+  "detail": "AB:✦ Stoneskin\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 M"
+ },
+ {
+  "name": "jobs: join a job",
+  "ok": true,
+  "detail": "SPAWN » Visit shops, farms and builds with /warps.\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20"
+ },
+ {
+  "name": "quests: story quest accepted (new quests.yml format)",
+  "ok": true,
+  "detail": "SPAWN » Check your money with /balance and pay friends with /pay.\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤       "
+ },
+ {
+  "name": "(setup) mined 4 stone",
+  "ok": true,
+  "detail": "4"
+ },
+ {
+  "name": "skills: mining XP from breaking stone (+1 per stone)",
+  "ok": true,
+  "detail": "0 -> 4"
+ },
+ {
+  "name": "jobs: miner XP from breaking stone (0.5 per stone)",
+  "ok": true,
+  "detail": "4 2"
+ },
+ {
+  "name": "jobs: miner paid for the stone (4 x $0.05)",
+  "ok": true,
+  "detail": "1000.2"
+ },
+ {
+  "name": "quests: story quest claimed and the chain continues",
+  "ok": true,
+  "detail": "QUESTS » Next: Live second\nQUESTS » You claimed the reward for Live arrival.\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20"
+ },
+ {
+  "name": "quests: reward paid",
+  "ok": true,
+  "detail": "1300.2"
+ },
+ {
+  "name": "quests: quest XP (100) gives quest level 2",
+  "ok": true,
+  "detail": "2 2 0"
+ },
+ {
+  "name": "quests: completion counted",
+  "ok": true,
+  "detail": "0 -> 2"
+ },
+ {
+  "name": "quests: level-locked quest now unlocked (Live veteran listed)",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\nQUESTS » Daily quests (3):\n  ● Coal run (coal"
+ },
+ {
+  "name": "quests: VISIT objective completes on arrival",
+  "ok": true,
+  "detail": "AB:Live visit » Travel to world 900, -60, 900 1/1\nQUESTS » Quest completed: Live visit! Claim your reward in /quests.\nSUB:Live visit\nTITLE:Quest completed\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Man"
+ },
+ {
+  "name": "quests: old daily/weekly quests still load next to the new ones",
+  "ok": true,
+  "detail": "[22:23:37 INFO]: QUESTS ? NexusQuests reloaded with 17 quests."
+ },
+ {
+  "name": "quests: editor menu opens for staff",
+  "ok": true,
+  "detail": "QUESTS › Editor Quest editor | Zombie hunter (zombie-hunter) | Bone collector (skeleton-sweep) | Stone miner (stone-miner) | Coal run (coal-run) | Wheat harvest (wheat-harvest) | Angler (angler) | Monster slayer (mon"
+ },
+ {
+  "name": "items: custom item given",
+  "ok": true,
+  "detail": "iron_pickaxe,ender_eye"
+ },
+ {
+  "name": "items: Blink ability teleports forward",
+  "ok": true,
+  "detail": "moved 12.0"
+ },
+ {
+  "name": "items: ability cooldown",
+  "ok": true,
+  "detail": "AB:Blink is ready in 9s\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana"
+ },
+ {
+  "name": "items: the eye of ender was not thrown",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "name": "items: recipe menu shows the custom ingredient",
+  "ok": true,
+  "detail": "Recipe › Healing Draught Crafting table | honey_bottle | glistering_melon_slice | Ruby | Healing Draught"
+ },
+ {
+  "name": "combat: hit outside the safe zone lands",
+  "ok": true,
+  "detail": "20 -> 19.0576114654541"
+ },
+ {
+  "name": "combat: tagged",
+  "ok": true,
+  "detail": "yes"
+ },
+ {
+  "name": "combat: tagged player can not walk into the safe zone",
+  "ok": true,
+  "detail": "z 725.5 -> 721.0"
+ },
+ {
+  "name": "combat: told why",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\nAB:+2 Defense XP (2/100)\nCOMBAT » You are in combat with Tester! Don't log out for 15s.\n19/20❤                 20/20 Mana\nAB:19/20❤                 20/20 Mana\n19/20❤                 20/20 Mana\nAB:19/20❤                 20/20 Mana\n20/20❤                 20/20"
+ },
+ {
+  "name": "combat: no PvP inside the config safe zone",
+  "ok": true,
+  "detail": "20 -> 20"
+ },
+ {
+  "name": "combat: attacker told it is a safe zone",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\nAB:No PvP in arena-spawn.\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤             "
+ },
+ {
+  "name": "combat: WorldGuard pvp-deny region is a safe zone",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\nCOMBAT » Safe zones:\n  • arena-spawn (world 700,-64,700 to 720,320,720)\n  • WorldGuard (external)\nCOMBAT » You are i"
+ },
+ {
+  "name": "combat: logging out leaves a body (broadcast)",
+  "ok": true,
+  "detail": "COMBAT » Rival logged out during combat with Tester. Their body stays for 30s.\n[-] Rival\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\nAB:⚔ In combat » 14s\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤"
+ },
+ {
+  "name": "combat: body is there with the player name",
+  "ok": true,
+  "detail": "(732.5, -60, 740.5)"
+ },
+ {
+  "name": "combat: body named after the player",
+  "ok": true,
+  "detail": "[22:24:21 INFO]: System chat: Rival (logged out) has the following entity data: {color: \"#FF5C7A\", extra: [{color: \"gray\", text: \"(logged out)\"}], text: \"Rival \"}"
+ },
+ {
+  "name": "combat: killing the body is broadcast",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\nAB:⚔ In combat » 11s\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 2"
+ },
+ {
+  "name": "combat: the body dropped the player's items",
+  "ok": true,
+  "detail": "7"
+ },
+ {
+  "name": "combat: player told on rejoin",
+  "ok": true,
+  "detail": "Welcome back, Rival! (2/100 online)\n[+] Rival\nCOMBAT » You logged out in combat and your body was killed. You lost your items.\nRival died\nQUESTS » You have 2 quest rewards to claim in /quests.\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20"
+ },
+ {
+  "name": "combat: player lost the items",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "name": "combat: no errors in the log during the logout body test",
+  "ok": true,
+  "detail": ""
+ }
+]

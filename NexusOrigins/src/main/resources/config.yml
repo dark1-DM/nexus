@@ -1,0 +1,63 @@
+# ============================================================
+#  NexusOrigins configuration
+#  Origins are in origins.yml, origin-only recipes in recipes.yml, menus in menus.yml, texts in messages.yml.
+#  Reload with /origin reload or /nexus reload origins.
+# ============================================================
+
+selection:
+  # Players without an origin get the selection menu when they join.
+  open-on-join: true
+  open-delay-ticks: 40
+  # Closing the selection without choosing opens it again (players must pick). false = they can play without one.
+  force: true
+  reopen-delay-ticks: 20
+
+switching:
+  # Players with nexusorigins.switch may switch to another origin.
+  enabled: true
+  # Seconds between switches (nexusorigins.bypass.cooldown skips it).
+  cooldown-seconds: 86400
+  # Money a switch costs (0 = free). Needs an economy.
+  cost: 1000
+  # The very first pick is always free.
+  first-pick-free: true
+  # Keep levels in an origin when switching away (they come back when switching back). false = reset to level 1.
+  keep-progress: true
+
+levels:
+  # Origin XP needed to go from <level> to the next level, for origins without their own xp-formula.
+  xp-formula: "150 + 50 * (level - 1) ^ 1.3"
+  max-level: 30
+  xp-multiplier: 1.0
+  # Creative players get no origin XP unless this is true.
+  count-creative: false
+
+abilities:
+  # How abilities are used besides /origin ability and the menu:
+  #   sneak-swap: sneak and press the swap-hands key (F) - also works on Bedrock (hold sneak, swap item)
+  #   swap: press the swap-hands key (F) - players can no longer swap items to the off hand
+  #   none: only the command and the menu
+  trigger: sneak-swap
+  # Worlds where abilities can't be used.
+  disabled-worlds: []
+
+checks:
+  # How often effects, sunlight and water weaknesses are checked (20 ticks = 1 second).
+  interval-ticks: 20
+
+# Worlds where origins do nothing (no attributes are removed; effects, passives and abilities just don't apply).
+disabled-worlds: []
+
+display:
+  bar-length: 20
+  bar-full: "<#7F5AF0>|"
+  bar-empty: "<dark_gray>|"
+
+storage:
+  save-every-seconds: 60
+
+commands:
+  origin:
+    enabled: true
+    name: "origin"
+    aliases: ["origins", "norigin"]

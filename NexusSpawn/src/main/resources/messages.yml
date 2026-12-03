@@ -1,0 +1,103 @@
+# ============================================================
+#  NexusSpawn messages. Same format as NexusCore's messages.yml ([actionbar], [title], [sound]).
+#  Join/welcome placeholders: <player>, <online>, <max>, <unique> (players who have ever joined).
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>SPAWN</bold></gradient> <dark_gray>»</dark_gray> "
+
+format:
+  "yes": "yes"
+  "no": "no"
+  everyone: "everyone"
+
+# Shown to everyone. "" hides the message.
+join:
+  join: "<dark_gray>[<#5CE1A0>+</#5CE1A0>]</dark_gray> <gray><player>"
+  first-join: "<gradient:#7F5AF0:#4F8CFF><bold>WELCOME</bold></gradient> <white><player></white> <gray>joined for the first time! <dark_gray>(#<unique>)"
+  quit: "<dark_gray>[<#FF5C7A>-</#FF5C7A>]</dark_gray> <gray><player>"
+
+# Shown only to the player who joined.
+welcome:
+  join:
+    - "<gray>Welcome back, <white><player></white>! <dark_gray>(<online>/<max> online)"
+  first-join:
+    - "[title] <gradient:#7F5AF0:#4F8CFF><bold>Welcome</bold></gradient> | <gray>Have fun, <white><player></white>!"
+    - "<gray>Welcome to the server, <white><player></white>! Type <#4F8CFF>/kit starter</#4F8CFF> to get started."
+
+spawn:
+  teleported: "<prefix><gray>Welcome to <white><spawn></white>."
+  not-set: "<prefix><#FF5C7A>No spawn is set."
+  unknown: "<prefix><#FF5C7A>There is no spawn called <white><spawn></white>."
+  void-rescue: "<prefix><gray>You fell out of the world and were brought back to spawn."
+
+protection:
+  build: "[actionbar] <#FF5C7A>You can't build at spawn."
+  pvp: "[actionbar] <#FF5C7A>PvP is off at spawn."
+
+list:
+  header: "<prefix><gray>Spawns (<white><count></white>):"
+  entry: "<gray>  <#4F8CFF>●</#4F8CFF> <white><spawn></white> <dark_gray><world> <coordinates>, priority <priority>, <permission>"
+
+admin:
+  set: "<prefix><#5CE1A0>Spawn <white><spawn></white> set at <white><coordinates></white> in <white><world></white> <gray>(priority <priority>, <permission>)."
+  bad-name: "<prefix><#FF5C7A><white><spawn></white> isn't a valid spawn name (a-z, 0-9, _ and -)."
+  deleted: "<prefix><gray>Deleted spawn <white><spawn></white>."
+  delspawn-usage: "<prefix><gray>Usage: <white>/delspawn <name>"
+  sent: "<prefix><gray>Sent <white><player></white> to spawn."
+  reloaded:
+    - "<prefix><#5CE1A0>NexusSpawn reloaded (<count> spawns)."
+    - "[sound] success"
+
+worlds:
+  header: "<prefix><gray>World spawns (<white><count></white>):"
+  entry: "<gray>  <#4F8CFF>●</#4F8CFF> <white><world></white> <dark_gray>→</dark_gray> <white><spawn></white> <status>"
+  ok: ""
+  missing: "<#FF5C7A>(spawn not set)"
+  set: "<prefix><#5CE1A0>Players in <white><world></white> now use the spawn <white><spawn></white>."
+  removed: "<prefix><gray><white><world></white> no longer has its own spawn."
+  unknown-world: "<prefix><#FF5C7A>There is no loaded world called <white><world></white>."
+
+# New-player onboarding. The steps (which of these keys, when, commands) are in config.yml under onboarding.
+onboarding:
+  welcome:
+    - "[title] <gradient:#7F5AF0:#4F8CFF><bold>Welcome</bold></gradient> | <gray>Let's show you around, <white><player></white>"
+    - "[sound] entity.player.levelup"
+  spawn:
+    - "<prefix><gray>This is spawn. Type <#4F8CFF>/spawn</#4F8CFF> any time to come back here."
+  homes:
+    - "<prefix><gray>Found a nice place? <#4F8CFF>/sethome</#4F8CFF> saves it and <#4F8CFF>/home</#4F8CFF> brings you back."
+  warps:
+    - "<prefix><gray>Visit shops, farms and builds with <#4F8CFF>/warps</#4F8CFF>."
+  money:
+    - "<prefix><gray>Check your money with <#4F8CFF>/balance</#4F8CFF> and pay friends with <#4F8CFF>/pay</#4F8CFF>."
+  done:
+    - "[actionbar] <#5CE1A0>You're all set. Have fun!"
+    - "[sound] success"
+
+onboarding-admin:
+  started: "<prefix><#5CE1A0>Started the onboarding for <white><player></white>."
+  stopped: "<prefix><gray>Stopped the onboarding for <white><player></white>."
+  no-steps: "<prefix><#FF5C7A>Onboarding has no steps (config.yml, onboarding.steps)."
+
+# /spawns import essentials [overwrite]
+import:
+  started: "<prefix><gray>Importing spawns from EssentialsSpawn..."
+  no-data: "<prefix><#FF5C7A>No EssentialsSpawn data found at <white><path></white>."
+  done: "<prefix><#5CE1A0>Imported <white><imported></white> spawns. <gray>Skipped <white><existing></white> that already exist and <white><invalid></white> in worlds that aren't loaded."
+
+commands:
+  spawn:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusSpawn</bold></gradient> <dark_gray>- commands"
+    send: { usage: "/<label> send <player> [spawn]", description: "send a player to spawn" }
+    list: { usage: "/<label> list", description: "all spawns" }
+  setspawn:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusSpawn</bold></gradient> <dark_gray>- commands"
+  delspawn:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusSpawn</bold></gradient> <dark_gray>- commands"
+  spawns:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusSpawn</bold></gradient> <dark_gray>- commands"
+    worlds: { usage: "/<label> worlds", description: "list worlds with their own spawn" }
+    world: { usage: "/<label> world <world> <spawn|none>", description: "give a world its own spawn" }
+    onboarding: { usage: "/<label> onboarding <player> [stop]", description: "replay or stop a player's onboarding" }
+    import: { usage: "/<label> import essentials [overwrite]", description: "copy spawns from EssentialsSpawn" }
+    reload: { usage: "/<label> reload", description: "reload NexusSpawn" }

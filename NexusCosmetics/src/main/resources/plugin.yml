@@ -1,0 +1,46 @@
+name: NexusCosmetics
+version: '${project.version}'
+main: dev.nexus.cosmetics.NexusCosmetics
+api-version: '26.3'
+description: Particle effects, trails, join/kill/victory effects and cosmetic pets with menus and unlocks, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusQuests, NexusCrates]
+
+# /cosmetics is registered at runtime so its name and aliases can be changed in config.yml.
+
+permissions:
+  nexuscosmetics.use:
+    description: Open /cosmetics, equip cosmetics you own, preview and buy cosmetics, hide other players' cosmetics.
+    default: true
+  nexuscosmetics.cosmetic.*:
+    description: Own every cosmetic (single ones are nexuscosmetics.cosmetic.<id>).
+    default: op
+  nexuscosmetics.type.*:
+    description: Use every cosmetic type. Without nexuscosmetics.type.<type> a player can't equip that type (granted by default).
+    default: true
+  nexuscosmetics.admin:
+    description: Every NexusCosmetics admin permission.
+    default: op
+    children:
+      nexuscosmetics.use: true
+      nexuscosmetics.admin.give: true
+      nexuscosmetics.admin.equip: true
+      nexuscosmetics.admin.victory: true
+      nexuscosmetics.admin.reload: true
+      nexuscosmetics.admin.info: true
+  nexuscosmetics.admin.give:
+    description: Give or take cosmetics (/cosmetics give, /cosmetics take).
+    default: op
+  nexuscosmetics.admin.equip:
+    description: Equip or unequip cosmetics for other players (/cosmetics equip <id> <player>).
+    default: op
+  nexuscosmetics.admin.victory:
+    description: Play a player's victory effect (/cosmetics victory <player>), for other plugins and scripts.
+    default: op
+  nexuscosmetics.admin.info:
+    description: See what another player owns and wears, and the effect engine statistics (/cosmetics info, /cosmetics stats).
+    default: op
+  nexuscosmetics.admin.reload:
+    description: Reload NexusCosmetics (/cosmetics reload).
+    default: op

@@ -1,0 +1,120 @@
+# ============================================================
+#  NexusShop messages. Same format as NexusCore's messages.yml.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>SHOP</bold></gradient> <dark_gray>»</dark_gray> "
+not-available: "-"
+unlimited: "∞"
+restock-never: "never"
+
+shop:
+  bought:
+    - "<prefix><#5CE1A0>Bought <white><amount>× <item></white> for <white><money></white>."
+  sold:
+    - "<prefix><#5CE1A0>Sold <white><amount>× <item></white> for <white><money></white>."
+  sold-all:
+    - "<prefix><#5CE1A0>Sold <white><amount></white> items (<kinds> kinds) for <white><money></white>."
+
+error:
+  nothing-to-sell: "<prefix><#FF5C7A>You have nothing the shop buys."
+  not-enough-money: "<prefix><#FF5C7A>You need <white><money></white> but have <white><balance></white>."
+  not-enough-items: "<prefix><#FF5C7A>You don't have <white><amount>× <item></white> to sell (sold in units of <unit>)."
+  inventory-full: "<prefix><#FF5C7A>Make room in your inventory for <white><amount>× <item></white> first."
+  cannot-buy: "<prefix><#FF5C7A><item> can't be bought."
+  cannot-sell: "<prefix><#FF5C7A><item> can't be sold."
+  no-permission: "<prefix><#FF5C7A>You can't trade <white><item></white>."
+  economy-unavailable: "<prefix><#FF5C7A>The shop is closed: no economy plugin is available."
+  invalid-amount: "<prefix><#FF5C7A>That amount isn't valid."
+  unknown-category: "<prefix><#FF5C7A>No shop category called <white><category></white>."
+  out-of-stock: "<prefix><#FF5C7A><item> is sold out. New stock in <white><restock></white>."
+  stock-too-low: "<prefix><#FF5C7A>Only <white><stock></white> units of <item> are left."
+  buy-limit: "<prefix><#FF5C7A>You can buy <white><buy_left></white> more units of <item> until the restock in <white><restock></white>."
+  sell-limit: "<prefix><#FF5C7A>You can sell <white><sell_left></white> more units of <item> until the reset in <white><restock></white>."
+  limits-loading: "<prefix><yellow>Your shop limits are still loading, try again in a moment."
+
+confirm:
+  sell-all: "Sell <amount> items for <money>?"
+  buy: "Buy <amount>× <item> for <money>?"
+
+command:
+  reloaded:
+    - "<prefix><#5CE1A0>NexusShop reloaded in <ms>ms (<categories> categories, <items> items)."
+    - "[sound] success"
+  list-category: "<gray>  <#4F8CFF>●</#4F8CFF> <category> <dark_gray>(<id>, <items> items)"
+  worth: "<prefix><gray><white><amount>× <item></white> sells for <#5CE1A0><money></#5CE1A0> <dark_gray>(<sell> per <unit>)"
+  worth-none: "<prefix><#FF5C7A>The shop doesn't buy the item in your hand."
+  restocked: "<prefix><#5CE1A0>Restocked <white><count></white> items."
+  restock-none: "<prefix><#FF5C7A>Nothing to restock: none of those items has a stock limit."
+  log-header: "<prefix><gray>Last <white><count></white> shop transactions of <white><player></white>:"
+  log-everyone: "everyone"
+  log-buy: "<dark_gray><time></dark_gray> <white><player></white> <#FF5C7A>bought</#FF5C7A> <amount>× <item> <gray>for <white><money>"
+  log-sell: "<dark_gray><time></dark_gray> <white><player></white> <#5CE1A0>sold</#5CE1A0> <amount>× <item> <gray>for <white><money>"
+  log-empty: "<prefix><gray>No shop transactions logged."
+  log-failed: "<prefix><#FF5C7A>Could not read the shop log; see the console."
+
+editor:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>SHOP EDITOR</bold></gradient>"
+  prompt-buy: "<prefix><gray>Type the <#FF5C7A>buy</#FF5C7A> price per unit, or <white>off</white> if it can't be bought."
+  prompt-sell: "<prefix><gray>Type the <#5CE1A0>sell</#5CE1A0> price per unit, or <white>off</white> if it can't be sold."
+  bad-price: "<prefix><#FF5C7A>That isn't a valid price (a number of 0 or more, or off). An item needs at least one price."
+  saved: "<prefix><#5CE1A0>Saved."
+  hold-item: "<prefix><#FF5C7A>Hold the item you want to add."
+  item-added: "<prefix><#5CE1A0>Added <white><id></white> to <white><category></white>."
+  item-removed: "<prefix><gray>Removed <white><id></white> from <white><category></white>."
+  confirm-delete: "Delete <item> from the shop?"
+  category-added: "<prefix><#5CE1A0>Added category <white><category></white>."
+  category-removed: "<prefix><gray>Removed category <white><category></white> and its items."
+  no-limit: "no limit"
+  prompt-amount: "<prefix><gray>Type the stock (units the server sells per restock), or <white>off</white> for unlimited."
+  prompt-per-player: "<prefix><gray>Type how many units one player may buy per restock, or <white>off</white>."
+  prompt-per-player-sell: "<prefix><gray>Type how many units one player may sell per restock, or <white>off</white>."
+  prompt-restock: "<prefix><gray>Type how often stock and limits reset (e.g. <white>1d</white>, <white>12h</white>), or <white>never</white>."
+  bad-value: "<prefix><#FF5C7A>That isn't a valid value."
+  failed: "<prefix><#FF5C7A>That didn't work: check the category and item ids (a-z, 0-9, _ and -) and the prices."
+
+commands:
+  shop:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusShop</bold></gradient> <dark_gray>- commands"
+    open:
+      usage: "/<label> open <category>"
+      description: "open a shop category"
+    sellall:
+      usage: "/<label> sellall"
+      description: "sell everything the shop buys"
+    list:
+      usage: "/<label> list"
+      description: "list categories"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the shop"
+    editor:
+      usage: "/<label> editor"
+      description: "edit the shop in a menu"
+    additem:
+      usage: "/<label> additem <category> <id> <buy|off> <sell|off>"
+      description: "add the held item"
+    removeitem:
+      usage: "/<label> removeitem <category> <id>"
+      description: "remove an item"
+    setprice:
+      usage: "/<label> setprice <category> <id> <buy|off> <sell|off>"
+      description: "change prices"
+    addcategory:
+      usage: "/<label> addcategory <id> [icon]"
+      description: "add a category"
+    restock:
+      usage: "/<label> restock <category|all> [item]"
+      description: "refill stock"
+    log:
+      usage: "/<label> log [player] [count]"
+      description: "latest purchases and sales"
+    removecategory:
+      usage: "/<label> removecategory <id>"
+      description: "remove a category and its items"
+  sell:
+    hand:
+      usage: "/<label> hand"
+      description: "sell the item in your hand"
+    all:
+      usage: "/<label> all"
+      description: "sell everything the shop buys"

@@ -1,0 +1,100 @@
+# ============================================================
+#  NexusKits kits. Each kit:
+#    name, icon, description   - how it looks in the menu (MiniMessage)
+#    permission                - default nexuskits.kit.<id>; "" lets everyone claim it
+#    cooldown-seconds          - 0 = no cooldown
+#    one-time                  - can be claimed once ever
+#    cost                      - money (needs Vault); 0 = free
+#    first-join                - given automatically the first time a player joins
+#    order                     - position in the menu
+#    available-from            - timed kit: claimable from this moment ("2026-12-24" or "2026-12-24 18:00")
+#    available-until           - timed kit: claimable until this moment (a plain date includes that whole day)
+#                                Uses kits.time-zone from config.yml. nexuskits.bypass.schedule ignores both.
+#    rewards                   - see below
+#
+#  rewards (same format in NexusRewards, NexusQuests and NexusCrates):
+#    items:  [ { material: IRON_SWORD, amount: 1, name: "...", lore: [...], enchantments: { sharpness: 2 },
+#                unbreakable: false, custom-model-data: 1 },  { serialized: "..." } ]
+#    money: 100       xp-levels: 5       xp: 50
+#    commands: ["eco give {player} 10"]   (console)    player-commands: ["spawn"]
+#    messages: ["<green>Enjoy!"]          broadcast: ["<gold>{player} claimed a kit"]
+#
+#  "/kit editor" edits every value below in game.  "/kit create <id>" saves your inventory as a new kit (items are stored as "serialized").
+# ============================================================
+
+kits:
+  starter:
+    name: "<#5CE1A0><bold>Starter"
+    icon: STONE_SWORD
+    description:
+      - "<gray>Basic tools to get going."
+    permission: ""
+    one-time: true
+    first-join: true
+    order: 1
+    rewards:
+      items:
+        - { material: STONE_SWORD }
+        - { material: STONE_PICKAXE }
+        - { material: STONE_AXE }
+        - { material: BREAD, amount: 16 }
+        - { material: TORCH, amount: 16 }
+      messages:
+        - "<gray>Welcome! Use <white>/kit</white> to see other kits."
+  daily:
+    name: "<#4F8CFF><bold>Daily"
+    icon: COOKED_BEEF
+    description:
+      - "<gray>Food and a few useful bits,"
+      - "<gray>once a day."
+    permission: ""
+    cooldown-seconds: 86400
+    order: 2
+    rewards:
+      items:
+        - { material: COOKED_BEEF, amount: 16 }
+        - { material: IRON_INGOT, amount: 8 }
+        - { material: EXPERIENCE_BOTTLE, amount: 8 }
+  tools:
+    name: "<#4F8CFF><bold>Tools"
+    icon: IRON_PICKAXE
+    description:
+      - "<gray>A full set of iron tools."
+    permission: "nexuskits.kit.tools"
+    cooldown-seconds: 259200
+    order: 3
+    rewards:
+      items:
+        - { material: IRON_PICKAXE, enchantments: { efficiency: 2, unbreaking: 1 } }
+        - { material: IRON_AXE }
+        - { material: IRON_SHOVEL }
+        - { material: IRON_HOE }
+  vip:
+    name: "<gradient:#7F5AF0:#4F8CFF><bold>VIP</bold></gradient>"
+    icon: DIAMOND_CHESTPLATE
+    description:
+      - "<gray>Diamond armour and money."
+    permission: "nexuskits.kit.vip"
+    cooldown-seconds: 604800
+    order: 4
+    rewards:
+      items:
+        - { material: DIAMOND_HELMET, enchantments: { protection: 2 } }
+        - { material: DIAMOND_CHESTPLATE, enchantments: { protection: 2 } }
+        - { material: DIAMOND_LEGGINGS, enchantments: { protection: 2 } }
+        - { material: DIAMOND_BOOTS, enchantments: { protection: 2 } }
+      money: 500
+  builder:
+    name: "<#FFB86B><bold>Builder"
+    icon: BRICKS
+    description:
+      - "<gray>Building blocks for sale."
+    permission: ""
+    cooldown-seconds: 3600
+    cost: 250
+    order: 5
+    rewards:
+      items:
+        - { material: OAK_LOG, amount: 64 }
+        - { material: STONE_BRICKS, amount: 64 }
+        - { material: GLASS, amount: 32 }

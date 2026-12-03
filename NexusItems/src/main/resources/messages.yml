@@ -1,0 +1,82 @@
+# ============================================================
+#  NexusItems messages (MiniMessage, hex, <prefix>, [actionbar]/[title]/[sound] lines). "" disables a message.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>ITEMS</bold></gradient> <dark_gray>»</dark_gray> "
+
+ability:
+  used: "[actionbar] <#5CE1A0>✦ <ability>"
+  cooldown: "[actionbar] <#FF5C7A><ability> <gray>is ready in <white><time>"
+  failed: "[actionbar] <#FFB86B><ability> <gray>has nothing to do here"
+  unavailable: "[actionbar] <#FF5C7A><ability> <gray>is not available on this server"
+  disabled-world: "[actionbar] <#FF5C7A>Item abilities don't work in this world"
+
+restricted:
+  permission: "[actionbar] <#FF5C7A>You can't use <item>"
+  world: "[actionbar] <#FF5C7A><item> <#FF5C7A>doesn't work in this world"
+  level: "[actionbar] <#FF5C7A><item> <#FF5C7A>needs level <white><level>"
+  origin: "[actionbar] <#FF5C7A><item> <#FF5C7A>is only for <white><origins>"
+
+recipe:
+  none: "<prefix><item> <gray>has no recipe."
+  no-permission: "<prefix><#FF5C7A>You don't know how to craft that yet."
+  type-crafting: "Crafting table"
+  type-furnace: "Furnace"
+
+give:
+  self: "<prefix><#5CE1A0>You got <white><amount>x</white> <item><#5CE1A0>."
+  sent: "<prefix><#5CE1A0>Gave <white><amount>x</white> <item> <#5CE1A0>to <white><player></white>."
+  received: "<prefix><#5CE1A0>You received <white><amount>x</white> <item><#5CE1A0>."
+
+list:
+  header: "<prefix><gray>Custom items (<white><count></white>):"
+  line: "<dark_gray> • <white><id></white> <item> <dark_gray>(<rarity><dark_gray>, <category>)"
+
+info:
+  nexus: "<prefix><item> <dark_gray>(<white>nexus:<id></white>) <gray>- <rarity><gray>, <category>, <abilities> abilities."
+  external: "<prefix><gray>This is <white><ref></white> from another item plugin."
+  plain: "<prefix><gray>This is a plain <white><material></white>, not a custom item."
+
+editor:
+  prompt-new-item: "<prefix><gray>Type an id for the new item (a-z, 0-9, _ and -). It copies the item in your hand. Or <white>cancel</white>."
+  prompt-name: "<prefix><gray>Type the new name (MiniMessage allowed), or <white>cancel</white>."
+  prompt-lore: "<prefix><gray>Type a lore line to add (MiniMessage allowed), or <white>cancel</white>."
+  prompt-model: "<prefix><gray>Type a custom model number, an item model key like <white>myserver:ruby</white>, <white>none</white>, or <white>cancel</white>."
+  prompt-permission: "<prefix><gray>Type the permission needed to use it, <white>none</white> for everyone, or <white>cancel</white>."
+  prompt-min-level: "<prefix><gray>Type the XP level needed to use it (0 for none), or <white>cancel</white>."
+  prompt-attribute: "<prefix><gray>Type <white>attribute value [slot]</white>, e.g. <white>attack_damage 6 mainhand</white> or <white>movement_speed 10% feet</white>, or <white>cancel</white>."
+  prompt-attribute-value: "<prefix><gray>Type the new value (a number or a percentage, optionally a slot), or <white>cancel</white>."
+  prompt-cooldown: "<prefix><gray>Type the cooldown in seconds, or <white>cancel</white>."
+  prompt-chance: "<prefix><gray>Type the chance in percent (1-100), or <white>cancel</white>."
+  saved: "<prefix><#5CE1A0>Saved."
+  bad-value: "<prefix><#FF5C7A>That value is not valid; nothing was changed."
+  bad-id: "<prefix><#FF5C7A><white><item></white> is not a free, valid id (a-z, 0-9, _ and -)."
+  hold-item: "<prefix><#FF5C7A>Hold the item to copy in your hand."
+  created: "<prefix><#5CE1A0>Created item <white><item></white>."
+  deleted: "<prefix><#5CE1A0>Deleted item <white><item></white>. Copies players have stay as they are and stop working as custom items."
+  delete-question: "Delete item <item>?"
+  attribute-delete-question: "Remove <attribute>?"
+  state-on: "<#5CE1A0>On"
+  state-off: "<#FF5C7A>Off"
+  state-invalid: "<#FFB86B>On, but has errors (see console)"
+  "yes": "<#5CE1A0>yes"
+  "no": "<#FF5C7A>no"
+
+error:
+  unknown-item: "<prefix><#FF5C7A>Unknown item <white><item></white>. Other plugins' items need their prefix, e.g. <white>itemsadder:ns:id</white>."
+
+admin:
+  reloaded: "<prefix><#5CE1A0>NexusItems reloaded <gray>(<count> items, <recipes> recipes)."
+
+commands:
+  items:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusItems</bold></gradient> <dark_gray>- commands"
+    browse: { usage: "/<label> browse [category]", description: "browse custom items" }
+    recipe: { usage: "/<label> recipe <item>", description: "see how an item is made" }
+    info: { usage: "/<label> info", description: "what the item in your hand is" }
+    give: { usage: "/<label> give <player> <item> [amount]", description: "give an item (any item plugin's id)" }
+    get: { usage: "/<label> get <item> [amount]", description: "get an item" }
+    list: { usage: "/<label> list [category]", description: "list custom items" }
+    create: { usage: "/<label> create <id>", description: "make a custom item from the item in your hand" }
+    editor: { usage: "/<label> editor [item]", description: "create and change items in-game" }
+    reload: { usage: "/<label> reload", description: "reload NexusItems" }

@@ -1,0 +1,81 @@
+# ============================================================
+#  NexusEconomy - balances, payments and transaction history
+#  Docs: documentation/NexusEconomy.md
+# ============================================================
+
+# Which economy the server uses. Changing this needs a restart.
+#   auto     - NexusEconomy becomes the Vault economy only when no other economy plugin (EssentialsX, CMI...) is
+#              installed. Otherwise /balance, /pay and the menu work with the other plugin's money.
+#   nexus    - NexusEconomy is the economy, even when another economy plugin is installed. Import balances first:
+#              /eco import essentials   or   /eco import vault
+#   external - Never register NexusEconomy's own balances; always use the other economy plugin.
+provider: auto
+
+currency:
+  symbol: "$"
+  # true puts the symbol after the number: "1,250.00 €"
+  symbol-after: false
+  name-singular: "Dollar"
+  name-plural: "Dollars"
+  # Decimal places for every amount (0-4). Amounts with more decimals are rounded.
+  decimals: 2
+  # Accept "1.5k", "2m", "1b" when players type amounts.
+  allow-suffixes: true
+
+# Money every new account starts with.
+starting-balance: 100
+# No balance can go above this (0 = no limit, which still stops at 900,000,000,000).
+# Payments and deposits that would exceed it are refused.
+max-balance: 100000000000
+
+pay:
+  min-amount: 1
+  # Largest single payment (0 = no limit).
+  max-amount: 0
+  # Waiting time between two payments from the same player.
+  cooldown-seconds: 3
+  # Payments of this amount or more ask for confirmation first (0 = never ask).
+  confirm-above: 10000
+  # Allow paying players who are offline (they must have joined before).
+  allow-offline: true
+  # Percentage taken from each payment and removed from the economy (0 = none). The receiver gets the rest.
+  tax-percent: 0
+
+alerts:
+  # A single transaction of this size or more is written to the admin log and shown to staff (0 = off).
+  large-transaction: 1000000
+  # A player receiving more than this within one minute is reported the same way (0 = off).
+  income-per-minute: 5000000
+
+history:
+  # Transactions older than this are deleted a minute after startup and then once a day (0 = keep forever).
+  retention-days: 90
+
+baltop:
+  # How many players /baltop and the top menu show.
+  size: 100
+  # How often the ranking is rebuilt, in seconds.
+  refresh-seconds: 60
+  # Player names never shown in the ranking (e.g. server accounts).
+  exclude: []
+
+# Balance changes are written to the database in batches this many ticks after they happen (20 = 1 second).
+save-delay-ticks: 20
+
+commands:
+  balance:
+    enabled: true
+    name: "balance"
+    aliases: ["bal", "money"]
+  pay:
+    enabled: true
+    name: "pay"
+    aliases: []
+  baltop:
+    enabled: true
+    name: "baltop"
+    aliases: ["balancetop", "moneytop"]
+  eco:
+    enabled: true
+    name: "eco"
+    aliases: ["economy", "neco"]

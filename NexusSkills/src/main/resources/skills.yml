@@ -1,0 +1,151 @@
+# ============================================================
+#  NexusSkills skills. This is a content file: it is never changed by updates, so skills you delete stay deleted.
+#
+#  skills:
+#    <id>:                       a-z 0-9 _ - ; used in commands and placeholders
+#      name, icon, description   shown in menus (MiniMessage)
+#      permission: ""            needed to see and train the skill (empty = everyone)
+#      max-level: 100            optional, default from config.yml
+#      xp-formula: "..."         optional, XP needed to go from <level> to the next (default from config.yml)
+#      aura-skill: mining        AuraSkills skill to show when AuraSkills owns skills (default: same id)
+#      sources:                  where XP comes from (NexusCore progress events, counted once, after protection)
+#        - { type: BLOCK_BREAK, targets: ["*_ORE"], xp: 10 }
+#      types:   BLOCK_BREAK BLOCK_PLACE HARVEST MOB_KILL PLAYER_KILL CRAFT FISH SMELT ENCHANT BREED TAME CONSUME
+#               DAMAGE_DEALT DAMAGE_TAKEN PROJECTILE_HIT
+#      targets: material or entity names, * wildcards ("*_LOG"), groups @blocks @items @edible @records; none = all
+#      options: count-placed: true (also pay for blocks players placed; default false)
+#               per-amount: true/false (multiply by the amount: crafted items, damage points; default true for
+#               CRAFT, SMELT, DAMAGE_DEALT and DAMAGE_TAKEN)
+#      bonuses:                  passive, per level: value = per-level * level (or per every-levels), at most max
+#        double-drops      chance % that blocks (and fish) from this skill's sources drop twice
+#        melee-damage      extra melee damage %          bow-damage   extra bow/crossbow damage %
+#        damage-reduction  less damage taken %           max-health   extra health points (2 = one heart)
+#      rewards:                  shared Nexus reward format (items, money, xp-levels, commands, permissions...)
+#        "10": { money: 500, display: ["<#FFB86B>$500"] }      reaching exactly level 10
+#        every-5: { money: 100, display: ["<#FFB86B>$100"] }   levels 5, 10, 15...
+#      "display" lines are what the level menu shows for the reward.
+# ============================================================
+
+skills:
+  mining:
+    name: "<#4F8CFF>Mining"
+    icon: IRON_PICKAXE
+    description: ["<gray>Break stone and ores."]
+    sources:
+      - { type: BLOCK_BREAK, targets: [STONE, DEEPSLATE, COBBLESTONE, COBBLED_DEEPSLATE, ANDESITE, DIORITE, GRANITE, TUFF, CALCITE, NETHERRACK, BLACKSTONE, BASALT, END_STONE], xp: 1 }
+      - { type: BLOCK_BREAK, targets: [COAL_ORE, DEEPSLATE_COAL_ORE, COPPER_ORE, DEEPSLATE_COPPER_ORE, NETHER_QUARTZ_ORE], xp: 6 }
+      - { type: BLOCK_BREAK, targets: [IRON_ORE, DEEPSLATE_IRON_ORE, NETHER_GOLD_ORE, REDSTONE_ORE, DEEPSLATE_REDSTONE_ORE], xp: 10 }
+      - { type: BLOCK_BREAK, targets: [GOLD_ORE, DEEPSLATE_GOLD_ORE, LAPIS_ORE, DEEPSLATE_LAPIS_ORE], xp: 15 }
+      - { type: BLOCK_BREAK, targets: [DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE, EMERALD_ORE, DEEPSLATE_EMERALD_ORE], xp: 40 }
+      - { type: BLOCK_BREAK, targets: [ANCIENT_DEBRIS], xp: 80 }
+    bonuses:
+      double-drops: { per-level: 0.5, max: 50 }
+    rewards:
+      every-5: { money: 250, display: ["<#FFB86B>$250"] }
+      "10": { items: [ { material: DIAMOND, amount: 3 } ], display: ["<aqua>3 diamonds"] }
+      "25": { items: [ { material: NETHERITE_SCRAP, amount: 1 } ], display: ["<#FF5C7A>1 netherite scrap"] }
+
+  farming:
+    name: "<#5CE1A0>Farming"
+    icon: GOLDEN_HOE
+    description: ["<gray>Harvest grown crops and breed animals."]
+    sources:
+      - { type: HARVEST, targets: [WHEAT, CARROTS, POTATOES, BEETROOTS, NETHER_WART, COCOA, SWEET_BERRY_BUSH, TORCHFLOWER_CROP, PITCHER_CROP], xp: 4 }
+      - { type: HARVEST, targets: [MELON, PUMPKIN, SUGAR_CANE, CACTUS, BAMBOO, KELP, KELP_PLANT], xp: 2 }
+      - { type: BREED, xp: 8 }
+    bonuses:
+      double-drops: { per-level: 0.5, max: 50 }
+    rewards:
+      every-5: { money: 200, display: ["<#FFB86B>$200"] }
+      "10": { items: [ { material: GOLDEN_CARROT, amount: 32 } ], display: ["<gold>32 golden carrots"] }
+
+  combat:
+    name: "<#FF5C7A>Combat"
+    icon: IRON_SWORD
+    description: ["<gray>Defeat monsters and players."]
+    sources:
+      - { type: MOB_KILL, targets: [ZOMBIE, HUSK, DROWNED, SKELETON, STRAY, BOGGED, SPIDER, CAVE_SPIDER, SILVERFISH, SLIME, MAGMA_CUBE], xp: 10 }
+      - { type: MOB_KILL, targets: [CREEPER, ENDERMAN, WITCH, BLAZE, PILLAGER, VINDICATOR, PHANTOM, GUARDIAN, HOGLIN, PIGLIN_BRUTE, ZOMBIFIED_PIGLIN, BREEZE], xp: 20 }
+      - { type: MOB_KILL, targets: [WITHER_SKELETON, EVOKER, RAVAGER, ELDER_GUARDIAN, SHULKER, GHAST], xp: 50 }
+      - { type: MOB_KILL, targets: [WITHER, ENDER_DRAGON, WARDEN], xp: 1000 }
+      - { type: PLAYER_KILL, xp: 25 }
+    bonuses:
+      melee-damage: { per-level: 0.5, max: 25 }
+    rewards:
+      every-5: { money: 250, display: ["<#FFB86B>$250"] }
+      "20": { items: [ { material: GOLDEN_APPLE, amount: 3 } ], display: ["<gold>3 golden apples"] }
+
+  fishing:
+    name: "<#4F8CFF>Fishing"
+    icon: FISHING_ROD
+    description: ["<gray>Catch fish and treasure."]
+    sources:
+      - { type: FISH, targets: [COD, SALMON, TROPICAL_FISH, PUFFERFISH], xp: 12 }
+      - { type: FISH, targets: [NAME_TAG, SADDLE, NAUTILUS_SHELL, ENCHANTED_BOOK, BOW, FISHING_ROD], xp: 40 }
+      - { type: FISH, targets: [LILY_PAD, BOWL, LEATHER, LEATHER_BOOTS, ROTTEN_FLESH, STICK, STRING, BONE, INK_SAC, TRIPWIRE_HOOK, POTION, BAMBOO, COCOA_BEANS], xp: 5 }
+    bonuses:
+      double-drops: { per-level: 0.4, max: 40 }
+    rewards:
+      every-5: { money: 200, display: ["<#FFB86B>$200"] }
+      "15": { items: [ { material: NAME_TAG, amount: 2 } ], display: ["<white>2 name tags"] }
+
+  excavation:
+    name: "<#FFB86B>Excavation"
+    icon: IRON_SHOVEL
+    description: ["<gray>Dig dirt, sand, gravel and clay."]
+    sources:
+      - { type: BLOCK_BREAK, targets: [DIRT, GRASS_BLOCK, COARSE_DIRT, ROOTED_DIRT, PODZOL, MYCELIUM, MUD, SAND, RED_SAND, GRAVEL, CLAY, SOUL_SAND, SOUL_SOIL, SNOW_BLOCK, FARMLAND, DIRT_PATH], xp: 2 }
+      - { type: BLOCK_BREAK, targets: [SUSPICIOUS_SAND, SUSPICIOUS_GRAVEL], xp: 20 }
+    bonuses:
+      double-drops: { per-level: 0.5, max: 50 }
+    rewards:
+      every-5: { money: 150, display: ["<#FFB86B>$150"] }
+
+  foraging:
+    name: "<#5CE1A0>Foraging"
+    icon: OAK_SAPLING
+    description: ["<gray>Gather leaves, flowers, mushrooms and plants."]
+    sources:
+      - { type: BLOCK_BREAK, targets: ["*_LEAVES"], xp: 1 }
+      - { type: BLOCK_BREAK, targets: [DANDELION, POPPY, BLUE_ORCHID, ALLIUM, AZURE_BLUET, "*_TULIP", OXEYE_DAISY, CORNFLOWER, LILY_OF_THE_VALLEY, SUNFLOWER, LILAC, ROSE_BUSH, PEONY, BROWN_MUSHROOM, RED_MUSHROOM, SHORT_GRASS, TALL_GRASS, FERN, LARGE_FERN, VINE, GLOW_LICHEN, SPORE_BLOSSOM, PINK_PETALS], xp: 2 }
+    bonuses:
+      double-drops: { per-level: 0.5, max: 50 }
+    rewards:
+      every-5: { money: 150, display: ["<#FFB86B>$150"] }
+
+  woodcutting:
+    name: "<#FFB86B>Woodcutting"
+    icon: IRON_AXE
+    description: ["<gray>Chop logs and stems."]
+    sources:
+      - { type: BLOCK_BREAK, targets: ["*_LOG", "*_WOOD", "*_STEM", "*_HYPHAE", MANGROVE_ROOTS], xp: 5 }
+    bonuses:
+      double-drops: { per-level: 0.5, max: 50 }
+    rewards:
+      every-5: { money: 200, display: ["<#FFB86B>$200"] }
+      "10": { items: [ { material: DIAMOND_AXE, amount: 1 } ], display: ["<aqua>A diamond axe"] }
+
+  archery:
+    name: "<#9D7BFF>Archery"
+    icon: BOW
+    description: ["<gray>Hit mobs and players with arrows."]
+    sources:
+      - { type: PROJECTILE_HIT, xp: 6 }
+    bonuses:
+      bow-damage: { per-level: 0.5, max: 25 }
+    rewards:
+      every-5: { money: 200, display: ["<#FFB86B>$200"] }
+      "10": { items: [ { material: SPECTRAL_ARROW, amount: 32 } ], display: ["<yellow>32 spectral arrows"] }
+
+  defense:
+    name: "<#7F5AF0>Defense"
+    icon: IRON_CHESTPLATE
+    description: ["<gray>Take hits from mobs and players."]
+    sources:
+      - { type: DAMAGE_TAKEN, xp: 2 }
+    bonuses:
+      damage-reduction: { per-level: 0.25, max: 20 }
+      max-health: { per-level: 2, every-levels: 10, max: 10 }
+    rewards:
+      every-5: { money: 200, display: ["<#FFB86B>$200"] }
+      "10": { items: [ { material: SHIELD, amount: 1 } ], display: ["<white>A shield"] }

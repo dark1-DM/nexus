@@ -1,0 +1,147 @@
+[
+ {
+  "name": "core: /nexus opens admin panel",
+  "ok": true,
+  "detail": "NEXUS › Admin panel"
+ },
+ {
+  "name": "core: panel shows MYSQL storage + EssentialsX economy",
+  "ok": true,
+  "detail": "Storage: MYSQL / Economy: EssentialsX Economy / Modules: 20 / Players online: 1"
+ },
+ {
+  "name": "core: Vault, PlaceholderAPI, LuckPerms detected",
+  "ok": true,
+  "detail": "Vault: ● Enabled / PlaceholderAPI: ● Enabled / LuckPerms: ● Enabled / Floodgate: ● Enabled / Geyser: ● Enabled"
+ },
+ {
+  "name": "core: Modules button opens modules menu",
+  "ok": true,
+  "detail": "NEXUS › Modules"
+ },
+ {
+  "name": "core: modules menu lists the Nexus modules (Phase 4 ones included)",
+  "ok": true,
+  "detail": "NexusAdmin,NexusAuction,NexusClaims,NexusCombat,NexusCosmetics,NexusCrates,NexusDiscord,NexusEconomy,NexusHomes,NexusItems,NexusJobs,NexusKits,NexusMenus,NexusOrigins"
+ },
+ {
+  "name": "core: back button returns to admin panel",
+  "ok": true,
+  "detail": "NEXUS › Admin panel"
+ },
+ {
+  "name": "core: debug toggle updates in place",
+  "ok": true,
+  "detail": "Status: ● Enabled  Click to toggle"
+ },
+ {
+  "name": "core: reload asks for confirmation",
+  "ok": true,
+  "detail": "Confirm › Are you sure?"
+ },
+ {
+  "name": "core: confirming reloads",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\nSUB:Let's show you around, Tester\nTITLE:Welcome\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Ma"
+ },
+ {
+  "name": "core: close button closes",
+  "ok": true,
+  "detail": "null"
+ },
+ {
+  "name": "core: /nexus info in chat",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\nNexusCore v1.0.0\nStorage: MYSQL\nEconomy: EssentialsX Economy\nModules loaded: 20\nServer: Minecraft 26.3, Java 25, Core API 5\nIntegrations active: 19/31 (/nexus integrations)\n  ✔ Vault\n  ✔ PlaceholderAPI\n  ✔ LuckPerms\n  ✔ floodgate\n  ✔ Geyser-Spigot\n  ✔ Essent"
+ },
+ {
+  "name": "homes: /sethome base",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "homes: menu lists home \"base\"",
+  "ok": true,
+  "detail": " | | | |Homes of Tester| | | | | |base| | | | | | | | | | | | | | | | | | |+ Set a home here| |✕ Close| | "
+ },
+ {
+  "name": "homes: create button asks for a name in chat",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "homes: chat answer creates \"garden\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "homes: both homes listed",
+  "ok": true,
+  "detail": " | | | |Homes of Tester| | | | | |base|garden| | | | | | | | | | | | | | | | | | |+ Set a home here| |✕ Close| | "
+ },
+ {
+  "name": "homes: home options menu has teleport button",
+  "ok": true,
+  "detail": "HOMES › base"
+ },
+ {
+  "name": "homes: menu teleport moves you to base",
+  "ok": true,
+  "detail": "{\"x\":0.5,\"y\":-60,\"z\":0.5} 20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\nSPAWN » Visit shops, farms and builds with /warps.\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\nHOMES » Welcome home to base.\n20/20❤   "
+ },
+ {
+  "name": "homes: /home base teleports after warm-up",
+  "ok": true,
+  "detail": "{\"x\":0.5,\"y\":-60,\"z\":0.5} Teleporting...\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/2"
+ },
+ {
+  "name": "homes: delete asks for confirmation",
+  "ok": true,
+  "detail": "Confirm › Are you sure?"
+ },
+ {
+  "name": "homes: garden deleted",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "warps: /setwarp market",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "warps: menu lists market",
+  "ok": true,
+  "detail": " | |Filter: All warps| |Warps| |Sort: Name| | | |market| | | | | | | | | | | | | | | | | | |+ Create a warp here| |✕ Close| | "
+ },
+ {
+  "name": "warps: right-clicking warp teleports",
+  "ok": true,
+  "detail": "{\"x\":20.5,\"y\":-60,\"z\":0.5} null"
+ },
+ {
+  "name": "warps: /warp market teleports",
+  "ok": true,
+  "detail": "{\"x\":20.5,\"y\":-60,\"z\":0.5} Teleporting...\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/"
+ },
+ {
+  "name": "warps: filter button cycles",
+  "ok": true,
+  "detail": "Filter: Server warps"
+ },
+ {
+  "name": "warps: sort button cycles",
+  "ok": true,
+  "detail": "Sort: Most visited"
+ },
+ {
+  "name": "spawn: /spawn teleports to main",
+  "ok": true,
+  "detail": "{\"x\":0.5,\"y\":-60,\"z\":0.5} 20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤             "
+ },
+ {
+  "name": "spawn: spawns menu click teleports",
+  "ok": true,
+  "detail": "{\"x\":0.5,\"y\":-60,\"z\":0.5}"
+ }
+]

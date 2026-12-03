@@ -1,0 +1,77 @@
+# ============================================================
+#  NexusSkills messages (MiniMessage, hex, <prefix>, [actionbar]/[title]/[sound] lines). "" disables a message.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>SKILLS</bold></gradient> <dark_gray>»</dark_gray> "
+
+xp-gain:
+  actionbar: "<#5CE1A0>+<gained> <skill> XP <dark_gray>(<gray><xp>/<needed></gray>)"
+  bossbar: "<skill> <gray>Level <white><level></white> · <white><xp></white>/<white><needed></white> XP <dark_gray>(+<gained>)"
+
+level-up:
+  message:
+    - "<prefix><skill> <gray>reached level <#5CE1A0><level></#5CE1A0>!"
+    - "[title] <gradient:#7F5AF0:#4F8CFF><bold>LEVEL UP</bold></gradient>|<skill> <gray>level <white><level>"
+    - "[sound] entity.player.levelup|0.7|1.0"
+  broadcast: "<prefix><white><player></white> <gray>reached <skill> <gray>level <#FFB86B><level></#FFB86B>!"
+
+bonus:
+  double-drop: "[actionbar] <#FFB86B>Double catch! <dark_gray>(<skill>)"
+  none: "<dark_gray>none"
+  # Bonus names in menus; <value> is the bonus at that level.
+  names:
+    double-drops: "<#FFB86B><value>% <gray>double drops"
+    melee-damage: "<#FF5C7A>+<value>% <gray>melee damage"
+    bow-damage: "<#FF5C7A>+<value>% <gray>bow damage"
+    damage-reduction: "<#4F8CFF>-<value>% <gray>damage taken"
+    max-health: "<#FF5C7A>+<value> <gray>health"
+
+source:
+  nexus: ""
+  auraskills: "<dark_gray>Levels from AuraSkills"
+
+level-menu:
+  rewards-header: ["", "<#FFB86B>Rewards:"]
+  reward-line: "<dark_gray>• <line>"
+
+leaderboard:
+  power: "<gradient:#7F5AF0:#4F8CFF>Power level"
+  header: "<prefix><board> <gray>leaderboard"
+  line: "<gray>#<rank> <white><player></white> <dark_gray>- <gray>level <white><level></white> <dark_gray>(<total_xp> XP)"
+
+info:
+  header: "<prefix><white><player></white><gray>'s skills <dark_gray>- <gray>power level <white><power>"
+  line: "<gray>• <skill> <white><level></white><dark_gray>/<max_level> <gray>(<xp>/<needed> XP, <percent>%)"
+
+server-stats:
+  header: "<prefix><gray>Skills on this server:"
+  line: "<gray>• <skill><gray>: <white><players></white> players, highest <white><highest></white>, average <white><average></white>, <white><total_xp></white> XP"
+
+error:
+  unknown-skill: "<prefix><#FF5C7A>Unknown skill <white><skill></white>."
+  bad-number: "<prefix><#FF5C7A><white><value></white> is not a valid amount."
+  bad-level: "<prefix><#FF5C7A>Level must be between 1 and <white><max></white>."
+  not-loaded: "<prefix><#FF5C7A>That player's skills are still loading. Try again in a moment."
+  handed-over: "<prefix><#FF5C7A>AuraSkills owns skills on this server; change levels with AuraSkills."
+  database: "<prefix><#FF5C7A>The database could not be reached. See the console."
+
+admin:
+  xp-given: "<prefix><#5CE1A0>Gave <white><amount></white> <skill> <#5CE1A0>XP to <white><player></white> <gray>(level <level>)."
+  xp-taken: "<prefix><#5CE1A0>Took <white><amount></white> <skill> <#5CE1A0>XP from <white><player></white>."
+  level-set: "<prefix><#5CE1A0>Set <white><player></white>'s <skill> <#5CE1A0>level to <white><level></white>."
+  reset-all: "<prefix><#5CE1A0>Reset all skills of <white><player></white>."
+  reset-skill: "<prefix><#5CE1A0>Reset <skill> <#5CE1A0>of <white><player></white>."
+  reloaded: "<prefix><#5CE1A0>NexusSkills reloaded <gray>(<count> skills)."
+
+commands:
+  skills:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusSkills</bold></gradient> <dark_gray>- commands"
+    menu: { usage: "/<label> [skill]", description: "open the skills menu or one skill" }
+    info: { usage: "/<label> info [player]", description: "skill levels in chat" }
+    top: { usage: "/<label> top [skill|power]", description: "leaderboards" }
+    stats: { usage: "/<label> stats [player]", description: "skill statistics" }
+    server: { usage: "/<label> server", description: "server-wide skill statistics" }
+    xp: { usage: "/<label> xp <give|take> <player> <skill> <amount>", description: "change skill XP" }
+    setlevel: { usage: "/<label> setlevel <player> <skill> <level>", description: "set a skill level" }
+    reset: { usage: "/<label> reset <player> [skill]", description: "reset skills (online or offline)" }
+    reload: { usage: "/<label> reload", description: "reload NexusSkills" }

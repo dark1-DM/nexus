@@ -1,0 +1,159 @@
+# ============================================================
+#  NexusJobs messages (MiniMessage, hex, <prefix>, [actionbar]/[title]/[sound] lines). "" disables a message.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>JOBS</bold></gradient> <dark_gray>»</dark_gray> "
+
+payment:
+  actionbar: "<#5CE1A0>+<money> <gray>· <#9D7BFF>+<xp> XP <dark_gray>(<job> <gray><percent>%</gray>)"
+  chat: "<prefix><#5CE1A0>+<money> <gray>and <#9D7BFF><xp> XP <gray>as <job>"
+
+salary:
+  paid: "<prefix><gray>You received <#5CE1A0><money></#5CE1A0> salary."
+
+limit:
+  reached-money: "<prefix><#FFB86B>You reached today's job money limit of <white><limit></white>. Job XP still counts."
+  reached-xp: "<prefix><#FFB86B>You reached today's job XP limit of <white><limit></white>."
+
+level-up:
+  message:
+    - "<prefix><job> <gray>reached level <#5CE1A0><level></#5CE1A0>!"
+    - "[title] <gradient:#7F5AF0:#4F8CFF><bold>JOB LEVEL UP</bold></gradient>|<job> <gray>level <white><level>"
+    - "[sound] entity.player.levelup|0.7|1.2"
+  broadcast: "<prefix><white><player></white> <gray>reached <job> <gray>level <#FFB86B><level></#FFB86B>!"
+
+join:
+  done:
+    - "<prefix><#5CE1A0>You joined <job><#5CE1A0>!"
+    - "[sound] entity.experience_orb.pickup|0.8|1.0"
+  already: "<prefix><#FFB86B>You already work as <job><#FFB86B>."
+  limit: "<prefix><#FF5C7A>You can have at most <white><max></white> job(s). Leave one first."
+  cooldown: "<prefix><#FF5C7A>You can join another job in <white><time></white>."
+  no-permission: "<prefix><#FF5C7A>You can't join <job><#FF5C7A>."
+  question: "Join <job>?"
+
+leave:
+  done: "<prefix><gray>You left <job><gray>. Your level is kept for when you come back."
+  done-reset: "<prefix><gray>You left <job><gray>. Its level was reset."
+  not-in: "<prefix><#FF5C7A>You don't work as <job><#FF5C7A>."
+  cooldown: "<prefix><#FF5C7A>You can leave <job> <#FF5C7A>in <white><time></white>."
+  question: "Leave <job>?"
+  all-done: "<prefix><gray>You left <white><count></white> job(s)."
+
+status:
+  joined: "<#5CE1A0>✔ You work here"
+  can-join: "<#4F8CFF>Click to join"
+  full: "<#FF5C7A>You have the most jobs you can have"
+  locked: "<#FF5C7A>You can't join this job"
+  paused: "<#FF5C7A>Jobs are paused (Jobs Reborn is installed)"
+
+placeholder:
+  no-jobs: "none"
+
+menu:
+  action-line: "<dark_gray>• <gray><type> <white><targets></white> <dark_gray>→ <#5CE1A0><money></#5CE1A0> <#9D7BFF><xp> XP"
+  any-target: "anything"
+  types:
+    BLOCK_BREAK: "Break"
+    BLOCK_PLACE: "Place"
+    HARVEST: "Harvest"
+    MOB_KILL: "Kill"
+    PLAYER_KILL: "Kill player"
+    CRAFT: "Craft"
+    FISH: "Catch"
+    SMELT: "Smelt"
+    ENCHANT: "Enchant"
+    BREED: "Breed"
+    TAME: "Tame"
+    CONSUME: "Eat"
+    DAMAGE_DEALT: "Deal damage to"
+    PROJECTILE_HIT: "Shoot"
+    DAMAGE_TAKEN: "Take damage from"
+    EXPLORE: "Explore"
+  perk-line: "<dark_gray>• <gray>Level <white><level></white>: <#9D7BFF><effect>"
+  no-perks: "<dark_gray>none"
+  rewards-header: ["", "<#FFB86B>Rewards:"]
+  reward-line: "<dark_gray>• <line>"
+  no-salary: "none"
+  no-limit: "no limit"
+
+leaderboard:
+  earned: "<gradient:#7F5AF0:#4F8CFF>Money earned"
+  header: "<prefix><board> <gray>leaderboard"
+  line: "<gray>#<rank> <white><player></white> <dark_gray>- <gray>level <white><level></white> <dark_gray>(<value>)"
+
+info:
+  header: "<prefix><white><player></white><gray>'s jobs <dark_gray>(<count>/<max>)"
+  line: "<gray>• <job> <white><level></white><dark_gray>/<max_level> <gray>(<xp>/<needed> XP, <percent>%)"
+  none: "<gray>  No jobs yet. Use <white>/<label> browse</white>."
+  limits: "<gray>Today: <white><money_today></white><dark_gray>/<money_limit> <gray>money, <white><xp_today></white><dark_gray>/<xp_limit> <gray>XP"
+
+server-stats:
+  header: "<prefix><gray>Jobs on this server:"
+  line: "<gray>• <job><gray>: <white><members></white> members (<players> ever), highest <white><highest></white>, average <white><average></white>, earned <white><earned></white>"
+
+editor:
+  prompt-name: "<prefix><gray>Type the new name (MiniMessage allowed), or <white>cancel</white>."
+  prompt-permission: "<prefix><gray>Type the permission needed to join, <white>none</white> for everyone, or <white>cancel</white>."
+  prompt-max-level: "<prefix><gray>Type the highest level (1-10000), or <white>cancel</white>."
+  prompt-income: "<prefix><gray>Type the extra money per level in percent (e.g. <white>1.5</white>), or <white>cancel</white>."
+  prompt-salary: "<prefix><gray>Type the salary formula with <white>level</white> (e.g. <white>10 + 2 * level</white>), <white>none</white>, or <white>cancel</white>."
+  prompt-new-job: "<prefix><gray>Type an id for the new job (a-z, 0-9, _ and -), or <white>cancel</white>."
+  prompt-action: "<prefix><gray>Type <white>TYPE money xp [targets...]</white>, e.g. <white>BLOCK_BREAK 0.5 2 *_ORE</white>, or <white>cancel</white>."
+  prompt-money: "<prefix><gray>Type the money for this action, or <white>cancel</white>."
+  prompt-xp: "<prefix><gray>Type the job XP for this action, or <white>cancel</white>."
+  prompt-targets: "<prefix><gray>Type the targets separated by spaces (wildcards with *, <white>any</white> for everything), or <white>cancel</white>."
+  saved: "<prefix><#5CE1A0>Saved."
+  bad-value: "<prefix><#FF5C7A>That value is not valid; nothing was changed."
+  created: "<prefix><#5CE1A0>Created job <white><job></white>. Add actions in the editor."
+  deleted: "<prefix><#5CE1A0>Deleted job <white><job></white>. Players keep their saved levels in case you add it back."
+  delete-question: "Delete job <job>?"
+  action-delete-question: "Delete this action?"
+  invalid-action: "<#FF5C7A>Invalid (skipped when loading)"
+
+import:
+  none: "<prefix><#FF5C7A>No Jobs Reborn data found in <white><folder></white>."
+  scanning: "<prefix><gray>Reading Jobs Reborn data from <white><source></white>..."
+  preview: "<prefix><gray>Found <white><rows></white> job levels of <white><players></white> players. Run <white>/<label> import jobsreborn confirm</white> to import them. Existing NexusJobs levels are never overwritten."
+  unknown: "<prefix><#FFB86B>Skipped jobs with no matching NexusJobs job: <white><jobs></white> (map them in config.yml jobsreborn.job-map)."
+  done: "<prefix><#5CE1A0>Imported <white><written></white> job levels (<white><kept></white> kept because the player already had that job)."
+  failed: "<prefix><#FF5C7A>The import failed: <white><error></white>"
+
+error:
+  unknown-job: "<prefix><#FF5C7A>Unknown job <white><job></white>."
+  bad-number: "<prefix><#FF5C7A><white><value></white> is not a valid amount."
+  bad-level: "<prefix><#FF5C7A>Level must be between 1 and <white><max></white>."
+  not-loaded: "<prefix><#FF5C7A>Jobs are still loading. Try again in a moment."
+  paused: "<prefix><#FF5C7A>Jobs are paused while Jobs Reborn is installed."
+  cancelled: "<prefix><#FF5C7A>Another plugin stopped that."
+  database: "<prefix><#FF5C7A>The database could not be reached. See the console."
+
+admin:
+  xp-given: "<prefix><#5CE1A0>Gave <white><amount></white> <job> <#5CE1A0>XP to <white><player></white> <gray>(level <level>)."
+  xp-taken: "<prefix><#5CE1A0>Took <white><amount></white> <job> <#5CE1A0>XP from <white><player></white>."
+  level-set: "<prefix><#5CE1A0>Set <white><player></white>'s <job> <#5CE1A0>level to <white><level></white>."
+  hired: "<prefix><#5CE1A0><white><player></white> now works as <job><#5CE1A0>."
+  fired: "<prefix><#5CE1A0><white><player></white> no longer works as <job><#5CE1A0>."
+  reset-all: "<prefix><#5CE1A0>Reset all jobs of <white><player></white>."
+  reset-job: "<prefix><#5CE1A0>Reset <job> <#5CE1A0>of <white><player></white>."
+  reloaded: "<prefix><#5CE1A0>NexusJobs reloaded <gray>(<count> jobs)."
+
+commands:
+  jobs:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusJobs</bold></gradient> <dark_gray>- commands"
+    browse: { usage: "/<label> [job]", description: "open the jobs menu or one job" }
+    join: { usage: "/<label> join <job>", description: "join a job" }
+    leave: { usage: "/<label> leave <job>", description: "leave a job" }
+    leaveall: { usage: "/<label> leaveall", description: "leave all your jobs" }
+    info: { usage: "/<label> info [player]", description: "jobs, levels and today's limits in chat" }
+    top: { usage: "/<label> top [job|earned]", description: "leaderboards" }
+    stats: { usage: "/<label> stats [player]", description: "job statistics" }
+    server: { usage: "/<label> server", description: "server-wide job statistics" }
+    xp: { usage: "/<label> xp <give|take> <player> <job> <amount>", description: "change job XP" }
+    setlevel: { usage: "/<label> setlevel <player> <job> <level>", description: "set a job level" }
+    hire: { usage: "/<label> hire <player> <job>", description: "put a player in a job (no limits)" }
+    fire: { usage: "/<label> fire <player> <job>", description: "take a player out of a job" }
+    reset: { usage: "/<label> reset <player> [job]", description: "reset jobs (online or offline)" }
+    editor: { usage: "/<label> editor [job]", description: "create and change jobs in-game" }
+    import: { usage: "/<label> import jobsreborn [confirm]", description: "import levels from Jobs Reborn" }
+    reload: { usage: "/<label> reload", description: "reload NexusJobs" }

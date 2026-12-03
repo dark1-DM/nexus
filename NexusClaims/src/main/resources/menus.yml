@@ -1,0 +1,458 @@
+# ============================================================
+#  NexusClaims menus. Same format as NexusCore's gui.yml:
+#  - layout: one string per row (9 chars). Each char is a slot; items below are keyed by that char.
+#  - '.' marks slots filled by the plugin (claims, members, flags, map cells; pages are added automatically).
+#  - items can use `preset: <name>` from NexusCore's gui.yml (filler, back, close, previous-page, ...).
+#  - Built-in actions: close, back, previous-page, next-page, refresh, command:<cmd>.
+#    Plugin actions are listed next to each menu.
+#  Claim placeholders: <claim> <id> <owner> <world> <chunks> <location> <member_count>
+# ============================================================
+
+# /claims. Plugin actions: claim-here, map, show-borders, trusted.
+claims:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>CLAIMS</bold></gradient> <dark_gray>› <gray><player>"
+  layout:
+    - "a###I###b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<#H#M#S#T>"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    '<': { preset: previous-page, unavailable: { preset: filler } }
+    '>': { preset: next-page, unavailable: { preset: filler } }
+    'I':
+      material: FILLED_MAP
+      name: "<gradient:#7F5AF0:#4F8CFF><bold>Your land</bold></gradient>"
+      lore:
+        - "<gray>Claims: <white><count></white><dark_gray>/</dark_gray><white><claim_limit>"
+        - "<gray>Chunks: <white><used></white><dark_gray>/</dark_gray><white><limit>"
+        - "<dark_gray>  playtime +<earned>, bonus +<bonus>, bought +<bought>"
+        - "<gray>Price per chunk: <white><cost>"
+        - ""
+        - "<dark_gray>Click a claim to manage it"
+    'H':
+      material: LIME_BANNER
+      name: "<#5CE1A0><bold>+ Claim this chunk"
+      lore:
+        - "<gray>Claims the chunk you stand in."
+        - "<gray>Next to your claim, it joins it."
+        - ""
+        - "<#5CE1A0>Click to claim"
+      action: claim-here
+    'M':
+      material: MAP
+      name: "<#4F8CFF><bold>Claim map"
+      lore:
+        - "<gray>See and claim the chunks"
+        - "<gray>around you."
+        - ""
+        - "<#4F8CFF>Click to open"
+      action: map
+    'S':
+      material: GLOWSTONE_DUST
+      name: "<#4F8CFF>Show borders"
+      lore:
+        - "<gray>Shows claim borders near"
+        - "<gray>you with particles."
+        - ""
+        - "<#4F8CFF>Click to show"
+      action: show-borders
+    'T':
+      material: TOTEM_OF_UNDYING
+      name: "<#7F5AF0>Trusted in"
+      lore:
+        - "<gray>Claims of other players"
+        - "<gray>where you are trusted."
+        - ""
+        - "<#7F5AF0>Click to view"
+      action: trusted
+  claim-item:
+    material: GRASS_BLOCK
+    name: "<#4F8CFF><bold><claim>"
+    lore:
+      - "<gray>World: <white><world>"
+      - "<gray>Location: <white><location>"
+      - "<gray>Chunks: <white><chunks>"
+      - "<gray>Trusted players: <white><member_count>"
+      - ""
+      - "<#4F8CFF>Click to manage"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No claims yet"
+    lore:
+      - "<dark_gray>Use the green button below"
+      - "<dark_gray>or /claim"
+
+# Claims where you are trusted. A manager can click one to manage it.
+trusted-claims:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>CLAIMS</bold></gradient> <dark_gray>› <gray>Trusted in"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "<##B#C##>"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    '<': { preset: previous-page, unavailable: { preset: filler } }
+    '>': { preset: next-page, unavailable: { preset: filler } }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'C': { preset: close }
+  claim-item:
+    material: OAK_DOOR
+    name: "<#4F8CFF><bold><claim>"
+    lore:
+      - "<gray>Owner: <white><owner>"
+      - "<gray>Location: <white><world> <location>"
+      - "<gray>Your trust: <white><level>"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Nobody trusted you yet"
+
+# One claim. Plugin actions: members, flags, rename, show-borders, unclaim-here, delete. Also <created>.
+claim:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>CLAIMS</bold></gradient> <dark_gray>› <gray><claim>"
+  layout:
+    - "a###i###b"
+    - "#P#F#R#S#"
+    - "#T#U#D#X#"
+    - "b#B###C#a"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'i':
+      material: GRASS_BLOCK
+      name: "<#4F8CFF><bold><claim>"
+      lore:
+        - "<gray>Owner: <white><owner>"
+        - "<gray>World: <white><world>"
+        - "<gray>Location: <white><location>"
+        - "<gray>Chunks: <white><chunks>"
+        - "<gray>Created: <white><created>"
+        - "<dark_gray>#<id>"
+    'P':
+      material: PLAYER_HEAD
+      name: "<#4F8CFF><bold>Trusted players"
+      lore:
+        - "<gray>Trusted: <white><member_count>"
+        - ""
+        - "<#4F8CFF>Click to manage"
+      action: members
+    'F':
+      material: WHITE_BANNER
+      name: "<#4F8CFF><bold>Flags"
+      lore:
+        - "<gray>PvP, monsters, public doors"
+        - "<gray>and containers."
+        - ""
+        - "<#4F8CFF>Click to change"
+      action: flags
+    'R':
+      material: NAME_TAG
+      name: "<#4F8CFF>Rename"
+      lore:
+        - "<gray>Give this claim a new name."
+        - ""
+        - "<#4F8CFF>Click and type in chat"
+      action: rename
+    'S':
+      material: GLOWSTONE_DUST
+      name: "<#4F8CFF>Show borders"
+      lore:
+        - "<#4F8CFF>Click to show"
+      action: show-borders
+    'T':
+      material: LEAD
+      name: "<#4F8CFF>Give away"
+      lore:
+        - "<gray>Give this claim to another"
+        - "<gray>player (they must be online)."
+        - ""
+        - "<#4F8CFF>Click and type a name"
+      action: transfer
+    'X':
+      material: ENDER_PEARL
+      name: "<#FFB86B>Teleport here"
+      lore:
+        - "<gray>Staff only."
+      action: teleport
+      permission: nexusclaims.admin.teleport
+      locked: { preset: filler }
+    'U':
+      material: SHEARS
+      name: "<#FFB86B>Unclaim this chunk"
+      lore:
+        - "<gray>Removes the chunk you stand"
+        - "<gray>in from this claim."
+        - ""
+        - "<#FFB86B>Click to unclaim"
+      action: unclaim-here
+    'D':
+      material: BARRIER
+      name: "<#FF5C7A><bold>Delete claim"
+      lore:
+        - "<gray>Unclaims all <white><chunks></white> chunks."
+        - ""
+        - "<#FF5C7A>Click to delete"
+      action: delete
+
+# Trusted players of a claim. Plugin action: add-member. Members show as their head.
+members:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>CLAIMS</bold></gradient> <dark_gray>› <gray><claim> › Trusted"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "<#B#A#C#>"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    '<': { preset: previous-page, unavailable: { preset: filler } }
+    '>': { preset: next-page, unavailable: { preset: filler } }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'A':
+      material: LIME_DYE
+      name: "<#5CE1A0><bold>+ Trust a player"
+      lore:
+        - "<gray>Type their name in chat."
+        - ""
+        - "<#5CE1A0>Click to add"
+      action: add-member
+  member-item:
+    material: PLAYER_HEAD
+    name: "<#4F8CFF><bold><player>"
+    lore:
+      - "<gray>Trust: <white><level>"
+      - ""
+      - "<#4F8CFF>Click to change or remove"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Nobody is trusted here"
+
+# One trusted player. Plugin actions: level-access, level-container, level-build, level-manager, remove.
+# The button of the current level glows.
+member:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>CLAIMS</bold></gradient> <dark_gray>› <gray><player>"
+  layout:
+    - "a###i###b"
+    - "#1#2#3#4#"
+    - "####X####"
+    - "b#B###C#a"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'i':
+      material: PLAYER_HEAD
+      name: "<#4F8CFF><bold><player>"
+      lore:
+        - "<gray>Trust in <white><claim></white>: <white><level>"
+    '1':
+      material: OAK_DOOR
+      name: "<#4F8CFF>Access"
+      lore:
+        - "<gray>Doors, buttons, levers, beds."
+        - ""
+        - "<#4F8CFF>Click to set"
+      action: level-access
+    '2':
+      material: CHEST
+      name: "<#4F8CFF>Container"
+      lore:
+        - "<gray>Access + chests, furnaces,"
+        - "<gray>animals and villagers."
+        - ""
+        - "<#4F8CFF>Click to set"
+      action: level-container
+    '3':
+      material: BRICKS
+      name: "<#4F8CFF>Build"
+      lore:
+        - "<gray>Container + break and"
+        - "<gray>place blocks."
+        - ""
+        - "<#4F8CFF>Click to set"
+      action: level-build
+    '4':
+      material: GOLDEN_HELMET
+      name: "<#7F5AF0>Manager"
+      lore:
+        - "<gray>Build + trust others and"
+        - "<gray>change flags. Owner only."
+        - ""
+        - "<#7F5AF0>Click to set"
+      action: level-manager
+    'X':
+      material: BARRIER
+      name: "<#FF5C7A><bold>Remove trust"
+      lore:
+        - "<#FF5C7A>Click to remove <white><player>"
+      action: remove
+
+# Flag toggles. One '.' slot per flag in this order: pvp, explosions, fire-spread, mob-spawning, mob-griefing,
+# public-access, public-containers. Placeholders: <flag> <value> <description>.
+flags:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>CLAIMS</bold></gradient> <dark_gray>› <gray><claim> › Flags"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "b#B###C#a"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'C': { preset: close }
+  flag-on:
+    material: LIME_DYE
+    name: "<#5CE1A0><bold><flag>"
+    lore:
+      - "<gray><description>"
+      - ""
+      - "<gray>Now: <value>"
+      - "<#4F8CFF>Click to turn off"
+  flag-off:
+    material: GRAY_DYE
+    name: "<#FF5C7A><bold><flag>"
+    lore:
+      - "<gray><description>"
+      - ""
+      - "<gray>Now: <value>"
+      - "<#4F8CFF>Click to turn on"
+  flag-icons:
+    pvp: IRON_SWORD
+    explosions: TNT
+    fire-spread: FLINT_AND_STEEL
+    mob-spawning: ZOMBIE_HEAD
+    mob-griefing: ENDER_PEARL
+    public-access: OAK_DOOR
+    public-containers: CHEST
+
+# Claim map, north at the top. Each '.' is one chunk; the middle one is where you stand.
+# Plugin actions: north, south, west, east, center. Cell placeholders: <x> <z> <block_x> <block_z> <cost> and,
+# for claimed cells, the claim placeholders.
+map:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>CLAIMS</bold></gradient> <dark_gray>› <gray>Map"
+  layout:
+    - "........."
+    - "........."
+    - "........."
+    - "........."
+    - "........."
+    - "B#WNXSE#C"
+  items:
+    '#': { preset: filler }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'N': { material: ARROW, name: "<#4F8CFF>North", lore: ["<gray>Move the view north"], action: north }
+    'S': { material: ARROW, name: "<#4F8CFF>South", lore: ["<gray>Move the view south"], action: south }
+    'W': { material: ARROW, name: "<#4F8CFF>West", lore: ["<gray>Move the view west"], action: west }
+    'E': { material: ARROW, name: "<#4F8CFF>East", lore: ["<gray>Move the view east"], action: east }
+    'X':
+      material: COMPASS
+      name: "<#7F5AF0>Back to you"
+      lore:
+        - "<gray>View centre: chunk <white><x>, <z>"
+      action: center
+  you-are-here-lore:
+    - ""
+    - "<#FFB86B>★ You are here"
+  cells:
+    wilderness:
+      material: GRAY_STAINED_GLASS_PANE
+      name: "<gray>Wilderness"
+      lore:
+        - "<dark_gray>Chunk <x>, <z> (blocks <block_x>, <block_z>)"
+        - ""
+        - "<#5CE1A0>Click to claim <gray>(<cost>)"
+    own:
+      material: LIME_STAINED_GLASS_PANE
+      name: "<#5CE1A0><claim>"
+      lore:
+        - "<gray>Your claim, <white><chunks></white> chunks"
+        - "<dark_gray>Chunk <x>, <z>"
+        - ""
+        - "<#4F8CFF>Click to manage"
+    trusted:
+      material: LIGHT_BLUE_STAINED_GLASS_PANE
+      name: "<#4F8CFF><claim>"
+      lore:
+        - "<gray>Owner: <white><owner></white> (you are trusted)"
+        - "<dark_gray>Chunk <x>, <z>"
+    other:
+      material: RED_STAINED_GLASS_PANE
+      name: "<#FF5C7A><claim>"
+      lore:
+        - "<gray>Owner: <white><owner>"
+        - "<dark_gray>Chunk <x>, <z>"
+    server:
+      material: PURPLE_STAINED_GLASS_PANE
+      name: "<#7F5AF0><claim>"
+      lore:
+        - "<gray>Server land"
+        - "<dark_gray>Chunk <x>, <z>"
+
+# Staff: every claim (/claim all [player]). Placeholders on claims: <claim> <id> <owner> <world> <chunks> <location>
+# <member_count>; frame: <filter> <count> <chunks> <sort>. Plugin action: cycle-sort.
+admin-claims:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>ALL CLAIMS</bold></gradient> <dark_gray>› <gray><filter>"
+  layout:
+    - "a###I###b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "<##O#C##>"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    '<': { preset: previous-page, unavailable: { preset: filler } }
+    '>': { preset: next-page, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'I':
+      material: FILLED_MAP
+      name: "<gradient:#7F5AF0:#4F8CFF><bold>Claims of <filter></bold></gradient>"
+      lore:
+        - "<gray>Claims: <white><count>"
+        - "<gray>Chunks: <white><chunks>"
+    'O':
+      material: HOPPER
+      name: "<#4F8CFF>Sort: <white><sort>"
+      lore: ["<#4F8CFF>Click to change"]
+      action: cycle-sort
+  claim-item:
+    material: GRASS_BLOCK
+    name: "<#4F8CFF><claim>"
+    lore:
+      - "<gray>Owner: <white><owner>"
+      - "<gray>World: <white><world></white> <dark_gray>(<location>)"
+      - "<gray>Chunks: <white><chunks></white>  Trusted: <white><member_count>"
+      - "<dark_gray>#<id>"
+      - ""
+      - "<#4F8CFF>Left-click to manage"
+      - "<#FFB86B>Right-click to teleport"
+  server-claim-item:
+    material: BEDROCK
+    name: "<#FFB86B><claim>"
+    lore:
+      - "<gray>Server claim"
+      - "<gray>World: <white><world></white> <dark_gray>(<location>)"
+      - "<gray>Chunks: <white><chunks>"
+      - "<dark_gray>#<id>"
+      - ""
+      - "<#4F8CFF>Left-click to manage"
+      - "<#FFB86B>Right-click to teleport"
+  empty-item: { material: STRUCTURE_VOID, name: "<gray>No claims" }

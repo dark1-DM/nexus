@@ -1,0 +1,131 @@
+# ============================================================
+#  NexusCore - shared settings for every Nexus plugin
+# ============================================================
+
+# Extra console output for troubleshooting. Can be toggled live with /nexus debug.
+debug: false
+
+# Server language for every Nexus plugin. Translations are optional files such as
+# plugins/NexusHomes/lang/messages_de.yml containing only the keys you want to translate.
+language: "en"
+# Show each player the language of their game client when a translation for it exists.
+per-player-language: false
+
+versions:
+  # Minecraft versions Nexus was built and tested for. Other versions get a warning at startup.
+  supported-minecraft: ["26.3"]
+  update-check:
+    # Off by default. When on, NexusCore fetches the latest version number (plain text) from this https URL
+    # and logs if a newer one exists. Nothing is ever downloaded or installed automatically.
+    enabled: false
+    url: ""
+    interval-hours: 12
+
+# Shared progress tracking used by NexusSkills, NexusJobs and NexusQuests.
+progress:
+  # Remember blocks placed by players (stored in the chunk) so breaking them again earns no XP, money or quest progress.
+  track-placed-blocks: true
+  # Oldest entries are forgotten first when a chunk has more placed blocks than this.
+  max-tracked-per-chunk: 4096
+  # Progress types to switch off entirely, e.g. [DAMAGE_DEALT, CONSUME].
+  # Types: BLOCK_BREAK, BLOCK_PLACE, HARVEST, MOB_KILL, PLAYER_KILL, CRAFT, FISH, SMELT, ENCHANT, BREED, TAME,
+  #        CONSUME, DAMAGE_DEALT, PROJECTILE_HIT
+  disabled-types: []
+
+admin-log:
+  # Also print every logged admin action to the console (it is always stored in the database).
+  console: true
+
+database:
+  # sqlite (default, zero setup) or mysql (also works for MariaDB).
+  # Changing the type needs a full server restart.
+  type: sqlite
+  # Prepended to every Nexus table name. Letters, digits and underscores only.
+  table-prefix: "nexus_"
+  sqlite:
+    # Relative to plugins/NexusCore/
+    file: "data/nexus.db"
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "nexus"
+    username: "root"
+    password: ""
+    parameters: "useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=utf8"
+  pool:
+    # MySQL only. SQLite always uses a single connection.
+    maximum-pool-size: 10
+    connection-timeout-ms: 10000
+    max-lifetime-ms: 1800000
+
+player-data:
+  # How often online players' playtime and last-seen time are saved.
+  autosave-interval-seconds: 300
+
+economy:
+  # Use the economy plugin's own number format (e.g. EssentialsX "$1,000.00").
+  use-provider-format: true
+  # Used when the option above is false or no economy plugin is installed.
+  format: "#,##0.00"
+  currency-symbol: "$"
+
+# Web map markers (BlueMap). Each plugin chooses what it shows (bluemap section in its config.yml); NexusCore pushes
+# changes to the map this often. Nothing happens without BlueMap.
+maps:
+  refresh-seconds: 30
+
+teleport:
+  # Default warm-up for Nexus teleports. Each plugin can override it in its own config.
+  default-delay-seconds: 3
+  cancel-on-move: true
+  cancel-on-damage: true
+  # Refuse destinations where the player would suffocate, burn or fall into the void.
+  check-safe-destination: true
+  # Players with this permission teleport instantly.
+  bypass-delay-permission: "nexus.teleport.bypass-delay"
+
+# Named sounds used by every Nexus plugin. Format: "sound.key|volume|pitch". Set one to "" to silence it.
+# Menu layouts, items, theme and click settings live in NexusMenus (plugins/NexusMenus/menus.yml).
+sounds:
+  enabled: true
+  menu-open: "block.chest.open|0.4|1.4"
+  click: "ui.button.click|0.4|1.0"
+  success: "entity.experience_orb.pickup|0.6|1.2"
+  error: "block.note_block.bass|0.7|0.6"
+  confirm: "block.note_block.pling|0.6|1.6"
+  purchase: "entity.villager.yes|0.6|1.0"
+  reward-claim: "entity.player.levelup|0.6|1.4"
+  teleport-countdown: "block.note_block.hat|0.6|1.4"
+  teleport-success: "entity.enderman.teleport|0.8|1.0"
+  teleport-cancelled: "block.note_block.bass|0.8|0.6"
+
+# Command names and aliases (changes need a restart).
+commands:
+  nexus:
+    enabled: true
+    name: "nexus"
+    aliases: ["nexuscore", "ncore"]
+
+# When another plugin (for example EssentialsX) already uses a Nexus command name or alias such as /kit, /sell,
+# /worth, /home or /warp, Nexus takes the name over. The other plugin's command stays available as
+# /<plugin>:<command> (for example /essentials:kit). List names under leave-to-others to keep the other plugin's
+# command instead; the Nexus one is then /<nexusplugin>:<command> (for example /nexuskits:kit).
+# Vanilla commands are never replaced. Changes need a restart.
+command-conflicts:
+  take-over: true
+  leave-to-others: []
+
+chat-input:
+  # Words that cancel a chat prompt (e.g. renaming a home).
+  cancel-words: ["cancel", "stop"]
+  timeout-seconds: 30
+
+formats:
+  date: "yyyy-MM-dd"
+  date-time: "yyyy-MM-dd HH:mm"
+
+# Integrations (Vault, LuckPerms, WorldGuard, ...) are configured in integrations.yml.
+
+# Rename any Nexus permission node. Example:
+#   nexus.command.info: "myserver.staff.info"
+permission-overrides: {}

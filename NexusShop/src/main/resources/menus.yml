@@ -1,0 +1,232 @@
+# ============================================================
+#  NexusShop menus (NexusCore menu format, see docs/DESIGN.md).
+# ============================================================
+
+# Main menu. Categories go to their `slot` from shop.yml, or to the next '.' slot.
+# Plugin action: sell-all (asks for confirmation with the total). Placeholders: <balance> <categories>
+main:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>SHOP</bold></gradient> <dark_gray>› <gray>Categories"
+  layout:
+    - "a###I###b"
+    - "#########"
+    - "#.......#"
+    - "#.......#"
+    - "#########"
+    - "b##S#C##a"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    'C': { preset: close }
+    'I':
+      material: GOLD_INGOT
+      name: "<gradient:#7F5AF0:#4F8CFF><bold>Server Shop</bold></gradient>"
+      lore:
+        - "<gray>Your balance: <#5CE1A0><balance>"
+        - ""
+        - "<dark_gray>Pick a category below"
+    'S':
+      material: HOPPER
+      name: "<#5CE1A0><bold>Sell all"
+      lore:
+        - "<gray>Sell everything the shop buys"
+        - "<gray>from your inventory."
+        - ""
+        - "<#5CE1A0>Click to see the total"
+      action: sell-all
+  # Placeholders: <category> <items>. The category's description lines are added below.
+  category-item:
+    material: CHEST
+    name: "<category>"
+    lore:
+      - "<gray><items> items"
+      - ""
+
+# Items of a category. Placeholders: <category> <balance>; on items: <item> <unit> <buy> <sell> <buy_each> <sell_each>
+category:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>SHOP</bold></gradient> <dark_gray>› <category>"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "<#B#I#C#>"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    '<': { preset: previous-page, unavailable: { preset: filler } }
+    '>': { preset: next-page, unavailable: { preset: filler } }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'I':
+      material: GOLD_NUGGET
+      name: "<gray>Balance: <#5CE1A0><balance>"
+  item-entry:
+    material: STONE          # replaced by the shop item
+    name: "<white><bold><item></bold> <dark_gray>x<unit>"
+    lore:
+      - ""
+  buy-lines:
+    - "<gray>Buy: <#FF5C7A><buy>"
+  sell-lines:
+    - "<gray>Sell: <#5CE1A0><sell>"
+  # Added when the item has a stock / per-player limits (shop.yml stock:).
+  # Placeholders: <stock> <stock_max> <buy_left> <sell_left> <restock>
+  stock-lines:
+    - "<gray>Stock: <white><stock></white><dark_gray>/<stock_max> · restock in <restock>"
+  buy-limit-lines:
+    - "<gray>You can buy: <white><buy_left></white> more"
+  sell-limit-lines:
+    - "<gray>You can sell: <white><sell_left></white> more"
+  hint-lines:
+    - ""
+    - "<#4F8CFF>Click <gray>to choose an amount"
+    - "<#7F5AF0>Right-click <gray>sell 1 · <#7F5AF0>Shift+Right <gray>sell all"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Nothing for sale here"
+
+# Quantity menu. Buttons with `action: change:<n>` change the number of units.
+# Plugin actions: buy, sell, sell-all. 'B' is hidden for items that can't be bought, 'S' and 'A' for items that can't be sold.
+# Placeholders: <item> <unit> <units> <amount> <owned> <buy> <sell> <total_buy> <total_sell> <balance>
+#               <stock> <stock_max> <buy_left> <sell_left> <restock>
+# Purchases of config.yml confirm.buy-above or more open a confirmation first.
+transaction:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>SHOP</bold></gradient> <dark_gray>› <gray><item>"
+  layout:
+    - "a#######b"
+    - "#123i456#"
+    - "#########"
+    - "##B#S#A##"
+    - "b##R#C##a"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    'R': { preset: back, unavailable: { preset: filler } }
+    'C': { preset: close }
+    '1': { material: RED_STAINED_GLASS_PANE, name: "<#FF5C7A>-64 units", action: "change:-64" }
+    '2': { material: RED_STAINED_GLASS_PANE, name: "<#FF5C7A>-16 units", action: "change:-16" }
+    '3': { material: RED_STAINED_GLASS_PANE, name: "<#FF5C7A>-1 unit", action: "change:-1" }
+    '4': { material: LIME_STAINED_GLASS_PANE, name: "<#5CE1A0>+1 unit", action: "change:1" }
+    '5': { material: LIME_STAINED_GLASS_PANE, name: "<#5CE1A0>+16 units", action: "change:16" }
+    '6': { material: LIME_STAINED_GLASS_PANE, name: "<#5CE1A0>+64 units", action: "change:64" }
+    'i':
+      material: STONE        # replaced by the shop item
+      name: "<white><bold><item>"
+      lore:
+        - "<gray>Amount: <white><units></white> × <white><unit></white> = <white><amount></white> items"
+        - "<gray>You have: <white><owned>"
+        - "<gray>Balance: <#5CE1A0><balance>"
+        - "<gray>Stock: <white><stock></white> · you can buy <white><buy_left>"
+    'B':
+      material: EMERALD
+      name: "<#5CE1A0><bold>Buy <amount>"
+      lore:
+        - "<gray>Cost: <#FF5C7A><total_buy>"
+        - ""
+        - "<#5CE1A0>Click to buy"
+      action: buy
+    'S':
+      material: GOLD_INGOT
+      name: "<#4F8CFF><bold>Sell <amount>"
+      lore:
+        - "<gray>You get: <#5CE1A0><total_sell>"
+        - ""
+        - "<#4F8CFF>Click to sell"
+      action: sell
+    'A':
+      material: HOPPER
+      name: "<#7F5AF0><bold>Sell all <item>"
+      lore:
+        - "<gray>Sell all <white><owned></white> you have"
+        - ""
+        - "<#7F5AF0>Click to sell"
+      action: sell-all
+  unavailable-item: { preset: filler }
+
+# ------------------------------------------------------------
+#  Admin editor (/shop editor, needs nexusshop.admin.edit). Uses the menus above in edit mode plus these.
+# ------------------------------------------------------------
+editor:
+  # Extra lore on categories in the editor.
+  category-lines:
+    - ""
+    - "<dark_gray>id: <id>"
+    - "<#4F8CFF>Click <gray>to edit its items"
+    - "<#7F5AF0>Shift+Right <gray>use the item in your hand as icon"
+  # Replaces the hint lines on items in edit mode.
+  item-lines:
+    - ""
+    - "<#4F8CFF>Click <gray>to edit"
+  # Shown in the 'I' slot of a category in edit mode.
+  add-item:
+    material: LIME_DYE
+    name: "<#5CE1A0><bold>Add held item"
+    lore:
+      - "<gray>Adds the item in your hand"
+      - "<gray>(exact copy, stack size = units per sale)."
+      - "<gray>You'll type the prices in chat."
+
+# 'i' = the item. Actions: set-buy, set-sell, unit (left +1, right -1, shift x16), set-stock, set-restock,
+# set-player-limit, set-player-sell-limit, delete.
+# Extra placeholders: <stock_amount> <restock_every> <player_limit> <player_sell_limit>
+item-editor:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>EDITOR</bold></gradient> <dark_gray>› <gray><item>"
+  layout:
+    - "a###i###b"
+    - "#P#-U-#S#"
+    - "#K#R#L#Q#"
+    - "B###X###C"
+  items:
+    '#': { preset: filler }
+    '-': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'P':
+      material: EMERALD
+      name: "<#FF5C7A><bold>Buy price: <buy>"
+      lore: ["<gray>Click and type a price in chat.", "<gray>Type <white>off</white> so it can't be bought."]
+      action: set-buy
+    'S':
+      material: GOLD_INGOT
+      name: "<#5CE1A0><bold>Sell price: <sell>"
+      lore: ["<gray>Click and type a price in chat.", "<gray>Type <white>off</white> so it can't be sold."]
+      action: set-sell
+    'U':
+      material: CHEST
+      name: "<#4F8CFF><bold>Units per sale: <unit>"
+      lore: ["<gray>Left-click <white>+1</white>, right-click <white>-1</white>", "<gray>Shift for <white>16</white>"]
+      action: unit
+    'K':
+      material: BARREL
+      name: "<#FFB86B><bold>Stock: <stock_amount>"
+      lore: ["<gray>Units the server sells per restock.", "<gray>Now left: <white><stock>", "<gray>Click and type a number or <white>off</white>."]
+      action: set-stock
+    'R':
+      material: CLOCK
+      name: "<#FFB86B><bold>Restock every: <restock_every>"
+      lore: ["<gray>Stock and player limits reset", "<gray>at this interval (from midnight).", "<gray>Click and type e.g. <white>1d</white> or <white>never</white>."]
+      action: set-restock
+    'L':
+      material: PLAYER_HEAD
+      name: "<#9D7BFF><bold>Buy limit per player: <player_limit>"
+      lore: ["<gray>Click and type a number or <white>off</white>."]
+      action: set-player-limit
+    'Q':
+      material: HOPPER
+      name: "<#9D7BFF><bold>Sell limit per player: <player_sell_limit>"
+      lore: ["<gray>Click and type a number or <white>off</white>."]
+      action: set-player-sell-limit
+    'X':
+      material: BARRIER
+      name: "<#FF5C7A><bold>Delete item"
+      lore: ["<gray>Removes it from the shop"]
+      action: delete
+  item-lore:
+    - ""
+    - "<dark_gray><category> / <id>"

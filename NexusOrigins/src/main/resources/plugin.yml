@@ -1,0 +1,58 @@
+name: NexusOrigins
+version: '${project.version}'
+main: dev.nexus.origins.NexusOrigins
+api-version: '26.3'
+description: Origins with strengths, weaknesses, abilities, levels and recipes, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+
+# /origin is registered at runtime so its name and aliases can be changed in config.yml.
+
+permissions:
+  nexusorigins.use:
+    description: Pick an origin, use its abilities, see origin menus and your own statistics.
+    default: true
+  nexusorigins.switch:
+    description: Switch to another origin after the first pick (cooldown and cost from config.yml).
+    default: true
+  nexusorigins.stats.others:
+    description: See other players' origins and statistics (/origin info <player>, /origin stats <player>).
+    default: op
+  nexusorigins.bypass.cooldown:
+    description: Switch origin without waiting for the switch cooldown.
+    default: op
+  nexusorigins.bypass.ability-cooldown:
+    description: Use abilities without cooldowns.
+    default: false
+  nexusorigins.admin:
+    description: Every NexusOrigins admin permission.
+    default: op
+    children:
+      nexusorigins.use: true
+      nexusorigins.switch: true
+      nexusorigins.stats.others: true
+      nexusorigins.bypass.cooldown: true
+      nexusorigins.admin.set: true
+      nexusorigins.admin.reset: true
+      nexusorigins.admin.level: true
+      nexusorigins.admin.stats: true
+      nexusorigins.admin.edit: true
+      nexusorigins.admin.reload: true
+  nexusorigins.admin.set:
+    description: Set a player's origin, ignoring cost, cooldown and permissions (/origin set).
+    default: op
+  nexusorigins.admin.reset:
+    description: Remove a player's origin and progress so they pick again (/origin reset).
+    default: op
+  nexusorigins.admin.level:
+    description: Set origin levels and give origin XP (/origin setlevel, /origin xp).
+    default: op
+  nexusorigins.admin.stats:
+    description: Server-wide origin statistics (/origin server).
+    default: op
+  nexusorigins.admin.edit:
+    description: Create, change and delete origins in-game (/origin editor).
+    default: op
+  nexusorigins.admin.reload:
+    description: Reload NexusOrigins (/origin reload).
+    default: op

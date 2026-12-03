@@ -1,0 +1,68 @@
+# ============================================================
+#  NexusSkills configuration
+#  Skills, XP sources, rewards and bonuses are in skills.yml, menus in menus.yml, texts in messages.yml.
+#  Reload with /skills reload or /nexus reload skills.
+# ============================================================
+
+levels:
+  # XP needed to go from <level> to the next level, for skills without their own xp-formula.
+  # Numbers, + - * / % ^, parentheses and min max floor ceil round sqrt abs log pow are allowed.
+  xp-formula: "100 + 25 * (level - 1) ^ 1.5"
+  # Highest level for skills without their own max-level.
+  max-level: 100
+
+xp:
+  # Multiplies all skill XP. Players also get +N % with the permission nexusskills.boost.<N> or the LuckPerms
+  # meta "nexusskills-boost" (the highest applies).
+  multiplier: 1.0
+  # Mobs from spawners give this share of their XP (0 = none, 1 = full).
+  spawner-mob-multiplier: 0.25
+  # Creative and spectator players get no XP unless this is true.
+  count-creative: false
+  # Worlds where no skill XP is given.
+  disabled-worlds: []
+
+display:
+  # How XP gains are shown: actionbar, bossbar or none.
+  xp-gain: actionbar
+  # Shortest time between two action bar updates (milliseconds).
+  actionbar-interval-ms: 250
+  # Boss bar colour (PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE) and how long it stays after the last gain.
+  bossbar-color: PURPLE
+  bossbar-seconds: 3
+  # Progress bar in menus.
+  bar-length: 20
+  bar-full: "<#7F5AF0>|"
+  bar-empty: "<dark_gray>|"
+
+level-up:
+  # Announce to everyone when a player reaches a multiple of this level (0 = never).
+  broadcast-every: 10
+
+bonuses:
+  # Damage and damage-reduction bonuses also apply when fighting players.
+  apply-in-pvp: true
+  # Highest damage reduction a player can reach from all skills together (percent).
+  max-damage-reduction: 60
+
+leaderboards:
+  # Rows kept per leaderboard and how often they are read from the database.
+  size: 45
+  refresh-seconds: 300
+
+storage:
+  # Changed levels are written to the database this often (and when a player leaves or the server stops).
+  save-every-seconds: 60
+
+auraskills:
+  # auto: when AuraSkills is installed it owns skills; NexusSkills pays no XP, rewards or bonuses (so nothing is
+  #       given twice). Its menus and placeholders show AuraSkills levels; leaderboards stay with AuraSkills
+  #       (AuraSkills also uses /skills, so NexusSkills' menus are reached with /nskills then).
+  # off:  ignore AuraSkills; NexusSkills runs its own skills (players then level in both plugins).
+  mode: auto
+
+commands:
+  skills:
+    enabled: true
+    name: "skills"
+    aliases: ["skill", "nskills"]

@@ -1,0 +1,52 @@
+name: NexusAuction
+version: '${project.version}'
+main: dev.nexus.auction.NexusAuction
+api-version: '26.3'
+description: Player auction house with a full GUI, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+
+# The /ah command is registered at runtime so its name and aliases can be changed in config.yml.
+
+permissions:
+  nexusauction.player:
+    description: Everything a normal player needs.
+    default: true
+    children:
+      nexusauction.use: true
+      nexusauction.buy: true
+      nexusauction.sell: true
+  nexusauction.use:
+    description: Open the auction house (/ah), search, categories, history, recent sales, collect returned items.
+    default: true
+  nexusauction.buy:
+    description: Buy listings.
+    default: true
+  nexusauction.sell:
+    description: List items for sale (/ah sell). Limited by nexusauction.limit.<n>.
+    default: true
+  nexusauction.admin:
+    description: Every NexusAuction admin permission.
+    default: op
+    children:
+      nexusauction.player: true
+      nexusauction.admin.manage: true
+      nexusauction.admin.reload: true
+      nexusauction.bypass.fee: true
+      nexusauction.bypass.blacklist: true
+      nexusauction.limit.unlimited: true
+  nexusauction.admin.manage:
+    description: Remove any listing (/ah admin, /ah cancel <id> [reason], /ah purge <player>), see any player's listings and history. Removed items go to the seller's box; removals are written to the admin log.
+    default: op
+  nexusauction.admin.reload:
+    description: Reload NexusAuction (/ah reload).
+    default: op
+  nexusauction.bypass.fee:
+    description: List without paying the listing fee.
+    default: op
+  nexusauction.bypass.blacklist:
+    description: List blacklisted items.
+    default: op
+  nexusauction.limit.unlimited:
+    description: No listing limit. Use nexusauction.limit.<number> for a specific limit.
+    default: false

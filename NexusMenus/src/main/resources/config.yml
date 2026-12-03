@@ -1,0 +1,18 @@
+# ============================================================
+#  NexusMenus - shared menu framework for every Nexus plugin
+#  The theme (filler panes, back/close/page buttons, colors) and shared menus live in menus.yml.
+# ============================================================
+
+# Minimum time between two clicks in any Nexus menu, in milliseconds (anti-spam, anti-macro).
+click-cooldown-ms: 150
+
+bedrock:
+  # Show Bedrock players (detected with Floodgate) a native form instead of a chest menu where a menu supports it:
+  # list menus become a button list, confirm menus a yes/no dialog. Chest menus work on Bedrock either way.
+  forms: false
+  # Menus (by id, e.g. "homes", "warps") that always stay chest menus on Bedrock.
+  chest-only: []
+  # Button texts on yes/no forms, and the title of text-input forms (used instead of chat prompts).
+  confirm-button: "Confirm"
+  cancel-button: "Cancel"
+  input-title: "Nexus"

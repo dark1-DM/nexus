@@ -1,0 +1,198 @@
+# ============================================================
+#  NexusQuests quests.
+#    type          daily | weekly | story | repeatable | permanent (side quest). Older files: 'category: daily'.
+#    category      with 'type': a display group from config.yml (combat, mining, ...)
+#    name, icon, description   how it looks in the menu
+#    weight        how likely a daily/weekly quest is picked (default 1)
+#    permission    needed to get or see the quest ("" = everyone)
+#    requires      quests that must be completed first (any type)
+#    next          quest that starts when this one is claimed (a chain; the next quest requires this one)
+#    min-level     quest level needed; quest-xp: quest XP this quest gives (levels in config.yml)
+#    cooldown      repeatable quests: seconds before it can be done again; max-completions: 0 = no limit
+#    npc / npcs    Citizens NPC id(s) or name(s): accepted and handed in there (turn-in-at-npc: false to claim anywhere)
+#    accept        true: must be started (menu, /quests accept); default true for NPC quests
+#    objectives    list of { type, targets (or target), amount, description (optional) }
+#       KILL (entity types, PLAYER, mythicmobs:<MobType>), MINE (natural blocks), BREAK (any block), FARM (grown crops),
+#       FISH, CRAFT, SMELT (items), BREED, TAME (entity types), PLACE (blocks), CONSUME (food), ENCHANT,
+#       COLLECT (have items: materials or nexus:/itemsadder:/mmoitems: ids; take: true removes them on claim),
+#       VISIT (location: {world, x, y, z, radius}), NPC (NPC id or name), COMPLETE (quest ids; none = any)
+#       targets accept wildcards (*_ORE) and groups (@edible); no targets = anything counts
+#    rewards       the shared Nexus reward format (items incl. item: nexus:<id>, money, xp-levels, xp, permissions,
+#                  commands, messages, broadcast)
+#    enabled: false  keeps the quest but doesn't load it
+# ============================================================
+
+quests:
+  # ---------------- daily ----------------
+  zombie-hunter:
+    category: daily
+    name: "<#FF5C7A>Zombie hunter"
+    icon: ROTTEN_FLESH
+    description: ["<gray>Clear out the undead."]
+    objectives:
+      - { type: KILL, targets: [ZOMBIE, ZOMBIE_VILLAGER, HUSK, DROWNED], amount: 15 }
+    rewards: { money: 150, xp-levels: 2 }
+  skeleton-sweep:
+    category: daily
+    name: "<#FF5C7A>Bone collector"
+    icon: BONE
+    objectives:
+      - { type: KILL, targets: [SKELETON, STRAY], amount: 10 }
+    rewards: { money: 150, items: [ { material: ARROW, amount: 32 } ] }
+  stone-miner:
+    category: daily
+    name: "<#4F8CFF>Stone miner"
+    icon: STONE_PICKAXE
+    objectives:
+      - { type: MINE, targets: [STONE, DEEPSLATE, COBBLESTONE, COBBLED_DEEPSLATE, ANDESITE, DIORITE, GRANITE, TUFF], amount: 128 }
+    rewards: { money: 100 }
+  coal-run:
+    category: daily
+    name: "<#4F8CFF>Coal run"
+    icon: COAL
+    objectives:
+      - { type: MINE, targets: [COAL_ORE, DEEPSLATE_COAL_ORE], amount: 20 }
+    rewards: { money: 120, items: [ { material: TORCH, amount: 32 } ] }
+  wheat-harvest:
+    category: daily
+    name: "<#5CE1A0>Wheat harvest"
+    icon: WHEAT
+    objectives:
+      - { type: FARM, target: WHEAT, amount: 32 }
+    rewards: { money: 100, items: [ { material: BREAD, amount: 8 } ] }
+  angler:
+    category: daily
+    name: "<#5CE1A0>Angler"
+    icon: FISHING_ROD
+    objectives:
+      - { type: FISH, targets: [COD, SALMON, TROPICAL_FISH, PUFFERFISH], amount: 8 }
+    rewards: { money: 120 }
+  # ---------------- weekly ----------------
+  monster-slayer:
+    category: weekly
+    name: "<#7F5AF0><bold>Monster slayer"
+    icon: IRON_SWORD
+    objectives:
+      - { type: KILL, targets: [ZOMBIE, SKELETON, CREEPER, SPIDER, ENDERMAN], amount: 150 }
+    rewards: { money: 1500, items: [ { material: DIAMOND, amount: 3 } ] }
+  deep-miner:
+    category: weekly
+    name: "<#7F5AF0><bold>Deep miner"
+    icon: DIAMOND_PICKAXE
+    objectives:
+      - { type: MINE, targets: [IRON_ORE, DEEPSLATE_IRON_ORE], amount: 64 }
+      - { type: MINE, targets: [DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE], amount: 5 }
+    rewards: { money: 2000, xp-levels: 10 }
+  farmer:
+    category: weekly
+    name: "<#7F5AF0><bold>Master farmer"
+    icon: GOLDEN_HOE
+    objectives:
+      - { type: FARM, targets: [WHEAT, CARROTS, POTATOES, BEETROOTS], amount: 300 }
+      - { type: BREED, targets: [COW, SHEEP, PIG, CHICKEN], amount: 10 }
+    rewards: { money: 1500, items: [ { material: GOLDEN_CARROT, amount: 32 } ] }
+  # ---------------- permanent ----------------
+  getting-started:
+    category: permanent
+    name: "<#FFB86B>Getting started"
+    icon: OAK_SAPLING
+    description: ["<gray>The first steps of survival."]
+    objectives:
+      - { type: MINE, targets: [OAK_LOG, BIRCH_LOG, SPRUCE_LOG, JUNGLE_LOG, ACACIA_LOG, DARK_OAK_LOG, CHERRY_LOG, MANGROVE_LOG, PALE_OAK_LOG], amount: 16, description: "Chop logs" }
+      - { type: CRAFT, target: CRAFTING_TABLE, amount: 1 }
+      - { type: CRAFT, target: STONE_PICKAXE, amount: 1 }
+    rewards: { money: 250, items: [ { material: BREAD, amount: 16 } ] }
+  iron-age:
+    category: permanent
+    name: "<#FFB86B>Iron age"
+    icon: IRON_INGOT
+    requires: [getting-started]
+    objectives:
+      - { type: MINE, targets: [IRON_ORE, DEEPSLATE_IRON_ORE], amount: 24 }
+      - { type: CRAFT, target: IRON_PICKAXE, amount: 1 }
+    rewards: { money: 750, xp-levels: 5 }
+  diamonds:
+    category: permanent
+    name: "<#FFB86B>Diamonds!"
+    icon: DIAMOND
+    requires: [iron-age]
+    objectives:
+      - { type: MINE, targets: [DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE], amount: 10 }
+    rewards: { money: 2500, broadcast: ["<white>{player}</white> <gray>completed the quest <#FFB86B>Diamonds!"] }
+
+  # ---------------- story (a chain; the first quest is given by an NPC if you use Citizens) ----------------
+  # Set 'npc' to your Citizens NPC id (or name) to make players accept and hand in these quests there.
+  the-arrival:
+    type: story
+    category: exploration
+    name: "<#FFB86B>The arrival"
+    icon: FILLED_MAP
+    description: ["<gray>Find your feet in this new land."]
+    quest-xp: 50
+    objectives:
+      - { type: CRAFT, target: CRAFTING_TABLE, amount: 1 }
+      - { type: COLLECT, targets: [BREAD, COOKED_BEEF, COOKED_PORKCHOP], amount: 5, description: "Gather food" }
+    rewards: { money: 200 }
+    next: into-the-depths
+  into-the-depths:
+    type: story
+    category: mining
+    name: "<#FFB86B>Into the depths"
+    icon: LANTERN
+    description: ["<gray>The caves hold riches and danger."]
+    quest-xp: 100
+    objectives:
+      - { type: MINE, targets: ["*_IRON_ORE", IRON_ORE], amount: 16 }
+      - { type: KILL, targets: [ZOMBIE, SKELETON, SPIDER], amount: 10 }
+    rewards: { money: 500, xp-levels: 3 }
+    next: the-guardian
+  the-guardian:
+    type: story
+    category: combat
+    name: "<#FFB86B>The guardian"
+    icon: TRIDENT
+    min-level: 2
+    quest-xp: 250
+    objectives:
+      - { type: KILL, target: ELDER_GUARDIAN, amount: 1 }
+    rewards: { money: 3000, broadcast: ["<white>{player}</white> <gray>defeated an <#FFB86B>Elder Guardian</#FFB86B>!"] }
+  # ---------------- repeatable ----------------
+  bounty-board:
+    type: repeatable
+    category: combat
+    name: "<#5CE1A0>Bounty board"
+    icon: CROSSBOW
+    cooldown: 3600
+    quest-xp: 20
+    objectives:
+      - { type: KILL, targets: [CREEPER], amount: 5 }
+    rewards: { money: 250 }
+  baker:
+    type: repeatable
+    category: farming
+    name: "<#5CE1A0>Bread for the village"
+    icon: BREAD
+    cooldown: 7200
+    quest-xp: 15
+    objectives:
+      - { type: COLLECT, target: BREAD, amount: 16, take: true, description: "Bring 16 bread" }
+    rewards: { money: 180 }
+  # ---------------- side quests using the new objectives ----------------
+  explorer:
+    type: permanent
+    category: exploration
+    name: "<#9D7BFF>Explorer"
+    icon: COMPASS
+    quest-xp: 40
+    objectives:
+      - { type: VISIT, location: { world: world, x: 0, y: 64, z: 0, radius: 16 }, description: "Visit the world centre" }
+      - { type: TAME, targets: [WOLF, CAT, HORSE], amount: 1 }
+    rewards: { money: 300 }
+  quest-master:
+    type: permanent
+    name: "<#9D7BFF>Quest master"
+    icon: NETHER_STAR
+    quest-xp: 100
+    objectives:
+      - { type: COMPLETE, amount: 25, description: "Complete 25 quests" }
+    rewards: { money: 2500, permissions: [] }

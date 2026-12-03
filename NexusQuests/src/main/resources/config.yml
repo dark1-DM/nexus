@@ -1,0 +1,80 @@
+# ============================================================
+#  NexusQuests configuration. Quests are in quests.yml, messages in messages.yml, menus in menus.yml.
+#  Reload with /quests reload or /nexus reload quests.
+# ============================================================
+
+daily:
+  # Daily quests each player gets per day, picked at random (weighted) from the daily quests. 0 = all of them.
+  count: 3
+weekly:
+  count: 2
+
+reset:
+  # Daily quests reset at midnight, weekly quests on this day at midnight.
+  timezone: server          # or e.g. Europe/Amsterdam
+  week-starts-on: MONDAY
+
+tracking:
+  # Players in creative mode don't make progress.
+  ignore-creative: true
+  # Breaking blocks a player placed doesn't count for MINE objectives (FARM never counts them; BREAK always does).
+  # Placed blocks are tracked by NexusCore (progress.track-placed-blocks in its config.yml).
+  ignore-placed-blocks: true
+  # Worlds where no progress is made.
+  disabled-worlds: []
+  # Progress is written to the database in batches this often (and when a player leaves or the server stops).
+  save-every-seconds: 30
+
+rewards:
+  # true: rewards are given as soon as a quest is completed. false: players claim them in the menu.
+  auto-claim: false
+  # When the items don't fit: "refuse" (claim later) or "drop".
+  when-inventory-full: refuse
+
+# Quest levels: completing quests gives quest XP (quest-xp in quests.yml); quests can need a level (min-level).
+levels:
+  # Quest XP needed to go from <level> to the next.
+  xp-formula: "100 * level"
+  max-level: 100
+
+# Display categories for quests (quests.yml 'category' when 'type' is set). Shown in quest lore as <group>.
+groups:
+  combat: { name: "<#FF5C7A>Combat" }
+  mining: { name: "<#4F8CFF>Mining" }
+  farming: { name: "<#5CE1A0>Farming" }
+  exploration: { name: "<#FFB86B>Exploration" }
+
+# Citizens NPCs (optional). Quests with 'npc' are accepted and handed in at that NPC.
+npcs:
+  # Right-clicking an NPC with quests opens its quest menu.
+  open-menu: true
+  # Completed quests of an NPC are handed in when the player right-clicks it.
+  auto-turn-in: true
+  # Allow accepting NPC quests from /quests too (they are still handed in at the NPC).
+  accept-anywhere: false
+
+menus:
+  # Show locked story/repeatable/permanent quests (with what unlocks them).
+  show-locked: true
+
+notify:
+  # Show progress in the action bar.
+  progress-actionbar: true
+  # Show progress in a boss bar for a few seconds.
+  bossbar:
+    enabled: false
+    color: PURPLE
+    seconds: 5
+  # Tell players on join when they have rewards to claim.
+  join-reminder: true
+
+sounds:
+  complete: success
+  claim: success
+  error: error
+
+commands:
+  quests:
+    enabled: true
+    name: "quests"
+    aliases: ["quest", "q"]

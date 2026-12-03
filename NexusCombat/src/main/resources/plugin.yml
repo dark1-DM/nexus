@@ -1,0 +1,65 @@
+name: NexusCombat
+version: '${project.version}'
+main: dev.nexus.combat.NexusCombat
+api-version: '26.3'
+description: Combat tagging, combat-log punishment, PvP toggles and new-player protection, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [WorldGuard]
+
+# /combat and /pvp are registered at runtime so their names and aliases can be changed in config.yml.
+
+permissions:
+  nexuscombat.use:
+    description: Use /combat to see your combat status.
+    default: true
+  nexuscombat.pvp:
+    description: Turn your own PvP on or off with /pvp.
+    default: true
+  nexuscombat.bypass.tag:
+    description: Never get combat-tagged.
+    default: false
+  nexuscombat.bypass.commands:
+    description: Use any command while tagged.
+    default: op
+  nexuscombat.bypass.teleport:
+    description: Teleport while tagged.
+    default: op
+  nexuscombat.bypass.flight:
+    description: Keep flying / gliding while tagged.
+    default: op
+  nexuscombat.bypass.safezone:
+    description: Enter safe zones while tagged.
+    default: op
+  nexuscombat.bypass.items:
+    description: Use while-tagged.blocked-items while tagged.
+    default: op
+  nexuscombat.bypass.logout:
+    description: Not punished for logging out while tagged.
+    default: false
+  nexuscombat.bypass.protection:
+    description: Never get new-player protection.
+    default: false
+  nexuscombat.bypass.toggle-cooldown:
+    description: Toggle PvP without waiting for the cooldown.
+    default: op
+  nexuscombat.admin:
+    description: All NexusCombat admin permissions.
+    default: op
+    children:
+      nexuscombat.admin.status: true
+      nexuscombat.admin.tag: true
+      nexuscombat.admin.zones: true
+      nexuscombat.admin.reload: true
+  nexuscombat.admin.status:
+    description: See another player's combat status (/combat status <player>).
+    default: op
+  nexuscombat.admin.tag:
+    description: Tag or untag a player (/combat tag|untag <player>).
+    default: op
+  nexuscombat.admin.zones:
+    description: List safe zones (/combat zones).
+    default: op
+  nexuscombat.admin.reload:
+    description: Reload NexusCombat.
+    default: op

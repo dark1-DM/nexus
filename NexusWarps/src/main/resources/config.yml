@@ -1,0 +1,114 @@
+# ============================================================
+#  NexusWarps configuration
+#  Messages are in messages.yml, menus in menus.yml.
+#  Reload with /warps reload or /nexus reload warps.
+# ============================================================
+
+warps:
+  # Allowed warp names (Java regular expression). Warp names are unique and case-insensitive.
+  name-pattern: "[A-Za-z0-9_-]{1,16}"
+  blocked-names: ["help", "?"]
+  max-description-length: 64
+
+server-warps:
+  # Menu icon of a new server warp.
+  default-icon: NETHER_STAR
+  # true: every server warp needs nexuswarps.warp.<name> (unless it has its own permission set with
+  # /warps setperm). false: only warps with their own permission are restricted.
+  per-warp-permissions: false
+
+player-warps:
+  # Let players create their own warps.
+  enabled: true
+  # Player warps a player may own without a nexuswarps.limit.<n> permission or "nexuswarps-limit" meta.
+  default-limit: 1
+  # New player warps are public (listed for everyone) or private (only the owner and admins).
+  public-by-default: true
+  # Money taken when creating a player warp (needs Vault and an economy plugin). 0 = free.
+  create-cost: 0
+  # Count visits of the owner to their own warp.
+  count-own-visits: false
+  disabled-worlds: []
+  default-icon: ENDER_PEARL
+  # Highest visit price an owner may set on their warp (/warps price). The owner receives what visitors pay.
+  max-visit-cost: 1000
+
+teleport:
+  # Warm-up in seconds. -1 uses NexusCore's teleport.delay-seconds.
+  delay-seconds: -1
+  cooldown-seconds: 5
+  cancel-on-move: true
+  cancel-on-damage: true
+  check-safe-destination: true
+  # Price of using any warp that has no price of its own (0 = free). Needs an economy.
+  cost: 0
+  # Worlds players can't warp out of (e.g. event arenas, the end fight). nexuswarps.bypass.disabled-worlds skips this.
+  blocked-from-worlds: []
+
+# Web map (BlueMap): public warps as markers. Needs BlueMap; NexusCore pushes changes every maps.refresh-seconds.
+bluemap:
+  enabled: true
+  label: "Warps"
+  default-hidden: false
+  # Also show players' public warps (false = only server warps).
+  player-warps: true
+  # Also show warps that need a permission to use.
+  permission-warps: false
+  owner-prefix: "By "
+
+# Warp categories. Players pick one for their warps (/warps category, options menu); the warps menu can show one
+# category at a time. "permission" hides a category and its warps from players without it; "staff-only" categories
+# can only be assigned by admins (nexuswarps.admin.server).
+default-category: general
+categories:
+  general:
+    name: "<#4F8CFF>General"
+    icon: COMPASS
+    description: "Everything else"
+  shops:
+    name: "<#5CE1A0>Shops"
+    icon: EMERALD
+    description: "Player shops and markets"
+  farms:
+    name: "<#FFB86B>Farms"
+    icon: WHEAT
+    description: "Farms and resources"
+  builds:
+    name: "<#7F5AF0>Builds"
+    icon: BRICKS
+    description: "Bases and builds worth a visit"
+  events:
+    name: "<#FF5C7A>Events"
+    icon: FIREWORK_ROCKET
+    description: "Server events"
+    staff-only: true
+
+menu:
+  # Sort order when the menu opens: name, visits or newest.
+  default-sort: name
+
+commands-behaviour:
+  # /setwarp <name> creates: "auto" (server warp for players with nexuswarps.admin.server, otherwise a player warp),
+  # "player" (always a player warp) or "server" (always a server warp, admins only).
+  setwarp-creates: auto
+  # Filter of the menu that /warp without a name opens: all, server, player or mine.
+  warp-menu-filter: all
+
+# Command names and aliases. Set enabled: false to turn a command off.
+commands:
+  warps:
+    enabled: true
+    name: "warps"
+    aliases: ["nwarps", "pwarps"]
+  warp:
+    enabled: true
+    name: "warp"
+    aliases: ["w"]
+  setwarp:
+    enabled: true
+    name: "setwarp"
+    aliases: ["createwarp"]
+  delwarp:
+    enabled: true
+    name: "delwarp"
+    aliases: ["deletewarp", "remwarp"]

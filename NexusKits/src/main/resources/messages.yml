@@ -1,0 +1,106 @@
+# ============================================================
+#  NexusKits messages (MiniMessage, hex, <prefix>, [actionbar]/[title]/[sound] lines). "" disables a message.
+#  Placeholders: <kit> (id), <kit_name>, <cost>, <cooldown>, <remaining>.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>KITS</bold></gradient> <dark_gray>»</dark_gray> "
+
+format:
+  no-cooldown: "none"
+  ready: "ready"
+  all-kits: "all kits"
+  no-date: "-"
+  true-word: "yes"
+  false-word: "no"
+
+status:
+  available: "available"
+  cooldown: "on cooldown"
+  claimed: "already claimed"
+  locked: "locked"
+  loading: "loading"
+  not_started: "not available yet"
+  ended: "no longer available"
+
+kit:
+  claimed: "<prefix><#5CE1A0>You claimed the <kit_name><#5CE1A0> kit!"
+  paid: "<prefix><gray>Paid <white><cost></white>."
+  received: "<prefix><#5CE1A0>You received the <kit_name><#5CE1A0> kit."
+  first-join: "<prefix><#5CE1A0>Here is your <kit_name><#5CE1A0> kit. Welcome!"
+
+error:
+  unknown-kit: "<prefix><#FF5C7A>There is no kit called <white><kit></white>."
+  no-permission: "<prefix><#FF5C7A>You don't have access to the <kit_name><#FF5C7A> kit."
+  cooldown: "<prefix><#FF5C7A>You can claim <kit_name><#FF5C7A> again in <white><remaining></white>."
+  one-time: "<prefix><#FF5C7A>You already claimed <kit_name><#FF5C7A>. It can only be claimed once."
+  no-space: "<prefix><#FF5C7A>Make room in your inventory first."
+  not-enough-money: "<prefix><#FF5C7A>The <kit_name><#FF5C7A> kit costs <white><cost></white>."
+  economy-unavailable: "<prefix><#FF5C7A>This kit costs money but no economy plugin is available."
+  not-started: "<prefix><#FF5C7A><kit_name><#FF5C7A> can be claimed from <white><available_from></white> (in <white><starts_in></white>)."
+  ended: "<prefix><#FF5C7A><kit_name><#FF5C7A> was available until <white><available_until></white>."
+  not-loaded: "<prefix><#FF5C7A>Your kit data is still loading. Try again in a moment."
+
+admin:
+  given: "<prefix><#5CE1A0>Gave <kit_name><#5CE1A0> to <white><player></white>."
+  created: "<prefix><#5CE1A0>Kit <white><kit></white> created with <white><count></white> stacks. Edit kits.yml for name, icon and permission."
+  items-set: "<prefix><#5CE1A0>Kit <white><kit></white> now has <white><count></white> stacks."
+  exists: "<prefix><#FF5C7A>Kit <white><kit></white> already exists. Use /kit setitems <kit>."
+  bad-id: "<prefix><#FF5C7A>Kit ids use a-z, 0-9, _ and - (max 32)."
+  empty-inventory: "<prefix><#FF5C7A>Your inventory is empty."
+  cooldown-set: "<prefix><#5CE1A0>Cooldown of <white><kit></white> set to <white><cooldown></white>."
+  bad-time: "<prefix><#FF5C7A><white><value></white> isn't a duration. Try 30m, 12h or 7d."
+  deleted: "<prefix><#5CE1A0>Kit <white><kit></white> deleted."
+  reset: "<prefix><#5CE1A0>Reset <white><kit></white> for <white><player></white>."
+  reloaded: "<prefix><#5CE1A0>NexusKits reloaded with <white><count></white> kits."
+
+# In-game kit editor (/kit editor). Answers to prompts are typed in chat; "cancel" stops a prompt.
+editor:
+  clear-word: "clear"
+  created: "<prefix><#5CE1A0>Kit <white><kit></white> created. Add its items with <white>Edit items</white>."
+  saved: "<prefix><#5CE1A0>Saved <white><kit></white>."
+  bad-number: "<prefix><#FF5C7A><white><value></white> isn't a valid price."
+  bad-permission: "<prefix><#FF5C7A><white><value></white> isn't a valid permission node."
+  bad-date: "<prefix><#FF5C7A><white><value></white> isn't a date. Use <white>2026-12-24</white> or <white>2026-12-24 18:00</white>."
+  confirm-delete: "Delete the kit <kit>?"
+  items-title: "<dark_gray>Kit items › <kit>"
+  items-hint: "<prefix><gray>Put the kit's items in the chest and close it to save."
+
+prompt:
+  create: "<prefix><gray>Type an id for the new kit (a-z, 0-9, _ and -). The item in your hand becomes its icon."
+  name: "<prefix><gray>Type the display name of <white><kit></white> (colours like <#4F8CFF> work):"
+  description: "<prefix><gray>Type the description of <white><kit></white>. Separate lines with <white>|</white>, or type <white>clear</white>:"
+  cooldown: "<prefix><gray>Type the cooldown of <white><kit></white>, like 30m, 12h or 7d (0 = none):"
+  cost: "<prefix><gray>Type the price of <white><kit></white> (0 = free):"
+  permission: "<prefix><gray>Type the permission for <white><kit></white>, <white>default</white> for nexuskits.kit.<kit>, or <white>none</white>:"
+  available-from: "<prefix><gray>Type when <white><kit></white> becomes available (2026-12-24 or 2026-12-24 18:00), or <white>none</white>:"
+  available-until: "<prefix><gray>Type when <white><kit></white> stops being available (a plain date includes that whole day), or <white>none</white>:"
+
+# /kit import essentials [overwrite]
+import:
+  started: "<prefix><gray>Importing kits from EssentialsX..."
+  no-data: "<prefix><#FF5C7A>No EssentialsX kits found at <white><path></white>."
+  done: "<prefix><#5CE1A0>Imported <white><imported></white> kits with <white><items></white> items. <gray>Skipped <white><existing></white> that already exist. Unreadable lines: <white><problems></white>."
+  problem: "<gray>  <#FF5C7A>✕</#FF5C7A> <white><line></white>"
+  ignored: "<prefix><gray>Imported without these item details (not supported): <white><details></white>"
+
+command:
+  list-header: "<prefix><gray>Kits (<white><count></white>):"
+  list-entry: "<gray>  <#4F8CFF>●</#4F8CFF> <kit_name> <dark_gray>(<kit>)</dark_gray> <gray>cooldown <white><cooldown></white> <dark_gray>- <status>"
+
+commands:
+  kit:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusKits</bold></gradient> <dark_gray>- commands"
+    menu: { usage: "/<label> menu", description: "open the kits menu" }
+    claim: { usage: "/<label> <kit>", description: "claim a kit" }
+    preview: { usage: "/<label> preview <kit>", description: "see what a kit gives" }
+    list: { usage: "/<label> list", description: "list kits in chat" }
+    give: { usage: "/<label> give <player> <kit>", description: "give a kit, ignoring cooldowns" }
+    create: { usage: "/<label> create <id>", description: "save your inventory as a new kit" }
+    setitems: { usage: "/<label> setitems <kit>", description: "replace a kit's items with your inventory" }
+    editor: { usage: "/<label> editor", description: "open the in-game kit editor" }
+    edit: { usage: "/<label> edit <kit>", description: "edit one kit in game" }
+    setcooldown: { usage: "/<label> setcooldown <kit> <time>", description: "change a kit's cooldown" }
+    delete: { usage: "/<label> delete <kit>", description: "delete a kit" }
+    reset: { usage: "/<label> reset <player> [kit]", description: "reset cooldowns" }
+    import: { usage: "/<label> import essentials [overwrite]", description: "copy kits from EssentialsX" }
+    reload: { usage: "/<label> reload", description: "reload NexusKits" }

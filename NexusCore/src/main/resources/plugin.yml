@@ -1,0 +1,56 @@
+name: NexusCore
+version: '${project.version}'
+main: dev.nexus.core.NexusCore
+api-version: '26.3'
+description: Shared API, storage, messaging, command and GUI framework for the Nexus plugin ecosystem.
+authors: [Nexus]
+softdepend: [Vault, PlaceholderAPI, LuckPerms, floodgate, Geyser-Spigot, BlueMap, Multiverse-Core]
+folia-supported: false
+
+# The /nexus command is registered at runtime so its name and aliases can be set in config.yml.
+
+permissions:
+  nexus.admin:
+    description: Grants every NexusCore permission.
+    default: op
+    children:
+      nexus.command.help: true
+      nexus.command.menu: true
+      nexus.command.info: true
+      nexus.command.reload: true
+      nexus.command.modules: true
+      nexus.command.player: true
+      nexus.command.debug: true
+      nexus.command.integrations: true
+      nexus.command.log: true
+      nexus.teleport.bypass-delay: true
+  nexus.command.help:
+    description: Use /nexus help.
+    default: true
+  nexus.command.menu:
+    description: Open the Nexus admin panel (/nexus menu; needs NexusMenus).
+    default: op
+  nexus.command.info:
+    description: View NexusCore version, storage and integration status.
+    default: op
+  nexus.command.reload:
+    description: Reload NexusCore and Nexus modules.
+    default: op
+  nexus.command.modules:
+    description: List installed Nexus modules.
+    default: op
+  nexus.command.player:
+    description: View stored Nexus player data.
+    default: op
+  nexus.command.debug:
+    description: Toggle debug logging (all plugins or one).
+    default: op
+  nexus.command.integrations:
+    description: List detected integrations and their versions.
+    default: op
+  nexus.command.log:
+    description: Read the admin action log.
+    default: op
+  nexus.teleport.bypass-delay:
+    description: Skip the teleport warm-up for every Nexus teleport.
+    default: false

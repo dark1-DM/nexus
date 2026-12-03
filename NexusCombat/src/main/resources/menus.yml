@@ -1,0 +1,57 @@
+# ============================================================
+#  NexusCombat menus. Same format as NexusCore's gui.yml.
+#  'T' = combat tag, 'P' = PvP toggle, 'S' = new-player protection (only shown while protected).
+#  Placeholders: <player> <seconds> <opponent> <protection> <cooldown>.
+# ============================================================
+
+status:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>COMBAT</bold></gradient> <dark_gray>› <gray><player>"
+  layout:
+    - "a#######b"
+    - "#-T-P-S-#"
+    - "b###C###a"
+  items:
+    '#': { preset: filler }
+    '-': { preset: filler }
+    'S': { preset: filler }
+    'P': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    'C': { preset: close }
+  tag-item:
+    tagged:
+      material: IRON_SWORD
+      name: "<#FF5C7A><bold>In combat"
+      lore:
+        - "<gray>Opponent: <white><opponent>"
+        - "<gray>Time left: <white><seconds>s"
+        - ""
+        - "<dark_gray>Logging out now kills you."
+    safe:
+      material: SHIELD
+      name: "<#5CE1A0><bold>Not in combat"
+      lore:
+        - "<gray>You can log out safely."
+  pvp-item:
+    "on":
+      material: DIAMOND_SWORD
+      name: "<#FF5C7A><bold>PvP: on"
+      lore:
+        - "<gray>Players can attack you."
+        - ""
+        - "<#4F8CFF>Click to turn PvP off"
+    "off":
+      material: WOODEN_SWORD
+      name: "<#5CE1A0><bold>PvP: off"
+      lore:
+        - "<gray>Players can't attack you,"
+        - "<gray>and you can't attack them."
+        - ""
+        - "<#4F8CFF>Click to turn PvP on"
+  protection-item:
+    material: TOTEM_OF_UNDYING
+    name: "<#FFB86B><bold>New-player protection"
+    lore:
+      - "<gray>Time left: <white><protection>"
+      - ""
+      - "<#FF5C7A>Click to end it early"

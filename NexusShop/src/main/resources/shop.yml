@@ -1,0 +1,123 @@
+# ============================================================
+#  NexusShop catalogue
+#
+#  categories:
+#    <id>:                        # used by /shop <id>
+#      name: "<#4F8CFF>Blocks"    # MiniMessage
+#      icon: BRICKS
+#      slot: 11                   # slot in the main menu (leave out to use the next free '.' slot)
+#      permission: ""             # optional permission to see and use the category
+#      description: ["<gray>..."] # extra lore lines on the category button
+#      items:
+#        <id>:
+#          material: STONE        # or `item:` with a full item (name, lore, custom-model-data, item-model ...)
+#          amount: 16             # items per unit; prices are per unit (default 1)
+#          buy: 8.0               # price to buy one unit (leave out or -1: can't be bought)
+#          sell: 2.0              # money for selling one unit (leave out or -1: can't be sold)
+#          permission: ""         # optional
+#          stock:                 # optional limits, all in units (leave a line out = no limit)
+#            amount: 10           #   units the whole server can buy per restock period
+#            restock: 1d          #   period length (12h, 1d, 7d ...) counted from midnight, or "never"
+#            per-player: 2        #   units one player can buy per period
+#            per-player-sell: 64  #   units one player can sell per period
+#            sell-adds-stock: false # units players sell go back into the stock
+#
+#  Players can only sell items that match exactly (same name, enchantments, damage...), so damaged
+#  tools and renamed items are never bought by the shop unless listed like that.
+# ============================================================
+
+categories:
+  blocks:
+    name: "<#4F8CFF>Building Blocks"
+    icon: BRICKS
+    slot: 20
+    description:
+      - "<gray>Stone, wood, glass and more"
+    items:
+      stone: { material: STONE, amount: 16, buy: 16, sell: 4 }
+      cobblestone: { material: COBBLESTONE, amount: 16, buy: 8, sell: 2 }
+      stone_bricks: { material: STONE_BRICKS, amount: 16, buy: 24 }
+      deepslate: { material: COBBLED_DEEPSLATE, amount: 16, buy: 12, sell: 3 }
+      oak_log: { material: OAK_LOG, amount: 16, buy: 32, sell: 8 }
+      spruce_log: { material: SPRUCE_LOG, amount: 16, buy: 32, sell: 8 }
+      birch_log: { material: BIRCH_LOG, amount: 16, buy: 32, sell: 8 }
+      dark_oak_log: { material: DARK_OAK_LOG, amount: 16, buy: 32, sell: 8 }
+      cherry_log: { material: CHERRY_LOG, amount: 16, buy: 40, sell: 10 }
+      sand: { material: SAND, amount: 16, buy: 16, sell: 4 }
+      glass: { material: GLASS, amount: 16, buy: 24 }
+      bricks: { material: BRICKS, amount: 16, buy: 48 }
+      quartz_block: { material: QUARTZ_BLOCK, amount: 16, buy: 96 }
+      dirt: { material: DIRT, amount: 16, buy: 4, sell: 1 }
+
+  minerals:
+    name: "<#7F5AF0>Ores & Minerals"
+    icon: DIAMOND
+    slot: 22
+    description:
+      - "<gray>Sell what you mine"
+    items:
+      coal: { material: COAL, amount: 16, buy: 48, sell: 16 }
+      iron: { material: IRON_INGOT, amount: 8, buy: 80, sell: 24 }
+      copper: { material: COPPER_INGOT, amount: 16, buy: 48, sell: 12 }
+      gold: { material: GOLD_INGOT, amount: 8, buy: 120, sell: 40 }
+      redstone: { material: REDSTONE, amount: 16, buy: 48, sell: 12 }
+      lapis: { material: LAPIS_LAZULI, amount: 16, buy: 64, sell: 16 }
+      quartz: { material: QUARTZ, amount: 16, buy: 64, sell: 16 }
+      amethyst: { material: AMETHYST_SHARD, amount: 8, buy: 64, sell: 16 }
+      emerald: { material: EMERALD, amount: 1, buy: 100, sell: 25 }
+      diamond: { material: DIAMOND, amount: 1, buy: 250, sell: 60 }
+      netherite: { material: NETHERITE_INGOT, amount: 1, sell: 900, stock: { per-player-sell: 16, restock: 1d } }
+
+  farming:
+    name: "<#5CE1A0>Farming"
+    icon: WHEAT
+    slot: 24
+    description:
+      - "<gray>Seeds, crops and food"
+    items:
+      wheat_seeds: { material: WHEAT_SEEDS, amount: 16, buy: 8 }
+      wheat: { material: WHEAT, amount: 16, buy: 24, sell: 8 }
+      carrot: { material: CARROT, amount: 16, buy: 24, sell: 8 }
+      potato: { material: POTATO, amount: 16, buy: 24, sell: 8 }
+      beetroot: { material: BEETROOT, amount: 16, buy: 24, sell: 8 }
+      pumpkin: { material: PUMPKIN, amount: 8, buy: 32, sell: 10 }
+      melon_slice: { material: MELON_SLICE, amount: 16, buy: 16, sell: 5 }
+      sugar_cane: { material: SUGAR_CANE, amount: 16, buy: 24, sell: 8 }
+      cactus: { material: CACTUS, amount: 16, buy: 24, sell: 6 }
+      bread: { material: BREAD, amount: 16, buy: 48 }
+      cooked_beef: { material: COOKED_BEEF, amount: 16, buy: 80 }
+
+  drops:
+    name: "<#FF5C7A>Mob Drops"
+    icon: BONE
+    slot: 30
+    description:
+      - "<gray>Turn your mob farm into money"
+    items:
+      rotten_flesh: { material: ROTTEN_FLESH, amount: 16, sell: 4 }
+      bone: { material: BONE, amount: 16, buy: 32, sell: 8 }
+      string: { material: STRING, amount: 16, buy: 32, sell: 8 }
+      gunpowder: { material: GUNPOWDER, amount: 16, buy: 64, sell: 16 }
+      spider_eye: { material: SPIDER_EYE, amount: 16, sell: 8 }
+      ender_pearl: { material: ENDER_PEARL, amount: 4, buy: 80, sell: 20 }
+      blaze_rod: { material: BLAZE_ROD, amount: 4, buy: 96, sell: 24 }
+      slime_ball: { material: SLIME_BALL, amount: 8, buy: 64, sell: 16 }
+
+  special:
+    name: "<gradient:#7F5AF0:#4F8CFF>Special</gradient>"
+    icon: NETHER_STAR
+    slot: 32
+    description:
+      - "<gray>Rare and custom items"
+    items:
+      elytra: { material: ELYTRA, buy: 25000, stock: { amount: 3, restock: 7d, per-player: 1 } }
+      totem: { material: TOTEM_OF_UNDYING, buy: 5000, sell: 500, stock: { amount: 10, restock: 1d, per-player: 2 } }
+      name_tag: { material: NAME_TAG, buy: 250 }
+      saddle: { material: SADDLE, buy: 300 }
+      starter_pick:
+        item:
+          material: IRON_PICKAXE
+          name: "<gradient:#7F5AF0:#4F8CFF>Starter Pickaxe"
+          lore:
+            - "<gray>A trusty first pickaxe"
+        buy: 150

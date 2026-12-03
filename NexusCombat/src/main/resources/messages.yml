@@ -1,0 +1,90 @@
+# ============================================================
+#  NexusCombat messages. Same format as NexusCore's messages.yml ([actionbar], [title], [sound]).
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>COMBAT</bold></gradient> <dark_gray>»</dark_gray> "
+
+format:
+  "yes": "yes"
+  "no": "no"
+  "on": "on"
+  "off": "off"
+  monster: "a monster"
+  unknown: "something"
+
+tag:
+  tagged: "<prefix><#FF5C7A>You are in combat with <white><opponent></white>! Don't log out for <white><seconds>s</white>."
+  expired: "<prefix><#5CE1A0>You are no longer in combat."
+  actionbar: "<#FF5C7A>⚔ In combat <dark_gray>» <white><seconds>s"
+  bossbar: "<#FF5C7A>⚔ In combat <dark_gray>» <white><seconds>s"
+  command-blocked: "<prefix><#FF5C7A>You can't use <white><command></white> in combat. <gray>(<seconds>s left)"
+  teleport-blocked: "<prefix><#FF5C7A>You can't teleport in combat. <gray>(<seconds>s left)"
+  flight-blocked: "<prefix><#FF5C7A>You can't fly in combat."
+  elytra-blocked: "<prefix><#FF5C7A>You can't glide in combat."
+  item-blocked: "[actionbar] <#FF5C7A>You can't use <white><item></white> in combat. <gray>(<seconds>s)"
+
+combat-log:
+  broadcast: "<prefix><#FF5C7A><white><player></white> logged out during combat with <white><opponent></white> and was killed."
+  broadcast-no-kill: "<prefix><#FF5C7A><white><player></white> logged out during combat with <white><opponent></white>."
+  broadcast-npc: "<prefix><#FF5C7A><white><player></white> logged out during combat with <white><opponent></white>. Their body stays for <white><seconds>s</white>."
+  npc-name: "<#FF5C7A><player> <gray>(logged out)"
+  npc-killed: "<prefix><#FF5C7A><white><killer></white> killed <white><player></white>'s body. Their items dropped."
+  npc-survived: "<prefix><#FFB86B>You logged out in combat, but your body survived. You keep your items."
+  npc-was-killed: "<prefix><#FF5C7A>You logged out in combat and your body was killed. You lost your items."
+
+safezone:
+  no-pvp: "[actionbar] <#5CE1A0>No PvP in <white><zone></white>."
+  entry-blocked: "[actionbar] <#FF5C7A>You can't enter a safe zone in combat. <gray>(<seconds>s)"
+  list-header: "<prefix><gray>Safe zones:"
+  list-line: "<gray>  • <white><zone></white> <dark_gray>(<where>)"
+  list-source: "<gray>  • <white><source></white> <dark_gray>(external)"
+  list-empty: "<prefix><gray>No safe zones set. Add them in config.yml under safe-zones.zones."
+  list-disabled: "<prefix><gray>Safe zones are switched off (safe-zones.enabled)."
+  here: "<prefix><gray>You are in safe zone <white><zone></white>."
+  not-here: "<prefix><gray>You are not in a safe zone."
+
+pvp:
+  toggled-on: "<prefix><#FF5C7A>PvP is now <bold>on</bold>. <gray>Other players can attack you."
+  toggled-off: "<prefix><#5CE1A0>PvP is now <bold>off</bold>. <gray>Players can't attack you, and you can't attack them."
+  already-on: "<prefix><gray>Your PvP is already on."
+  already-off: "<prefix><gray>Your PvP is already off."
+  cooldown: "<prefix><#FF5C7A>You can change your PvP again in <white><time></white>."
+  tagged: "<prefix><#FF5C7A>You can't change your PvP while in combat."
+  disabled: "<prefix><#FF5C7A>PvP toggling is disabled on this server."
+  you-have-pvp-off: "[actionbar] <#FF5C7A>Your PvP is off. Use /pvp on to fight."
+  target-has-pvp-off: "[actionbar] <#FF5C7A><player> has PvP turned off."
+
+protection:
+  you-are-protected: "[actionbar] <#FF5C7A>You have new-player protection for <time>. Use /pvp on to end it."
+  target-protected: "[actionbar] <#FF5C7A><player> has new-player protection."
+  ended: "<prefix><#FFB86B>Your new-player protection has ended. You can now fight and be attacked."
+
+status:
+  tagged:
+    - "<prefix><white><player></white> is <#FF5C7A>in combat</#FF5C7A> with <white><opponent></white> <gray>(<seconds>s left)"
+    - "<gray>  PvP: <white><pvp></white>  <dark_gray>|</dark_gray>  Protection: <white><protection>"
+  safe:
+    - "<prefix><white><player></white> is <#5CE1A0>not in combat</#5CE1A0>."
+    - "<gray>  PvP: <white><pvp></white>  <dark_gray>|</dark_gray>  Protection: <white><protection>"
+
+admin:
+  tagged: "<prefix><gray>Tagged <white><player></white>."
+  untagged: "<prefix><gray>Removed <white><player></white>'s combat tag."
+  reloaded:
+    - "<prefix><#5CE1A0>NexusCombat reloaded."
+    - "[sound] success"
+
+commands:
+  combat:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusCombat</bold></gradient> <dark_gray>- commands"
+    menu: { usage: "/<label> menu", description: "your combat status menu" }
+    status: { usage: "/<label> status [player]", description: "combat status in chat" }
+    tag: { usage: "/<label> tag <player>", description: "combat-tag a player" }
+    untag: { usage: "/<label> untag <player>", description: "remove a combat tag" }
+    zones: { usage: "/<label> zones", description: "list safe zones and check where you stand" }
+    reload: { usage: "/<label> reload", description: "reload NexusCombat" }
+  pvp:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>PvP</bold></gradient> <dark_gray>- commands"
+    "on": { usage: "/<label> on", description: "turn PvP on (ends new-player protection)" }
+    "off": { usage: "/<label> off", description: "turn PvP off" }
+    status: { usage: "/<label> status", description: "your PvP and combat status" }

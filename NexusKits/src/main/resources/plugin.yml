@@ -1,0 +1,50 @@
+name: NexusKits
+version: '${project.version}'
+main: dev.nexus.kits.NexusKits
+api-version: '26.3'
+description: Kits with cooldowns, prices, previews and a GUI, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+
+# /kit is registered at runtime so its name and aliases can be changed in config.yml.
+
+permissions:
+  nexuskits.use:
+    description: Use /kit and the kits menu.
+    default: true
+  nexuskits.kit.*:
+    description: Claim every kit. Each kit needs nexuskits.kit.<id> unless kits.yml sets another permission (or "").
+    default: op
+  nexuskits.bypass.cooldown:
+    description: Ignore kit cooldowns and the one-time rule.
+    default: op
+  nexuskits.bypass.cost:
+    description: Claim kits that cost money for free.
+    default: op
+  nexuskits.bypass.schedule:
+    description: Claim timed kits outside their available-from / available-until window.
+    default: op
+  nexuskits.admin:
+    description: All NexusKits admin permissions.
+    default: op
+    children:
+      nexuskits.admin.give: true
+      nexuskits.admin.edit: true
+      nexuskits.admin.reset: true
+      nexuskits.admin.reload: true
+      nexuskits.admin.import: true
+  nexuskits.admin.give:
+    description: Give a kit to a player (/kit give), ignoring checks.
+    default: op
+  nexuskits.admin.edit:
+    description: Use the in-game kit editor (/kit editor, /kit edit), create kits from your inventory, change and delete kits.
+    default: op
+  nexuskits.admin.reset:
+    description: Reset a player's kit cooldowns (/kit reset).
+    default: op
+  nexuskits.admin.reload:
+    description: Reload NexusKits.
+    default: op
+  nexuskits.admin.import:
+    description: Copy kits from EssentialsX (/kit import essentials).
+    default: op

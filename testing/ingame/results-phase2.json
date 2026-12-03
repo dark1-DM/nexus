@@ -1,0 +1,192 @@
+[
+ {
+  "name": "economy: /eco status reports EssentialsX as the money provider",
+  "ok": true,
+  "detail": "[21:37:23 INFO]: ECONOMY ? Economy in use: EssentialsX Economy / [21:37:23 INFO]:   NexusEconomy mode: auto (using the other economy) / [21:37:23 INFO]:   Accounts: 0 ? total money: $0.00"
+ },
+ {
+  "name": "economy: /eco set from console (through Vault)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "economy: /pay moves money",
+  "ok": true,
+  "detail": "ECONOMY » Sent $125.00 to Rival.\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana"
+ },
+ {
+  "name": "economy: /eco menu opens the economy menu",
+  "ok": true,
+  "detail": "ECONOMY › Tester"
+ },
+ {
+  "name": "economy: history menu shows the payment",
+  "ok": true,
+  "detail": "HISTORY › Tester ::   |   |   |   | Transactions |   |   |   |   |   | -$125.00 | -$4,101.00 | +$5,000.00 |   |   |   |   |   |   |   |   | ← Back |   | ✕ Close |   |   |  "
+ },
+ {
+  "name": "economy: /baltop explains the ranking needs NexusEconomy balances (EssentialsX mode)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "economy: non-admins can't use /eco give",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "economy: PlaceholderAPI %nexus_economy_*%",
+  "ok": true,
+  "detail": "[21:37:35 INFO]: $875.00 EssentialsX Economy"
+ },
+ {
+  "name": "warps: /warps category moves a warp to Shops",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "warps: categories menu lists Shops with 1 warp",
+  "ok": true,
+  "detail": " : |  : |  : |  : | Categories:Choose a category. |  : |  : |  : |  : |  : | General:Everything else  Warps: 0 Click to browse | Shops:Player shops and markets  Warps: 1 Click to browse | Farms:Farms and resources  Warps: 0 Click to browse | Builds:Bases and builds worth a visit  Warps: 0 Click to browse | Events:Server events  Warps: 0 Click to browse |  : |  : |  : |  : |  : |  : |  : |  : | ✕ C"
+ },
+ {
+  "name": "warps: clicking a category shows its warps",
+  "ok": true,
+  "detail": "WARPS › Browse"
+ },
+ {
+  "name": "warps: owner sets a visit price",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "warps: visiting a priced player warp pays the owner",
+  "ok": true,
+  "detail": "875->835, owner 175->215"
+ },
+ {
+  "name": "homes: homes.world-limits allows only 1 home in \"world\"",
+  "ok": true,
+  "detail": "HOMES » You can only have 1 home(s) in world.\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\nHOMES » You can only have 1 home(s) in world.\n20/20❤                 2"
+ },
+ {
+  "name": "homes: teleport.blocked-from-worlds refuses /home",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "kits: /kit editor opens",
+  "ok": true,
+  "detail": "KITS › Editor"
+ },
+ {
+  "name": "kits: new kit \"event\" created from chat",
+  "ok": true,
+  "detail": "KITS › Edit event 20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\nKITS » Type an id for the new kit (a-z, 0-9, _ and -). The item in your hand becomes its icon.\nType your answer in chat, or cancel to cancel. (30s)\n20/20❤               "
+ },
+ {
+  "name": "kits: Edit items opens the kit chest",
+  "ok": true,
+  "detail": "Kit items › event"
+ },
+ {
+  "name": "kits: closing the chest saves the items",
+  "ok": true,
+  "detail": "KITS » Put the kit's items in the chest and close it to save.\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤           "
+ },
+ {
+  "name": "kits: price, permission and start date set in the editor",
+  "ok": true,
+  "detail": "  |   |   |   | event (event) |   |   |   |   |   | Edit items |   | Display name |   | Description |   | Icon |   |   | Cooldown: 1d |   | Price: $30 |   | Permission |   | Preview |   |   | One time: no |   | First-join kit: no |   | Available from: 2999-01-01 00:00 |   | Available until: - |   |   |   | ← Back |   | Delete kit |   | ✕ Close |   |  "
+ },
+ {
+  "name": "kits: timed kit refused before its start",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "kits: kit made in the editor can be claimed (7 diamonds, $30)",
+  "ok": true,
+  "detail": "diamonds 7"
+ },
+ {
+  "name": "kits: editor changes are written to kits.yml",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "spawn: /setspawn in the nether",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\nSPAWN » Spawn nether set at 8, 100, 8 in world_nether (priority 0, everyone).\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:2"
+ },
+ {
+  "name": "spawn: /spawns world links the nether to its own spawn",
+  "ok": true,
+  "detail": "[21:38:22 INFO]: SPAWN ? Players in world_nether now use the spawn nether."
+ },
+ {
+  "name": "spawn: /spawn in the nether goes to the nether spawn",
+  "ok": true,
+  "detail": "{\"x\":8.5,\"y\":100,\"z\":8.5} the_nether"
+ },
+ {
+  "name": "spawn: /spawn in the overworld still goes to main",
+  "ok": true,
+  "detail": "{\"x\":0.5,\"y\":-60,\"z\":0.5}"
+ },
+ {
+  "name": "spawn: onboarding title for a brand-new player",
+  "ok": true,
+  "detail": "      20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana"
+ },
+ {
+  "name": "spawn: onboarding steps follow one after another",
+  "ok": true,
+  "detail": "ana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/2"
+ },
+ {
+  "name": "essentials: (setup) Essentials home, warp, spawn and kit created",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n[Server: Teleported Tester to 60.500000, 100."
+ },
+ {
+  "name": "essentials: /homes import essentials",
+  "ok": true,
+  "detail": "[21:39:12 INFO]: [NexusCore] [audit] CONSOLE NexusHomes:homes.import EssentialsX (1 imported, 0 existing, 0 invalid)"
+ },
+ {
+  "name": "essentials: imported home works",
+  "ok": true,
+  "detail": "{\"x\":120.5,\"y\":-60,\"z\":120.5}"
+ },
+ {
+  "name": "essentials: /warps import essentials",
+  "ok": true,
+  "detail": "[21:39:16 INFO]: [NexusCore] [audit] CONSOLE NexusWarps:warps.import EssentialsX (1 imported, 0 existing, 0 invalid)"
+ },
+ {
+  "name": "essentials: imported warp works",
+  "ok": true,
+  "detail": "{\"x\":125.5,\"y\":-60,\"z\":125.5}"
+ },
+ {
+  "name": "essentials: /spawns import essentials (default group = main spawn)",
+  "ok": true,
+  "detail": "[21:39:20 INFO]: [NexusCore] [audit] CONSOLE NexusSpawn:spawn.import EssentialsX (1 imported, 0 existing (overwrite))"
+ },
+ {
+  "name": "essentials: /spawn goes to the imported spawn",
+  "ok": true,
+  "detail": "{\"x\":130.5,\"y\":-60,\"z\":130.5}"
+ },
+ {
+  "name": "essentials: /kit import essentials",
+  "ok": true,
+  "detail": "[21:39:26 INFO]: KITS ? Imported 5 kits with 11 items. Skipped 1 that already exist. Unreadable lines: 0. / [21:39:26 INFO]: KITS ? Imported without these item details (not supported): notch: player, color: title, color: author, color: book, firework: color, firework: fade, firework: type, firework: effect, firework: shape / [21:39:26 INFO]: [NexusCore] [audit] CONSOLE NexusKits:kits.import Essent"
+ },
+ {
+  "name": "essentials: imported kit gives the same items (enchanted sword + 12 bread)",
+  "ok": true,
+  "detail": "KITS » You claimed the esskit kit!\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤    "
+ }
+]

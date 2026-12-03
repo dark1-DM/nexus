@@ -1,0 +1,183 @@
+# ============================================================
+#  NexusCosmetics: every cosmetic. Add, remove and change them freely; ids (the keys) are stored per player.
+#  This file is never changed by updates.
+#
+#  type:        particle (looping around the player) | trail (behind a moving player) | join (when joining)
+#               | kill (where your victim dies) | victory (see config.yml victory.triggers) | pet (follows you)
+#  name, icon (material), description (lore lines), rarity (an id from rarities below)
+#  unlock:      permission (default: needs nexuscosmetics.cosmetic.<id>) | free (everyone owns it)
+#               | purchase (buy it in the menu for 'price'; players with the permission own it too)
+#  price:       money for unlock: purchase
+#  permission:  another permission than nexuscosmetics.cosmetic.<id> (optional)
+#
+#  effect (all types except pet):
+#    particle:  a Bukkit particle name (FLAME, DUST, HEART, END_ROD, SOUL_FIRE_FLAME, CHERRY_LEAVES, NOTE, ...)
+#    shape:     point | ring | halo | helix | sphere | wings | orbit | cloud | burst | spiral | fountain
+#    count:     particles per point (default 1)      points: points in the shape (default 16)
+#    radius, height (y offset from the feet), speed, spread (random offset)
+#    color:     "#RRGGBB" for DUST, DUST_COLOR_TRANSITION (with to-color) and ENTITY_EFFECT; size for DUST
+#    block / item: a material for BLOCK, FALLING_DUST and ITEM particles
+#    interval:  looping effects: update every N engine updates (default 1)
+#    duration:  join/kill/victory: how long the animation runs in ticks (default 30)
+#    sound:     "sound.key|volume|pitch" played once (join/kill/victory)
+#    firework:  { colors: ["#7F5AF0"], fade: ["#4F8CFF"], type: BALL|BALL_LARGE|STAR|BURST|CREEPER, flicker, trail }
+#               a firework burst that does no damage (join/victory)
+#    lightning: true   a lightning flash that does no damage and starts no fire (kill/victory)
+#  pet:
+#    entity:    a mob type (FOX, CAT, WOLF, PARROT, RABBIT, AXOLOTL, BEE, ALLAY, FROG, ...)
+#    baby: true/false, name: "<owner>'s fox" (MiniMessage, <owner> = the player), glow: true/false
+#    variant:   for mobs with variants (FOX: RED|SNOW, RABBIT: BROWN|WHITE|GOLD..., PARROT: RED|BLUE|GREEN|CYAN|GRAY)
+# ============================================================
+
+rarities:
+  common: { name: "<gray>Common", color: "<gray>" }
+  rare: { name: "<#4F8CFF>Rare", color: "<#4F8CFF>" }
+  epic: { name: "<#9D7BFF>Epic", color: "<#9D7BFF>" }
+  legendary: { name: "<#FFB86B>Legendary", color: "<#FFB86B>" }
+
+cosmetics:
+  # ---------------------------------------------------------------- particles
+  flame-halo:
+    type: particle
+    name: "Flame Halo"
+    icon: BLAZE_POWDER
+    rarity: rare
+    unlock: purchase
+    price: 2500
+    description: ["<gray>A ring of fire above your head."]
+    effect: { particle: FLAME, shape: halo, points: 14, radius: 0.45, height: 2.15, interval: 2 }
+  arcane-aura:
+    type: particle
+    name: "Arcane Aura"
+    icon: AMETHYST_SHARD
+    rarity: epic
+    description: ["<gray>Purple sparks circle around you."]
+    effect: { particle: DUST, color: "#9D7BFF", size: 1.0, shape: helix, points: 2, radius: 0.8, height: 0.1 }
+  angel-wings:
+    type: particle
+    name: "Angel Wings"
+    icon: FEATHER
+    rarity: legendary
+    description: ["<gray>Wings of light on your back."]
+    effect: { particle: END_ROD, shape: wings, points: 22, radius: 1.1, height: 1.35, interval: 4 }
+  cherry-cloud:
+    type: particle
+    name: "Cherry Cloud"
+    icon: CHERRY_LEAVES
+    rarity: common
+    unlock: free
+    description: ["<gray>Petals fall around you."]
+    effect: { particle: CHERRY_LEAVES, shape: cloud, points: 2, radius: 0.6, height: 2.6, interval: 3 }
+
+  # ---------------------------------------------------------------- trails
+  heart-trail:
+    type: trail
+    name: "Heart Trail"
+    icon: RED_DYE
+    rarity: common
+    unlock: free
+    description: ["<gray>Leave hearts where you walk."]
+    effect: { particle: HEART, count: 1, spread: 0.2, interval: 3 }
+  soul-trail:
+    type: trail
+    name: "Soul Trail"
+    icon: SOUL_TORCH
+    rarity: rare
+    unlock: purchase
+    price: 1500
+    description: ["<gray>Blue soul flames follow you."]
+    effect: { particle: SOUL_FIRE_FLAME, count: 2, spread: 0.15 }
+  rainbow-trail:
+    type: trail
+    name: "Nexus Trail"
+    icon: PURPLE_DYE
+    rarity: epic
+    description: ["<gray>A purple to blue streak."]
+    effect: { particle: DUST_COLOR_TRANSITION, color: "#7F5AF0", to-color: "#4F8CFF", size: 1.2, count: 3, spread: 0.2 }
+
+  # ---------------------------------------------------------------- join effects
+  firework-entrance:
+    type: join
+    name: "Firework Entrance"
+    icon: FIREWORK_ROCKET
+    rarity: rare
+    unlock: purchase
+    price: 3000
+    description: ["<gray>Arrive with a firework."]
+    effect:
+      particle: FIREWORK
+      shape: fountain
+      points: 24
+      radius: 1.2
+      duration: 20
+      sound: "entity.firework_rocket.launch|1.0|1.0"
+      firework: { colors: ["#7F5AF0", "#4F8CFF"], fade: ["#FFFFFF"], type: BALL_LARGE, trail: true }
+  portal-arrival:
+    type: join
+    name: "Portal Arrival"
+    icon: ENDER_PEARL
+    rarity: common
+    unlock: free
+    description: ["<gray>Step out of a portal swirl."]
+    effect: { particle: PORTAL, shape: spiral, points: 30, radius: 1.0, duration: 30, sound: "block.portal.travel|0.3|1.6" }
+
+  # ---------------------------------------------------------------- kill effects
+  blood-burst:
+    type: kill
+    name: "Crimson Burst"
+    icon: REDSTONE
+    rarity: common
+    unlock: free
+    description: ["<gray>A burst of red where they fall."]
+    effect: { particle: BLOCK, block: REDSTONE_BLOCK, shape: burst, points: 30, radius: 0.6, duration: 1, sound: "entity.player.hurt_sweet_berry_bush|0.8|0.8" }
+  thunder-strike:
+    type: kill
+    name: "Thunder Strike"
+    icon: LIGHTNING_ROD
+    rarity: legendary
+    description: ["<gray>Lightning marks your victory."]
+    effect: { particle: ELECTRIC_SPARK, shape: burst, points: 40, radius: 1.0, duration: 10, lightning: true }
+
+  # ---------------------------------------------------------------- victory effects
+  totem-victory:
+    type: victory
+    name: "Totem Celebration"
+    icon: TOTEM_OF_UNDYING
+    rarity: epic
+    unlock: purchase
+    price: 5000
+    description: ["<gray>Golden sparks when you win."]
+    effect: { particle: TOTEM_OF_UNDYING, shape: fountain, points: 30, radius: 1.0, duration: 30, sound: "item.totem.use|0.5|1.2" }
+  notes-victory:
+    type: victory
+    name: "Victory Song"
+    icon: NOTE_BLOCK
+    rarity: common
+    unlock: free
+    description: ["<gray>A little tune when you win."]
+    effect: { particle: NOTE, shape: ring, points: 12, radius: 1.0, height: 2.2, duration: 20, sound: "block.note_block.chime|1.0|1.4" }
+
+  # ---------------------------------------------------------------- pets
+  fox-pet:
+    type: pet
+    name: "Fox Kit"
+    icon: SWEET_BERRIES
+    rarity: rare
+    unlock: purchase
+    price: 4000
+    description: ["<gray>A small fox that follows you."]
+    pet: { entity: FOX, baby: true, name: "<#FFB86B><owner>'s fox", variant: RED }
+  snow-fox-pet:
+    type: pet
+    name: "Snow Fox"
+    icon: SNOWBALL
+    rarity: epic
+    description: ["<gray>A white fox from the north."]
+    pet: { entity: FOX, baby: true, name: "<white><owner>'s snow fox", variant: SNOW }
+  axolotl-pet:
+    type: pet
+    name: "Pocket Axolotl"
+    icon: AXOLOTL_BUCKET
+    rarity: legendary
+    description: ["<gray>Somehow fine on land."]
+    pet: { entity: AXOLOTL, baby: true, name: "<#FF9ECF><owner>'s axolotl", glow: false }

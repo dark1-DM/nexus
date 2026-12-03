@@ -1,0 +1,109 @@
+# ============================================================
+#  NexusDiscord configuration
+#  What the Discord messages look like is in formats.yml, in-game texts in messages.yml.
+#  Reload with /ndiscord reload or /nexus reload discord.
+#
+#  NEVER put a bot token here. NexusDiscord needs none: it sends through DiscordSRV (which has its own bot) or
+#  through webhooks. Webhook URLs are secrets too: keep them out of screenshots and support tickets, or put them in
+#  environment variables and write env:VARIABLE_NAME here. They are never written to the log.
+# ============================================================
+
+transport:
+  # auto:       DiscordSRV when it is installed and connected, otherwise webhooks.
+  # discordsrv: only DiscordSRV (messages wait until it is connected).
+  # webhook:    only webhooks.
+  mode: auto
+  # Webhook messages waiting to be sent, per webhook. When full, the oldest is dropped (and counted in /ndiscord status).
+  queue-size: 500
+  # Seconds before a webhook request is given up (it is retried up to 3 times on rate limits and server errors).
+  timeout-seconds: 10
+  # After /ndiscord reload, how long (milliseconds) messages already queued keep being sent in the background.
+  reload-drain-millis: 5000
+  # Only for testing with a local fake Discord: allow http://localhost / 127.0.0.1 webhook URLs.
+  allow-local-webhooks: false
+
+# Where messages go. Each channel has a DiscordSRV target and/or a webhook:
+#   discordsrv: a DiscordSRV game channel name from its config (like "global") or a Discord channel id (digits)
+#   webhook:    https://discord.com/api/webhooks/<id>/<token>  or  env:NAME_OF_ENVIRONMENT_VARIABLE
+# In auto mode each message uses DiscordSRV when the channel has a DiscordSRV target and DiscordSRV is installed
+# (messages wait while it connects), otherwise the channel's webhook. A channel with neither is skipped.
+channels:
+  chat:
+    discordsrv: "global"
+    webhook: ""
+  events:
+    discordsrv: "global"
+    webhook: ""
+  announcements:
+    discordsrv: "global"
+    webhook: ""
+  staff:
+    discordsrv: ""
+    webhook: ""
+  status:
+    discordsrv: ""
+    webhook: ""
+
+# What is posted. 'format' is the entry in formats.yml, 'channel' one of the channels above.
+events:
+  # join / leave / chat: "auto" posts them only when DiscordSRV is NOT the transport, because DiscordSRV already
+  # posts joins, leaves and chat itself (true/false to force).
+  join: { enabled: auto, channel: events, format: join }
+  first-join: { enabled: true, channel: events, format: first-join }
+  leave: { enabled: auto, channel: events, format: leave }
+  chat: { enabled: auto, channel: chat, format: chat }
+  death: { enabled: false, channel: events, format: death }
+  server-start: { enabled: true, channel: events, format: server-start }
+  server-stop: { enabled: true, channel: events, format: server-stop }
+  # Admin actions written to the Nexus admin log (give money, delete warps, ...). 'actions' are patterns like
+  # "eco.*" or "*"; 'ignore' wins over 'actions'.
+  staff-actions: { enabled: true, channel: staff, format: staff-action, actions: ["*"], ignore: ["cosmetic.buy"] }
+  # /ndiscord staff <message>
+  staff-note: { enabled: true, channel: staff, format: staff-note }
+  # NexusAuction: new listings and sales from this price up.
+  auction-listed: { enabled: false, channel: announcements, format: auction-listed, min-price: 0 }
+  auction-sold: { enabled: true, channel: announcements, format: auction-sold, min-price: 1000 }
+  # NexusCrates: prizes. only-broadcast = only prizes that are broadcast in game too.
+  crate-win: { enabled: true, channel: announcements, format: crate-win, only-broadcast: true }
+  # NexusQuests: completed quests of these types (story, daily, weekly, permanent, repeatable).
+  quest-complete: { enabled: true, channel: announcements, format: quest-complete, types: [story] }
+
+# A status message (online players, TPS, uptime) that is edited in place, not posted again.
+status:
+  enabled: false
+  channel: status
+  update-seconds: 60
+  # Players listed by name at most.
+  max-names: 20
+
+# Commands typed in Discord (needs DiscordSRV, which reads the messages). Each command can require Discord roles
+# (names or ids; empty = everyone) and a linked Minecraft account.
+discord-commands:
+  enabled: true
+  prefix: "!"
+  # Only in these DiscordSRV channels (game channel names or ids). Empty = every channel DiscordSRV reads.
+  channels: []
+  commands:
+    status: { enabled: true, roles: [], require-linked: false }
+    players: { enabled: true, roles: [], require-linked: false }
+    profile: { enabled: true, roles: [], require-linked: false }
+    me: { enabled: true, roles: [], require-linked: true }
+  # The values shown by !profile / !me: Nexus placeholders without % (see PLACEHOLDERS.md). Players who are offline
+  # show what the plugins still know about them, "-" when nothing.
+  profile:
+    balance: "core_balance_formatted"
+    playtime: "core_playtime_formatted"
+    origin: "origins_name"
+    quests: "quests_completions"
+
+# Shown for players in embeds (author icon, thumbnails). {uuid} and {player} are replaced.
+avatar-url: "https://mc-heads.net/avatar/{uuid}/64"
+# Chat over webhooks uses the player's name and head as the sender.
+webhook-chat-as-player: true
+
+commands:
+  ndiscord:
+    enabled: true
+    name: ndiscord
+    aliases:
+    - nexusdiscord

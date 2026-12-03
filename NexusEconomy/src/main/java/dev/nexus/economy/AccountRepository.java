@@ -1,0 +1,116 @@
+package dev.nexus.economy;
+
+import dev.nexus.core.database.DatabaseService;
+import dev.nexus.core.database.Migration;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.Collection;
+import java.util.List;
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+
+/** Tables {@code <prefix>economy_accounts} and {@code <prefix>economy_transactions}. */
+public final class AccountRepository {
+
+    private static final List<String> ACCOUNT_COLUMNS = List.of("uuid", "name", "balance", "created_at", "updated_at");
+
+    private final DatabaseService db;
+    private final String accounts;
+    private final String transactions;
+
+    public AccountRepository(DatabaseService db) throws SQLException {
+        this.db = db;
+        this.accounts = db.table("economy_accounts");
+        this.transactions = db.table("economy_transactions");
+        db.migrate("economy", List.of(
+                Migration.of(1, "create account and transaction tables", db, d -> List.of(
+                        "CREATE TABLE IF NOT EXISTS " + accounts + " ("
+                                + "uuid CHAR(36) NOT NULL PRIMARY KEY, "
+                                + "name VARCHAR(16) NOT NULL, "
+                                + "balance BIGINT NOT NULL, "
+                                + "created_at BIGINT NOT NULL, "
+                                + "updated_at BIGINT NOT NULL)",
+                        "CREATE INDEX " + d.table("economy_accounts_balance_idx") + " ON " + accounts + " (balance)",
+                        "CREATE TABLE IF NOT EXISTS " + transactions + " ("
+                                + "id " + d.type().autoIncrementPrimaryKey() + ", "
+                                + "created_at BIGINT NOT NULL, "
+                                + "account CHAR(36) NOT NULL, "
+                                + "account_name VARCHAR(16) NOT NULL, "
+                                + "type VARCHAR(16) NOT NULL, "
+                                + "amount BIGINT NOT NULL, "
+                                + "balance_after BIGINT NOT NULL, "
+                                + "other CHAR(36) NULL, "
+                                + "other_name VARCHAR(16) NULL, "
+                                + "actor VARCHAR(32) NULL, "
+                                + "source VARCHAR(48) NULL, "
+                                + "note VARCHAR(128) NULL)",
+                        "CREATE INDEX " + d.table("economy_tx_account_idx") + " ON " + transactions + " (account, id)",
+                        "CREATE INDEX " + d.table("economy_tx_time_idx") + " ON " + transactions + " (created_at)"))));
+    }
+
+    /** All accounts, read once on enable before players can join. */
+    public List<Account> loadAll() throws SQLException {
+        return db.select("SELECT * FROM " + accounts, rs -> new Account(UUID.fromString(rs.getString("uuid")),
+                rs.getString("name"), rs.getLong("balance"), rs.getLong("created_at"), rs.getLong("updated_at")));
+    }
+
+    /** Writes balances and history rows in one transaction (blocking; called off the main thread or on shutdown). */
+    public void write(Collection<Account> changed, Collection<Transaction> rows) throws SQLException {
+        if (changed.isEmpty() && rows.isEmpty()) {
+            return;
+        }
+        String upsert = db.type().upsert(accounts, List.of("uuid"), ACCOUNT_COLUMNS);
+        String insert = "INSERT INTO " + transactions + " (created_at, account, account_name, type, amount, balance_after, "
+                + "other, other_name, actor, source, note) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        db.transaction((Connection c) -> {
+            try (PreparedStatement ps = c.prepareStatement(upsert)) {
+                for (Account a : changed) {
+                    DatabaseService.bind(ps, a.uuid().toString(), a.name(), a.balance(), a.createdAt(), a.updatedAt());
+                    ps.addBatch();
+                }
+                ps.executeBatch();
+            }
+            try (PreparedStatement ps = c.prepareStatement(insert)) {
+                for (Transaction t : rows) {
+                    DatabaseService.bind(ps, t.time(), t.account().toString(), clip(t.accountName(), 16), t.type().name(),
+                            t.amount(), t.balanceAfter(), t.other() == null ? null : t.other().toString(),
+                            clip(t.otherName(), 16), clip(t.actor(), 32), clip(t.source(), 48), clip(t.note(), 128));
+                    ps.addBatch();
+                }
+                ps.executeBatch();
+            }
+            return null;
+        });
+    }
+
+    /** A page of one account's history, newest first. */
+    public CompletableFuture<List<Transaction>> history(UUID account, int offset, int limit) {
+        return db.selectAsync("SELECT * FROM " + transactions + " WHERE account = ? ORDER BY id DESC LIMIT ? OFFSET ?",
+                AccountRepository::mapTx, account.toString(), limit, offset);
+    }
+
+    public CompletableFuture<Integer> purgeOlderThan(long cutoffMillis) {
+        return db.updateAsync("DELETE FROM " + transactions + " WHERE created_at < ?", cutoffMillis);
+    }
+
+    private static Transaction mapTx(ResultSet rs) throws SQLException {
+        String other = rs.getString("other");
+        TxType type;
+        try {
+            type = TxType.valueOf(rs.getString("type"));
+        } catch (IllegalArgumentException e) {
+            type = TxType.DEPOSIT;
+        }
+        return new Transaction(rs.getLong("id"), rs.getLong("created_at"), UUID.fromString(rs.getString("account")),
+                rs.getString("account_name"), type, rs.getLong("amount"), rs.getLong("balance_after"),
+                other == null ? null : UUID.fromString(other), rs.getString("other_name"), rs.getString("actor"),
+                rs.getString("source"), rs.getString("note"));
+    }
+
+    private static String clip(String s, int max) {
+        return s == null || s.length() <= max ? s : s.substring(0, max);
+    }
+}

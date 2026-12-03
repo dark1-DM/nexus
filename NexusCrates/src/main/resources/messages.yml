@@ -1,0 +1,97 @@
+# ============================================================
+#  NexusCrates messages. Same format as NexusCore's messages.yml ([actionbar], [title], [sound]).
+#  Common placeholders: <crate> (display name), <crate_id>.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>CRATES</bold></gradient> <dark_gray>»</dark_gray> "
+
+error:
+  unknown-crate: "<prefix><#FF5C7A>There is no crate called <white><crate></white>."
+
+open:
+  no-key: "<prefix><#FF5C7A>You need a key for the <crate></#FF5C7A><#FF5C7A>.</#FF5C7A> <gray>Check <white>/crate keys</white>."
+  no-permission: "<prefix><#FF5C7A>You can't open the <crate><#FF5C7A>."
+  no-rewards: "<prefix><#FF5C7A>The <crate> <#FF5C7A>has no prizes yet."
+  inventory-full: "<prefix><#FF5C7A>Make room in your inventory first. <gray>Your key was not used."
+  busy: "<prefix><#FF5C7A>You're already opening a crate."
+  loading: "<prefix><gray>Your keys are still loading, try again in a moment."
+  at-block: "<prefix><#FF5C7A>Open the <crate> <#FF5C7A>at its block."
+  won: "<prefix><gray>You won <reward> <dark_gray>(<rarity><dark_gray>, <chance>)</dark_gray> <gray>from the <crate><gray>!"
+  recovered: "<prefix><gray>Your last <crate> <gray>opening was interrupted. Here is your prize: <reward><gray>."
+  broadcast: "<prefix><white><player></white> <gray>won <reward> <gray>from the <crate><gray>!"
+
+keys:
+  received: "<prefix><#5CE1A0>You received <white><amount></white> key(s) for the <crate><#5CE1A0>."
+  header: "<prefix><gray>Keys of <white><player></white>:"
+  entry: "<gray>  <crate><dark_gray>: <white><virtual_keys></white> virtual, <white><physical_keys></white> in inventory"
+
+list:
+  header: "<prefix><gray>Crates (<white><count></white>):"
+  entry: "<gray>  <#4F8CFF>●</#4F8CFF> <crate> <dark_gray>(<crate_id>) <gray><rewards> prizes, <blocks> blocks, <mode> keys, <animation>"
+
+admin:
+  keys-given: "<prefix><#5CE1A0>Gave <white><amount></white> <type> key(s) for <crate> <#5CE1A0>to <white><player></white>."
+  keys-given-all: "<prefix><#5CE1A0>Gave <white><amount></white> <type> key(s) for <crate> <#5CE1A0>to <white><count></white> players."
+  keys-taken: "<prefix><gray>Took <white><amount></white> virtual key(s) for <crate> <gray>from <white><player></white>."
+  not-enough-keys: "<prefix><#FF5C7A><player> doesn't have <amount> virtual key(s) for <crate><#FF5C7A>."
+  bad-key-type: "<prefix><#FF5C7A>Key type must be physical or virtual, not <white><type></white>."
+  created: "<prefix><#5CE1A0>Created crate <white><crate></white>. <gray>Look at a block and use /crate setblock <crate>, then add prizes with /crate addreward."
+  create-failed: "<prefix><#FF5C7A>Can't create <white><crate></white>: the id is taken or invalid (a-z, 0-9, _ and -)."
+  look-at-block: "<prefix><#FF5C7A>Look at the block you want to turn into a crate."
+  already-crate: "<prefix><#FF5C7A>That block is already a crate."
+  not-a-crate: "<prefix><#FF5C7A>You aren't looking at a crate block."
+  block-set: "<prefix><#5CE1A0>The block at <white><x> <y> <z></white> is now a <crate><#5CE1A0>."
+  block-removed: "<prefix><gray>That block is no longer a <crate><gray>."
+  break-hint: "<prefix><gray>This is a <crate><gray>. Remove it with <white>/crate removeblock</white> first."
+  hold-item: "<prefix><#FF5C7A>Hold the item to add as a prize."
+  bad-reward-id: "<prefix><#FF5C7A><white><reward></white> isn't a valid prize id (a-z, 0-9, _ and -)."
+  reward-added: "<prefix><#5CE1A0>Added prize <white><reward_id></white> to <crate><#5CE1A0> (<chance> chance)."
+  reward-removed: "<prefix><gray>Removed prize <white><reward></white> from <white><crate_id></white>."
+  unknown-reward: "<prefix><#FF5C7A>Crate <white><crate_id></white> has no prize <white><reward></white>."
+  weight-set: "<prefix><#5CE1A0>Prize <white><reward_id></white> in <crate> <#5CE1A0>now has a <chance> chance."
+  reloaded:
+    - "<prefix><#5CE1A0>NexusCrates reloaded (<count> crates)."
+    - "[sound] success"
+
+editor:
+  "yes": "<#5CE1A0>yes"
+  "no": "<#FF5C7A>no"
+  none: "none"
+  saved: "<prefix><#5CE1A0>Saved."
+  bad-value: "<prefix><#FF5C7A><white><value></white> isn't valid here. Nothing changed."
+  prompt-crate-id: "<prefix><gray>Type an id for the new crate (a-z, 0-9, _ and -), or <white>cancel</white>."
+  prompt-crate-name: "<prefix><gray>Type the crate's display name (colours like <white><#4F8CFF></white> work), or <white>cancel</white>."
+  prompt-crate-permission: "<prefix><gray>Type the permission needed to open it, <white>none</white> for everyone, or <white>cancel</white>."
+  prompt-weight: "<prefix><gray>Type the prize's weight (0 or more; chance = weight / all weights), or <white>cancel</white>."
+  prompt-prize-name: "<prefix><gray>Type the prize's display name, or <white>cancel</white>."
+  confirm-delete-crate: "<#FF5C7A>Delete <crate><#FF5C7A> with all its prizes and blocks?"
+  confirm-remove-prize: "<#FF5C7A>Remove <reward><#FF5C7A>?"
+  crate-deleted: "<prefix><gray>Deleted crate <white><crate_id></white>. Players' virtual keys for it stay saved."
+  delete-confirm-command: "<prefix><#FF5C7A>This deletes <crate><#FF5C7A> with all prizes and blocks. Type <white>/crate delete <crate_id> confirm</white>."
+
+stats:
+  header-all: "<prefix><gray>Crate openings:"
+  crate-line: "<gray>  <crate><dark_gray>: <white><opens></white> opened"
+  header: "<prefix><crate><gray>: <white><opens></white> opened by <white><players></white> players"
+  prize-line: "<gray>  <reward><dark_gray>: <white><wins></white>x <gray>(<white><actual></white> won, <white><chance></white> chance)"
+
+commands:
+  crate:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusCrates</bold></gradient> <dark_gray>- commands"
+    menu: { usage: "/<label> menu", description: "the crates menu" }
+    open: { usage: "/<label> open <crate>", description: "open a crate with a key" }
+    preview: { usage: "/<label> preview <crate>", description: "see a crate's prizes and chances" }
+    keys: { usage: "/<label> keys [player]", description: "your keys" }
+    givekey: { usage: "/<label> givekey <player|*> <crate> [amount] [physical|virtual]", description: "give keys" }
+    takekey: { usage: "/<label> takekey <player> <crate> [amount]", description: "take virtual keys" }
+    create: { usage: "/<label> create <id>", description: "create a crate" }
+    setblock: { usage: "/<label> setblock <crate>", description: "turn the block you look at into a crate" }
+    removeblock: { usage: "/<label> removeblock", description: "remove the crate you look at" }
+    addreward: { usage: "/<label> addreward <crate> <id> [weight]", description: "add the held item as a prize" }
+    removereward: { usage: "/<label> removereward <crate> <id>", description: "remove a prize" }
+    setweight: { usage: "/<label> setweight <crate> <id> <weight>", description: "change a prize's chance" }
+    list: { usage: "/<label> list", description: "all crates" }
+    editor: { usage: "/<label> editor [crate]", description: "edit crates in a menu" }
+    delete: { usage: "/<label> delete <crate> confirm", description: "delete a crate" }
+    stats: { usage: "/<label> stats [crate]", description: "how often crates were opened and prizes won" }
+    reload: { usage: "/<label> reload", description: "reload NexusCrates" }

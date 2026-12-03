@@ -1,0 +1,139 @@
+# ============================================================
+#  NexusCore messages
+#  Formats: MiniMessage (<red>, <gradient:#a:#b>, <bold>), hex (&#7F5AF0) and legacy (&a).
+#  Placeholders can be written as <name> or {name}. PlaceholderAPI placeholders work when installed.
+#  Start a line with [actionbar] or [title] (title | subtitle) to change how it is shown,
+#  or add a line "[sound] success" to play a sound from config.yml (or a raw sound key).
+#  Set a message to "" to disable it.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>NEXUS</bold></gradient> <dark_gray>»</dark_gray> "
+
+general:
+  no-permission:
+    - "<prefix><#FF5C7A>You don't have permission to do that."
+    - "[sound] error"
+  player-only: "<prefix><#FF5C7A>Only players can use this command."
+  player-not-online: "<prefix><#FF5C7A><player> is not online."
+  number-out-of-range: "<prefix><#FF5C7A><input> must be between <min> and <max>."
+  command-error: "<prefix><#FF5C7A>Something went wrong running that command. Staff can find details in the console."
+  player-not-found: "<prefix><red>No player named <white><player></white> has joined this server."
+  invalid-number: "<prefix><red><input> is not a valid number."
+  on-cooldown: "<prefix><red>Please wait <white><time></white> before doing that again."
+  not-enough-money: "<prefix><red>You need <white><amount></white> but only have <white><balance></white>."
+  economy-unavailable: "<prefix><red>The economy is not available right now."
+
+teleport:
+  warmup: "<prefix><gray>Teleporting in <#4F8CFF><seconds>s</#4F8CFF>. Don't move!"
+  countdown: "[actionbar] <gray>Teleporting in <#4F8CFF><seconds>s</#4F8CFF>..."
+  cancelled-move: "<prefix><red>Teleport cancelled because you moved."
+  cancelled-damage: "<prefix><red>Teleport cancelled because you took damage."
+  unsafe: "<prefix><red>That destination is not safe to teleport to."
+  failed: "<prefix><red>The teleport failed. Please try again."
+
+input:
+  hint: "<gray>Type your answer in chat, or <white><cancel_word></white> to cancel. (<seconds>s)"
+  cancelled: "<prefix><gray>Cancelled."
+  timed-out: "<prefix><gray>You took too long to answer."
+
+time:
+  weeks: "w"
+  days: "d"
+  hours: "h"
+  minutes: "m"
+  seconds: "s"
+  now: "now"
+
+gui:
+  no-access:
+    - "<prefix><#FF5C7A>You can't open that menu."
+    - "[sound] error"
+  confirm-reload-all: "Reload all Nexus plugins?"
+  confirm-reload-module: "Reload <module>?"
+
+command:
+  usage: "<prefix><gray>Usage: <white><usage>"
+  help-header: "<gradient:#7F5AF0:#4F8CFF><bold><plugin></bold></gradient> <dark_gray>- commands"
+  help-entry: "<#4F8CFF><usage> <dark_gray>- <gray><description>"
+  unknown-subcommand: "<prefix><#FF5C7A>Unknown subcommand. Use <white>/<label> help</white>."
+  info:
+    header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusCore</bold></gradient> <gray>v<version>"
+    database: "<gray>Storage: <white><type>"
+    economy: "<gray>Economy: <white><provider>"
+    modules: "<gray>Modules loaded: <white><count>"
+    integration-on: "<gray>  <green>✔</green> <white><name>"
+    integration-off: "<gray>  <red>✘</red> <dark_gray><name>"
+    integrations: "<gray>Integrations active: <white><active></white>/<total> <dark_gray>(/<label> integrations)"
+    environment: "<gray>Server: <white>Minecraft <minecraft></white>, Java <white><java></white>, Core API <white><api>"
+    environment-warning: "<yellow>  This Minecraft or Java version is not one Nexus was tested on."
+  integrations:
+    header: "<prefix><gray>Integrations (<white><active></white> active of <white><total></white> known):"
+    active: "<gray>  <green>✔</green> <white><name></white> <dark_gray><version> · <purpose>"
+    disabled: "<gray>  <yellow>●</yellow> <white><name></white> <dark_gray><version> · switched off in integrations.yml"
+    outdated: "<gray>  <red>!</red> <white><name></white> <dark_gray><version> · needs <min> or newer"
+    missing: "<gray>  <dark_gray>✘ <name> · not installed"
+    missing-summary: "<dark_gray>  Not installed: <names>"
+  reload:
+    success:
+      - "<prefix><#5CE1A0>Reloaded NexusCore and all modules in <ms>ms."
+      - "[sound] success"
+    partial: "<prefix><yellow>Reloaded in <ms>ms, but these had problems (files with errors keep their previous settings): <white><failed></white>. Check the console."
+    module-success:
+      - "<prefix><#5CE1A0>Reloaded <white><module></white> in <ms>ms."
+      - "[sound] success"
+    module-failed: "<prefix><red>Reloading <white><module></white> failed. Check the console."
+    module-config-errors: "<prefix><yellow>Reloaded <white><module></white>, but these files have errors and kept their previous settings: <white><files></white>"
+    unknown-module: "<prefix><red>No Nexus module called <white><module></white>."
+  modules:
+    header: "<prefix><gray>Nexus modules (<white><count></white>):"
+    none: "<gray>  No Nexus plugins are installed yet."
+    entry: "<gray>  <#4F8CFF>●</#4F8CFF> <white><name></white> <dark_gray>v<version> (<id>)"
+  player:
+    usage: "<prefix><red>Usage: /<label> player <name>"
+    online-now: "online now"
+    info:
+      - "<gradient:#7F5AF0:#4F8CFF><bold><player></bold></gradient> <dark_gray>(<uuid>)"
+      - "<gray>First joined: <white><first_join>"
+      - "<gray>Last seen: <white><last_seen>"
+      - "<gray>Playtime: <white><playtime>"
+      - "<gray>Platform: <white><platform>"
+  debug:
+    enabled: "<prefix><green>Debug logging enabled."
+    disabled: "<prefix><gray>Debug logging disabled."
+    module-enabled: "<prefix><green>Debug logging enabled for <white><module></white>."
+    module-disabled: "<prefix><gray>Debug logging disabled for <white><module></white>."
+    unknown-module: "<prefix><red>No plugin called <white><module></white>."
+  log:
+    header: "<prefix><gray>Admin log <dark_gray>(newest first, <count> shown)"
+    empty: "<prefix><gray>No admin actions logged yet."
+    entry: "<dark_gray><time> <white><actor></white> <#4F8CFF><plugin>:<action></#4F8CFF> <gray><target> <dark_gray><details>"
+    failed: "<prefix><red>Could not read the admin log. Check the console."
+
+# Usage and descriptions for /nexus sub-commands (shown in /nexus help).
+commands:
+  nexus:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusCore</bold></gradient> <dark_gray>- commands"
+    menu:
+      usage: "/<label> menu"
+      description: "open the admin panel"
+    info:
+      usage: "/<label> info"
+      description: "version, storage and integrations"
+    modules:
+      usage: "/<label> modules [list]"
+      description: "installed Nexus plugins"
+    reload:
+      usage: "/<label> reload [module|all]"
+      description: "reload configuration"
+    player:
+      usage: "/<label> player <name>"
+      description: "stored player data"
+    debug:
+      usage: "/<label> debug [plugin] [on|off]"
+      description: "toggle debug logging, for all or one plugin"
+    integrations:
+      usage: "/<label> integrations [all]"
+      description: "detected plugins, versions and hooks"
+    log:
+      usage: "/<label> log [player] [count]"
+      description: "recent admin actions"

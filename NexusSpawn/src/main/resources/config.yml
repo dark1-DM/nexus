@@ -1,0 +1,107 @@
+# ============================================================
+#  NexusSpawn configuration. Spawn points are in spawns.yml, messages in messages.yml, menus in menus.yml.
+#  Reload with /spawns reload or /nexus reload spawn.
+# ============================================================
+
+spawn:
+  # Name of the main spawn (the protected one, and what /setspawn sets without a name).
+  main: main
+
+first-join:
+  # Send brand-new players to the first-join spawn (or the normal spawn when it isn't set).
+  teleport: true
+  spawn: first-join
+
+# Web map (BlueMap): spawns as markers. Needs BlueMap.
+bluemap:
+  enabled: true
+  label: "Spawns"
+  default-hidden: false
+  # Name shown for the main spawn.
+  main-label: "Spawn"
+  # Also show spawns that need a permission.
+  permission-spawns: false
+
+# World-specific spawns. A world listed here uses its own spawn for /spawn, respawning and void rescue, e.g.
+#   worlds:
+#     world_nether: nether      (set the "nether" spawn with /setspawn nether, then /spawns world world_nether nether)
+# Linked spawns are only used in their own world. Players in other worlds use the normal spawn.
+world-spawns:
+  worlds: {}
+  # Worlds that are not listed use the best spawn located in the same world, if there is one.
+  same-world: false
+
+# Steps shown to brand-new players after the first-join teleport, one after another. Each step:
+#   delay-seconds     wait before this step
+#   message           a key in messages.yml (onboarding.*); it may hold [title], [actionbar] and [sound] lines
+#   commands          console commands ({player} = name, {uuid})
+#   player-commands   commands the player runs (e.g. "kit starter")
+# Leaving the server stops it. nexusspawn.bypass.onboarding skips it; /spawns onboarding <player> replays it.
+onboarding:
+  enabled: true
+  steps:
+    - { delay-seconds: 2, message: onboarding.welcome }
+    - { delay-seconds: 4, message: onboarding.spawn }
+    - { delay-seconds: 5, message: onboarding.homes }
+    - { delay-seconds: 5, message: onboarding.warps }
+    - { delay-seconds: 5, message: onboarding.money }
+    - { delay-seconds: 4, message: onboarding.done, commands: [], player-commands: [] }
+
+join:
+  # Send every player to spawn when they join, not only new ones.
+  teleport-to-spawn: false
+
+messages:
+  # Replace the vanilla join/quit messages with the ones in messages.yml (join.*). Set a message to "" to hide it.
+  join-quit-enabled: true
+
+respawn:
+  # Respawn at spawn after death.
+  at-spawn: true
+  # Also when the player has a bed or respawn anchor.
+  ignore-beds: false
+
+void-rescue:
+  # Players who fall this many blocks below the bottom of the world are sent to spawn.
+  enabled: true
+  depth: 10
+  # Worlds where this applies ([] = all).
+  worlds: []
+
+teleport:
+  # Warm-up in seconds. -1 uses NexusCore's teleport.delay-seconds.
+  delay-seconds: -1
+  cooldown-seconds: 0
+  cancel-on-move: true
+  cancel-on-damage: true
+  check-safe-destination: false
+
+protection:
+  # A square around the main spawn (radius in blocks, all heights).
+  enabled: true
+  radius: 32
+  flags:
+    build: true          # no breaking/placing/buckets without nexusspawn.bypass.protection
+    pvp: true            # no PvP (NexusCombat never tags for blocked hits)
+    damage: true         # players take no damage (except the void)
+    hunger: true         # food doesn't go down
+    hostile-mobs: true   # no natural hostile mob spawns
+    explosions: true     # explosions don't break blocks
+
+commands:
+  spawn:
+    enabled: true
+    name: "spawn"
+    aliases: ["hub", "lobby"]
+  setspawn:
+    enabled: true
+    name: "setspawn"
+    aliases: []
+  delspawn:
+    enabled: true
+    name: "delspawn"
+    aliases: ["removespawn"]
+  spawns:
+    enabled: true
+    name: "spawns"
+    aliases: []

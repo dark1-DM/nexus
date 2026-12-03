@@ -1,0 +1,203 @@
+package dev.nexus.claims;
+
+import dev.nexus.claims.command.ClaimCommands;
+import dev.nexus.claims.listener.BorderListener;
+import dev.nexus.claims.listener.BorderVisualizer;
+import dev.nexus.claims.listener.ProtectionListener;
+import dev.nexus.core.api.Nexus;
+import dev.nexus.core.api.NexusAPI;
+import dev.nexus.core.config.ConfigFile;
+import dev.nexus.core.message.MessageBundle;
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
+
+import java.sql.SQLException;
+import java.util.logging.Level;
+
+/** NexusClaims: chunk claims with trust levels, flags, protection and a GUI. Requires NexusCore. */
+public class NexusClaims extends JavaPlugin {
+
+    /** True when a required plugin was not running at start-up; nothing was set up, so nothing is shut down. */
+    private boolean dependenciesMissing;
+
+    private NexusAPI nexus;
+    private ConfigFile config;
+    private ConfigFile menus;
+    private MessageBundle messages;
+    private ClaimService claims;
+    private ProtectionRules rules;
+    private BorderVisualizer visualizer;
+
+    @Override
+    public void onEnable() {
+        // Checked before any NexusCore class is touched: if NexusCore (or NexusMenus) failed to start, their classes
+        // are gone and using them would only end in NoClassDefFoundError.
+        for (String dependency : getPluginMeta().getPluginDependencies()) {
+            if (!getServer().getPluginManager().isPluginEnabled(dependency)) {
+                dependenciesMissing = true;
+                getLogger().severe(dependency + " is not running (see its errors above), so " + getName() + " stays off.");
+                getServer().getPluginManager().disablePlugin(this);
+                return;
+            }
+        }
+        nexus = Nexus.api();
+        config = nexus.configs().load(this, "config.yml");
+        menus = nexus.configs().load(this, "menus.yml");
+        messages = nexus.messages().load(this, "messages.yml");
+        rules = ProtectionRules.from(config, getLogger());
+        try {
+            ClaimRepository repository = new ClaimRepository(nexus.database(), getLogger());
+            claims = new ClaimService(this, nexus, repository, ClaimSettings.from(config));
+            claims.loadAll();
+        } catch (SQLException e) {
+            getLogger().log(Level.SEVERE, "Could not load claims; disabling NexusClaims. Fix the database and restart.", e);
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+        getLogger().info("Loaded " + claims.all().size() + " claims.");
+        visualizer = new BorderVisualizer(this);
+        getServer().getPluginManager().registerEvents(new ProtectionListener(this), this);
+        getServer().getPluginManager().registerEvents(new BorderListener(this), this);
+        registerHooks();
+        for (Player online : getServer().getOnlinePlayers()) {
+            claims.loadPlayer(online.getUniqueId());
+        }
+        getServer().getPluginManager().registerEvents(new org.bukkit.event.Listener() {
+            @org.bukkit.event.EventHandler
+            public void onJoin(org.bukkit.event.player.PlayerJoinEvent event) {
+                claims.loadPlayer(event.getPlayer().getUniqueId());
+            }
+        }, this);
+        ClaimCommands.registerAll(this);
+        nexus.placeholders().register("claims", (player, params) -> {
+            if (player == null) {
+                return null;
+            }
+            Player online = player.getPlayer();
+            return switch (params) {
+                case "count" -> String.valueOf(claims.claimsOf(player.getUniqueId()).size());
+                case "chunks" -> String.valueOf(claims.chunkCount(player.getUniqueId()));
+                case "chunk_limit" -> online == null ? null : claims.limitText(claims.chunkLimit(online));
+                case "claim_limit" -> online == null ? null : claims.limitText(claims.claimLimit(online));
+                case "chunks_left" -> {
+                    if (online == null) {
+                        yield null;
+                    }
+                    int limit = claims.chunkLimit(online);
+                    yield limit == dev.nexus.core.permission.PermissionService.UNLIMITED ? claims.limitText(limit)
+                            : String.valueOf(Math.max(0, limit - claims.chunkCount(online.getUniqueId())));
+                }
+                case "earned_chunks" -> online == null ? null : String.valueOf(claims.earnedChunks(online));
+                case "bonus_chunks" -> online == null ? null : String.valueOf(claims.extraChunks(online.getUniqueId())[0]);
+                case "bought_chunks" -> online == null ? null : String.valueOf(claims.extraChunks(online.getUniqueId())[1]);
+                case "here_owner" -> {
+                    Claim c = online == null ? null : claims.claimAt(online.getLocation());
+                    yield c == null ? messages.file().getString("format.wilderness", "Wilderness") : ownerName(c);
+                }
+                case "here_name" -> {
+                    Claim c = online == null ? null : claims.claimAt(online.getLocation());
+                    yield c == null ? messages.file().getString("format.wilderness", "Wilderness") : c.name();
+                }
+                default -> null;
+            };
+        });
+        nexus.modules().register(this, "claims", this::reload);
+        ClaimMapMarkers.register(this);
+    }
+
+    @Override
+    public void onDisable() {
+        if (dependenciesMissing) {
+            return;
+        }
+        if (visualizer != null) {
+            visualizer.stopAll();
+        }
+        if (nexus != null) {
+            nexus.placeholders().unregister("claims");
+            nexus.maps().unregisterAll(this);
+            nexus.modules().unregister(this);
+            nexus.commands().unregisterAll(this);
+            dev.nexus.menus.NexusMenus.closeMenusOf(this);
+        }
+    }
+
+    /** Reloads config, menus and messages and re-registers commands. Claims stay in memory. */
+    public void reload() {
+        config.reload();
+        menus.reload();
+        messages.reload();
+        rules = ProtectionRules.from(config, getLogger());
+        claims.update(ClaimSettings.from(config));
+        registerHooks();
+        nexus.commands().unregisterAll(this);
+        ClaimCommands.registerAll(this);
+        dev.nexus.menus.NexusMenus.closeMenusOf(this);
+    }
+
+    /**
+     * Connects to WorldGuard and GriefPrevention when they are installed and compatibility.*.respect is on, so players
+     * can't claim land inside their regions and claims.
+     */
+    private void registerHooks() {
+        claims.clearProtections();
+        if (config.getBoolean("compatibility.worldguard.respect-regions", true)
+                && getServer().getPluginManager().isPluginEnabled("WorldGuard")) {
+            try {
+                java.util.Set<String> allowed = new java.util.HashSet<>();
+                config.getStringList("compatibility.worldguard.allowed-regions")
+                        .forEach(r -> allowed.add(r.toLowerCase(java.util.Locale.ROOT)));
+                claims.addProtection(new dev.nexus.claims.hook.WorldGuardHook(allowed));
+                getLogger().info("WorldGuard found: players can't claim chunks that overlap WorldGuard regions.");
+            } catch (ReflectiveOperationException | LinkageError e) {
+                getLogger().warning("WorldGuard is installed but this version isn't supported (" + e + "); its regions aren't checked.");
+            }
+        }
+        if (config.getBoolean("compatibility.griefprevention.respect-claims", true)
+                && getServer().getPluginManager().isPluginEnabled("GriefPrevention")) {
+            try {
+                claims.addProtection(new dev.nexus.claims.hook.GriefPreventionHook());
+                getLogger().info("GriefPrevention found: players can't claim chunks that overlap GriefPrevention claims."
+                        + " Move its claims over with /claim import griefprevention.");
+            } catch (ReflectiveOperationException | LinkageError e) {
+                getLogger().warning("GriefPrevention is installed but this version isn't supported (" + e + "); its claims aren't checked.");
+            }
+        }
+    }
+
+    /** Owner name for display; server claims show {@code format.server-owner}. */
+    public String ownerName(Claim c) {
+        if (c.isServerClaim()) {
+            return messages.file().getString("format.server-owner", "Server");
+        }
+        return c.ownerName() == null ? "?" : c.ownerName();
+    }
+
+    public NexusAPI nexus() {
+        return nexus;
+    }
+
+    public ConfigFile settingsFile() {
+        return config;
+    }
+
+    public ConfigFile menus() {
+        return menus;
+    }
+
+    public MessageBundle messages() {
+        return messages;
+    }
+
+    public ClaimService claims() {
+        return claims;
+    }
+
+    public ProtectionRules rules() {
+        return rules;
+    }
+
+    public BorderVisualizer visualizer() {
+        return visualizer;
+    }
+}

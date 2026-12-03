@@ -1,0 +1,59 @@
+name: NexusSpawn
+version: '${project.version}'
+main: dev.nexus.spawn.NexusSpawn
+api-version: '26.3'
+description: Spawn points, first-join spawn, join and quit messages, respawning at spawn and spawn protection, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+# Loads after these so its join message and protection settle on top of theirs.
+softdepend: [NexusClaims, NexusCombat]
+
+permissions:
+  nexusspawn.use:
+    description: Use /spawn and /spawns.
+    default: true
+  nexusspawn.spawn.*:
+    description: Use every spawn that has its own permission.
+    default: op
+  nexusspawn.silent:
+    description: Join and leave without a join/quit message.
+    default: false
+  nexusspawn.bypass.protection:
+    description: Build inside spawn protection.
+    default: op
+  nexusspawn.bypass.delay:
+    description: Teleport to spawn without the warm-up.
+    default: op
+  nexusspawn.bypass.cooldown:
+    description: Use /spawn without the cooldown.
+    default: op
+  nexusspawn.bypass.join-teleport:
+    description: Not sent to spawn on join when join.teleport-to-spawn is on.
+    default: false
+  nexusspawn.bypass.onboarding:
+    description: Skip the new-player onboarding steps.
+    default: false
+  nexusspawn.admin:
+    description: All NexusSpawn admin permissions.
+    default: op
+    children:
+      nexusspawn.admin.set: true
+      nexusspawn.admin.send: true
+      nexusspawn.admin.reload: true
+      nexusspawn.admin.onboarding: true
+      nexusspawn.admin.import: true
+  nexusspawn.admin.set:
+    description: Set and delete spawns (/setspawn, /delspawn) and link worlds to spawns (/spawns world, /spawns worlds).
+    default: op
+  nexusspawn.admin.send:
+    description: Send another player to spawn (/spawn send).
+    default: op
+  nexusspawn.admin.reload:
+    description: Reload NexusSpawn.
+    default: op
+  nexusspawn.admin.onboarding:
+    description: Replay or stop a player's onboarding (/spawns onboarding).
+    default: op
+  nexusspawn.admin.import:
+    description: Copy spawns from EssentialsSpawn (/spawns import essentials).
+    default: op

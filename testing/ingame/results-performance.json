@@ -1,0 +1,47 @@
+[
+ {
+  "name": "load: all 40 players joined and none were kicked or dropped",
+  "ok": true,
+  "detail": "{\"joined\":40,\"joinFail\":0,\"kicked\":0,\"dropped\":0,\"actions\":5249,\"actionErrors\":0,\"noMenu\":0,\"buys\":2,\"pays\":417}"
+ },
+ {
+  "name": "load: players did a lot (actions, shop buys, payments)",
+  "ok": true,
+  "detail": "{\"joined\":40,\"joinFail\":0,\"kicked\":0,\"dropped\":0,\"actions\":5249,\"actionErrors\":0,\"noMenu\":0,\"buys\":2,\"pays\":417}"
+ },
+ {
+  "name": "load: every menu opened (no timeouts)",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "name": "load: average tick time stays under the 50 ms a tick may take at 20 TPS",
+  "ok": true,
+  "detail": "[{\"avg5\":45.3,\"max5\":117.5,\"avg60\":46.5,\"max60\":874.6},{\"avg5\":39,\"max5\":221.2,\"avg60\":53.6,\"max60\":874.6},{\"avg5\":36.4,\"max5\":194.1,\"avg60\":44.6,\"max60\":254.6},{\"avg5\":41.4,\"max5\":312.2,\"avg60\":40.3,\"max60\":312.2},{\"avg5\":44.7,\"max5\":270,\"avg60\":40.3,\"max60\":312.2},{\"avg5\":45.8,\"max5\":243.4,\"avg60\":41.5,\"max60\":312.2},{\"avg5\":47.5,\"max5\":343.4,\"avg60\":41.8,\"max60\":343.4},{\"avg5\":45.1,\"max5\":274,\""
+ },
+ {
+  "name": "load: TPS (1-minute average, after the join wave) stays at 19.5 or more",
+  "ok": true,
+  "detail": "[20,20,19.9,19.9,19.8]"
+ },
+ {
+  "name": "load: main thread sampled often enough",
+  "ok": true,
+  "detail": "278"
+ },
+ {
+  "name": "load: no database or network call ever seen on the main thread",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "load: Nexus code is on the main thread in under 10% of samples",
+  "ok": true,
+  "detail": "26/278"
+ },
+ {
+  "name": "load: no errors or warnings from Nexus",
+  "ok": true,
+  "detail": ""
+ }
+]

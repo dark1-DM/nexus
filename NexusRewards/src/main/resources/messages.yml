@@ -1,0 +1,65 @@
+# ============================================================
+#  NexusRewards messages (MiniMessage, hex, <prefix>, [actionbar]/[title]/[sound] lines). "" disables a message.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>REWARDS</bold></gradient> <dark_gray>»</dark_gray> "
+
+format:
+  "yes": "yes"
+  "no": "no"
+
+daily:
+  claimed:
+    - "<prefix><#5CE1A0>You claimed <reward><#5CE1A0>! <gray>Streak: <white><streak></white> day(s)."
+    - "[title] <#5CE1A0>Daily reward|<gray>Streak: <white><streak>"
+  already-claimed: "<prefix><#FF5C7A>You already claimed today's reward. Next one in <white><next></white>."
+  streak-bonus: "<prefix><#FFB86B>Streak bonus: <gray>+<percent>% = <white><money></white> extra."
+
+milestone: "<prefix><#FFB86B>Streak bonus! <gray><streak> days: <reward>"
+reward:
+  claimed: "<prefix><#5CE1A0>You claimed <reward><#5CE1A0>!"
+
+notify:
+  join: "<prefix><gray>You have <white><count></white> reward(s) to claim. <#4F8CFF><click:run_command:/rewards>Click here</click></#4F8CFF> or use <white>/rewards</white>."
+
+streak: "<prefix><white><player></white><gray>: streak <white><streak></white>, best <white><best></white>, <white><total></white> claims. Next in <white><next></white>."
+
+error:
+  already-claimed: "<prefix><#FF5C7A>You already claimed <reward><#FF5C7A>."
+  not-ready: "<prefix><#FF5C7A><reward><#FF5C7A> isn't ready yet."
+  no-permission: "<prefix><#FF5C7A>You don't have access to this reward."
+  no-space: "<prefix><#FF5C7A>Make room in your inventory first."
+  unknown-reward: "<prefix><#FF5C7A>Unknown reward."
+  not-loaded: "<prefix><#FF5C7A>Reward data is still loading. Try again in a moment."
+  disabled: "<prefix><#FF5C7A>Daily rewards are turned off."
+  ip-limit: "<prefix><#FF5C7A>The daily reward was already claimed from your connection today."
+  too-new: "<prefix><#FF5C7A>Play <white><minutes></white> more minute(s) before claiming rewards."
+
+# History labels per reward kind.
+kind:
+  daily: "Daily"
+  milestone: "Streak milestone"
+  playtime: "Playtime"
+  rank: "Rank"
+  weekly: "Weekly"
+  monthly: "Monthly"
+
+admin:
+  reset: "<prefix><#5CE1A0>Reset all reward data of <white><player></white>."
+  streak-set: "<prefix><#5CE1A0>Streak of <white><player></white> set to <white><streak></white>."
+  reloaded: "<prefix><#5CE1A0>NexusRewards reloaded."
+
+commands:
+  rewards:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusRewards</bold></gradient> <dark_gray>- commands"
+    menu: { usage: "/<label> menu", description: "open the rewards menu" }
+    claim: { usage: "/<label> claim", description: "claim today's reward" }
+    playtime: { usage: "/<label> playtime", description: "playtime rewards" }
+    rank: { usage: "/<label> rank", description: "rank rewards" }
+    weekly: { usage: "/<label> weekly", description: "weekly rewards" }
+    monthly: { usage: "/<label> monthly", description: "monthly rewards" }
+    history: { usage: "/<label> history [player]", description: "rewards you claimed" }
+    streak: { usage: "/<label> streak [player]", description: "show a daily streak" }
+    reset: { usage: "/<label> reset <player>", description: "reset a player's reward data" }
+    setstreak: { usage: "/<label> setstreak <player> <days>", description: "set a player's streak" }
+    reload: { usage: "/<label> reload", description: "reload NexusRewards" }

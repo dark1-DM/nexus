@@ -1,0 +1,52 @@
+name: NexusShop
+version: '${project.version}'
+main: dev.nexus.shop.NexusShop
+api-version: '26.3'
+description: Server shop with categories, buying and selling through a GUI, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+
+# Commands (/shop, /sell, /worth) are registered at runtime so their names and aliases can be changed in config.yml.
+
+permissions:
+  nexusshop.player:
+    description: Everything a normal player needs.
+    default: true
+    children:
+      nexusshop.use: true
+      nexusshop.buy: true
+      nexusshop.sell: true
+      nexusshop.worth: true
+  nexusshop.use:
+    description: Open the shop (/shop).
+    default: true
+  nexusshop.buy:
+    description: Buy items from the shop.
+    default: true
+  nexusshop.sell:
+    description: Sell items to the shop (/sell, sell buttons).
+    default: true
+  nexusshop.worth:
+    description: Check what the item in your hand sells for (/worth).
+    default: true
+  nexusshop.admin:
+    description: Every NexusShop admin permission.
+    default: op
+    children:
+      nexusshop.player: true
+      nexusshop.admin.reload: true
+      nexusshop.admin.list: true
+      nexusshop.admin.edit: true
+      nexusshop.admin.log: true
+  nexusshop.admin.log:
+    description: Read the transaction log (/shop log [player] [count]).
+    default: op
+  nexusshop.admin.reload:
+    description: Reload config, shop.yml, menus and messages (/shop reload).
+    default: op
+  nexusshop.admin.list:
+    description: List categories in chat (/shop list).
+    default: op
+  nexusshop.admin.edit:
+    description: Edit the shop in game (/shop editor, additem, removeitem, setprice, addcategory, removecategory, restock).
+    default: op

@@ -1,0 +1,15 @@
+name: NexusMenus
+version: '${project.version}'
+main: dev.nexus.menus.NexusMenus
+api-version: '26.3'
+description: Shared GUI framework, theme and Bedrock form view for the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore]
+softdepend: [floodgate]
+folia-supported: false
+
+# NexusMenus adds /nexus menu (permission nexus.command.menu, defined by NexusCore).
+permissions:
+  nexus.menus.bedrock-chest:
+    description: Bedrock players with this permission always get chest menus instead of forms.
+    default: false

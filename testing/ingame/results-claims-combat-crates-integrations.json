@@ -1,0 +1,122 @@
+[
+ {
+  "name": "claims: /claim claims the chunk",
+  "ok": true,
+  "detail": "CLAIMS » Chunk claimed! New claim Claim 1. Chunks: 1/∞\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 2"
+ },
+ {
+  "name": "claims: stranger cannot break blocks in the claim",
+  "ok": true,
+  "detail": "stone 20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20"
+ },
+ {
+  "name": "claims: trusted player can break blocks",
+  "ok": true,
+  "detail": "air CLAIMS » Tester gave you Build trust in Claim 1 (296, 296)\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤          "
+ },
+ {
+  "name": "claims: claim opens its management menu",
+  "ok": true,
+  "detail": "CLAIMS › Claim 1"
+ },
+ {
+  "name": "claims: flags menu opens",
+  "ok": true,
+  "detail": "CLAIMS › Claim 1 › Flags"
+ },
+ {
+  "name": "claims: map opens",
+  "ok": true,
+  "detail": "CLAIMS › Map"
+ },
+ {
+  "name": "spawn: protection stops non-op breaking blocks at spawn",
+  "ok": true,
+  "detail": "grass_block 20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana"
+ },
+ {
+  "name": "papi: %nexus_...% placeholders resolve",
+  "ok": true,
+  "detail": "[22:07:44 INFO]: 2 $5,101 1 on\n"
+ },
+ {
+  "name": "luckperms: nexushomes.limit.1 blocks a second home",
+  "ok": true,
+  "detail": "HOMES » You reached your home limit of 1.\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana"
+ },
+ {
+  "name": "luckperms: meta nexushomes-limit 2 allows a second home",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤  "
+ },
+ {
+  "name": "crates: physical key received",
+  "ok": true,
+  "detail": "iron_ingot,cobblestone,stone_sword,diamond_pickaxe,tripwire_hook,stone_pickaxe,stone_axe,bread,torch,oak_log,stone_bricks,glass"
+ },
+ {
+  "name": "crates: right-clicking the crate with a key opens the animation",
+  "ok": true,
+  "detail": "Opening Vote Crate... 20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 "
+ },
+ {
+  "name": "crates: prize given and key used",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤  "
+ },
+ {
+  "name": "crates: menu shows 1 virtual key",
+  "ok": true,
+  "detail": " / Virtual keys: 1 / Key items: 0 / Prizes: 5 /  / Left-click to open / Right-click to preview"
+ },
+ {
+  "name": "crates: right-click previews prizes",
+  "ok": true,
+  "detail": "PREVIEW › Vote Crate"
+ },
+ {
+  "name": "crates: menu left-click opens with a virtual key",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤  "
+ },
+ {
+  "name": "crates: virtual key consumed",
+  "ok": true,
+  "detail": "[22:08:17 INFO]:   Rare Crate: 0 virtual, 0 in inventory / [22:08:17 INFO]:   Legendary Crate: 0 virtual, 0 in inventory / [22:08:17 INFO]:   Livecrate Crate: 0 virtual, 0 in inventory / "
+ },
+ {
+  "name": "crates: hologram text display exists above crate",
+  "ok": true,
+  "detail": "[22:08:21 INFO]: System chat: Text Display has the following entity data: {extra: [{bold: 1b, color: \"#4F8CFF\", text: \"Vote Crate\"}, \"\\n\", {color: \"gray\", text: \"Right-click with a key\"}, \"\\n\", {color: \"dark_gray\", text: \"Left-click to preview\"}], text: \"\"}\n"
+ },
+ {
+  "name": "combat: hit lands outside protected areas",
+  "ok": true,
+  "detail": "20 -> min 19 COMBAT » You are in combat with Tester! Don't log out for 15s.\n19/20❤                 20/20 Mana\nAB:19/20❤                 20/20 Mana\n19/20❤                 20/20 Mana\nAB:19/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\nAB:⚔ In combat » 15s\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤             "
+ },
+ {
+  "name": "combat: both players tagged (papi)",
+  "ok": true,
+  "detail": "[22:08:30 INFO]: yes Tester / "
+ },
+ {
+  "name": "combat: /spawn blocked while tagged",
+  "ok": true,
+  "detail": "20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\nAB:⚔ In combat » 14s\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\nYou can't use that comma"
+ },
+ {
+  "name": "combat: menu shows tag timer",
+  "ok": true,
+  "detail": "In combat Opponent: Tester / Time left: 12s /  / Logging out now kills you."
+ },
+ {
+  "name": "combat: logging out in combat is punished",
+  "ok": true,
+  "detail": "[22:08:34 INFO]: Rival lost connection: Disconnected / [22:08:34 INFO]: COMBAT ? Rival logged out during combat with Tester. Their body stays for 30s. / [22:08:34 INFO]: [NexusCombat] Rival logged out during combat (opponent: Tester). / [22:08:34 INFO]: System chat: [-] Rival"
+ },
+ {
+  "name": "combat: /pvp off refused while tagged or toggled",
+  "ok": true,
+  "detail": "COMBAT » You are in combat with Rival! Don't log out for 15s.\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\nAB:⚔ In combat » 15s\n20/20❤                 20/20 Mana\nAB:20/20❤                 20/20 Mana\n20/20❤                 20/20 Mana"
+ }
+]

@@ -1,0 +1,34 @@
+# ============================================================
+#  NexusShop configuration
+#  Categories and prices are in shop.yml, menus in menus.yml, texts in messages.yml.
+#  Buying and selling need Vault and an economy plugin (EssentialsX, CMI, ...).
+#  Reload with /shop reload or /nexus reload shop.
+# ============================================================
+
+# Write every purchase and sale to the nexus_shop_log table (for staff to audit).
+log-transactions: true
+
+menu:
+  # Java players: right-click an item to sell one unit, shift+right-click to sell all of it.
+  # A normal click always opens the quantity menu (Bedrock players always get it).
+  quick-actions: true
+  # Highest number of units the quantity menu goes up to.
+  max-units: 2304
+
+confirm:
+  # Purchases costing this much or more ask for confirmation first (0 = never ask).
+  buy-above: 1000
+
+commands:
+  shop:
+    enabled: true
+    name: "shop"
+    aliases: ["nshop", "market"]
+  sell:
+    enabled: true
+    name: "sell"
+    aliases: ["nsell"]
+  worth:
+    enabled: true
+    name: "worth"
+    aliases: ["price"]

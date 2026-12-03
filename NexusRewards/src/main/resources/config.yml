@@ -1,0 +1,46 @@
+# ============================================================
+#  NexusRewards configuration. Rewards are in rewards.yml, messages in messages.yml, menus in menus.yml.
+#  Reload with /rewards reload or /nexus reload rewards.
+# ============================================================
+
+rewards:
+  # When the items don't fit: "refuse" (claim nothing, try again later) or "drop" (extra items fall on the ground).
+  when-inventory-full: refuse
+
+notify:
+  # Tell players on join that they have rewards to claim.
+  on-join: true
+  join-delay-ticks: 60
+
+menu:
+  # Show playtime and rank rewards the player has no permission for (as locked).
+  show-locked-rewards: true
+
+# Rules against farming rewards.
+anti-exploit:
+  # Playtime rewards count only active time: a player who does nothing (no moving, looking around, chatting,
+  # commands or clicking) for afk-after-minutes stops earning playtime until they do something again.
+  # true counts all online time, AFK included (NexusCore's playtime).
+  count-afk-playtime: false
+  afk-after-minutes: 5
+  # How often active playtime is written to the database (it is also saved when a player leaves).
+  save-playtime-every-minutes: 5
+  # Daily rewards claimed per IP address per day (alt accounts); 0 = no limit.
+  # Addresses are never stored, only a SHA-256 hash of them. Bypass: nexusrewards.bypass.ip-limit
+  max-daily-claims-per-ip: 0
+  # Minutes a new player must play (NexusCore playtime) before claiming any reward; 0 = right away.
+  min-playtime-minutes: 0
+
+history:
+  # Claims shown in the history menu (/rewards history).
+  size: 90
+
+sounds:
+  claim: success
+  error: error
+
+commands:
+  rewards:
+    enabled: true
+    name: "rewards"
+    aliases: ["daily", "reward"]

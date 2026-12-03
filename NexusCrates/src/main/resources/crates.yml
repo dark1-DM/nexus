@@ -1,0 +1,145 @@
+# ============================================================
+#  NexusCrates crates. Edit here and /crate reload, use the in-game editor (/crate editor), or the commands
+#  (/crate create, setblock, addreward, removereward, setweight).
+#
+#  key-mode:  physical (key items), virtual (keys stored per player, /crate keys) or any.
+#  animation: roll (items scroll and stop on the prize), shuffle (one slot flicks through prizes) or instant.
+#  blocks:    "world,x,y,z" - set them by looking at a block and typing /crate setblock <crate>.
+#  Prizes: weight is the relative chance (chance = weight / total). Each prize takes the same reward keys as kits:
+#    items, money, xp-levels, xp, commands, player-commands, messages, broadcast.
+#  icon is what the preview and animation show (defaults to the first item).
+#  broadcast: true tells the whole server (messages.yml open.broadcast).
+# ============================================================
+
+crates:
+  vote:
+    name: "<#4F8CFF><bold>Vote Crate"
+    icon: CHEST
+    order: 1
+    key-mode: any
+    animation: roll
+    permission: ""
+    preview: true
+    key:
+      material: TRIPWIRE_HOOK
+      name: "<#4F8CFF><bold>Vote Key"
+      lore: ["<gray>Right-click a <crate></gray> <gray>to open it."]
+      glow: true
+    hologram: ["<#4F8CFF><bold>Vote Crate", "<gray>Right-click with a key", "<dark_gray>Left-click to preview"]
+    blocks: []
+    rewards:
+      steak:
+        name: "<white>16 Steak"
+        weight: 40
+        rarity: common
+        items: [{ material: COOKED_BEEF, amount: 16 }]
+      iron:
+        name: "<white>16 Iron Ingots"
+        weight: 30
+        rarity: common
+        items: [{ material: IRON_INGOT, amount: 16 }]
+      money:
+        name: "<#FFB86B>$500"
+        weight: 20
+        rarity: uncommon
+        icon: { material: GOLD_INGOT, name: "<#FFB86B>$500" }
+        money: 500
+      diamonds:
+        name: "<aqua>5 Diamonds"
+        weight: 9
+        rarity: rare
+        items: [{ material: DIAMOND, amount: 5 }]
+      rare-key:
+        name: "<#7F5AF0>Rare Key"
+        weight: 1
+        rarity: epic
+        broadcast: true
+        icon: { material: TRIPWIRE_HOOK, name: "<#7F5AF0>Rare Key", glow: true }
+        commands: ["crate givekey <player> rare 1"]
+
+  rare:
+    name: "<#7F5AF0><bold>Rare Crate"
+    icon: ENDER_CHEST
+    order: 2
+    key-mode: any
+    animation: shuffle
+    permission: ""
+    preview: true
+    key:
+      material: TRIPWIRE_HOOK
+      name: "<#7F5AF0><bold>Rare Key"
+      lore: ["<gray>Right-click a <crate></gray> <gray>to open it."]
+      glow: true
+    hologram: ["<#7F5AF0><bold>Rare Crate", "<gray>Right-click with a key"]
+    blocks: []
+    rewards:
+      diamond-gear:
+        name: "<aqua>Diamond Sword"
+        weight: 35
+        rarity: uncommon
+        items:
+          - { material: DIAMOND_SWORD, enchantments: { sharpness: 3, unbreaking: 2 } }
+      emeralds:
+        name: "<#5CE1A0>32 Emeralds"
+        weight: 35
+        rarity: uncommon
+        items: [{ material: EMERALD, amount: 32 }]
+      xp:
+        name: "<#5CE1A0>30 Levels"
+        weight: 20
+        rarity: rare
+        icon: { material: EXPERIENCE_BOTTLE, name: "<#5CE1A0>30 Levels" }
+        xp-levels: 30
+      netherite:
+        name: "<#7F5AF0>Netherite Ingot"
+        weight: 9
+        rarity: epic
+        broadcast: true
+        items: [{ material: NETHERITE_INGOT, amount: 1 }]
+      legendary-key:
+        name: "<gradient:#FFB86B:#FF5C7A>Legendary Key"
+        weight: 1
+        rarity: legendary
+        broadcast: true
+        icon: { material: TRIPWIRE_HOOK, name: "<gradient:#FFB86B:#FF5C7A>Legendary Key", glow: true }
+        commands: ["crate givekey <player> legendary 1 physical"]
+
+  legendary:
+    name: "<gradient:#FFB86B:#FF5C7A><bold>Legendary Crate"
+    icon: BEACON
+    order: 3
+    key-mode: physical
+    animation: roll
+    permission: ""
+    preview: true
+    key:
+      material: TRIPWIRE_HOOK
+      name: "<gradient:#FFB86B:#FF5C7A><bold>Legendary Key"
+      lore: ["<gray>Right-click a <crate></gray> <gray>to open it."]
+      glow: true
+    hologram: ["<gradient:#FFB86B:#FF5C7A><bold>Legendary Crate", "<gray>Right-click with a key"]
+    blocks: []
+    rewards:
+      elytra:
+        name: "<#7F5AF0>Elytra"
+        weight: 30
+        rarity: epic
+        broadcast: true
+        items: [{ material: ELYTRA }]
+      totem:
+        name: "<#FFB86B>2 Totems of Undying"
+        weight: 40
+        rarity: rare
+        items: [{ material: TOTEM_OF_UNDYING, amount: 2 }]
+      money:
+        name: "<#FFB86B>$10,000"
+        weight: 29
+        rarity: epic
+        icon: { material: GOLD_BLOCK, name: "<#FFB86B>$10,000" }
+        money: 10000
+      beacon:
+        name: "<gradient:#FFB86B:#FF5C7A>Beacon"
+        weight: 1
+        rarity: legendary
+        broadcast: true
+        items: [{ material: BEACON }]

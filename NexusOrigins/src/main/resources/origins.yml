@@ -1,0 +1,326 @@
+# ============================================================
+#  NexusOrigins origins. Every origin here is an example: change them, turn them off (enabled: false), delete
+#  them or add your own. /origin editor changes this file in-game. Reload with /origin reload.
+#
+#  <id>:
+#    name, icon, description          how it looks in menus
+#    strengths / weaknesses           lines shown in menus (describe the rules below for players)
+#    impact: "<#5CE1A0>Low"           a label shown in menus
+#    permission: ""                   needed to pick it (empty = everyone)
+#    max-level / xp-formula           levels (defaults in config.yml)
+#    xp-sources                       what gives origin XP: { type, targets, xp } like NexusSkills
+#    attributes:                      changes while in this origin
+#      max_health: 4                  add a number (4 = two hearts)
+#      movement_speed: "10%"          add a percentage
+#      scale: { amount: -0.1, per-level: 0, operation: scalar }   grows with the level
+#      Any attribute: max_health, movement_speed, attack_damage, attack_speed, armor, armor_toughness,
+#      knockback_resistance, luck, scale, step_height, jump_strength, safe_fall_distance, block_break_speed,
+#      mining_efficiency, oxygen_bonus, water_movement_efficiency, submerged_mining_speed, burning_time, gravity...
+#    effects:                         potion effects while a condition holds: { effect, amplifier, when, level }
+#      when: ALWAYS, DAY, NIGHT, IN_WATER, ON_LAND, IN_RAIN, SUNLIGHT, UNDERGROUND, OVERWORLD, NETHER, END,
+#            SNEAKING, LOW_HEALTH
+#    passives:                        rules: { type, value, targets, causes, when, level }
+#      DAMAGE_DEALT  value = damage multiplier (targets = entity types)
+#      DAMAGE_TAKEN  value = multiplier for damage from causes (0 = immune), e.g. causes: [FALL]
+#      LIFESTEAL     value = % of melee damage healed
+#      BURN_IN_SUNLIGHT  value = seconds on fire per check in direct sunlight without a helmet
+#      WATER_DAMAGE  value = damage per check in water or rain
+#      HUNGER        value = hunger multiplier (0.5 = half as hungry)
+#      FORBIDDEN_FOOD  targets = foods that can't be eaten
+#      EXPERIENCE    value = multiplier for experience orbs
+#    abilities:                       used with sneak + swap hands (F), /origin ability <id> or the menu
+#      <id>: { name, description, type, cooldown (s), unlock-level, ...settings }
+#      DASH (strength, lift), LEAP (strength, forward), HEAL (amount), EFFECTS (effects: [{effect, amplifier,
+#      seconds}]), FIREBALL (speed, incendiary 0/1), BLINK (distance), SHOCKWAVE (radius, damage, knockback),
+#      LIGHTNING (range, damage), TARGET_EFFECTS (range, effects - on the entity you look at),
+#      COMMAND (commands, as: console|player; {player} {target}), MYTHIC_SKILL (skill - needs MythicMobs)
+#    rewards                          at a level ("10") or every N levels ("every-5"), like other Nexus plugins
+#    recipes: [id]                    recipes from recipes.yml only this origin can craft
+# ============================================================
+
+origins:
+  human:
+    name: "<#E8E8F0>Human"
+    icon: PLAYER_HEAD
+    impact: "<#5CE1A0>None"
+    description: ["<gray>Adaptable and balanced."]
+    strengths: ["Learns quickly: +25% experience"]
+    weaknesses: ["No special powers"]
+    xp-sources:
+      - { type: BLOCK_BREAK, targets: ["*_ORE"], xp: 4 }
+      - { type: MOB_KILL, xp: 3 }
+      - { type: CRAFT, xp: 0.5 }
+    passives:
+      - { type: EXPERIENCE, value: 1.25 }
+    abilities:
+      second_wind:
+        name: "<#5CE1A0>Second Wind"
+        description: ["<gray>Heal 4 hearts."]
+        type: HEAL
+        amount: 8
+        cooldown: 120
+        unlock-level: 5
+    rewards:
+      every-10: { money: 500, display: ["<#FFB86B>$500"] }
+
+  elf:
+    name: "<#5CE1A0>Elf"
+    icon: BOW
+    impact: "<#FFB86B>Medium"
+    description: ["<gray>Swift forest folk with keen eyes."]
+    strengths: ["Faster movement", "+25% bow damage", "Night vision", "Light on their feet: half fall damage"]
+    weaknesses: ["Less health (-2 hearts)", "Can't eat meat"]
+    attributes:
+      movement_speed: "10%"
+      max_health: -4
+    effects:
+      - { effect: night_vision, amplifier: 0, when: ALWAYS }
+    passives:
+      - { type: DAMAGE_DEALT, value: 1.25, when: ALWAYS }
+      - { type: DAMAGE_TAKEN, value: 0.5, causes: [FALL] }
+      - { type: FORBIDDEN_FOOD, targets: [BEEF, COOKED_BEEF, PORKCHOP, COOKED_PORKCHOP, MUTTON, COOKED_MUTTON, CHICKEN, COOKED_CHICKEN, RABBIT, COOKED_RABBIT] }
+    xp-sources:
+      - { type: PROJECTILE_HIT, xp: 4 }
+      - { type: BLOCK_BREAK, targets: ["*_LOG"], xp: 1 }
+    abilities:
+      leap:
+        name: "<#5CE1A0>Forest Leap"
+        description: ["<gray>Jump high into the trees."]
+        type: LEAP
+        strength: 1.1
+        cooldown: 15
+    rewards:
+      every-10: { money: 500, display: ["<#FFB86B>$500"] }
+    recipes: [elven_bread]
+
+  dwarf:
+    name: "<#C08552>Dwarf"
+    icon: IRON_PICKAXE
+    impact: "<#FFB86B>Medium"
+    description: ["<gray>Short, sturdy miners of the deep."]
+    strengths: ["Mine faster", "Haste underground", "+2 armour"]
+    weaknesses: ["Smaller and slower"]
+    attributes:
+      scale: { amount: -0.2, operation: scalar }
+      movement_speed: "-5%"
+      block_break_speed: "20%"
+      armor: 2
+    effects:
+      - { effect: haste, amplifier: 0, when: UNDERGROUND }
+      - { effect: haste, amplifier: 1, when: UNDERGROUND, level: 20 }
+    xp-sources:
+      - { type: BLOCK_BREAK, targets: [STONE, DEEPSLATE], xp: 0.2 }
+      - { type: BLOCK_BREAK, targets: ["*_ORE"], xp: 5 }
+    abilities:
+      stoneskin:
+        name: "<#C08552>Stoneskin"
+        description: ["<gray>Resistance II for 10 seconds."]
+        type: EFFECTS
+        effects: [ { effect: resistance, amplifier: 1, seconds: 10 } ]
+        cooldown: 90
+        unlock-level: 3
+    rewards:
+      every-10: { money: 500, display: ["<#FFB86B>$500"] }
+    recipes: [dwarven_lantern]
+
+  vampire:
+    name: "<#FF5C7A>Vampire"
+    icon: REDSTONE
+    impact: "<#FF5C7A>High"
+    permission: ""
+    description: ["<gray>Undying creature of the night."]
+    strengths: ["Heals 15% of melee damage dealt", "Strength and speed at night", "Night vision"]
+    weaknesses: ["Burns in direct sunlight without a helmet", "Takes more damage from fire"]
+    effects:
+      - { effect: night_vision, amplifier: 0, when: ALWAYS }
+      - { effect: strength, amplifier: 0, when: NIGHT }
+      - { effect: speed, amplifier: 0, when: NIGHT }
+    passives:
+      - { type: LIFESTEAL, value: 15 }
+      - { type: BURN_IN_SUNLIGHT, value: 3 }
+      - { type: DAMAGE_TAKEN, value: 1.5, causes: [FIRE, FIRE_TICK, LAVA] }
+    xp-sources:
+      - { type: MOB_KILL, xp: 4 }
+      - { type: PLAYER_KILL, xp: 20 }
+    abilities:
+      bat_dash:
+        name: "<#FF5C7A>Bat Dash"
+        description: ["<gray>Dash forward like a bat."]
+        type: DASH
+        strength: 1.8
+        cooldown: 12
+    rewards:
+      every-10: { money: 500, display: ["<#FFB86B>$500"] }
+
+  werewolf:
+    name: "<#9AA5B1>Werewolf"
+    icon: BONE
+    impact: "<#FF5C7A>High"
+    description: ["<gray>Human by day, beast by night."]
+    strengths: ["At night: strength, speed and jump boost", "+20% melee damage at night"]
+    weaknesses: ["Hungry: uses hunger 50% faster"]
+    effects:
+      - { effect: strength, amplifier: 0, when: NIGHT }
+      - { effect: speed, amplifier: 1, when: NIGHT }
+      - { effect: jump_boost, amplifier: 0, when: NIGHT }
+    passives:
+      - { type: DAMAGE_DEALT, value: 1.2, when: NIGHT }
+      - { type: HUNGER, value: 1.5 }
+    xp-sources:
+      - { type: MOB_KILL, xp: 4 }
+    abilities:
+      howl:
+        name: "<#9AA5B1>Howl"
+        description: ["<gray>Knock back and hurt everything around you."]
+        type: SHOCKWAVE
+        radius: 4
+        damage: 4
+        knockback: 1.2
+        cooldown: 45
+        unlock-level: 5
+    rewards:
+      every-10: { money: 500, display: ["<#FFB86B>$500"] }
+
+  angel:
+    name: "<#FFF2A8>Angel"
+    icon: FEATHER
+    impact: "<#FFB86B>Medium"
+    description: ["<gray>A being of light."]
+    strengths: ["No fall damage", "Slow falling while sneaking", "Regeneration in sunlight"]
+    weaknesses: ["Takes 30% more damage in the Nether"]
+    effects:
+      - { effect: slow_falling, amplifier: 0, when: SNEAKING }
+      - { effect: regeneration, amplifier: 0, when: SUNLIGHT }
+    passives:
+      - { type: DAMAGE_TAKEN, value: 0, causes: [FALL] }
+      - { type: DAMAGE_TAKEN, value: 1.3, when: NETHER }
+    xp-sources:
+      - { type: BREED, xp: 3 }
+      - { type: HARVEST, xp: 1 }
+    abilities:
+      ascend:
+        name: "<#FFF2A8>Ascend"
+        description: ["<gray>Rise into the sky."]
+        type: LEAP
+        strength: 1.6
+        forward: 0.1
+        cooldown: 20
+    rewards:
+      every-10: { money: 500, display: ["<#FFB86B>$500"] }
+
+  demon:
+    name: "<#FF8A3D>Demon"
+    icon: BLAZE_POWDER
+    impact: "<#FF5C7A>High"
+    description: ["<gray>Born in fire."]
+    strengths: ["Immune to fire and lava", "Strength in the Nether", "Throws fireballs"]
+    weaknesses: ["Water hurts", "Less health (-2 hearts)"]
+    attributes:
+      max_health: -4
+    effects:
+      - { effect: fire_resistance, amplifier: 0, when: ALWAYS }
+      - { effect: strength, amplifier: 0, when: NETHER }
+    passives:
+      - { type: DAMAGE_TAKEN, value: 0, causes: [FIRE, FIRE_TICK, LAVA, HOT_FLOOR] }
+      - { type: WATER_DAMAGE, value: 1 }
+    xp-sources:
+      - { type: MOB_KILL, targets: [BLAZE, GHAST, PIGLIN, PIGLIN_BRUTE, HOGLIN, MAGMA_CUBE, WITHER_SKELETON], xp: 8 }
+      - { type: BLOCK_BREAK, targets: [NETHERRACK], xp: 0.2 }
+    abilities:
+      fireball:
+        name: "<#FF8A3D>Fireball"
+        description: ["<gray>Throw a small fireball."]
+        type: FIREBALL
+        speed: 1.4
+        incendiary: 0
+        cooldown: 8
+    rewards:
+      every-10: { money: 500, display: ["<#FFB86B>$500"] }
+
+  orc:
+    name: "<#6BBF59>Orc"
+    icon: IRON_AXE
+    impact: "<#FFB86B>Medium"
+    description: ["<gray>Big, tough and strong."]
+    strengths: ["+4 hearts", "+15% melee damage", "Knockback resistance"]
+    weaknesses: ["Bigger and slower", "Learns slowly: -25% experience"]
+    attributes:
+      max_health: { amount: 8, per-level: 0.2 }
+      scale: { amount: 0.15, operation: scalar }
+      movement_speed: "-5%"
+      knockback_resistance: 0.3
+    passives:
+      - { type: DAMAGE_DEALT, value: 1.15 }
+      - { type: EXPERIENCE, value: 0.75 }
+    xp-sources:
+      - { type: MOB_KILL, xp: 4 }
+      - { type: DAMAGE_TAKEN, xp: 0.5 }
+    abilities:
+      war_cry:
+        name: "<#6BBF59>War Cry"
+        description: ["<gray>Strength II and resistance for 8 seconds."]
+        type: EFFECTS
+        effects: [ { effect: strength, amplifier: 1, seconds: 8 }, { effect: resistance, amplifier: 0, seconds: 8 } ]
+        cooldown: 90
+        unlock-level: 3
+    rewards:
+      every-10: { money: 500, display: ["<#FFB86B>$500"] }
+
+  shadowborn:
+    name: "<#9D7BFF>Shadowborn"
+    icon: ENDER_PEARL
+    impact: "<#FF5C7A>High"
+    description: ["<gray>A creature of shadows."]
+    strengths: ["Blink a short distance", "Invisible while sneaking at night", "Night vision"]
+    weaknesses: ["Weak in daylight (weakness)", "Less health (-1 heart)"]
+    attributes:
+      max_health: -2
+    effects:
+      - { effect: night_vision, amplifier: 0, when: ALWAYS }
+      - { effect: weakness, amplifier: 0, when: SUNLIGHT }
+      - { effect: invisibility, amplifier: 0, when: SNEAKING, level: 10 }
+    xp-sources:
+      - { type: MOB_KILL, xp: 4 }
+      - { type: BLOCK_BREAK, targets: ["*_ORE"], xp: 3 }
+    abilities:
+      blink:
+        name: "<#9D7BFF>Blink"
+        description: ["<gray>Teleport up to 10 blocks forward."]
+        type: BLINK
+        distance: 10
+        cooldown: 10
+    rewards:
+      every-10: { money: 500, display: ["<#FFB86B>$500"] }
+
+  aquatic:
+    name: "<#4F8CFF>Aquatic"
+    icon: TRIDENT
+    impact: "<#FFB86B>Medium"
+    description: ["<gray>At home in the sea."]
+    strengths: ["Breathes and sees underwater", "Swims and mines fast underwater", "Immune to drowning"]
+    weaknesses: ["Slow on land", "Takes 30% more damage from fire"]
+    attributes:
+      water_movement_efficiency: 0.6
+      submerged_mining_speed: 1.0
+      oxygen_bonus: 10
+    effects:
+      - { effect: water_breathing, amplifier: 0, when: ALWAYS }
+      - { effect: conduit_power, amplifier: 0, when: IN_WATER }
+      - { effect: dolphins_grace, amplifier: 0, when: IN_WATER }
+      - { effect: slowness, amplifier: 0, when: ON_LAND }
+    passives:
+      - { type: DAMAGE_TAKEN, value: 0, causes: [DROWNING] }
+      - { type: DAMAGE_TAKEN, value: 1.3, causes: [FIRE, FIRE_TICK, LAVA] }
+    xp-sources:
+      - { type: FISH, xp: 5 }
+      - { type: MOB_KILL, targets: [DROWNED, GUARDIAN, ELDER_GUARDIAN], xp: 8 }
+    abilities:
+      riptide:
+        name: "<#4F8CFF>Surge"
+        description: ["<gray>Dash where you look."]
+        type: DASH
+        strength: 1.5
+        lift: 0.2
+        cooldown: 10
+    rewards:
+      every-10: { money: 500, display: ["<#FFB86B>$500"] }

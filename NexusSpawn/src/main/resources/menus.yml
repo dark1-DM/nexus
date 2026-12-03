@@ -1,0 +1,32 @@
+# ============================================================
+#  NexusSpawn menus. Same format as NexusCore's gui.yml.
+#  Placeholders: <spawn> <world> <x> <y> <z> <coordinates> <priority> <permission>.
+# ============================================================
+
+spawns:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>SPAWNS</bold></gradient> <dark_gray>› <gray><player>"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "<##B#C##>"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    '<': { preset: previous-page, unavailable: { preset: filler } }
+    '>': { preset: next-page, unavailable: { preset: filler } }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'C': { preset: close }
+  spawn-item:
+    usable:
+      material: RED_BED
+      name: "<#4F8CFF><bold><spawn>"
+      lore: ["<gray><world> <dark_gray>(<coordinates>)", "", "<#4F8CFF>Click to teleport"]
+    locked:
+      material: GRAY_BED
+      name: "<gray><spawn>"
+      lore: ["<gray><world> <dark_gray>(<coordinates>)", "<#FF5C7A>Needs <permission>"]
+    unavailable:
+      material: BARRIER
+      name: "<gray><spawn>"
+      lore: ["<#FF5C7A>World <world> isn't loaded"]

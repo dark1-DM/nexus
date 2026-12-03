@@ -1,0 +1,40 @@
+name: NexusDiscord
+version: '${project.version}'
+main: dev.nexus.discord.NexusDiscord
+api-version: '26.3'
+description: Discord bridge for Nexus (through DiscordSRV or Discord webhooks), part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore]
+softdepend: [DiscordSRV, NexusAuction, NexusCrates, NexusQuests]
+
+# /ndiscord is registered at runtime so its name and aliases can be changed in config.yml.
+# It is not called /discord, because DiscordSRV owns that command.
+
+permissions:
+  nexusdiscord.use:
+    description: See whether your Discord account is linked (/ndiscord).
+    default: true
+  nexusdiscord.staff:
+    description: Send a note to the staff channel (/ndiscord staff <message>).
+    default: op
+  nexusdiscord.admin:
+    description: Every NexusDiscord admin permission.
+    default: op
+    children:
+      nexusdiscord.use: true
+      nexusdiscord.staff: true
+      nexusdiscord.admin.status: true
+      nexusdiscord.admin.test: true
+      nexusdiscord.admin.reload: true
+  nexusdiscord.admin.status:
+    description: "See the bridge status: transport, channels, queue and errors (/ndiscord status)."
+    default: op
+  nexusdiscord.admin.test:
+    description: Send a test message to a channel (/ndiscord test <channel>).
+    default: op
+  nexusdiscord.admin.reload:
+    description: Reload NexusDiscord (/ndiscord reload).
+    default: op
+  nexusdiscord.silent-join:
+    description: Joining and leaving are not posted to Discord.
+    default: false

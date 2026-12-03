@@ -1,0 +1,73 @@
+# ============================================================
+#  NexusItems settings. Items themselves are in items.yml.
+#  Other plugins' items are used by id everywhere in Nexus: itemsadder:<namespace>:<id>, mmoitems:<TYPE>:<ID>,
+#  mythicmobs:<ItemName> and nexus:<id> for items made here (rewards, kits, crates, quests, recipes, menu icons).
+# ============================================================
+
+# Rarities, best last. 'color' is put before item names; 'lore' is the last lore line.
+rarities:
+  common:    { name: "<gray>Common",                   color: "<white>",   lore: "<gray><bold>COMMON" }
+  uncommon:  { name: "<#5CE1A0>Uncommon",              color: "<#5CE1A0>", lore: "<#5CE1A0><bold>UNCOMMON" }
+  rare:      { name: "<#4F8CFF>Rare",                  color: "<#4F8CFF>", lore: "<#4F8CFF><bold>RARE" }
+  epic:      { name: "<#9D7BFF>Epic",                  color: "<#9D7BFF>", lore: "<#9D7BFF><bold>EPIC" }
+  legendary: { name: "<#FFB86B>Legendary",             color: "<#FFB86B>", lore: "<#FFB86B><bold>LEGENDARY" }
+  mythic:    { name: "<gradient:#FF5C7A:#9D7BFF>Mythic", color: "<gradient:#FF5C7A:#9D7BFF>", lore: "<gradient:#FF5C7A:#9D7BFF><bold>MYTHIC" }
+
+# Categories for the item browser. Items without one go to 'misc'.
+categories:
+  weapons:     { name: "<#FF5C7A>Weapons",     icon: NETHERITE_SWORD }
+  tools:       { name: "<#4F8CFF>Tools",       icon: DIAMOND_PICKAXE }
+  armour:      { name: "<#9D7BFF>Armour",      icon: DIAMOND_CHESTPLATE }
+  consumables: { name: "<#5CE1A0>Consumables", icon: GOLDEN_APPLE }
+  materials:   { name: "<#FFB86B>Materials",   icon: AMETHYST_SHARD }
+  misc:        { name: "<gray>Other",          icon: CHEST }
+
+# How item names and lore are written. Placeholders: <name> <rarity> <rarity_color>; ability lines: <ability>
+# <trigger> <cooldown> <chance>; effect lines: <effect> <level> <where>.
+display:
+  name: "<rarity_color><name>"
+  ability: "<#FFB86B>✦ <ability> <dark_gray>(<trigger>)"
+  ability-description: "<gray>  <line>"
+  ability-cooldown: "<dark_gray>  Cooldown: <cooldown>s"
+  ability-chance: "<dark_gray>  Chance: <chance>%"
+  effect: "<#5CE1A0>◆ <effect> <level> <dark_gray>(<where>)"
+  only-origins: "<#FF5C7A>Only for: <origins>"
+  min-level: "<#FF5C7A>Needs level <level>"
+  hide-vanilla-attributes: false
+  triggers:
+    right_click: "Right-click"
+    left_click: "Left-click"
+    sneak_right_click: "Sneak + right-click"
+    sneak_left_click: "Sneak + left-click"
+    hit: "On hit"
+    kill: "On kill"
+    block_break: "On block break"
+    consume: "On eat"
+  where:
+    main_hand: "main hand"
+    off_hand: "off hand"
+    hand: "in hand"
+    worn: "worn"
+
+# Items made from an older version of their definition are updated when a player joins or holds them. Amount,
+# damage, extra enchantments and (with keep-renames) anvil names are kept.
+updates:
+  refresh-items: true
+  keep-renames: true
+
+restrictions:
+  # Cancel melee hits with an item the player may not use (wrong origin, level, world or permission).
+  block-attacks: true
+
+effects:
+  # How often held/worn effects are refreshed.
+  interval-ticks: 20
+
+# Worlds where abilities and effects don't work.
+disabled-worlds: []
+
+commands:
+  items:
+    enabled: true
+    name: "nitems"
+    aliases: ["citems", "customitems"]

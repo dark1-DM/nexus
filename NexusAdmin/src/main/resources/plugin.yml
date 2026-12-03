@@ -1,0 +1,116 @@
+name: NexusAdmin
+version: '${project.version}'
+main: dev.nexus.admin.NexusAdmin
+api-version: '26.3'
+description: The /nexus admin dashboard for the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusEconomy, NexusWarps, NexusCrates, NexusQuests, NexusOrigins, NexusJobs, NexusClaims, NexusRewards, NexusAuction, NexusKits, NexusHomes, NexusSkills, NexusCosmetics, NexusDiscord]
+
+# /nexus admin is added to the NexusCore command; /nadmin is a shortcut (name and aliases in config.yml).
+# Buttons that run another plugin's command (give money, reset a job, ...) also need that plugin's permission.
+permissions:
+  nexusadmin.admin:
+    description: Every NexusAdmin permission.
+    default: op
+    children:
+      nexusadmin.use: true
+      nexusadmin.players: true
+      nexusadmin.player.teleport: true
+      nexusadmin.player.bring: true
+      nexusadmin.player.inventory: true
+      nexusadmin.player.inventory.edit: true
+      nexusadmin.player.enderchest: true
+      nexusadmin.player.enderchest.edit: true
+      nexusadmin.player.heal: true
+      nexusadmin.player.kick: true
+      nexusadmin.section.economy: true
+      nexusadmin.section.warps: true
+      nexusadmin.section.crates: true
+      nexusadmin.section.quests: true
+      nexusadmin.section.origins: true
+      nexusadmin.section.jobs: true
+      nexusadmin.section.claims: true
+      nexusadmin.section.rewards: true
+      nexusadmin.plugins: true
+      nexusadmin.plugins.reload: true
+      nexusadmin.integrations: true
+      nexusadmin.database: true
+      nexusadmin.reload: true
+      nexusadmin.debug: true
+      nexusadmin.log: true
+  nexusadmin.use:
+    description: Open the admin dashboard (/nexus admin, /nadmin).
+    default: op
+  nexusadmin.players:
+    description: See online players and look players up, with their statistics.
+    default: op
+  nexusadmin.player.teleport:
+    description: Teleport to a player from the dashboard (logged).
+    default: op
+  nexusadmin.player.bring:
+    description: Teleport a player to you from the dashboard (logged).
+    default: op
+  nexusadmin.player.inventory:
+    description: Look at a player's inventory (a read-only copy).
+    default: op
+  nexusadmin.player.inventory.edit:
+    description: Change a player's inventory (opens the live inventory; logged).
+    default: op
+  nexusadmin.player.enderchest:
+    description: Look at a player's ender chest (a read-only copy).
+    default: op
+  nexusadmin.player.enderchest.edit:
+    description: Change a player's ender chest (opens the live ender chest; logged).
+    default: op
+  nexusadmin.player.heal:
+    description: Heal and feed a player (logged).
+    default: op
+  nexusadmin.player.kick:
+    description: Kick a player from the dashboard (logged).
+    default: op
+  nexusadmin.section.economy:
+    description: Open the economy section.
+    default: op
+  nexusadmin.section.warps:
+    description: Open the warps section.
+    default: op
+  nexusadmin.section.crates:
+    description: Open the crates section.
+    default: op
+  nexusadmin.section.quests:
+    description: Open the quests section.
+    default: op
+  nexusadmin.section.origins:
+    description: Open the origins section.
+    default: op
+  nexusadmin.section.jobs:
+    description: Open the jobs section.
+    default: op
+  nexusadmin.section.claims:
+    description: Open the claims section.
+    default: op
+  nexusadmin.section.rewards:
+    description: Open the rewards section.
+    default: op
+  nexusadmin.plugins:
+    description: See which Nexus plugins are installed and running.
+    default: op
+  nexusadmin.plugins.reload:
+    description: Reload one Nexus plugin from the plugin list (logged).
+    default: op
+  nexusadmin.integrations:
+    description: See the status of integrations (Vault, LuckPerms, DiscordSRV, ...).
+    default: op
+  nexusadmin.database:
+    description: See the database status (type, response time, schema versions).
+    default: op
+  nexusadmin.reload:
+    description: Reload every Nexus plugin from the dashboard (logged).
+    default: op
+  nexusadmin.debug:
+    description: Debug tools (debug logging, server performance, debug report; logged).
+    default: op
+  nexusadmin.log:
+    description: Read the admin log (who did what).
+    default: op

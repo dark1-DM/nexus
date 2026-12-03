@@ -1,0 +1,8 @@
+{
+  "name": "nexus-bedrock-tests",
+  "private": true,
+  "description": "Scripted Bedrock client that tests Nexus through Geyser + Floodgate",
+  "dependencies": {
+    "bedrock-protocol": "^3.59.0"
+  }
+}

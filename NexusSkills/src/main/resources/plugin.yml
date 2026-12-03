@@ -1,0 +1,40 @@
+name: NexusSkills
+version: '${project.version}'
+main: dev.nexus.skills.NexusSkills
+api-version: '26.3'
+description: RPG skills with XP, levels, level rewards, bonuses and leaderboards, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [AuraSkills]
+
+# /skills is registered at runtime so its name and aliases can be changed in config.yml.
+
+permissions:
+  nexusskills.use:
+    description: Open /skills, skill menus, leaderboards and your own statistics.
+    default: true
+  nexusskills.stats.others:
+    description: See other players' skills and statistics (/skills info <player>, /skills stats <player>).
+    default: op
+  nexusskills.admin:
+    description: Every NexusSkills admin permission.
+    default: op
+    children:
+      nexusskills.use: true
+      nexusskills.stats.others: true
+      nexusskills.admin.xp: true
+      nexusskills.admin.reset: true
+      nexusskills.admin.stats: true
+      nexusskills.admin.reload: true
+  nexusskills.admin.xp:
+    description: Give or take skill XP and set levels (/skills xp, /skills setlevel).
+    default: op
+  nexusskills.admin.reset:
+    description: Reset a player's skills (/skills reset).
+    default: op
+  nexusskills.admin.stats:
+    description: Server-wide skill statistics (/skills server).
+    default: op
+  nexusskills.admin.reload:
+    description: Reload NexusSkills (/skills reload).
+    default: op

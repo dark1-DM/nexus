@@ -1,0 +1,88 @@
+# ============================================================
+#  NexusHomes messages. Same format as NexusCore's messages.yml:
+#  MiniMessage, hex (&#RRGGBB) and legacy colours, <prefix>, [actionbar]/[title]/[sound] lines.
+#  Set a message to "" to disable it.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>HOMES</bold></gradient> <dark_gray>»</dark_gray> "
+unlimited: "∞"
+unknown-limit: "?"
+
+home:
+  set:
+    - "<prefix><#5CE1A0>Home <white><home></white> set! <gray>(limit <white><limit></white>)"
+  moved: "<prefix><#5CE1A0>Home <white><home></white> moved to your location."
+  deleted: "<prefix><#5CE1A0>Home <white><home></white> deleted."
+  renamed: "<prefix><#5CE1A0>Home <white><home></white> renamed to <white><value></white>."
+  icon-changed: "<prefix><#5CE1A0>Icon of <white><home></white> changed to <white><value></white>."
+  teleported: "<prefix><gray>Welcome home to <#4F8CFF><home></#4F8CFF>."
+
+error:
+  invalid-name: "<prefix><#FF5C7A>That name isn't allowed. Use letters, numbers, - and _ (max 16)."
+  already-exists: "<prefix><#FF5C7A>You already have a home called <white><home></white>."
+  not-found: "<prefix><#FF5C7A>No home called <white><home></white>."
+  limit-reached: "<prefix><#FF5C7A>You reached your home limit of <white><limit></white>."
+  world-disabled: "<prefix><#FF5C7A>You can't set homes in this world."
+  world-limit-reached: "<prefix><#FF5C7A>You can only have <white><world_limit></white> home(s) in <white><world></white>."
+  teleport-blocked: "<prefix><#FF5C7A>You can't teleport home from <white><world></white>."
+  not-loaded: "<prefix><#FF5C7A>Your homes are still loading. Try again in a moment."
+  world-missing: "<prefix><#FF5C7A>The world of <white><home></white> (<world>) doesn't exist anymore."
+
+prompt:
+  new-home: "<prefix><gray>Type a name for your new home in chat:"
+  rename: "<prefix><gray>Type a new name for <white><home></white> in chat:"
+
+confirm:
+  delete: "Delete the home <home>?"
+  move: "Move <home> to where you stand?"
+
+command:
+  reloaded:
+    - "<prefix><#5CE1A0>NexusHomes reloaded in <ms>ms."
+    - "[sound] success"
+  delhome-usage: "<prefix><gray>Usage: <white>/<label> <home>"
+  list-header: "<prefix><gray>Homes of <white><player></white> (<white><count></white>):"
+  list-empty: "<gray>  <player> has no homes."
+  list-entry: "<gray>  <#4F8CFF>●</#4F8CFF> <white><home></white> <dark_gray><world> <x>, <y>, <z>"
+
+commands:
+  homes:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusHomes</bold></gradient> <dark_gray>- commands"
+    menu:
+      usage: "/<label> menu"
+      description: "open your homes menu"
+    set:
+      usage: "/<label> set [name]"
+      description: "set a home where you stand"
+    delete:
+      usage: "/<label> delete <home>"
+      description: "delete a home"
+    rename:
+      usage: "/<label> rename <home> <new name>"
+      description: "rename a home"
+    tp:
+      usage: "/<label> tp <home>"
+      description: "teleport to a home"
+    icon:
+      usage: "/<label> icon <home>"
+      description: "choose the menu icon of a home"
+    list:
+      usage: "/<label> list [player]"
+      description: "list homes in chat"
+    others:
+      usage: "/<label> others <player>"
+      description: "view another player's homes"
+    import:
+      usage: "/<label> import essentials [overwrite]"
+      description: "copy homes from EssentialsX"
+    reload:
+      usage: "/<label> reload"
+      description: "reload NexusHomes"
+
+# /homes import essentials [overwrite]
+import:
+  started: "<prefix><gray>Importing homes from EssentialsX..."
+  busy: "<prefix><#FF5C7A>An import is already running."
+  no-data: "<prefix><#FF5C7A>No EssentialsX data found at <white><path></white>."
+  failed: "<prefix><#FF5C7A>The import failed: <white><reason></white>. See the console."
+  done: "<prefix><#5CE1A0>Imported <white><imported></white> homes of <white><players></white> players. <gray>Skipped <white><existing></white> that already exist and <white><invalid></white> with an invalid name or world."

@@ -1,0 +1,80 @@
+name: NexusWarps
+version: '${project.version}'
+main: dev.nexus.warps.NexusWarps
+api-version: '26.3'
+description: Server warps and player warps with a full GUI, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+
+# Commands (/warps, /warp, /setwarp, /delwarp) are registered at runtime so their names and aliases
+# can be changed in config.yml.
+
+permissions:
+  nexuswarps.player:
+    description: Everything a normal player needs (use warps, own player warps).
+    default: true
+    children:
+      nexuswarps.use: true
+      nexuswarps.command.create: true
+      nexuswarps.command.edit: true
+      nexuswarps.command.delete: true
+  nexuswarps.use:
+    description: Use /warps and /warp, open the warps menu and teleport to warps you can see.
+    default: true
+  nexuswarps.command.create:
+    description: Create player warps (/setwarp, /warps create). Limited by nexuswarps.limit.<n>.
+    default: true
+  nexuswarps.command.edit:
+    description: Rename, describe, re-icon, move and change visibility of your own warps.
+    default: true
+  nexuswarps.command.delete:
+    description: Delete your own warps (/delwarp, /warps delete).
+    default: true
+  nexuswarps.admin:
+    description: Every NexusWarps admin permission.
+    default: op
+    children:
+      nexuswarps.player: true
+      nexuswarps.admin.server: true
+      nexuswarps.admin.others: true
+      nexuswarps.admin.manage: true
+      nexuswarps.admin.reload: true
+      nexuswarps.admin.import: true
+      nexuswarps.bypass.cooldown: true
+      nexuswarps.bypass.delay: true
+      nexuswarps.bypass.cost: true
+      nexuswarps.bypass.disabled-worlds: true
+      nexuswarps.limit.unlimited: true
+  nexuswarps.admin.server:
+    description: Create, edit and delete server warps, set warp permissions, and use every server warp.
+    default: op
+  nexuswarps.admin.others:
+    description: See and use other players' private warps.
+    default: op
+  nexuswarps.admin.manage:
+    description: Edit and delete other players' warps.
+    default: op
+  nexuswarps.admin.import:
+    description: Copy warps from EssentialsX (/warps import essentials).
+    default: op
+  nexuswarps.admin.reload:
+    description: Reload NexusWarps (/warps reload).
+    default: op
+  nexuswarps.bypass.cooldown:
+    description: No cooldown between warp teleports.
+    default: op
+  nexuswarps.bypass.delay:
+    description: Teleport to warps without the warm-up.
+    default: op
+  nexuswarps.bypass.cost:
+    description: Create player warps for free and visit warps without paying their price.
+    default: op
+  nexuswarps.bypass.disabled-worlds:
+    description: Create player warps in player-warps.disabled-worlds and warp out of teleport.blocked-from-worlds.
+    default: op
+  nexuswarps.limit.unlimited:
+    description: No player-warp limit. Use nexuswarps.limit.<number> for a specific limit.
+    default: false
+  nexuswarps.warp.*:
+    description: Use every server warp that needs a per-warp permission (nexuswarps.warp.<name>).
+    default: op

@@ -1,0 +1,29 @@
+# ============================================================
+#  NexusAdmin configuration. The dashboard menus are in menus.yml, texts in messages.yml.
+#  Reload with /nadmin reload or /nexus reload admin.
+# ============================================================
+
+# Server statistics shown in the dashboard (player counts, claims, database response time) are refreshed this often.
+# They are also available as placeholders: %nexus_admin_<name>% (see documentation/NexusAdmin.md).
+stats:
+  refresh-seconds: 30
+
+players:
+  # Show vanished players in the player list (EssentialsX, SuperVanish and others).
+  show-vanished: true
+
+log:
+  # Admin log entries loaded into the log menu.
+  entries: 135
+
+debug:
+  # Where /nadmin debug writes its report (inside plugins/NexusAdmin). Webhook URLs, passwords and tokens are masked.
+  report-folder: "reports"
+
+# /nexus admin always works. /nadmin is a shortcut for it.
+commands:
+  nadmin:
+    enabled: true
+    name: nadmin
+    aliases:
+    - nexusadmin

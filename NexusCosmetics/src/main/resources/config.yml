@@ -1,0 +1,65 @@
+# ============================================================
+#  NexusCosmetics configuration
+#  Cosmetics are in cosmetics.yml, menus in menus.yml, texts in messages.yml.
+#  Reload with /cosmetics reload or /nexus reload cosmetics.
+# ============================================================
+
+engine:
+  # How often looping effects (particles, trails) and pets update, in ticks (20 = 1 second). Higher = lighter.
+  tick-interval: 2
+  # Players only see other players' effects within this many blocks.
+  view-distance: 32
+  # Upper limit of particles sent per update over the whole server. Effects beyond it skip that update.
+  max-particles-per-tick: 4000
+  # Looping particle effects of a player standing still for this many seconds pause (0 = never pause).
+  pause-when-afk-seconds: 0
+  # No cosmetics at all in these worlds (pets are sent home, nothing is shown).
+  disabled-worlds: []
+  # Hide a player's cosmetics while they are invisible (potion), vanished (vanish plugins) or in spectator mode.
+  hide-when-invisible: true
+
+trail:
+  # A trail only shows while the player moves at least this far per update (blocks).
+  min-move: 0.08
+
+kill:
+  # Kill effects also play when killing mobs, not only players.
+  include-mobs: false
+
+victory:
+  # When a player's victory effect plays. Other plugins and scripts can use /cosmetics victory <player>.
+  triggers:
+    # Killing a player.
+    pvp-kill: true
+    # Completing a NexusQuests quest.
+    quest-complete: true
+    # Winning a NexusCrates prize that is broadcast to the server.
+    crate-win: true
+    # Getting an advancement that is announced in chat (challenges and goals only).
+    advancement: false
+  # Shortest time between two victory effects of one player (seconds).
+  cooldown-seconds: 5
+
+pets:
+  # Pets walk after their owner; beyond this distance (blocks) they are teleported next to them.
+  teleport-distance: 14
+  # Pets stop walking when they are this close.
+  follow-distance: 3
+  # Walking speed multiplier.
+  speed: 1.2
+
+preview:
+  # How long a preview lasts (seconds). Previews are only shown to the player who asked.
+  seconds: 6
+
+purchase:
+  # Ask for confirmation before buying a cosmetic.
+  confirm: true
+
+commands:
+  cosmetics:
+    enabled: true
+    name: cosmetics
+    aliases:
+    - cosmetic
+    - ncosmetics
