@@ -58,6 +58,14 @@ database:
     connection-timeout-ms: 10000
     max-lifetime-ms: 1800000
 
+backups:
+  # Back up the whole database before a plugin update changes existing tables (once per start).
+  before-migrations: true
+  # Also back up every N hours while the server runs (0 = off). /nexus backup makes one on demand.
+  interval-hours: 0
+  # How many backup files to keep in plugins/NexusCore/backups/ (oldest are deleted).
+  keep: 10
+
 player-data:
   # How often online players' playtime and last-seen time are saved.
   autosave-interval-seconds: 300

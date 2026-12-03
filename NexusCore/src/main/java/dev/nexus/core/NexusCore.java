@@ -66,6 +66,7 @@ public class NexusCore extends JavaPlugin implements NexusAPI, Listener {
     private IntegrationService integrations;
     private dev.nexus.core.integration.MapMarkerService maps;
     private DatabaseService database;
+    private dev.nexus.core.database.BackupService backups;
     private PlayerDataService players;
     private PermissionService permissions;
     private EconomyService economy;
@@ -87,6 +88,7 @@ public class NexusCore extends JavaPlugin implements NexusAPI, Listener {
     private BukkitTask updateTask;
     private BukkitTask autosaveTask;
     private BukkitTask cleanupTask;
+    private BukkitTask backupTask;
     private volatile String dateFormat = "yyyy-MM-dd";
 
     @Override
@@ -115,6 +117,10 @@ public class NexusCore extends JavaPlugin implements NexusAPI, Listener {
             commands = new CommandService(this, messages, permissions, logger);
 
             database = new DatabaseService(DatabaseSettings.from(config.getSection("database")), getDataFolder(), logger);
+            backups = new dev.nexus.core.database.BackupService(database,
+                    new java.io.File(getDataFolder(), "backups"), logger);
+            backups.configure(config.getInt("backups.keep", 10), config.getBoolean("backups.before-migrations", true));
+            database.attachBackups(backups);
             players = new PlayerDataService(this, database, integrations, logger);
             cooldowns.attachStore(database);
             audit = new AuditLog(database, logger);
@@ -175,6 +181,9 @@ public class NexusCore extends JavaPlugin implements NexusAPI, Listener {
         }
         if (updateTask != null) {
             updateTask.cancel();
+        }
+        if (backupTask != null) {
+            backupTask.cancel();
         }
         if (teleports != null) {
             teleports.cancelAll();
@@ -305,6 +314,16 @@ public class NexusCore extends JavaPlugin implements NexusAPI, Listener {
         if (cleanupTask != null) {
             cleanupTask.cancel();
         }
+        if (backupTask != null) {
+            backupTask.cancel();
+            backupTask = null;
+        }
+        long backupHours = config.getLong("backups.interval-hours", 0);
+        if (backupHours > 0) {
+            long ticks = backupHours * 72_000L;
+            backupTask = getServer().getScheduler().runTaskTimer(this, () -> backups.backupAsync("scheduled")
+                    .thenAccept(file -> logger.info("Scheduled backup written: " + file.getName())), ticks, ticks);
+        }
         long autosaveTicks = Math.max(30, config.getLong("player-data.autosave-interval-seconds", 300)) * 20L;
         autosaveTask = getServer().getScheduler().runTaskTimer(this, () -> players.saveAllAsync(), autosaveTicks, autosaveTicks);
         cleanupTask = getServer().getScheduler().runTaskTimerAsynchronously(this, cooldowns::purgeExpired, 6000L, 6000L);
@@ -423,6 +442,11 @@ public class NexusCore extends JavaPlugin implements NexusAPI, Listener {
     @Override
     public MessageBundle coreMessages() {
         return messages;
+    }
+
+    @Override
+    public dev.nexus.core.database.BackupService backups() {
+        return backups;
     }
 
     @Override

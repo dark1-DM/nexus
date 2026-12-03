@@ -196,6 +196,65 @@ public final class CoreCommand {
             }));
         }).completes((sender, args) -> args.length == 1
                 ? core.getServer().getOnlinePlayers().stream().map(Player::getName).toList() : List.of()));
+        command.addSub(SubCommand.of("backup").permission("nexus.command.backup").executes(ctx -> {
+            var backups = core.backups();
+            if (ctx.size() >= 1 && ctx.arg(0).equalsIgnoreCase("list")) {
+                List<java.io.File> files = backups.list();
+                msg.send(ctx.sender(), "command.backup.list-header", Placeholders.of("count", files.size(),
+                        "folder", "plugins/NexusCore/backups"));
+                for (java.io.File f : files) {
+                    msg.send(ctx.sender(), "command.backup.list-entry", Placeholders.of("file", f.getName(),
+                            "size", formatSize(f.length())));
+                }
+                return;
+            }
+            msg.send(ctx.sender(), "command.backup.started");
+            backups.backupAsync("manual").whenComplete((file, error) -> core.getServer().getScheduler().runTask(core, () -> {
+                if (error != null) {
+                    msg.send(ctx.sender(), "command.backup.failed");
+                    return;
+                }
+                msg.send(ctx.sender(), "command.backup.done", Placeholders.of("file", file.getName(),
+                        "size", formatSize(file.length())));
+                core.audit().record(ctx.sender(), core, "database.backup", file.getName(), "");
+            }));
+        }).completes((sender, args) -> args.length == 1 ? List.of("now", "list") : List.of()));
+        command.addSub(SubCommand.of("storage").permission("nexus.command.storage").executes(ctx -> {
+            if (ctx.size() < 2 || !ctx.arg(0).equalsIgnoreCase("import")) {
+                msg.send(ctx.sender(), "command.storage.help", Placeholders.of("label", ctx.label(),
+                        "type", core.database().type().name()));
+                return;
+            }
+            java.io.File folder = core.getDataFolder().getAbsoluteFile();
+            java.io.File file = new java.io.File(folder, ctx.arg(1)).getAbsoluteFile();
+            if (!file.toPath().normalize().startsWith(folder.toPath().normalize()) || !file.isFile()) {
+                msg.send(ctx.sender(), "command.storage.no-file", Placeholders.of("file", ctx.arg(1)));
+                return;
+            }
+            if (!core.getServer().getOnlinePlayers().isEmpty()) {
+                msg.send(ctx.sender(), "command.storage.players-online");
+                return;
+            }
+            if (ctx.size() < 3 || !ctx.arg(2).equalsIgnoreCase("confirm")) {
+                msg.send(ctx.sender(), "command.storage.confirm", Placeholders.of("label", ctx.label(), "file", ctx.arg(1)));
+                return;
+            }
+            msg.send(ctx.sender(), "command.storage.started");
+            new dev.nexus.core.database.StorageMigrator(core.database(), core.backups(), core.logger()).importSqlite(file)
+                    .whenComplete((result, error) -> core.getServer().getScheduler().runTask(core, () -> {
+                        if (error != null) {
+                            Throwable cause = error.getCause() != null ? error.getCause() : error;
+                            msg.send(ctx.sender(), "command.storage.failed", Placeholders.of("error", String.valueOf(cause.getMessage())));
+                            return;
+                        }
+                        msg.send(ctx.sender(), "command.storage.done", Placeholders.of("rows", result.totalRows(),
+                                "tables", result.copied().size(), "backup", result.backup().getName()));
+                        result.skipped().forEach((table, why) -> msg.send(ctx.sender(), "command.storage.skipped",
+                                Placeholders.of("table", table, "reason", why)));
+                        core.audit().record(ctx.sender(), core, "database.import", file.getName(),
+                                result.totalRows() + " rows");
+                    }));
+        }).completes((sender, args) -> args.length == 1 ? List.of("import") : List.of()));
         command.addSub(SubCommand.of("debug").permission("nexus.command.debug").executes(ctx -> {
             boolean hasModule = ctx.size() >= 1 && !isSwitch(ctx.arg(0));
             if (hasModule) {
@@ -226,6 +285,16 @@ public final class CoreCommand {
             return args.length == 2 && !isSwitch(args[0]) ? List.of("on", "off") : List.of();
         }));
         return command;
+    }
+
+    private static String formatSize(long bytes) {
+        if (bytes < 1024) {
+            return bytes + " B";
+        }
+        if (bytes < 1024 * 1024) {
+            return String.format(Locale.ROOT, "%.1f KB", bytes / 1024.0);
+        }
+        return String.format(Locale.ROOT, "%.1f MB", bytes / (1024.0 * 1024));
     }
 
     private static boolean isSwitch(String arg) {

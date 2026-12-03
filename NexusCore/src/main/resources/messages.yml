@@ -103,6 +103,28 @@ command:
     module-enabled: "<prefix><green>Debug logging enabled for <white><module></white>."
     module-disabled: "<prefix><gray>Debug logging disabled for <white><module></white>."
     unknown-module: "<prefix><red>No plugin called <white><module></white>."
+  backup:
+    started: "<prefix><gray>Writing a database backup..."
+    done:
+      - "<prefix><#5CE1A0>Backup written: <white><file></white> <dark_gray>(<size>)"
+      - "[sound] success"
+    failed: "<prefix><#FF5C7A>The backup failed. Check the console."
+    list-header: "<prefix><gray>Backups in <white><folder></white> (<white><count></white>, newest first):"
+    list-entry: "<gray>  <#4F8CFF>●</#4F8CFF> <white><file></white> <dark_gray><size>"
+  storage:
+    help:
+      - "<prefix><gray>Storage is <white><type></white>. To move to MySQL/MariaDB:"
+      - "<gray>  1. Set <white>database.type: mysql</white> in config.yml and restart."
+      - "<gray>  2. With nobody online: <white>/<label> storage import data/nexus.db</white>"
+    no-file: "<prefix><#FF5C7A>No file <white><file></white> inside plugins/NexusCore/."
+    players-online: "<prefix><#FF5C7A>Run the import with no players online, so nothing writes to the tables while they are copied."
+    confirm: "<prefix><yellow>This replaces the Nexus data in MySQL with the data in <white><file></white> (a backup is written first). Run <white>/<label> storage import <file> confirm</white> to go ahead."
+    started: "<prefix><gray>Backing up MySQL, then importing. This can take a while..."
+    done:
+      - "<prefix><#5CE1A0>Imported <white><rows></white> rows into <white><tables></white> tables. Backup: <white><backup></white>. Restart the server now."
+      - "[sound] success"
+    skipped: "<gray>  <yellow>Skipped</yellow> <white><table></white>: <reason>"
+    failed: "<prefix><#FF5C7A>Import failed: <white><error></white>"
   log:
     header: "<prefix><gray>Admin log <dark_gray>(newest first, <count> shown)"
     empty: "<prefix><gray>No admin actions logged yet."
@@ -137,3 +159,9 @@ commands:
     log:
       usage: "/<label> log [player] [count]"
       description: "recent admin actions"
+    backup:
+      usage: "/<label> backup [now|list]"
+      description: "back up the database, or list backups"
+    storage:
+      usage: "/<label> storage import <file>"
+      description: "copy a SQLite database into MySQL"

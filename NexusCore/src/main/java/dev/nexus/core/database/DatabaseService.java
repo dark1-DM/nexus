@@ -38,6 +38,7 @@ public final class DatabaseService implements AutoCloseable {
     private final HikariDataSource dataSource;
     private final ExecutorService executor;
     private final PlayerLanes lanes;
+    private volatile BackupService backups;
     private final NexusLogger logger;
 
     public DatabaseService(DatabaseSettings settings, File dataFolder, NexusLogger logger) {
@@ -140,6 +141,16 @@ public final class DatabaseService implements AutoCloseable {
     public int migrate(String namespace, List<Migration> migrations) throws SQLException {
         List<Migration> sorted = new ArrayList<>(migrations);
         sorted.sort(Comparator.comparingInt(Migration::version));
+        BackupService backups = this.backups;
+        if (backups != null && !sorted.isEmpty()) {
+            int before = schemaVersion(namespace);
+            int target = sorted.getLast().version();
+            if (before > 0 && target > before) {
+                // Existing data is about to change: keep a copy first (outside the migration's connection, because
+                // SQLite has only one).
+                backups.beforeMigration(namespace, before, target);
+            }
+        }
         return query(connection -> {
             int current = currentVersion(connection, namespace);
             for (Migration migration : sorted) {
@@ -274,6 +285,11 @@ public final class DatabaseService implements AutoCloseable {
                 }
             }
         });
+    }
+
+    /** Attaches the backup service so migrations of existing data are preceded by a backup. */
+    public void attachBackups(BackupService backups) {
+        this.backups = backups;
     }
 
     // ---- per-player ordered access ----

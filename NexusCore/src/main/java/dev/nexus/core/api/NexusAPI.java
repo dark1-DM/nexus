@@ -39,6 +39,9 @@ public interface NexusAPI {
 
     DatabaseService database();
 
+    /** Database backups (manual, scheduled and before migrations). @since 2.0 */
+    dev.nexus.core.database.BackupService backups();
+
     PlayerDataService players();
 
     PermissionService permissions();
