@@ -22,6 +22,7 @@ import java.util.UUID;
  * Fluent builder for GUI items. Names and lore accept MiniMessage, hex and legacy codes and
  * are non-italic by default.
  */
+@dev.nexus.core.api.ApiStatus.Stable
 public final class ItemBuilder {
 
     private final ItemStack item;

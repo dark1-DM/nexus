@@ -10,6 +10,7 @@ import org.bukkit.plugin.Plugin;
  * @param id       short lower-case id, e.g. {@code homes}
  * @param reloader reloads the plugin's configuration and messages
  */
+@dev.nexus.core.api.ApiStatus.Stable
 public record NexusModule(Plugin plugin, String id, Runnable reloader) {
 
     public String name() {

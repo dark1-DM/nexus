@@ -17,6 +17,7 @@ import java.util.Objects;
  * <p>
  * Call from the main server thread; most Vault economy plugins are not thread-safe.
  */
+@dev.nexus.core.api.ApiStatus.Stable
 public final class EconomyService {
 
     private final NexusLogger logger;

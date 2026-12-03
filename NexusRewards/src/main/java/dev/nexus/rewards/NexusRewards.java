@@ -38,6 +38,11 @@ public class NexusRewards extends JavaPlugin {
             }
         }
         nexus = Nexus.api();
+        if (!nexus.versions().require(this, 6)) { // needs per-player database ordering (NexusCore 2.0)
+            dependenciesMissing = true;
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
         config = nexus.configs().load(this, "config.yml");
         rewardsFile = nexus.configs().loadContent(this, "rewards.yml");
         menus = nexus.configs().load(this, "menus.yml");

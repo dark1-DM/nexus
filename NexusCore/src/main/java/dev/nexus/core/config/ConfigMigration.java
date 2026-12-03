@@ -17,6 +17,7 @@ import java.util.function.Consumer;
  * @param action      changes the user's file in place
  * @since 2.0
  */
+@dev.nexus.core.api.ApiStatus.Experimental
 public record ConfigMigration(int version, String description, Consumer<YamlConfiguration> action) {
 
     /** Moves the value at {@code from} to {@code to} unless {@code to} is already set. Sections move whole. */

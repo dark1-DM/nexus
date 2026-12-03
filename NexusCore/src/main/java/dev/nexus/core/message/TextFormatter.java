@@ -24,6 +24,7 @@ import java.util.regex.Pattern;
  *     <li>Legacy codes: {@code &a}, {@code &l}, {@code &r} (also with the section sign)</li>
  * </ul>
  */
+@dev.nexus.core.api.ApiStatus.Stable
 public final class TextFormatter {
 
     private static final MiniMessage MINI = MiniMessage.miniMessage();

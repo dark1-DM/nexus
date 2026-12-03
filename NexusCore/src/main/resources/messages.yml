@@ -125,6 +125,18 @@ command:
       - "[sound] success"
     skipped: "<gray>  <yellow>Skipped</yellow> <white><table></white>: <reason>"
     failed: "<prefix><#FF5C7A>Import failed: <white><error></white>"
+  validate:
+    ok: "<prefix><#5CE1A0>Checked <white><files></white> config files of <white><plugins></white> plugins: no problems found."
+    header: "<prefix><gray>Checked <white><files></white> config files: <#FF5C7A><errors> errors</#FF5C7A>, <yellow><warnings> warnings</yellow>."
+    error: "<#FF5C7A>  ✖ <white><plugin>/<file></white> <dark_gray><path></dark_gray> <gray><message>"
+    warning: "<yellow>  ⚠ <white><plugin>/<file></white> <dark_gray><path></dark_gray> <gray><message>"
+    more: "<gray>  ...and <white><count></white> more. <white>/<label> diagnostics</white> writes the full list to a file."
+  diagnostics:
+    started: "<prefix><gray>Writing a diagnostics report..."
+    done:
+      - "<prefix><#5CE1A0>Report written: <white>plugins/NexusCore/diagnostics/<file></white>. It holds no passwords or tokens, so it is safe to share."
+      - "[sound] success"
+    failed: "<prefix><#FF5C7A>Could not write the report: <white><error></white>"
   log:
     header: "<prefix><gray>Admin log <dark_gray>(newest first, <count> shown)"
     empty: "<prefix><gray>No admin actions logged yet."
@@ -165,3 +177,9 @@ commands:
     storage:
       usage: "/<label> storage import <file>"
       description: "copy a SQLite database into MySQL"
+    validate:
+      usage: "/<label> validate"
+      description: "check every Nexus config file for mistakes"
+    diagnostics:
+      usage: "/<label> diagnostics"
+      description: "write a report for bug reports and support"

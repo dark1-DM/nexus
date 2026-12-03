@@ -255,6 +255,40 @@ public final class CoreCommand {
                                 result.totalRows() + " rows");
                     }));
         }).completes((sender, args) -> args.length == 1 ? List.of("import") : List.of()));
+        command.addSub(SubCommand.of("validate").aliases("check").permission("nexus.command.validate").executes(ctx -> {
+            var files = core.configs().all();
+            var issues = dev.nexus.core.config.ConfigValidator.validate(files);
+            long plugins = files.stream().map(f -> f.plugin().getName()).distinct().count();
+            if (issues.isEmpty()) {
+                msg.send(ctx.sender(), "command.validate.ok", Placeholders.of("files", files.size(), "plugins", plugins));
+                return;
+            }
+            long errors = issues.stream().filter(i -> i.level() == dev.nexus.core.config.ConfigValidator.Level.ERROR).count();
+            msg.send(ctx.sender(), "command.validate.header", Placeholders.of("files", files.size(), "errors", errors)
+                    .add("warnings", issues.size() - errors));
+            int shown = 0;
+            for (var issue : issues) {
+                if (shown++ == 15) {
+                    msg.send(ctx.sender(), "command.validate.more", Placeholders.of("count", issues.size() - 15, "label", ctx.label()));
+                    break;
+                }
+                msg.send(ctx.sender(), issue.level() == dev.nexus.core.config.ConfigValidator.Level.ERROR
+                        ? "command.validate.error" : "command.validate.warning", Placeholders.of("plugin", issue.plugin(),
+                        "file", issue.file()).add("path", issue.path()).add("message", issue.message()));
+            }
+        }));
+        command.addSub(SubCommand.of("diagnostics").aliases("report", "dump").permission("nexus.command.diagnostics").executes(ctx -> {
+            msg.send(ctx.sender(), "command.diagnostics.started");
+            dev.nexus.core.util.DiagnosticsReport.write(core).whenComplete((file, error) -> core.getServer().getScheduler().runTask(core, () -> {
+                if (error != null) {
+                    Throwable cause = error.getCause() != null ? error.getCause() : error;
+                    core.nexusLogger().warn("Diagnostics report failed: " + cause);
+                    msg.send(ctx.sender(), "command.diagnostics.failed", Placeholders.of("error", String.valueOf(cause.getMessage())));
+                    return;
+                }
+                msg.send(ctx.sender(), "command.diagnostics.done", Placeholders.of("file", file.getName()));
+            }));
+        }));
         command.addSub(SubCommand.of("debug").permission("nexus.command.debug").executes(ctx -> {
             boolean hasModule = ctx.size() >= 1 && !isSwitch(ctx.arg(0));
             if (hasModule) {

@@ -46,7 +46,8 @@ public class NexusJobs extends JavaPlugin {
             }
         }
         nexus = Nexus.api();
-        if (!nexus.versions().require(this, 3)) {
+        if (!nexus.versions().require(this, 6)) { // needs per-player database ordering (NexusCore 2.0)
+            dependenciesMissing = true;
             getServer().getPluginManager().disablePlugin(this);
             return;
         }

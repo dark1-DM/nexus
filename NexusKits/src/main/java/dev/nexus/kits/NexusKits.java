@@ -38,6 +38,11 @@ public class NexusKits extends JavaPlugin {
             }
         }
         nexus = Nexus.api();
+        if (!nexus.versions().require(this, 6)) { // needs per-player database ordering (NexusCore 2.0)
+            dependenciesMissing = true;
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
         config = nexus.configs().load(this, "config.yml");
         kitsFile = nexus.configs().loadContent(this, "kits.yml");
         menus = nexus.configs().load(this, "menus.yml");

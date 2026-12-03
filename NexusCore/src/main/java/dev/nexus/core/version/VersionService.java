@@ -26,8 +26,8 @@ import java.util.concurrent.CompletableFuture;
  */
 public final class VersionService {
 
-    /** Raised whenever NexusCore's public API gains methods. Nexus plugins built for this API call require(..., 3). */
-    public static final int API_VERSION = 5;
+    /** Raised whenever NexusCore's public API gains methods. Nexus plugins built for this API call require(..., 6). 6 = Nexus 2.0 (PlayerDatabase, backups, StaggeredTask). */
+    public static final int API_VERSION = 6;
 
     /** Java feature version the plugins are compiled for. */
     public static final int REQUIRED_JAVA = 25;

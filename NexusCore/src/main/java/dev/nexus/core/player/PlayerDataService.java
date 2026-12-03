@@ -33,6 +33,7 @@ import java.util.regex.Pattern;
  * Loads, caches and saves {@link NexusPlayer} profiles, and offers a simple per-player key/value
  * store that any Nexus plugin can use for small values (namespaced per plugin).
  */
+@dev.nexus.core.api.ApiStatus.Stable
 public final class PlayerDataService implements Listener {
 
     private static final Pattern NAMESPACE = Pattern.compile("[a-z0-9_.-]{1,64}");

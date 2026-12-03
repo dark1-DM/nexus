@@ -1,0 +1,7 @@
+limits:
+  default: 3
+  max: 10
+ranks:
+  vip:
+    homes: 5
+world-limits: {}

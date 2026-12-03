@@ -21,6 +21,7 @@ import java.util.function.Supplier;
  *
  * @since 2.0
  */
+@dev.nexus.core.api.ApiStatus.Experimental
 public final class StaggeredTask<K> {
 
     private final long periodTicks;

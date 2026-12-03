@@ -12,6 +12,7 @@ import java.util.Optional;
 import java.util.concurrent.ConcurrentSkipListMap;
 
 /** Tracks which Nexus plugins are running. */
+@dev.nexus.core.api.ApiStatus.Stable
 public final class ModuleRegistry {
 
     private final NexusLogger logger;

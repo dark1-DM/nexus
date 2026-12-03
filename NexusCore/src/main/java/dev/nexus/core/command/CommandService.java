@@ -36,6 +36,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * </pre>
  * Changing names or aliases takes effect after a server restart.
  */
+@dev.nexus.core.api.ApiStatus.Stable
 public final class CommandService implements Listener {
 
     private final Plugin owner;

@@ -71,7 +71,7 @@ class NexusCoreTest {
 
     private void waitDb() throws Exception {
         // Queue a no-op behind all pending database work and wait for it.
-        plugin.database().runAsync(c -> { }).get(5, TimeUnit.SECONDS);
+        org.junit.jupiter.api.Assertions.assertTrue(plugin.database().awaitQueued(5000), "database work did not finish");
     }
 
     private static String drain(PlayerMock player) {

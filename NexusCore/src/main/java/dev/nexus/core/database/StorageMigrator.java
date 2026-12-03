@@ -31,6 +31,7 @@ import java.util.concurrent.CompletableFuture;
  *
  * @since 2.0
  */
+@dev.nexus.core.api.ApiStatus.Experimental
 public final class StorageMigrator {
 
     /** Outcome of an import: rows copied per table, and tables skipped with the reason. */

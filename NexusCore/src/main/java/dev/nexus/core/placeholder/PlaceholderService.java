@@ -15,6 +15,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * them all through one PlaceholderAPI expansion with the identifier {@code nexus}:
  * {@code %nexus_homes_count%} resolves through the provider registered as {@code homes}.
  */
+@dev.nexus.core.api.ApiStatus.Stable
 public final class PlaceholderService {
 
     private final Plugin plugin;

@@ -37,6 +37,11 @@ public class NexusShop extends JavaPlugin {
             }
         }
         nexus = Nexus.api();
+        if (!nexus.versions().require(this, 6)) { // needs per-player database ordering (NexusCore 2.0)
+            dependenciesMissing = true;
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
         config = nexus.configs().load(this, "config.yml");
         shopFile = nexus.configs().loadContent(this, "shop.yml");
         menus = nexus.configs().load(this, "menus.yml");

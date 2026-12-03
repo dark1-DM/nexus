@@ -26,6 +26,7 @@ import java.util.logging.Level;
  * {@code commands.<id>.<sub>.usage}, {@code commands.<id>.<sub>.description}, {@code commands.<id>.help-header}.
  * Shared errors (no permission, player only, unknown sub-command, usage) come from NexusCore's messages.
  */
+@dev.nexus.core.api.ApiStatus.Stable
 public class NexusCommand extends Command {
 
     private final Plugin plugin;

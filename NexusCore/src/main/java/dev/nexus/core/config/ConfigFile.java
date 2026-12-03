@@ -24,6 +24,7 @@ import java.util.logging.Level;
  * server from starting: on the first load the bundled defaults are used, on a reload the settings loaded before are
  * kept (so a typo during a reload never silently resets a configured server to defaults).
  */
+@dev.nexus.core.api.ApiStatus.Stable
 public final class ConfigFile {
 
     /** The key in a file that records which {@link ConfigMigration}s it has. */
@@ -282,6 +283,25 @@ public final class ConfigFile {
         } catch (IOException e) {
             plugin.getLogger().log(Level.SEVERE, "Could not save " + file.getName(), e);
         }
+    }
+
+    /** The bundled defaults, or null when the plugin ships none. @since 2.0 */
+    public synchronized YamlConfiguration defaults() {
+        return defaults;
+    }
+
+    /** True for settings files (missing keys are filled from the defaults), false for content files. @since 2.0 */
+    public boolean mergesDefaults() {
+        return mergeDefaults;
+    }
+
+    /** The path inside the plugin folder, e.g. {@code menus.yml}. @since 2.0 */
+    public String path() {
+        return resourcePath;
+    }
+
+    public Plugin plugin() {
+        return plugin;
     }
 
     public YamlConfiguration raw() {

@@ -25,11 +25,19 @@ permissions:
       nexus.command.log: true
       nexus.command.backup: true
       nexus.command.storage: true
+      nexus.command.validate: true
+      nexus.command.diagnostics: true
       nexus.command.backup:
     description: Write a database backup or list backups (/nexus backup).
     default: op
   nexus.command.storage:
     description: Import a SQLite database into MySQL (/nexus storage import).
+    default: op
+  nexus.command.validate:
+    description: Check every Nexus config file for mistakes (/nexus validate).
+    default: op
+  nexus.command.diagnostics:
+    description: Write a diagnostics report (/nexus diagnostics).
     default: op
   nexus.teleport.bypass-delay: true
   nexus.command.help:

@@ -8,6 +8,7 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * Loads and caches {@link ConfigFile}s for any Nexus plugin.
  */
+@dev.nexus.core.api.ApiStatus.Stable
 public final class ConfigService {
 
     private final Map<String, ConfigFile> files = new ConcurrentHashMap<>();
@@ -58,6 +59,13 @@ public final class ConfigService {
         });
         java.util.Collections.sort(out);
         return out;
+    }
+
+    /** Every loaded file, sorted by plugin and path. @since 2.0 */
+    public java.util.List<ConfigFile> all() {
+        java.util.List<java.util.Map.Entry<String, ConfigFile>> entries = new java.util.ArrayList<>(files.entrySet());
+        entries.sort(java.util.Map.Entry.comparingByKey());
+        return entries.stream().map(java.util.Map.Entry::getValue).toList();
     }
 
     /** Forgets a plugin's files (called when it disables). */

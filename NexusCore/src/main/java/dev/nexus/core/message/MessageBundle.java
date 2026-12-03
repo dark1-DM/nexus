@@ -40,6 +40,7 @@ import java.util.function.BiFunction;
  * Translations: {@code lang/<file>_<code>.yml} next to the messages file (e.g. {@code lang/messages_de.yml}) overrides
  * individual keys for that language; see {@link LanguageSettings}.
  */
+@dev.nexus.core.api.ApiStatus.Stable
 public final class MessageBundle {
 
     private static final String ACTIONBAR = "[actionbar]";

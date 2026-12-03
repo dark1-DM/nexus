@@ -40,6 +40,7 @@ import java.util.zip.GZIPOutputStream;
  *
  * @since 2.0
  */
+@dev.nexus.core.api.ApiStatus.Experimental
 public final class BackupService {
 
     private static final DateTimeFormatter STAMP = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss", Locale.ROOT);

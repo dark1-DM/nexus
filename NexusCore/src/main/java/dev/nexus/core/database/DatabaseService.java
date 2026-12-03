@@ -29,6 +29,7 @@ import java.util.regex.Pattern;
  * All {@code *Async} methods run on a dedicated thread pool, never the main server thread.
  * The blocking variants are intended for startup work and for code already off the main thread.
  */
+@dev.nexus.core.api.ApiStatus.Stable
 public final class DatabaseService implements AutoCloseable {
 
     private static final Pattern SAFE_NAME = Pattern.compile("[A-Za-z0-9_]+");
@@ -298,6 +299,7 @@ public final class DatabaseService implements AutoCloseable {
      * Ordered access to one player's rows: work submitted through the returned object for the same player runs in
      * submission order, across every Nexus plugin. Use it for all per-player loads and saves.
      */
+    @dev.nexus.core.api.ApiStatus.Experimental
     public PlayerDatabase forPlayer(java.util.UUID player) {
         return new PlayerDatabase(this, java.util.Objects.requireNonNull(player, "player"));
     }
@@ -385,6 +387,56 @@ public final class DatabaseService implements AutoCloseable {
                 ps.setObject(i + 1, p);
             }
         }
+    }
+
+    /**
+     * Waits until every queued database task has finished: all per-player work and everything queued before this call.
+     * Blocks the calling thread, so only for tests and shutdown. Returns false on timeout.
+     * @since 2.0
+     */
+    @dev.nexus.core.api.ApiStatus.Internal
+    public boolean awaitQueued(long timeoutMillis) {
+        long deadline = System.currentTimeMillis() + timeoutMillis;
+        for (int round = 0; round < 3; round++) {
+            if (!lanes.awaitAll(Math.max(1, deadline - System.currentTimeMillis()))) {
+                return false;
+            }
+            try {
+                runAsync(c -> { }).get(Math.max(1, deadline - System.currentTimeMillis()), java.util.concurrent.TimeUnit.MILLISECONDS);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return false;
+            } catch (java.util.concurrent.ExecutionException | java.util.concurrent.TimeoutException e) {
+                return false;
+            }
+            if (lanes.busyPlayers() == 0) {
+                return true; // nothing new was queued by the work that just finished
+            }
+        }
+        return lanes.busyPlayers() == 0;
+    }
+
+    /** Connection pool state, e.g. "2 active, 8 idle, 10 total, 0 waiting". @since 2.0 */
+    public String poolStats() {
+        var pool = dataSource.getHikariPoolMXBean();
+        if (pool == null) {
+            return "not started";
+        }
+        return pool.getActiveConnections() + " active, " + pool.getIdleConnections() + " idle, "
+                + pool.getTotalConnections() + " total, " + pool.getThreadsAwaitingConnection() + " waiting";
+    }
+
+    /** Schema version of every namespace, read on the database thread. @since 2.0 */
+    public CompletableFuture<java.util.Map<String, Integer>> schemaVersionsAsync() {
+        return queryAsync(c -> {
+            java.util.Map<String, Integer> out = new java.util.TreeMap<>();
+            try (var st = c.createStatement(); var rs = st.executeQuery("SELECT namespace, version FROM " + table("schema_versions"))) {
+                while (rs.next()) {
+                    out.put(rs.getString(1), rs.getInt(2));
+                }
+            }
+            return out;
+        });
     }
 
     public boolean isClosed() {

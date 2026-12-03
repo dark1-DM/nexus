@@ -23,6 +23,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * database (table {@code cooldowns}) and are loaded again when the player logs in, so they survive restarts and
  * relogs. Both kinds are read with {@link #remaining} / {@link #isActive}.
  */
+@dev.nexus.core.api.ApiStatus.Stable
 public final class CooldownService implements Listener {
 
     private final Map<UUID, Map<String, Long>> expiries = new ConcurrentHashMap<>();

@@ -63,7 +63,7 @@ class NexusRewardsTest {
 
     private void settle() throws Exception {
         for (int i = 0; i < 2; i++) {
-            core.database().runAsync(c -> { }).get(5, TimeUnit.SECONDS);
+            org.junit.jupiter.api.Assertions.assertTrue(core.database().awaitQueued(5000), "database work did not finish");
             server.getScheduler().performTicks(2);
         }
     }

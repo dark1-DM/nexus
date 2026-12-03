@@ -23,6 +23,7 @@ import org.bukkit.plugin.Plugin;
  * Entry point for Nexus plugins. Obtain it with {@link Nexus#api()} after NexusCore has enabled
  * (declare {@code depend: [NexusCore]} in plugin.yml).
  */
+@dev.nexus.core.api.ApiStatus.Stable
 public interface NexusAPI {
 
     /** The NexusCore plugin instance. */
@@ -40,6 +41,7 @@ public interface NexusAPI {
     DatabaseService database();
 
     /** Database backups (manual, scheduled and before migrations). @since 2.0 */
+    @ApiStatus.Experimental
     dev.nexus.core.database.BackupService backups();
 
     PlayerDataService players();

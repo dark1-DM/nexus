@@ -54,7 +54,7 @@ class WarpCategoriesAndCostsTest {
 
     private PlayerMock join(String name) throws Exception {
         PlayerMock p = server.addPlayer(name);
-        core.database().runAsync(c -> { }).get(5, TimeUnit.SECONDS);
+        org.junit.jupiter.api.Assertions.assertTrue(core.database().awaitQueued(5000), "database work did not finish");
         server.getScheduler().performTicks(2);
         drain(p);
         return p;
@@ -230,7 +230,7 @@ class WarpCategoriesAndCostsTest {
         assertTrue(out.contains("Imported 2 warps"), out);
         assertEquals(1.0, plugin.warps().get("arena").orElseThrow().location().x(), 0.01);
         // Saved to the database: survives a restart of the warp list.
-        core.database().runAsync(c -> { }).get(5, TimeUnit.SECONDS);
+        org.junit.jupiter.api.Assertions.assertTrue(core.database().awaitQueued(5000), "database work did not finish");
         assertTrue(new WarpRepository(core.database()).loadAll().stream().anyMatch(w -> w.name().equals("Shop")));
     }
 }

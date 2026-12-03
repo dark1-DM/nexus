@@ -26,6 +26,7 @@ import java.util.concurrent.TimeoutException;
  *
  * @since 2.0
  */
+@dev.nexus.core.api.ApiStatus.Experimental
 public final class PlayerDatabase {
 
     private final DatabaseService db;

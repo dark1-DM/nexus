@@ -60,7 +60,7 @@ class CoreServicesTest {
     }
 
     private void waitDb() throws Exception {
-        core.database().runAsync(c -> { }).get(5, TimeUnit.SECONDS);
+        org.junit.jupiter.api.Assertions.assertTrue(core.database().awaitQueued(5000), "database work did not finish");
     }
 
     private static String drain(PlayerMock player) {

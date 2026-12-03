@@ -16,6 +16,7 @@ import java.util.Map;
  * Values added with {@link #add(String, Object)} are inserted as plain text, so player-supplied
  * text can never inject formatting. Use {@link #parsed(String, String)} for trusted, formatted values.
  */
+@dev.nexus.core.api.ApiStatus.Stable
 public final class Placeholders {
 
     private final Map<String, TagResolver> resolvers = new LinkedHashMap<>();

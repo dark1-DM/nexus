@@ -58,7 +58,7 @@ class NexusShopTest {
 
     private PlayerMock join(String name, double money) throws Exception {
         PlayerMock p = server.addPlayer(name);
-        core.database().runAsync(c -> { }).get(5, TimeUnit.SECONDS);
+        org.junit.jupiter.api.Assertions.assertTrue(core.database().awaitQueued(5000), "database work did not finish");
         server.getScheduler().performTicks(2);
         economy.balances.put(p.getUniqueId(), money);
         drain(p);
@@ -228,7 +228,7 @@ class NexusShopTest {
         assertEquals("$0.00", core.placeholders().resolve(p, "shop_worth_hand"), "8 cobble in hand is less than a unit");
 
         // Transactions are logged.
-        core.database().runAsync(c -> { }).get(5, TimeUnit.SECONDS);
+        org.junit.jupiter.api.Assertions.assertTrue(core.database().awaitQueued(5000), "database work did not finish");
         int rows = core.database().selectOne("SELECT COUNT(*) FROM " + core.database().table("shop_log"),
                 rs -> rs.getInt(1)).orElse(0);
         assertEquals(3, rows);
@@ -405,7 +405,7 @@ class NexusShopTest {
 
     private void settle() throws Exception {
         for (int i = 0; i < 3; i++) {
-            core.database().runAsync(c -> { }).get(5, TimeUnit.SECONDS);
+            org.junit.jupiter.api.Assertions.assertTrue(core.database().awaitQueued(5000), "database work did not finish");
             server.getScheduler().performTicks(2);
         }
     }
