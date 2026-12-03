@@ -66,7 +66,7 @@ public final class CooldownService implements Listener {
         if (database == null) {
             return CompletableFuture.completedFuture(null);
         }
-        return database.runAsync(c -> {
+        return database.forPlayer(player).runAsync(c -> {
             try (PreparedStatement ps = c.prepareStatement(database.type().upsert(table, List.of("uuid", "cd_key"),
                     List.of("uuid", "cd_key", "expires_at")))) {
                 ps.setString(1, player.toString());
@@ -84,7 +84,7 @@ public final class CooldownService implements Listener {
         if (database == null) {
             return CompletableFuture.completedFuture(null);
         }
-        return database.runAsync(c -> {
+        return database.forPlayer(player).runAsync(c -> {
             try (PreparedStatement ps = c.prepareStatement("DELETE FROM " + table + " WHERE uuid = ? AND cd_key = ?")) {
                 ps.setString(1, player.toString());
                 ps.setString(2, key);
@@ -100,7 +100,8 @@ public final class CooldownService implements Listener {
             return;
         }
         long now = System.currentTimeMillis();
-        database.run(c -> {
+        // In this player's order, so a cooldown write still queued from their last session is read back.
+        database.forPlayer(player).runBlocking(c -> {
             try (PreparedStatement ps = c.prepareStatement(
                     "SELECT cd_key, expires_at FROM " + table + " WHERE uuid = ? AND expires_at > ?")) {
                 ps.setString(1, player.toString());
@@ -112,7 +113,7 @@ public final class CooldownService implements Listener {
                     }
                 }
             }
-        });
+        }, 10);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)

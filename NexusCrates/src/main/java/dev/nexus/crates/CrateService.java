@@ -35,7 +35,7 @@ public final class CrateService {
     private final KeyRepository repo;
     private final OpeningLog log;
     private final NamespacedKey keyTag;
-    private final Map<UUID, Map<String, Integer>> virtualKeys = new HashMap<>();
+    private final Map<UUID, Map<String, Integer>> virtualKeys = new java.util.concurrent.ConcurrentHashMap<>();
     private final Set<UUID> busy = new HashSet<>();
     private RandomGenerator random = RandomGenerator.getDefault();
 
@@ -60,7 +60,7 @@ public final class CrateService {
     public void load(UUID uuid) {
         repo.load(uuid).thenAccept(map -> plugin.getServer().getScheduler().runTask(plugin, () -> {
             if (plugin.getServer().getPlayer(uuid) != null) {
-                virtualKeys.put(uuid, new HashMap<>(map));
+                virtualKeys.put(uuid, new java.util.concurrent.ConcurrentHashMap<>(map));
             }
         }));
     }

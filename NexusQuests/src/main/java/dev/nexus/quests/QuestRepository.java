@@ -80,7 +80,7 @@ public final class QuestRepository {
         String statsSql = "SELECT quest, completions, last_completed FROM " + stats + " WHERE uuid = ?";
         String xpSql = "SELECT xp FROM " + players + " WHERE uuid = ?";
         Object[] rowParams = params.toArray();
-        return db.queryAsync(conn -> {
+        return db.forPlayer(uuid).queryAsync(conn -> {
             List<Row> rows = new ArrayList<>();
             try (var ps = conn.prepareStatement(rowsSql)) {
                 DatabaseService.bind(ps, rowParams);
@@ -169,18 +169,18 @@ public final class QuestRepository {
     }
 
     public CompletableFuture<Void> saveAsync(UUID uuid, Batch batch) {
-        return db.runAsync(conn -> write(conn, uuid, batch));
+        return db.forPlayer(uuid).runAsync(conn -> write(conn, uuid, batch));
     }
 
     /** Blocking save, used when the plugin shuts down. */
     public void saveNow(UUID uuid, Batch batch) throws SQLException {
-        db.run(conn -> write(conn, uuid, batch));
+        db.forPlayer(uuid).runBlocking(conn -> write(conn, uuid, batch), 10);
     }
 
     /** Deletes rows of a player: all (also completions and XP), one quest, or every row of the given periods. */
     public CompletableFuture<Void> delete(UUID uuid, String quest, List<String> periods) {
         if (quest != null) {
-            return db.runAsync(conn -> {
+            return db.forPlayer(uuid).runAsync(conn -> {
                 for (String t : List.of(table, stats)) {
                     try (var ps = conn.prepareStatement("DELETE FROM " + t + " WHERE uuid = ? AND quest = ?")) {
                         DatabaseService.bind(ps, uuid, quest);
@@ -190,7 +190,7 @@ public final class QuestRepository {
             });
         }
         if (periods != null) {
-            return db.runAsync(conn -> {
+            return db.forPlayer(uuid).runAsync(conn -> {
                 for (String p : periods) {
                     try (var ps = conn.prepareStatement("DELETE FROM " + table + " WHERE uuid = ? AND period = ?")) {
                         DatabaseService.bind(ps, uuid, p);
@@ -199,7 +199,7 @@ public final class QuestRepository {
                 }
             });
         }
-        return db.runAsync(conn -> {
+        return db.forPlayer(uuid).runAsync(conn -> {
             for (String t : List.of(table, stats, players)) {
                 try (var ps = conn.prepareStatement("DELETE FROM " + t + " WHERE uuid = ?")) {
                     DatabaseService.bind(ps, uuid);
@@ -211,7 +211,7 @@ public final class QuestRepository {
 
     /** Deletes one quest's row of one period (abandoning an accepted quest). */
     public CompletableFuture<Void> deleteRow(UUID uuid, String quest, String period) {
-        return db.updateAsync("DELETE FROM " + table + " WHERE uuid = ? AND quest = ? AND period = ?", uuid, quest, period)
+        return db.forPlayer(uuid).updateAsync("DELETE FROM " + table + " WHERE uuid = ? AND quest = ? AND period = ?", uuid, quest, period)
                 .thenApply(n -> null);
     }
 

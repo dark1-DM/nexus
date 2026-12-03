@@ -214,7 +214,7 @@ public final class StockService implements Listener {
     private void setCounts(UUID player, ShopItem item, Counts c) {
         String key = key(item);
         players.computeIfAbsent(player, k -> new ConcurrentHashMap<>()).put(key, c);
-        db.updateAsync(db.type().upsert(limitTable, List.of("player", "item_key"),
+        db.forPlayer(player).updateAsync(db.type().upsert(limitTable, List.of("player", "item_key"),
                         List.of("player", "item_key", "bought", "sold", "period")),
                 player, key, c.bought(), c.sold(), c.period()).whenComplete((n, e) -> {
                     if (e != null) {
@@ -226,7 +226,7 @@ public final class StockService implements Listener {
     // ---- player data ----
 
     private void load(UUID player) {
-        db.selectAsync("SELECT item_key, bought, sold, period FROM " + limitTable + " WHERE player = ?",
+        db.forPlayer(player).selectAsync("SELECT item_key, bought, sold, period FROM " + limitTable + " WHERE player = ?",
                 rs -> Map.entry(rs.getString("item_key"), new Counts(rs.getInt("bought"), rs.getInt("sold"),
                         rs.getLong("period"))), player).whenComplete((rows, error) -> {
                     if (error != null) {

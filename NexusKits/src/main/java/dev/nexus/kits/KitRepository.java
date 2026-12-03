@@ -33,7 +33,7 @@ public final class KitRepository {
     }
 
     public CompletableFuture<Map<String, Usage>> load(UUID uuid) {
-        return db.selectAsync("SELECT kit, last_claim, uses FROM " + table + " WHERE uuid = ?",
+        return db.forPlayer(uuid).selectAsync("SELECT kit, last_claim, uses FROM " + table + " WHERE uuid = ?",
                 rs -> Map.entry(rs.getString("kit"), new Usage(rs.getLong("last_claim"), rs.getInt("uses"))), uuid)
                 .thenApply(rows -> {
                     Map<String, Usage> map = new HashMap<>();
@@ -44,13 +44,13 @@ public final class KitRepository {
 
     public CompletableFuture<Void> save(UUID uuid, String kit, Usage usage) {
         String sql = db.type().upsert(table, List.of("uuid", "kit"), List.of("uuid", "kit", "last_claim", "uses"));
-        return db.updateAsync(sql, uuid, kit, usage.lastClaim(), usage.uses()).thenApply(n -> null);
+        return db.forPlayer(uuid).updateAsync(sql, uuid, kit, usage.lastClaim(), usage.uses()).thenApply(n -> null);
     }
 
     public CompletableFuture<Void> reset(UUID uuid, String kit) {
         if (kit == null) {
-            return db.updateAsync("DELETE FROM " + table + " WHERE uuid = ?", uuid).thenApply(n -> null);
+            return db.forPlayer(uuid).updateAsync("DELETE FROM " + table + " WHERE uuid = ?", uuid).thenApply(n -> null);
         }
-        return db.updateAsync("DELETE FROM " + table + " WHERE uuid = ? AND kit = ?", uuid, kit).thenApply(n -> null);
+        return db.forPlayer(uuid).updateAsync("DELETE FROM " + table + " WHERE uuid = ? AND kit = ?", uuid, kit).thenApply(n -> null);
     }
 }

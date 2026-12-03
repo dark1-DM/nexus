@@ -46,7 +46,7 @@ public final class CosmeticService implements Listener {
     private final NexusCosmetics plugin;
     private final NexusAPI nexus;
     private final CosmeticRepository repository;
-    private final Map<UUID, PlayerState> states = new HashMap<>();
+    private final Map<UUID, PlayerState> states = new java.util.concurrent.ConcurrentHashMap<>();
 
     CosmeticService(NexusCosmetics plugin, NexusAPI nexus, CosmeticRepository repository) {
         this.plugin = plugin;

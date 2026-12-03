@@ -44,7 +44,6 @@ public final class PlayerDataService implements Listener {
     private final NexusLogger logger;
     private final Map<UUID, NexusPlayer> online = new ConcurrentHashMap<>();
     private final Map<UUID, Preloaded> preloaded = new ConcurrentHashMap<>();
-    private final Map<UUID, CompletableFuture<Void>> pendingSaves = new ConcurrentHashMap<>();
     private final String players;
     private final String data;
 
@@ -85,20 +84,17 @@ public final class PlayerDataService implements Listener {
         if (event.getLoginResult() != AsyncPlayerPreLoginEvent.Result.ALLOWED) {
             return;
         }
-        CompletableFuture<Void> pending = pendingSaves.get(event.getUniqueId());
-        if (pending != null) {
-            // The player rejoined before their quit save finished; wait so we never load stale data.
-            try {
-                pending.get(10, java.util.concurrent.TimeUnit.SECONDS);
-            } catch (Exception e) {
-                logger.warn("Previous save for " + event.getName() + " did not finish in time: " + e.getMessage());
-            }
-        }
+        // Loaded in this player's database order: a quit save still queued (fast relog) is written first.
+        UUID uuid = event.getUniqueId();
+        String name = event.getName();
         try {
-            NexusPlayer profile = loadOrCreate(event.getUniqueId(), event.getName());
-            preloaded.put(event.getUniqueId(), new Preloaded(profile, System.currentTimeMillis()));
-        } catch (SQLException e) {
-            logger.error("Could not load player data for " + event.getName() + "; it will be retried on join.", e);
+            NexusPlayer profile = db.forPlayer(uuid).queryAsync(c -> loadOrCreate(c, uuid, name))
+                    .get(10, java.util.concurrent.TimeUnit.SECONDS);
+            preloaded.put(uuid, new Preloaded(profile, System.currentTimeMillis()));
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        } catch (Exception e) {
+            logger.error("Could not load player data for " + name + "; it will be retried on join.", e);
         }
     }
 
@@ -113,7 +109,7 @@ public final class PlayerDataService implements Listener {
         // Not preloaded (e.g. NexusCore was enabled while the player was online): load off-thread.
         UUID uuid = player.getUniqueId();
         String name = player.getName();
-        db.queryAsync(c -> loadOrCreate(c, uuid, name)).thenAccept(profile ->
+        db.forPlayer(uuid).queryAsync(c -> loadOrCreate(c, uuid, name)).thenAccept(profile ->
                 plugin.getServer().getScheduler().runTask(plugin, () -> {
                     Player stillOnline = plugin.getServer().getPlayer(uuid);
                     if (stillOnline != null) {
@@ -141,9 +137,7 @@ public final class PlayerDataService implements Listener {
         profile.checkpoint(System.currentTimeMillis(), false);
         PlayerRecord snapshot = snapshot(profile);
         UUID uuid = profile.uuid();
-        CompletableFuture<Void> save = db.runAsync(c -> save(c, snapshot));
-        pendingSaves.put(uuid, save);
-        save.whenComplete((v, e) -> pendingSaves.remove(uuid, save));
+        db.forPlayer(uuid).runAsync(c -> save(c, snapshot));
     }
 
     /** Saves every online profile asynchronously (periodic autosave). */
@@ -155,10 +149,10 @@ public final class PlayerDataService implements Listener {
             profile.checkpoint(now, true);
             snapshots.add(snapshot(profile));
         }
-        if (snapshots.isEmpty()) {
-            return CompletableFuture.completedFuture(null);
-        }
-        return db.runAsync(c -> saveBatch(c, snapshots));
+        // One write per player in that player's order, so an autosave can never land after (and undo) a quit save.
+        return CompletableFuture.allOf(snapshots.stream()
+                .map(r -> db.forPlayer(r.uuid()).runAsync(c -> save(c, r)))
+                .toArray(CompletableFuture[]::new));
     }
 
     /** Saves every online profile on the calling thread (used on shutdown). */
@@ -200,7 +194,7 @@ public final class PlayerDataService implements Listener {
         if (cached != null) {
             return CompletableFuture.completedFuture(Optional.of(snapshot(cached)));
         }
-        return db.selectOneAsync("SELECT * FROM " + players + " WHERE uuid = ?", PlayerDataService::mapRecord, uuid);
+        return db.forPlayer(uuid).selectOneAsync("SELECT * FROM " + players + " WHERE uuid = ?", PlayerDataService::mapRecord, uuid);
     }
 
     /** Finds the most recently seen stored player with this name (case-insensitive). */
@@ -223,13 +217,13 @@ public final class PlayerDataService implements Listener {
 
     public CompletableFuture<Optional<String>> getData(UUID uuid, String namespace, String key) {
         checkNamespace(namespace);
-        return db.selectOneAsync("SELECT data_value FROM " + data + " WHERE uuid = ? AND namespace = ? AND data_key = ?",
+        return db.forPlayer(uuid).selectOneAsync("SELECT data_value FROM " + data + " WHERE uuid = ? AND namespace = ? AND data_key = ?",
                 rs -> rs.getString(1), uuid, namespace, key);
     }
 
     public CompletableFuture<Map<String, String>> getAllData(UUID uuid, String namespace) {
         checkNamespace(namespace);
-        return db.queryAsync(c -> {
+        return db.forPlayer(uuid).queryAsync(c -> {
             Map<String, String> out = new java.util.LinkedHashMap<>();
             try (PreparedStatement ps = c.prepareStatement(
                     "SELECT data_key, data_value FROM " + data + " WHERE uuid = ? AND namespace = ?")) {
@@ -251,12 +245,12 @@ public final class PlayerDataService implements Listener {
         }
         String sql = db.type().upsert(data, List.of("uuid", "namespace", "data_key"),
                 List.of("uuid", "namespace", "data_key", "data_value"));
-        return db.updateAsync(sql, uuid, namespace, key, value).thenApply(n -> null);
+        return db.forPlayer(uuid).updateAsync(sql, uuid, namespace, key, value).thenApply(n -> null);
     }
 
     public CompletableFuture<Void> removeData(UUID uuid, String namespace, String key) {
         checkNamespace(namespace);
-        return db.updateAsync("DELETE FROM " + data + " WHERE uuid = ? AND namespace = ? AND data_key = ?",
+        return db.forPlayer(uuid).updateAsync("DELETE FROM " + data + " WHERE uuid = ? AND namespace = ? AND data_key = ?",
                 uuid, namespace, key).thenApply(n -> null);
     }
 

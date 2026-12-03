@@ -38,7 +38,7 @@ public final class PlayerSkills {
         }
     }
 
-    final Map<String, Entry> skills = new HashMap<>();
+    final Map<String, Entry> skills = new java.util.concurrent.ConcurrentHashMap<>();
 
     public Entry get(String skill) {
         return skills.computeIfAbsent(skill, k -> new Entry(1, 0, 0, 0));

@@ -63,7 +63,7 @@ public final class RewardRepository {
     }
 
     public CompletableFuture<PlayerRewards> load(UUID uuid) {
-        return db.queryAsync(conn -> {
+        return db.forPlayer(uuid).queryAsync(conn -> {
             PlayerRewards data = new PlayerRewards();
             try (var ps = conn.prepareStatement("SELECT streak, best, total, last_claim, active_seconds FROM " + streaks
                     + " WHERE uuid = ?")) {
@@ -95,23 +95,23 @@ public final class RewardRepository {
     public CompletableFuture<Void> saveStreak(UUID uuid, PlayerRewards d) {
         String sql = db.type().upsert(streaks, List.of("uuid"),
                 List.of("uuid", "streak", "best", "total", "last_claim", "active_seconds"));
-        return db.updateAsync(sql, uuid, d.streak, d.best, d.total, d.lastDaily, d.activeSeconds).thenApply(n -> null);
+        return db.forPlayer(uuid).updateAsync(sql, uuid, d.streak, d.best, d.total, d.lastDaily, d.activeSeconds).thenApply(n -> null);
     }
 
     public CompletableFuture<Void> saveClaim(UUID uuid, String reward, PlayerRewards.Claim c) {
         String sql = db.type().upsert(claims, List.of("uuid", "reward"), List.of("uuid", "reward", "last_claim", "times"));
-        return db.updateAsync(sql, uuid, reward, c.lastClaim(), c.times()).thenApply(n -> null);
+        return db.forPlayer(uuid).updateAsync(sql, uuid, reward, c.lastClaim(), c.times()).thenApply(n -> null);
     }
 
     public CompletableFuture<Void> addHistory(UUID uuid, String reward, String name, long time) {
         String clipped = name.length() > 160 ? name.substring(0, 160) : name;
-        return db.updateAsync("INSERT INTO " + history + " (uuid, reward, name, claimed_at) VALUES (?, ?, ?, ?)",
+        return db.forPlayer(uuid).updateAsync("INSERT INTO " + history + " (uuid, reward, name, claimed_at) VALUES (?, ?, ?, ?)",
                 uuid, reward.length() > 80 ? reward.substring(0, 80) : reward, clipped, time).thenApply(n -> null);
     }
 
     /** A player's latest claims, newest first. */
     public CompletableFuture<List<HistoryEntry>> history(UUID uuid, int limit) {
-        return db.selectAsync("SELECT reward, name, claimed_at FROM " + history + " WHERE uuid = ? ORDER BY claimed_at DESC, id DESC LIMIT "
+        return db.forPlayer(uuid).selectAsync("SELECT reward, name, claimed_at FROM " + history + " WHERE uuid = ? ORDER BY claimed_at DESC, id DESC LIMIT "
                 + Math.max(1, limit), rs -> new HistoryEntry(rs.getString(1), rs.getString(2), rs.getLong(3)), uuid);
     }
 
@@ -126,7 +126,7 @@ public final class RewardRepository {
     }
 
     public CompletableFuture<Void> reset(UUID uuid) {
-        return db.runAsync(conn -> {
+        return db.forPlayer(uuid).runAsync(conn -> {
             for (String t : List.of(streaks, claims, history)) {
                 try (var ps = conn.prepareStatement("DELETE FROM " + t + " WHERE uuid = ?")) {
                     ps.setString(1, uuid.toString());

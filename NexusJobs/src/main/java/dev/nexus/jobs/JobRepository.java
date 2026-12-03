@@ -74,7 +74,7 @@ public final class JobRepository {
 
     /** A player's jobs and today's counters. */
     public CompletableFuture<PlayerJobs> load(UUID uuid, long day) {
-        return db.queryAsync(conn -> {
+        return db.forPlayer(uuid).queryAsync(conn -> {
             PlayerJobs data = new PlayerJobs();
             data.day = day;
             try (var ps = conn.prepareStatement("SELECT job, level, xp, total_xp, earned, actions, active, joined_at FROM " + table
@@ -105,7 +105,7 @@ public final class JobRepository {
         String up = db.type().upsert(table, List.of("uuid", "job"),
                 List.of("uuid", "job", "level", "xp", "total_xp", "earned", "actions", "active", "joined_at"));
         String upDaily = db.type().upsert(daily, List.of("uuid", "day"), List.of("uuid", "day", "money", "xp"));
-        return db.transactionAsync(conn -> {
+        return db.forPlayer(uuid).transactionAsync(conn -> {
             if (!rows.isEmpty()) {
                 try (var ps = conn.prepareStatement(up)) {
                     for (Row r : rows) {
@@ -132,7 +132,7 @@ public final class JobRepository {
 
     /** Deletes a player's progress (one job or all) and, for all jobs, their daily counters. */
     public CompletableFuture<Void> delete(UUID uuid, String job) {
-        return db.transactionAsync(conn -> {
+        return db.forPlayer(uuid).transactionAsync(conn -> {
             try (var ps = conn.prepareStatement(job == null ? "DELETE FROM " + table + " WHERE uuid = ?"
                     : "DELETE FROM " + table + " WHERE uuid = ? AND job = ?")) {
                 if (job == null) {
@@ -168,7 +168,7 @@ public final class JobRepository {
 
     /** All rows of one player (for statistics of offline players). */
     public CompletableFuture<List<Row>> rows(UUID uuid) {
-        return db.selectAsync("SELECT job, level, xp, total_xp, earned, actions, active, joined_at FROM " + table
+        return db.forPlayer(uuid).selectAsync("SELECT job, level, xp, total_xp, earned, actions, active, joined_at FROM " + table
                         + " WHERE uuid = ? ORDER BY joined_at",
                 rs -> new Row(rs.getString(1), rs.getInt(2), rs.getDouble(3), rs.getDouble(4), rs.getDouble(5), rs.getLong(6),
                         rs.getInt(7) != 0, rs.getLong(8)), uuid);

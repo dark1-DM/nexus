@@ -45,7 +45,7 @@ public final class SkillRepository {
     }
 
     public CompletableFuture<PlayerSkills> load(UUID uuid) {
-        return db.selectAsync("SELECT skill, level, xp, total_xp, actions FROM " + table + " WHERE uuid = ?",
+        return db.forPlayer(uuid).selectAsync("SELECT skill, level, xp, total_xp, actions FROM " + table + " WHERE uuid = ?",
                 rs -> new Object[]{rs.getString(1), rs.getInt(2), rs.getDouble(3), rs.getDouble(4), rs.getLong(5)}, uuid)
                 .thenApply(rows -> {
                     PlayerSkills data = new PlayerSkills();
@@ -63,7 +63,7 @@ public final class SkillRepository {
             return CompletableFuture.completedFuture(null);
         }
         String sql = db.type().upsert(table, List.of("uuid", "skill"), List.of("uuid", "skill", "level", "xp", "total_xp", "actions"));
-        return db.transactionAsync(conn -> {
+        return db.forPlayer(uuid).transactionAsync(conn -> {
             try (var ps = conn.prepareStatement(sql)) {
                 for (Map.Entry<String, double[]> e : rows.entrySet()) {
                     double[] v = e.getValue();
@@ -78,8 +78,8 @@ public final class SkillRepository {
 
     public CompletableFuture<Integer> delete(UUID uuid, String skill) {
         return skill == null
-                ? db.updateAsync("DELETE FROM " + table + " WHERE uuid = ?", uuid)
-                : db.updateAsync("DELETE FROM " + table + " WHERE uuid = ? AND skill = ?", uuid, skill);
+                ? db.forPlayer(uuid).updateAsync("DELETE FROM " + table + " WHERE uuid = ?", uuid)
+                : db.forPlayer(uuid).updateAsync("DELETE FROM " + table + " WHERE uuid = ? AND skill = ?", uuid, skill);
     }
 
     public CompletableFuture<List<TopEntry>> top(String skill, int limit) {

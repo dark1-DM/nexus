@@ -10,7 +10,7 @@ import java.util.Set;
 /** What an online player unlocked (stored unlocks only), wears and chose, plus movement for trails. Main thread only. */
 final class PlayerState {
 
-    final Set<String> unlocked = new HashSet<>();
+    final Set<String> unlocked = java.util.concurrent.ConcurrentHashMap.newKeySet();
     final Map<CosmeticType, String> equipped = new EnumMap<>(CosmeticType.class);
     boolean hideOthers;
     Location lastLocation;

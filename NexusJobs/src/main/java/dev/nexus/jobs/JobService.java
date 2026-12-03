@@ -58,7 +58,7 @@ public final class JobService implements Listener {
     private final NexusJobs plugin;
     private final NexusAPI nexus;
     private final JobRepository repository;
-    private final Map<UUID, PlayerJobs> cache = new HashMap<>();
+    private final Map<UUID, PlayerJobs> cache = new java.util.concurrent.ConcurrentHashMap<>();
     private final Map<UUID, Double> unpaid = new HashMap<>();
     private final Map<UUID, Long> lastAction = new HashMap<>();
     private final Map<UUID, Long> lastActionbar = new HashMap<>();

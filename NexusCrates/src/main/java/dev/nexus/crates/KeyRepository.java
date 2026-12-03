@@ -24,7 +24,7 @@ public final class KeyRepository {
     }
 
     public CompletableFuture<Map<String, Integer>> load(UUID uuid) {
-        return db.selectAsync("SELECT crate, amount FROM " + table + " WHERE uuid = ?",
+        return db.forPlayer(uuid).selectAsync("SELECT crate, amount FROM " + table + " WHERE uuid = ?",
                 rs -> Map.entry(rs.getString("crate"), rs.getInt("amount")), uuid).thenApply(rows -> {
                     Map<String, Integer> map = new HashMap<>();
                     rows.forEach(e -> map.put(e.getKey(), e.getValue()));
@@ -34,7 +34,7 @@ public final class KeyRepository {
 
     /** Adds keys and returns the new amount. */
     public CompletableFuture<Integer> add(UUID uuid, String crate, int amount) {
-        return db.queryAsync(c -> {
+        return db.forPlayer(uuid).queryAsync(c -> {
             int updated;
             try (PreparedStatement ps = c.prepareStatement("UPDATE " + table + " SET amount = amount + ? WHERE uuid = ? AND crate = ?")) {
                 DatabaseService.bind(ps, amount, uuid, crate);
@@ -58,7 +58,7 @@ public final class KeyRepository {
 
     /** Takes keys only if the player has enough. Returns the new amount, or -1 when they didn't have enough. */
     public CompletableFuture<Integer> take(UUID uuid, String crate, int amount) {
-        return db.queryAsync(c -> {
+        return db.forPlayer(uuid).queryAsync(c -> {
             try (PreparedStatement ps = c.prepareStatement(
                     "UPDATE " + table + " SET amount = amount - ? WHERE uuid = ? AND crate = ? AND amount >= ?")) {
                 DatabaseService.bind(ps, amount, uuid, crate, amount);
@@ -72,7 +72,7 @@ public final class KeyRepository {
 
     public CompletableFuture<Void> set(UUID uuid, String crate, int amount) {
         String sql = db.type().upsert(table, List.of("uuid", "crate"), List.of("uuid", "crate", "amount"));
-        return db.updateAsync(sql, uuid, crate, Math.max(0, amount)).thenApply(n -> null);
+        return db.forPlayer(uuid).updateAsync(sql, uuid, crate, Math.max(0, amount)).thenApply(n -> null);
     }
 
     private int read(java.sql.Connection c, UUID uuid, String crate) throws SQLException {

@@ -37,18 +37,18 @@ public final class CosmeticRepository {
     }
 
     public CompletableFuture<Set<String>> owned(UUID uuid) {
-        return db.selectAsync("SELECT cosmetic FROM " + table + " WHERE uuid = ?", rs -> rs.getString(1), uuid)
+        return db.forPlayer(uuid).selectAsync("SELECT cosmetic FROM " + table + " WHERE uuid = ?", rs -> rs.getString(1), uuid)
                 .thenApply(HashSet::new);
     }
 
     public CompletableFuture<List<Owned>> details(UUID uuid) {
-        return db.selectAsync("SELECT cosmetic, source, unlocked_at FROM " + table + " WHERE uuid = ? ORDER BY unlocked_at",
+        return db.forPlayer(uuid).selectAsync("SELECT cosmetic, source, unlocked_at FROM " + table + " WHERE uuid = ? ORDER BY unlocked_at",
                 rs -> new Owned(rs.getString(1), rs.getString(2), rs.getLong(3)), uuid);
     }
 
     /** Stores an unlock. Completes with false when the player already had it. */
     public CompletableFuture<Boolean> add(UUID uuid, String cosmetic, String source) {
-        return db.transactionAsync(conn -> {
+        return db.forPlayer(uuid).transactionAsync(conn -> {
             try (var ps = conn.prepareStatement("SELECT 1 FROM " + table + " WHERE uuid = ? AND cosmetic = ?")) {
                 DatabaseService.bind(ps, uuid.toString(), cosmetic);
                 try (var rs = ps.executeQuery()) {
@@ -67,7 +67,7 @@ public final class CosmeticRepository {
 
     /** Removes an unlock. Completes with false when there was none. */
     public CompletableFuture<Boolean> remove(UUID uuid, String cosmetic) {
-        return db.updateAsync("DELETE FROM " + table + " WHERE uuid = ? AND cosmetic = ?", uuid, cosmetic).thenApply(n -> n > 0);
+        return db.forPlayer(uuid).updateAsync("DELETE FROM " + table + " WHERE uuid = ? AND cosmetic = ?", uuid, cosmetic).thenApply(n -> n > 0);
     }
 
     /** How many players unlocked each cosmetic (admin statistics). */

@@ -62,7 +62,7 @@ public final class SkillService implements Listener {
     private final NexusSkills plugin;
     private final NexusAPI nexus;
     private final SkillRepository repository;
-    private final Map<UUID, PlayerSkills> cache = new HashMap<>();
+    private final Map<UUID, PlayerSkills> cache = new java.util.concurrent.ConcurrentHashMap<>();
     private final Map<UUID, Map<String, Double>> pending = new HashMap<>();
     private final Set<Location> doubleDrops = new HashSet<>();
     private final Map<UUID, BossBar> bars = new HashMap<>();

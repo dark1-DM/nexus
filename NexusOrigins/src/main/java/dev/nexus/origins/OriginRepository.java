@@ -52,7 +52,7 @@ public final class OriginRepository {
     }
 
     public CompletableFuture<PlayerOrigin> load(UUID uuid) {
-        return db.queryAsync(conn -> {
+        return db.forPlayer(uuid).queryAsync(conn -> {
             PlayerOrigin data = new PlayerOrigin();
             try (var ps = conn.prepareStatement("SELECT origin, switches, last_switch, picked_at FROM " + players + " WHERE uuid = ?")) {
                 DatabaseService.bind(ps, uuid.toString());
@@ -85,7 +85,7 @@ public final class OriginRepository {
         String upPlayer = db.type().upsert(players, List.of("uuid"), List.of("uuid", "origin", "switches", "last_switch", "picked_at"));
         String upProgress = db.type().upsert(progress, List.of("uuid", "origin"),
                 List.of("uuid", "origin", "level", "xp", "total_xp", "time_ms", "ability_uses"));
-        return db.transactionAsync(conn -> {
+        return db.forPlayer(uuid).transactionAsync(conn -> {
             if (writePlayer) {
                 try (var ps = conn.prepareStatement(upPlayer)) {
                     DatabaseService.bind(ps, uuid.toString(), origin, switches, lastSwitch, pickedAt);
@@ -108,7 +108,7 @@ public final class OriginRepository {
 
     /** Removes the player's origin and all their origin progress. */
     public CompletableFuture<Void> delete(UUID uuid) {
-        return db.transactionAsync(conn -> {
+        return db.forPlayer(uuid).transactionAsync(conn -> {
             for (String t : List.of(players, progress)) {
                 try (var ps = conn.prepareStatement("DELETE FROM " + t + " WHERE uuid = ?")) {
                     DatabaseService.bind(ps, uuid.toString());

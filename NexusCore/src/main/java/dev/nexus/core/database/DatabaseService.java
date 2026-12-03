@@ -37,6 +37,7 @@ public final class DatabaseService implements AutoCloseable {
     private final String tablePrefix;
     private final HikariDataSource dataSource;
     private final ExecutorService executor;
+    private final PlayerLanes lanes;
     private final NexusLogger logger;
 
     public DatabaseService(DatabaseSettings settings, File dataFolder, NexusLogger logger) {
@@ -95,6 +96,7 @@ public final class DatabaseService implements AutoCloseable {
                     + "plugins/NexusCore/config.yml.", e);
         }
         this.executor = Executors.newFixedThreadPool(threads, new NamedThreadFactory());
+        this.lanes = new PlayerLanes(executor);
         try (Connection ignored = dataSource.getConnection()) {
             logger.info("Connected to " + type.name() + " database.");
         } catch (SQLException e) {
@@ -274,6 +276,29 @@ public final class DatabaseService implements AutoCloseable {
         });
     }
 
+    // ---- per-player ordered access ----
+
+    /**
+     * Ordered access to one player's rows: work submitted through the returned object for the same player runs in
+     * submission order, across every Nexus plugin. Use it for all per-player loads and saves.
+     */
+    public PlayerDatabase forPlayer(java.util.UUID player) {
+        return new PlayerDatabase(this, java.util.Objects.requireNonNull(player, "player"));
+    }
+
+    <T> CompletableFuture<T> submitForPlayer(java.util.UUID player, SqlSupplier<T> work) {
+        return lanes.submit(player, work).whenComplete(this::logFailure);
+    }
+
+    CompletableFuture<Void> playerIdle(java.util.UUID player) {
+        return lanes.idle(player);
+    }
+
+    /** Players with database work still queued (shown by /nexus info and the diagnostic report). */
+    public int playersWithQueuedWork() {
+        return lanes.busyPlayers();
+    }
+
     // ---- async helpers ----
 
     public <T> CompletableFuture<T> queryAsync(SqlFunction<Connection, T> work) {
@@ -353,6 +378,9 @@ public final class DatabaseService implements AutoCloseable {
     /** Waits for queued async work to finish, then closes the pool. */
     @Override
     public void close() {
+        if (!lanes.awaitAll(10_000)) {
+            logger.warn("Timed out waiting for queued player data writes; " + lanes.busyPlayers() + " players still pending.");
+        }
         executor.shutdown();
         try {
             if (!executor.awaitTermination(10, TimeUnit.SECONDS)) {

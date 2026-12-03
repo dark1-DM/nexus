@@ -34,11 +34,11 @@ public final class HomeRepository {
     }
 
     public CompletableFuture<List<Home>> load(UUID owner) {
-        return db.selectAsync("SELECT * FROM " + table + " WHERE owner = ? ORDER BY created_at", HomeRepository::map, owner);
+        return db.forPlayer(owner).selectAsync("SELECT * FROM " + table + " WHERE owner = ? ORDER BY created_at", HomeRepository::map, owner);
     }
 
     public CompletableFuture<Integer> count(UUID owner) {
-        return db.selectOneAsync("SELECT COUNT(*) FROM " + table + " WHERE owner = ?", rs -> rs.getInt(1), owner)
+        return db.forPlayer(owner).selectOneAsync("SELECT COUNT(*) FROM " + table + " WHERE owner = ?", rs -> rs.getInt(1), owner)
                 .thenApply(o -> o.orElse(0));
     }
 
@@ -46,17 +46,17 @@ public final class HomeRepository {
         String sql = db.type().upsert(table, List.of("owner", "name_key"),
                 List.of("owner", "name_key", "name", "world", "x", "y", "z", "yaw", "pitch", "icon", "created_at"));
         StoredLocation l = home.location();
-        return db.updateAsync(sql, home.owner(), home.key(), home.name(), l.world(), l.x(), l.y(), l.z(), l.yaw(), l.pitch(),
+        return db.forPlayer(home.owner()).updateAsync(sql, home.owner(), home.key(), home.name(), l.world(), l.x(), l.y(), l.z(), l.yaw(), l.pitch(),
                 home.icon().name(), home.createdAt()).thenApply(n -> null);
     }
 
     public CompletableFuture<Void> rename(UUID owner, String oldName, String newName) {
-        return db.updateAsync("UPDATE " + table + " SET name = ?, name_key = ? WHERE owner = ? AND name_key = ?",
+        return db.forPlayer(owner).updateAsync("UPDATE " + table + " SET name = ?, name_key = ? WHERE owner = ? AND name_key = ?",
                 newName, Home.key(newName), owner, Home.key(oldName)).thenApply(n -> null);
     }
 
     public CompletableFuture<Void> delete(UUID owner, String name) {
-        return db.updateAsync("DELETE FROM " + table + " WHERE owner = ? AND name_key = ?", owner, Home.key(name))
+        return db.forPlayer(owner).updateAsync("DELETE FROM " + table + " WHERE owner = ? AND name_key = ?", owner, Home.key(name))
                 .thenApply(n -> null);
     }
 

@@ -30,7 +30,7 @@ public final class PlayerOrigin {
     public long lastSwitch;
     public long pickedAt;
     public boolean dirty;
-    public final Map<String, Progress> progress = new HashMap<>();
+    public final Map<String, Progress> progress = new java.util.concurrent.ConcurrentHashMap<>();
 
     public Progress current() {
         return origin == null ? null : progress.computeIfAbsent(origin, k -> new Progress(1, 0, 0, 0, 0));
