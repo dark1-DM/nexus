@@ -13,6 +13,15 @@
     <artifactId>nexus-discord</artifactId>
     <name>NexusDiscord</name>
 
+    <repositories>
+        <!-- DiscordSRV's own Maven repository (documented at https://docs.discordsrv.com/). If it can't be reached,
+             run tools/install-discordsrv.sh once: it installs the same JAR from Modrinth into the local repository. -->
+        <repository>
+            <id>discordsrv</id>
+            <url>https://nexus.scarsz.me/content/groups/public/</url>
+        </repository>
+    </repositories>
+
     <dependencies>
         <dependency>
             <groupId>dev.nexus</groupId>
