@@ -72,7 +72,7 @@ public final class ItemBuilder {
     }
 
     public ItemBuilder name(String text, Placeholders placeholders) {
-        this.name = TextFormatter.parseItem(applyBraces(text, placeholders), resolvers(placeholders));
+        this.name = itemText(applyBraces(text, placeholders), placeholders, null);
         return this;
     }
 
@@ -86,9 +86,13 @@ public final class ItemBuilder {
     }
 
     public ItemBuilder addLore(List<String> lines, Placeholders placeholders) {
-        TagResolver[] r = resolvers(placeholders);
+        TagResolver[] r = null;
         for (String line : lines) {
-            this.lore.add(TextFormatter.parseItem(applyBraces(line, placeholders), r));
+            String text = applyBraces(line, placeholders);
+            if (placeholders != null && placeholders.usedIn(text) && r == null) {
+                r = resolvers(placeholders);
+            }
+            this.lore.add(itemText(text, placeholders, r));
         }
         return this;
     }
@@ -244,6 +248,14 @@ public final class ItemBuilder {
         return result;
     }
 
+
+    /** Static text comes from the parse cache; text that uses a placeholder is parsed with it. */
+    private static net.kyori.adventure.text.Component itemText(String text, Placeholders placeholders, TagResolver[] r) {
+        if (placeholders == null || !placeholders.usedIn(text)) {
+            return TextFormatter.parseItemCached(text);
+        }
+        return TextFormatter.parseItem(text, r != null ? r : resolvers(placeholders));
+    }
 
     private static String applyBraces(String text, Placeholders placeholders) {
         return placeholders == null ? text : placeholders.applyBraces(text);

@@ -83,6 +83,20 @@ class MenuFrameworkTest {
     }
 
     @Test
+    void anotherPluginCannotUncancelMenuClicks() {
+        // A badly behaved plugin that un-cancels every click at HIGH priority (after Nexus cancels at LOWEST).
+        org.bukkit.plugin.Plugin rogue = MockBukkit.createMockPlugin("RogueSorter");
+        server.getPluginManager().registerEvent(InventoryClickEvent.class, new org.bukkit.event.Listener() { },
+                org.bukkit.event.EventPriority.HIGH, (listener, event) -> ((InventoryClickEvent) event).setCancelled(false),
+                rogue, false);
+        PlayerMock p = server.addPlayer();
+        TestMenu menu = new TestMenu(plugin);
+        menu.open(p);
+        InventoryClickEvent take = p.simulateInventoryClick(p.getOpenInventory(), ClickType.SHIFT_LEFT, 0);
+        assertTrue(take.isCancelled(), "Nexus cancels again at HIGHEST");
+    }
+
+    @Test
     void clickCooldownPreventsSpam() {
         PlayerMock p = server.addPlayer();
         NexusMenus.service().configure(10_000, "");

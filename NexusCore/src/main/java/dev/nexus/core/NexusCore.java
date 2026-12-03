@@ -207,6 +207,7 @@ public class NexusCore extends JavaPlugin implements NexusAPI, Listener {
 
     /** Re-reads config.yml and messages.yml and applies them; then reloads registered modules. */
     public java.util.List<String> reloadEverything() {
+        dev.nexus.core.message.TextFormatter.clearCache();
         configs.reloadAll(this);
         messages.reload();
         logger.setDebug(config.getBoolean("debug", false));

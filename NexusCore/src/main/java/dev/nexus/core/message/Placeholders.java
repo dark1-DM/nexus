@@ -72,6 +72,22 @@ public final class Placeholders {
         return resolvers.keySet();
     }
 
+    /**
+     * True when {@code text} may refer to one of these placeholders (contains {@code <key}). False means the text
+     * renders the same without them, so its parsed form can be cached.
+     */
+    public boolean usedIn(String text) {
+        if (text == null || text.indexOf('<') < 0 || resolvers.isEmpty()) {
+            return false;
+        }
+        for (String key : resolvers.keySet()) {
+            if (text.contains("<" + key)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public TagResolver[] toResolvers() {
         return resolvers.values().toArray(new TagResolver[0]);
     }

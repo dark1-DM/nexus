@@ -73,6 +73,24 @@ public final class MenuListener implements Listener {
         }
     }
 
+    /**
+     * Cancels again after every other plugin has run: a plugin listening at a later priority that un-cancels clicks
+     * (some inventory and chest-sort plugins do) must never let items move in or out of a Nexus menu.
+     */
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void enforceClick(InventoryClickEvent event) {
+        if (event.getView().getTopInventory().getHolder(false) instanceof Menu && !event.isCancelled()) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void enforceDrag(InventoryDragEvent event) {
+        if (event.getView().getTopInventory().getHolder(false) instanceof Menu && !event.isCancelled()) {
+            event.setCancelled(true);
+        }
+    }
+
     @EventHandler(priority = EventPriority.LOWEST)
     public void onDrag(InventoryDragEvent event) {
         if (event.getView().getTopInventory().getHolder(false) instanceof Menu) {

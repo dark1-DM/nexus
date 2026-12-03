@@ -118,6 +118,36 @@ public final class TextFormatter {
         return MINI.deserialize(legacyToMiniMessage(input), TagResolver.resolver(resolvers));
     }
 
+    private static final int ITEM_CACHE_LIMIT = 8192;
+    private static final java.util.concurrent.ConcurrentHashMap<String, Component> ITEM_CACHE =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
+    /**
+     * {@link #parseItem(String, TagResolver...)} for text without placeholders, cached: menus render the same static
+     * lore lines on every open, and parsing them was the largest Nexus cost in the 40-player load test.
+     * Components are immutable, so the cached value is shared safely.
+     */
+    public static Component parseItemCached(String input) {
+        if (input == null || input.isEmpty()) {
+            return parseItem(input);
+        }
+        Component cached = ITEM_CACHE.get(input);
+        if (cached != null) {
+            return cached;
+        }
+        Component parsed = parseItem(input);
+        if (ITEM_CACHE.size() >= ITEM_CACHE_LIMIT) {
+            ITEM_CACHE.clear();
+        }
+        ITEM_CACHE.put(input, parsed);
+        return parsed;
+    }
+
+    /** Drops cached item text (after a reload changes menu files). */
+    public static void clearCache() {
+        ITEM_CACHE.clear();
+    }
+
     /** Parses text for item names and lore, disabling the default italic Minecraft applies. */
     public static Component parseItem(String input, TagResolver... resolvers) {
         return parse(input, resolvers).decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE);
