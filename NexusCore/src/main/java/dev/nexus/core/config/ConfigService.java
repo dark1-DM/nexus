@@ -21,6 +21,15 @@ public final class ConfigService {
     }
 
     /**
+     * Like {@link #load(Plugin, String)}, applying {@code migrations} the user's file doesn't have yet (see
+     * {@link ConfigMigration}). Only the first load of a file registers its migrations.
+     * @since 2.0
+     */
+    public ConfigFile load(Plugin plugin, String path, java.util.List<ConfigMigration> migrations) {
+        return files.computeIfAbsent(plugin.getName() + ":" + path, k -> new ConfigFile(plugin, path, true, migrations));
+    }
+
+    /**
      * Loads a content file (kits, crates, quests, shop items...). Like {@link #load} but the bundled default is only
      * copied when the file doesn't exist; it is never merged back in, so deleted entries stay deleted.
      */

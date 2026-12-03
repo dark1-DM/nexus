@@ -26,12 +26,16 @@ import java.util.logging.Level;
  */
 public final class ConfigFile {
 
+    /** The key in a file that records which {@link ConfigMigration}s it has. */
+    public static final String VERSION_KEY = "config-version";
+
     private final Plugin plugin;
     private final String resourcePath;
     private final File file;
     private YamlConfiguration config = new YamlConfiguration();
     private YamlConfiguration defaults;
     private final boolean mergeDefaults;
+    private final List<ConfigMigration> migrations;
     private boolean loadedFromFile;
     private volatile String error;
 
@@ -44,10 +48,17 @@ public final class ConfigFile {
      *                      written when the file is missing, so entries the owner deleted never come back
      */
     ConfigFile(Plugin plugin, String resourcePath, boolean mergeDefaults) {
+        this(plugin, resourcePath, mergeDefaults, List.of());
+    }
+
+    ConfigFile(Plugin plugin, String resourcePath, boolean mergeDefaults, List<ConfigMigration> migrations) {
         this.plugin = plugin;
         this.resourcePath = resourcePath;
         this.file = new File(plugin.getDataFolder(), resourcePath);
         this.mergeDefaults = mergeDefaults;
+        List<ConfigMigration> sorted = new java.util.ArrayList<>(migrations);
+        sorted.sort(java.util.Comparator.comparingInt(ConfigMigration::version));
+        this.migrations = List.copyOf(sorted);
         reload();
     }
 
@@ -85,7 +96,11 @@ public final class ConfigFile {
         if (file.exists()) {
             loadedFromFile = true;
         }
+        boolean migrated = file.exists() && migrate(loaded);
         if (!mergeDefaults && file.exists()) {
+            if (migrated) {
+                saveWithBackup(loaded);
+            }
             config = loaded;
             return;
         }
@@ -110,13 +125,11 @@ public final class ConfigFile {
                 }
             }
             loaded.setDefaults(defaults);
-            if (changed) {
-                try {
-                    loaded.save(file);
-                } catch (IOException e) {
-                    plugin.getLogger().log(Level.WARNING, "Could not save merged defaults to " + file.getName(), e);
-                }
+            if (changed || migrated) {
+                saveWithBackup(loaded);
             }
+        } else if (migrated) {
+            saveWithBackup(loaded);
         }
         config = loaded;
     }
@@ -207,6 +220,61 @@ public final class ConfigFile {
         }
     }
 
+    /**
+     * Runs the migrations the user's file doesn't have yet ({@code config-version} lower than theirs).
+     * @return true when the file changed
+     */
+    private boolean migrate(YamlConfiguration loaded) {
+        if (migrations.isEmpty()) {
+            return false;
+        }
+        int from = loaded.getInt(VERSION_KEY, 0);
+        boolean changed = false;
+        for (ConfigMigration m : migrations) {
+            if (m.version() <= from) {
+                continue;
+            }
+            try {
+                m.action().accept(loaded);
+            } catch (RuntimeException e) {
+                plugin.getLogger().log(Level.SEVERE, "Config migration " + resourcePath + " v" + m.version() + " ("
+                        + m.description() + ") failed; the file was left as it was.", e);
+                return changed;
+            }
+            loaded.set(VERSION_KEY, m.version());
+            plugin.getLogger().info("Updated " + resourcePath + " to config-version " + m.version() + ": " + m.description());
+            changed = true;
+        }
+        return changed;
+    }
+
+    /** Copies the file on disk to plugins/<Plugin>/backups/config/ (newest 5 per file kept), then writes {@code yaml}. */
+    private void saveWithBackup(YamlConfiguration yaml) {
+        try {
+            if (file.exists()) {
+                File dir = new File(plugin.getDataFolder(), "backups/config");
+                if (!dir.exists() && !dir.mkdirs()) {
+                    throw new IOException("Could not create " + dir);
+                }
+                String base = resourcePath.replace('/', '_').replace('\\', '_');
+                String stamp = java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter
+                        .ofPattern("yyyyMMdd-HHmmss", java.util.Locale.ROOT));
+                File copy = new File(dir, base + "." + stamp + ".bak");
+                java.nio.file.Files.copy(file.toPath(), copy.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                File[] old = dir.listFiles((d, n) -> n.startsWith(base + ".") && n.endsWith(".bak"));
+                if (old != null && old.length > 5) {
+                    java.util.Arrays.sort(old, java.util.Comparator.comparing(File::getName));
+                    for (int i = 0; i < old.length - 5; i++) {
+                        old[i].delete();
+                    }
+                }
+            }
+            yaml.save(file);
+        } catch (IOException e) {
+            plugin.getLogger().log(Level.WARNING, "Could not save " + file.getName(), e);
+        }
+    }
+
     /** Saves the in-memory configuration to disk. */
     public synchronized void save() {
         try {
@@ -226,6 +294,20 @@ public final class ConfigFile {
 
     public String getString(String path, String def) {
         return config.getString(path, def);
+    }
+
+    /**
+     * A one-word option such as {@code mode: off}. YAML reads unquoted on/off/yes/no as true/false, so
+     * {@link #getString} would return "false"; this returns "on" or "off" for those instead, lower case.
+     * @since 2.0
+     */
+    public String getWord(String path, String def) {
+        Object raw = config.get(path);
+        if (raw instanceof Boolean b) {
+            return b ? "on" : "off";
+        }
+        String value = raw == null ? def : String.valueOf(raw);
+        return value == null ? null : value.trim().toLowerCase(java.util.Locale.ROOT);
     }
 
     public int getInt(String path, int def) {
