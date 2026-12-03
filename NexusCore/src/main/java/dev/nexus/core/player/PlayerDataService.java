@@ -140,7 +140,29 @@ public final class PlayerDataService implements Listener {
         db.forPlayer(uuid).runAsync(c -> save(c, snapshot));
     }
 
-    /** Saves every online profile asynchronously (periodic autosave). */
+    /** Saves one online profile in the background (staggered autosave). Does nothing if the player went offline. */
+    public CompletableFuture<Void> saveAsync(UUID uuid) {
+        NexusPlayer profile = online.get(uuid);
+        if (profile == null) {
+            return CompletableFuture.completedFuture(null);
+        }
+        profile.checkpoint(System.currentTimeMillis(), true);
+        PlayerRecord r = snapshot(profile);
+        return db.forPlayer(uuid).runAsync(c -> save(c, r));
+    }
+
+    /** UUIDs of the cached online profiles. */
+    public List<UUID> onlineIds() {
+        return List.copyOf(online.keySet());
+    }
+
+    /** Drops preloaded profiles of players whose login never completed. */
+    public void purgeStalePreloads() {
+        long now = System.currentTimeMillis();
+        preloaded.values().removeIf(p -> now - p.at() > PRELOAD_TTL_MS);
+    }
+
+    /** Saves every online profile asynchronously. */
     public CompletableFuture<Void> saveAllAsync() {
         long now = System.currentTimeMillis();
         preloaded.values().removeIf(p -> now - p.at() > PRELOAD_TTL_MS);

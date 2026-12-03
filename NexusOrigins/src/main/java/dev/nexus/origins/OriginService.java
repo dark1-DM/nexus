@@ -127,6 +127,11 @@ public final class OriginService implements Listener {
         return d == null ? null : catalog().get(d.origin);
     }
 
+    /** UUIDs with loaded data (for the staggered autosave). */
+    public java.util.List<UUID> loadedPlayers() {
+        return java.util.List.copyOf(cache.keySet());
+    }
+
     public CompletableFuture<Void> saveAll() {
         List<CompletableFuture<Void>> all = new ArrayList<>();
         for (UUID uuid : new ArrayList<>(cache.keySet())) {

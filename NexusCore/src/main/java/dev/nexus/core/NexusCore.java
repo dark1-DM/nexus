@@ -86,7 +86,7 @@ public class NexusCore extends JavaPlugin implements NexusAPI, Listener {
     private final java.util.Set<String> debugModules = java.util.concurrent.ConcurrentHashMap.newKeySet();
     private final Map<String, NexusLogger> moduleLoggers = new java.util.concurrent.ConcurrentHashMap<>();
     private BukkitTask updateTask;
-    private BukkitTask autosaveTask;
+    private dev.nexus.core.util.StaggeredTask<java.util.UUID> autosaveTask;
     private BukkitTask cleanupTask;
     private BukkitTask backupTask;
     private volatile String dateFormat = "yyyy-MM-dd";
@@ -326,7 +326,12 @@ public class NexusCore extends JavaPlugin implements NexusAPI, Listener {
                     .thenAccept(file -> logger.info("Scheduled backup written: " + file.getName())), ticks, ticks);
         }
         long autosaveTicks = Math.max(30, config.getLong("player-data.autosave-interval-seconds", 300)) * 20L;
-        autosaveTask = getServer().getScheduler().runTaskTimer(this, () -> players.saveAllAsync(), autosaveTicks, autosaveTicks);
+        // Each online profile is saved once per interval, spread over the interval rather than all in one tick.
+        autosaveTask = dev.nexus.core.util.StaggeredTask.start(this, autosaveTicks, 20L,
+                20L + dev.nexus.core.util.StaggeredTask.offset("core", 20L * 30), () -> {
+                    players.purgeStalePreloads();
+                    return players.onlineIds();
+                }, uuid -> players.saveAsync(uuid));
         cleanupTask = getServer().getScheduler().runTaskTimerAsynchronously(this, cooldowns::purgeExpired, 6000L, 6000L);
         if (updateTask != null) {
             updateTask.cancel();

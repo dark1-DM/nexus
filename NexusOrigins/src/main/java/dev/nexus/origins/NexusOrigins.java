@@ -34,6 +34,7 @@ public class NexusOrigins extends JavaPlugin {
     private OriginRecipes recipes;
     private OriginEditor editor;
     private final List<BukkitTask> timers = new ArrayList<>();
+    private dev.nexus.core.util.StaggeredTask<java.util.UUID> autosave;
 
     @Override
     public void onEnable() {
@@ -85,10 +86,13 @@ public class NexusOrigins extends JavaPlugin {
     private void startTimers() {
         timers.forEach(BukkitTask::cancel);
         timers.clear();
+        if (autosave != null) {
+            autosave.cancel();
+        }
         long check = Math.max(5, config.getLong("checks.interval-ticks", 20));
         timers.add(getServer().getScheduler().runTaskTimer(this, origins::tick, check, check));
         long saveTicks = Math.max(20, config.getLong("storage.save-every-seconds", 60) * 20);
-        timers.add(getServer().getScheduler().runTaskTimer(this, origins::saveAll, saveTicks, saveTicks));
+        autosave = dev.nexus.core.util.StaggeredTask.start(this, saveTicks, 20L, 20L + dev.nexus.core.util.StaggeredTask.offset("origins", saveTicks), origins::loadedPlayers, origins::save);
     }
 
     private void registerPlaceholders() {
@@ -132,6 +136,9 @@ public class NexusOrigins extends JavaPlugin {
         }
         timers.forEach(BukkitTask::cancel);
         timers.clear();
+        if (autosave != null) {
+            autosave.cancel();
+        }
         if (origins != null) {
             origins.saveAll();
             origins.shutdown();

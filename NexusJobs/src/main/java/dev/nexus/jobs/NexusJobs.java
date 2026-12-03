@@ -31,6 +31,7 @@ public class NexusJobs extends JavaPlugin {
     private JobService jobs;
     private JobEditor editor;
     private final List<BukkitTask> timers = new ArrayList<>();
+    private dev.nexus.core.util.StaggeredTask<java.util.UUID> autosave;
 
     @Override
     public void onEnable() {
@@ -79,10 +80,13 @@ public class NexusJobs extends JavaPlugin {
     private void startTimers() {
         timers.forEach(BukkitTask::cancel);
         timers.clear();
+        if (autosave != null) {
+            autosave.cancel();
+        }
         long batch = Math.max(1, config.getLong("payments.batch-ticks", 40));
         timers.add(getServer().getScheduler().runTaskTimer(this, jobs::flushPayments, batch, batch));
         long saveTicks = Math.max(20, config.getLong("storage.save-every-seconds", 60) * 20);
-        timers.add(getServer().getScheduler().runTaskTimer(this, jobs::saveAll, saveTicks, saveTicks));
+        autosave = dev.nexus.core.util.StaggeredTask.start(this, saveTicks, 20L, 20L + dev.nexus.core.util.StaggeredTask.offset("jobs", saveTicks), jobs::loadedPlayers, jobs::save);
         long boardTicks = Math.max(200, config.getLong("leaderboards.refresh-seconds", 300) * 20);
         timers.add(getServer().getScheduler().runTaskTimer(this, jobs::refreshBoards, 100L, boardTicks));
         long salaryTicks = Math.max(1, config.getLong("salary.interval-minutes", 15)) * 60 * 20;
@@ -193,6 +197,9 @@ public class NexusJobs extends JavaPlugin {
         }
         timers.forEach(BukkitTask::cancel);
         timers.clear();
+        if (autosave != null) {
+            autosave.cancel();
+        }
         if (jobs != null) {
             jobs.saveAll();
             jobs.shutdown();

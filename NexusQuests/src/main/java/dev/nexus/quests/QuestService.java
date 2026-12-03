@@ -301,6 +301,19 @@ public final class QuestService implements Listener {
         });
     }
 
+    /** UUIDs with loaded data (for the staggered autosave). */
+    public java.util.List<UUID> loadedPlayers() {
+        return java.util.List.copyOf(cache.keySet());
+    }
+
+    /** Writes one player's changed progress in the background (staggered autosave). */
+    public void flush(UUID uuid) {
+        PlayerQuests d = cache.get(uuid);
+        if (d != null) {
+            flush(uuid, d);
+        }
+    }
+
     public void flushAll() {
         cache.forEach(this::flush);
     }

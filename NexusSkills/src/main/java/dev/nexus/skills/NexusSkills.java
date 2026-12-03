@@ -64,10 +64,9 @@ public class NexusSkills extends JavaPlugin {
         }
         SkillCommands.registerAll(this);
         long saveTicks = Math.max(20, config.getLong("storage.save-every-seconds", 60) * 20);
-        getServer().getScheduler().runTaskTimer(this, () -> {
-            skills.saveAll();
-            skills.clearDoubleDrops();
-        }, saveTicks, saveTicks);
+        // Each player's skills are saved once per interval, spread over the interval.
+        dev.nexus.core.util.StaggeredTask.start(this, saveTicks, 20L, 20L + dev.nexus.core.util.StaggeredTask.offset("skills", saveTicks), skills::loadedPlayers, skills::save);
+        getServer().getScheduler().runTaskTimer(this, skills::clearDoubleDrops, saveTicks, saveTicks);
         long boardTicks = Math.max(200, config.getLong("leaderboards.refresh-seconds", 300) * 20);
         getServer().getScheduler().runTaskTimer(this, skills::refreshBoards, 100L, boardTicks);
         registerPlaceholders();

@@ -157,6 +157,11 @@ public final class SkillService implements Listener {
         return cache.containsKey(uuid);
     }
 
+    /** UUIDs with loaded data (for the staggered autosave). */
+    public java.util.List<UUID> loadedPlayers() {
+        return java.util.List.copyOf(cache.keySet());
+    }
+
     /** Writes every changed skill of every online player. */
     public CompletableFuture<Void> saveAll() {
         List<CompletableFuture<Void>> all = new ArrayList<>();

@@ -8,7 +8,6 @@ import dev.nexus.quests.command.QuestCommands;
 import dev.nexus.quests.listener.QuestListener;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.scheduler.BukkitTask;
 
 import java.sql.SQLException;
 import java.util.logging.Level;
@@ -28,7 +27,7 @@ public class NexusQuests extends JavaPlugin {
     private QuestService quests;
     private QuestEditor editor;
     private QuestListener listener;
-    private BukkitTask saveTask;
+    private dev.nexus.core.util.StaggeredTask<java.util.UUID> saveTask;
 
     @Override
     public void onEnable() {
@@ -68,7 +67,7 @@ public class NexusQuests extends JavaPlugin {
             quests.load(online.getUniqueId());
         }
         long every = Math.max(5, config.getInt("tracking.save-every-seconds", 30)) * 20L;
-        saveTask = getServer().getScheduler().runTaskTimer(this, quests::flushAll, every, every);
+        saveTask = dev.nexus.core.util.StaggeredTask.start(this, every, 20L, 20L + dev.nexus.core.util.StaggeredTask.offset("quests", every), quests::loadedPlayers, quests::flush);
         QuestCommands.registerAll(this);
         nexus.placeholders().register("quests", (player, params) -> {
             Player online = player == null ? null : player.getPlayer();

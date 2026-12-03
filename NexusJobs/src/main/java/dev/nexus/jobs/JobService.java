@@ -150,6 +150,11 @@ public final class JobService implements Listener {
         return cache.containsKey(uuid);
     }
 
+    /** UUIDs with loaded data (for the staggered autosave). */
+    public java.util.List<UUID> loadedPlayers() {
+        return java.util.List.copyOf(cache.keySet());
+    }
+
     public CompletableFuture<Void> saveAll() {
         flushPayments();
         List<CompletableFuture<Void>> all = new ArrayList<>();
