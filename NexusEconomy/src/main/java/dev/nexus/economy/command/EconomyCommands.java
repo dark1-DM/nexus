@@ -6,6 +6,7 @@ import dev.nexus.core.message.Placeholders;
 import dev.nexus.economy.Account;
 import dev.nexus.economy.HistoryText;
 import dev.nexus.economy.LedgerResult;
+import dev.nexus.economy.ExtraCurrencies;
 import dev.nexus.economy.Money;
 import dev.nexus.economy.NexusEconomy;
 import dev.nexus.economy.Transaction;
@@ -197,6 +198,22 @@ public final class EconomyCommands {
         cmd.addSub(adminChange(plugin, "give", "nexuseconomy.admin.give"));
         cmd.addSub(adminChange(plugin, "take", "nexuseconomy.admin.take"));
         cmd.addSub(adminChange(plugin, "set", "nexuseconomy.admin.set"));
+        cmd.addSub(SubCommand.of("currency").aliases("currencies", "cur").permission("nexuseconomy.currency")
+                .executes(ctx -> currency(plugin, ctx.sender(), List.of(ctx.args())))
+                .completes((sender, args) -> {
+                    if (args.length == 1) {
+                        return plugin.currencies().all().stream().map(ExtraCurrencies.Extra::id).toList();
+                    }
+                    if (args.length == 2) {
+                        List<String> out = new java.util.ArrayList<>(onlineNames(plugin).apply(sender, new String[]{args[1]}));
+                        if (sender.hasPermission("nexuseconomy.admin.currency")) {
+                            out.addAll(List.of("give", "take", "set"));
+                        }
+                        return out;
+                    }
+                    return args.length == 3 && List.of("give", "take", "set").contains(args[1].toLowerCase(java.util.Locale.ROOT))
+                            ? onlineNames(plugin).apply(sender, new String[]{args[2]}) : List.of();
+                }));
         cmd.addSub(SubCommand.of("reset").permission("nexuseconomy.admin.set").minArgs(1).executes(ctx ->
                 resolve(plugin, ctx.sender(), ctx.arg(0), (uuid, name) -> applyAdmin(plugin, ctx.sender(), "reset", uuid, name,
                         plugin.settings().startingBalance())))
@@ -274,6 +291,83 @@ public final class EconomyCommands {
         if (target != null && target != sender) {
             plugin.messages().send(target, "admin.notify-changed", ph);
         }
+    }
+
+    /**
+     * {@code /eco currency} lists the extra currencies and your balances; {@code /eco currency <id> [player]} shows
+     * one balance; {@code /eco currency <id> give|take|set <player> <amount>} changes it (staff, audited).
+     */
+    static void currency(NexusEconomy plugin, CommandSender sender, List<String> args) {
+        var all = plugin.currencies().all();
+        if (args.isEmpty()) {
+            if (all.isEmpty()) {
+                plugin.messages().send(sender, "currency.none");
+                return;
+            }
+            plugin.messages().send(sender, "currency.header");
+            for (var c : all) {
+                Placeholders ph = Placeholders.create().add("id", c.id()).parsed("currency", c.displayName());
+                ph.add("balance", sender instanceof Player p ? c.formatter().format(c.units(p.getUniqueId())) : "-");
+                plugin.messages().send(sender, "currency.entry", ph);
+            }
+            return;
+        }
+        var currency = plugin.currencies().get(args.get(0)).orElse(null);
+        if (currency == null) {
+            plugin.messages().send(sender, "currency.unknown", Placeholders.of("id", args.get(0)));
+            return;
+        }
+        String action = args.size() >= 4 ? args.get(1).toLowerCase(java.util.Locale.ROOT) : "";
+        if (List.of("give", "take", "set").contains(action)) {
+            if (!sender.hasPermission("nexuseconomy.admin.currency")) {
+                plugin.nexus().coreMessages().send(sender, "general.no-permission");
+                return;
+            }
+            OptionalLong amount = Money.parse(args.get(3), currency.formatter().decimals(),
+                    plugin.settings().allowSuffixes());
+            if (amount.isEmpty()) {
+                plugin.messages().send(sender, "amount.invalid", Placeholders.of("value", args.get(3)));
+                return;
+            }
+            long units = amount.getAsLong();
+            resolve(plugin, sender, args.get(2), (uuid, name) -> {
+                long after;
+                if (action.equals("set")) {
+                    plugin.currencies().set(uuid, currency, units);
+                    after = units;
+                } else {
+                    after = plugin.currencies().change(uuid, currency, action.equals("give") ? units : -units, false);
+                }
+                Placeholders ph = Placeholders.create().add("player", name).parsed("currency", currency.displayName())
+                        .add("amount", currency.formatter().format(units))
+                        .add("balance", currency.formatter().format(after < 0 ? -after - 1 : after));
+                if (after < 0) {
+                    plugin.messages().send(sender, "currency.not-enough", ph);
+                    return;
+                }
+                plugin.messages().send(sender, "currency.changed", ph);
+                plugin.nexus().audit().record(sender, plugin, "economy.currency." + action, name, currency.id() + " "
+                        + currency.formatter().format(units) + " -> " + currency.formatter().format(after));
+            });
+            return;
+        }
+        if (args.size() >= 2) {
+            if (!sender.hasPermission("nexuseconomy.currency.others")) {
+                plugin.nexus().coreMessages().send(sender, "general.no-permission");
+                return;
+            }
+            resolve(plugin, sender, args.get(1), (uuid, name) -> plugin.messages().send(sender, "currency.balance",
+                    Placeholders.create().add("player", name).parsed("currency", currency.displayName())
+                            .add("balance", currency.formatter().format(currency.units(uuid)))));
+            return;
+        }
+        if (!(sender instanceof Player p)) {
+            plugin.nexus().coreMessages().send(sender, "general.player-only");
+            return;
+        }
+        plugin.messages().send(sender, "currency.balance", Placeholders.create().add("player", p.getName())
+                .parsed("currency", currency.displayName())
+                .add("balance", currency.formatter().format(currency.units(p.getUniqueId()))));
     }
 
     static void historyChat(NexusEconomy plugin, CommandSender sender, UUID uuid, String name, int page) {

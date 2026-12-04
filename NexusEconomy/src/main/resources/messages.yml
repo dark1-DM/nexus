@@ -58,6 +58,16 @@ types:
   START: "starting balance"
   IMPORT: "imported from <source>"
 
+# Extra currencies (Stage 5)
+currency:
+  none: "<prefix><gray>This server has no extra currencies."
+  header: "<prefix><white><bold>Currencies"
+  entry: "<dark_gray> • <white><currency> <dark_gray>(<id>)<gray>: <#5CE1A0><balance>"
+  unknown: "<prefix><#FF5C7A>There is no currency called <white><id></white>."
+  balance: "<prefix><white><player></white><gray>'s <currency><gray>: <#5CE1A0><balance>"
+  changed: "<prefix><#5CE1A0><white><player></white> now has <white><balance></white> <currency>."
+  not-enough: "<prefix><#FF5C7A><white><player></white> only has <white><balance></white> <currency>."
+
 admin:
   given: "<prefix><#5CE1A0>Gave <white><amount></white> to <white><player></white>. New balance: <white><balance></white>."
   taken: "<prefix><#5CE1A0>Took <white><amount></white> from <white><player></white>. New balance: <white><balance></white>."
@@ -110,6 +120,7 @@ commands:
     take: { usage: "/<label> take <player> <amount>", description: "remove money from a player" }
     set: { usage: "/<label> set <player> <amount>", description: "set a player's balance" }
     reset: { usage: "/<label> reset <player>", description: "reset a balance to the starting balance" }
+    currency: { usage: "/<label> currency [id] [player | give|take|set <player> <amount>]", description: "extra currencies" }
     manage: { usage: "/<label> manage <player>", description: "open a player's account menu" }
     import: { usage: "/<label> import <essentials|vault> [overwrite]", description: "import balances" }
     status: { usage: "/<label> status", description: "which economy is in use" }

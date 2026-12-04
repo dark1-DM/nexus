@@ -64,6 +64,14 @@ public final class Ledger {
     private volatile Set<String> topExcluded = Set.of();
     private volatile int topSize = 100;
     private volatile Consumer<String> alertSink = s -> { };
+    /**
+     * Lazy mode (Stage 5): only online players' accounts are kept in memory; others are read from the database when
+     * first used and dropped again a while after their owner leaves. The ranking and total come from the database.
+     */
+    private volatile boolean lazy;
+    private volatile int storedCount;
+    /** Accounts known not to exist, so repeated lookups of unknown players don't hit the database (uuid -> until). */
+    private final Map<UUID, Long> missing = new java.util.concurrent.ConcurrentHashMap<>();
 
     public Ledger(Plugin plugin, AccountRepository repository) {
         this.plugin = plugin;
@@ -85,6 +93,91 @@ public final class Ledger {
 
     public void alerts(Consumer<String> sink) {
         this.alertSink = sink == null ? s -> { } : sink;
+    }
+
+    /** Turns lazy loading on or off (see {@link #lazy}). Call before {@link #load}. */
+    public void lazy(boolean value) {
+        this.lazy = value;
+    }
+
+    public boolean isLazy() {
+        return lazy;
+    }
+
+    /** Lazy mode: makes sure {@code uuid}'s stored account is in memory (one primary-key read when it isn't). */
+    private void preload(UUID uuid) {
+        if (!lazy || uuid == null) {
+            return;
+        }
+        synchronized (lock) {
+            if (accounts.containsKey(uuid)) {
+                return;
+            }
+        }
+        Long until = missing.get(uuid);
+        if (until != null && until > System.currentTimeMillis()) {
+            return;
+        }
+        try {
+            Account stored = repository.loadOne(uuid);
+            if (stored == null) {
+                missing.put(uuid, System.currentTimeMillis() + 60_000);
+                return;
+            }
+            synchronized (lock) {
+                if (!accounts.containsKey(uuid)) {
+                    accounts.put(uuid, stored);
+                    byName.put(stored.name().toLowerCase(Locale.ROOT), uuid);
+                }
+            }
+        } catch (SQLException e) {
+            plugin.getLogger().log(Level.WARNING, "Could not read the account of " + uuid, e);
+        }
+    }
+
+    private void preloadName(String name) {
+        if (!lazy || name == null) {
+            return;
+        }
+        synchronized (lock) {
+            if (byName.containsKey(name.toLowerCase(Locale.ROOT))) {
+                return;
+            }
+        }
+        try {
+            Account stored = repository.findByName(name);
+            if (stored != null) {
+                synchronized (lock) {
+                    accounts.putIfAbsent(stored.uuid(), stored);
+                    byName.putIfAbsent(stored.name().toLowerCase(Locale.ROOT), stored.uuid());
+                }
+            }
+        } catch (SQLException e) {
+            plugin.getLogger().log(Level.WARNING, "Could not look up the account of " + name, e);
+        }
+    }
+
+    /** Lazy mode: drops an account from memory when it has no unsaved changes (its owner left a while ago). */
+    public void unload(UUID uuid) {
+        if (!lazy) {
+            return;
+        }
+        synchronized (lock) {
+            if (dirty.containsKey(uuid)) {
+                return;
+            }
+            Account a = accounts.remove(uuid);
+            if (a != null) {
+                byName.remove(a.name().toLowerCase(Locale.ROOT), uuid);
+            }
+        }
+    }
+
+    /** Accounts kept in memory right now. */
+    public int loadedCount() {
+        synchronized (lock) {
+            return accounts.size();
+        }
     }
 
     public void load(Collection<Account> stored) {
@@ -110,18 +203,21 @@ public final class Ledger {
     // ---- reads ----
 
     public boolean hasAccount(UUID uuid) {
+        preload(uuid);
         synchronized (lock) {
             return accounts.containsKey(uuid);
         }
     }
 
     public Optional<UUID> findByName(String name) {
+        preloadName(name);
         synchronized (lock) {
             return Optional.ofNullable(byName.get(name.toLowerCase(Locale.ROOT)));
         }
     }
 
     public long balance(UUID uuid) {
+        preload(uuid);
         synchronized (lock) {
             Account a = accounts.get(uuid);
             return a == null ? 0 : a.balance();
@@ -129,6 +225,7 @@ public final class Ledger {
     }
 
     public Optional<Account> account(UUID uuid) {
+        preload(uuid);
         synchronized (lock) {
             Account a = accounts.get(uuid);
             return a == null ? Optional.empty() : Optional.of(a.copy());
@@ -136,6 +233,9 @@ public final class Ledger {
     }
 
     public int accountCount() {
+        if (lazy) {
+            return storedCount;
+        }
         synchronized (lock) {
             return accounts.size();
         }
@@ -162,6 +262,10 @@ public final class Ledger {
     }
 
     public void rebuildTop() {
+        if (lazy) {
+            rebuildTopFromDatabase();
+            return;
+        }
         List<Account> all;
         long total = 0;
         synchronized (lock) {
@@ -178,10 +282,47 @@ public final class Ledger {
         totalMoney = total;
     }
 
+    /** Lazy mode: ranking, count and total from the database, with in-memory balances taking precedence. */
+    private void rebuildTopFromDatabase() {
+        AccountRepository.Totals totals;
+        List<Account> stored;
+        try {
+            totals = repository.totals();
+            stored = repository.loadTop(topSize + topExcluded.size());
+        } catch (SQLException e) {
+            plugin.getLogger().log(Level.WARNING, "Could not read the balance ranking", e);
+            return;
+        }
+        Map<UUID, Account> merged = new HashMap<>();
+        stored.forEach(a -> merged.put(a.uuid(), a));
+        long correction = 0;
+        synchronized (lock) {
+            for (Account a : accounts.values()) {
+                Account old = merged.put(a.uuid(), a.copy());
+                // Unsaved changes are not in the database sum yet.
+                if (dirty.containsKey(a.uuid()) && old != null) {
+                    correction += a.balance() - old.balance();
+                }
+            }
+        }
+        List<Account> all = new ArrayList<>();
+        for (Account a : merged.values()) {
+            if (!topExcluded.contains(a.name().toLowerCase(Locale.ROOT))) {
+                all.add(a);
+            }
+        }
+        all.sort(Comparator.comparingLong((Account a) -> a.balance()).reversed().thenComparing(a -> a.name()));
+        top = List.copyOf(all.subList(0, Math.min(topSize, all.size())));
+        totalMoney = totals.sum() + correction;
+        storedCount = (int) totals.count();
+    }
+
     // ---- writes ----
 
     /** Creates the account with the starting balance if it doesn't exist; keeps the stored name up to date. */
     public Account ensure(UUID uuid, String name) {
+        preload(uuid);
+        missing.remove(uuid);
         synchronized (lock) {
             Account a = accounts.get(uuid);
             long now = System.currentTimeMillis();
@@ -205,6 +346,7 @@ public final class Ledger {
 
     public LedgerResult deposit(UUID uuid, String name, long units, TxType type, Cause cause) {
         units = Money.round(units, decimals);
+        preload(uuid);
         synchronized (lock) {
             Account a = accounts.get(uuid);
             if (a == null) {
@@ -230,6 +372,7 @@ public final class Ledger {
 
     public LedgerResult withdraw(UUID uuid, long units, TxType type, Cause cause) {
         units = Money.round(units, decimals);
+        preload(uuid);
         synchronized (lock) {
             Account a = accounts.get(uuid);
             if (a == null) {
@@ -252,6 +395,7 @@ public final class Ledger {
     /** Sets a balance (admin set/reset, imports). */
     public LedgerResult set(UUID uuid, String name, long units, TxType type, Cause cause) {
         units = Money.round(units, decimals);
+        preload(uuid);
         synchronized (lock) {
             if (!accounts.containsKey(uuid)) {
                 if (name == null) {
@@ -283,6 +427,8 @@ public final class Ledger {
     public LedgerResult transfer(UUID from, UUID to, String toName, long amount, long tax, Cause cause) {
         amount = Money.round(amount, decimals);
         tax = Math.max(0, Math.min(amount, Money.round(tax, decimals)));
+        preload(from);
+        preload(to);
         synchronized (lock) {
             Account sender = accounts.get(from);
             if (sender == null) {
@@ -449,14 +595,31 @@ public final class Ledger {
      * NexusEconomy, NexusCore and Vault. "unknown" when it can't be told.
      */
     public static String callerPlugin(Plugin self) {
-        return StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(frames -> frames
-                .map(StackWalker.StackFrame::getDeclaringClass)
-                .map(Ledger::providingPlugin)
-                .filter(p -> p != null && p != self && !p.getName().equals("NexusCore") && !p.getName().equals("Vault"))
-                .map(Plugin::getName)
+        String own = self.getName();
+        return WALKER.walk(frames -> frames
+                .map(f -> PLUGIN_OF.get(f.getDeclaringClass()))
+                .filter(name -> !name.isEmpty() && !name.equals(own) && !name.equals("NexusCore") && !name.equals("Vault"))
                 .findFirst()
                 .orElse("unknown"));
     }
+
+    private static final StackWalker WALKER = StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
+
+    /**
+     * Plugin name per class, worked out once per class (Stage 5): the stack walk used to ask Bukkit for the providing
+     * plugin of every frame on every Vault call. Classes not loaded by a plugin (JDK, server) map to "".
+     */
+    private static final ClassValue<String> PLUGIN_OF = new ClassValue<>() {
+        @Override
+        protected String computeValue(Class<?> type) {
+            ClassLoader loader = type.getClassLoader();
+            if (loader == null || loader == ClassLoader.getPlatformClassLoader()) {
+                return "";
+            }
+            Plugin p = providingPlugin(type);
+            return p == null ? "" : p.getName();
+        }
+    };
 
     private static Plugin providingPlugin(Class<?> type) {
         try {

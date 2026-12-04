@@ -57,6 +57,45 @@ public final class AccountRepository {
                 rs.getString("name"), rs.getLong("balance"), rs.getLong("created_at"), rs.getLong("updated_at")));
     }
 
+    /** Accounts in the table and the sum of their balances. */
+    public record Totals(long count, long sum) {
+    }
+
+    private Account mapAccount(ResultSet rs) throws SQLException {
+        return new Account(UUID.fromString(rs.getString("uuid")), rs.getString("name"), rs.getLong("balance"),
+                rs.getLong("created_at"), rs.getLong("updated_at"));
+    }
+
+    /** One stored account, or null (blocking primary-key read; lazy mode). */
+    public Account loadOne(UUID uuid) throws SQLException {
+        List<Account> list = db.select("SELECT * FROM " + accounts + " WHERE uuid = ?", this::mapAccount, uuid.toString());
+        return list.isEmpty() ? null : list.getFirst();
+    }
+
+    /** The stored account with this name (case-insensitive), or null. */
+    public Account findByName(String name) throws SQLException {
+        List<Account> list = db.select("SELECT * FROM " + accounts + " WHERE LOWER(name) = ? ORDER BY updated_at DESC",
+                this::mapAccount, name.toLowerCase(java.util.Locale.ROOT));
+        return list.isEmpty() ? null : list.getFirst();
+    }
+
+    /** The richest stored accounts. */
+    public List<Account> loadTop(int limit) throws SQLException {
+        return db.select("SELECT * FROM " + accounts + " ORDER BY balance DESC LIMIT " + Math.max(1, limit),
+                this::mapAccount);
+    }
+
+    public Totals totals() throws SQLException {
+        List<Totals> t = db.select("SELECT COUNT(*) AS n, COALESCE(SUM(balance), 0) AS total FROM " + accounts,
+                rs -> new Totals(rs.getLong("n"), rs.getLong("total")));
+        return t.isEmpty() ? new Totals(0, 0) : t.getFirst();
+    }
+
+    /** Number of stored accounts (decides whether lazy loading is used). */
+    public long count() throws SQLException {
+        return totals().count();
+    }
+
     /** Writes balances and history rows in one transaction (blocking; called off the main thread or on shutdown). */
     public void write(Collection<Account> changed, Collection<Transaction> rows) throws SQLException {
         if (changed.isEmpty() && rows.isEmpty()) {

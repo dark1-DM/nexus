@@ -396,6 +396,7 @@ public class NexusCore extends JavaPlugin implements NexusAPI, Listener {
             return;
         }
         modules.unregister(event.getPlugin());
+        economy.currencies().unregisterAll(event.getPlugin());
         configs.unload(event.getPlugin());
         messageService.unload(event.getPlugin());
         getServer().getScheduler().runTask(this, () -> {

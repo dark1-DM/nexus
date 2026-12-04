@@ -26,6 +26,7 @@ public final class EconomyService {
     private volatile DecimalFormat fallbackFormat;
     private volatile String currencySymbol = "$";
     private volatile boolean useProviderFormat = true;
+    private final CurrencyRegistry currencies = new CurrencyRegistry(this);
 
     public EconomyService(NexusLogger logger) {
         this.logger = logger;
@@ -66,6 +67,11 @@ public final class EconomyService {
     public void setProvider(EconomyProvider economy) {
         this.provider = economy;
         this.manualProvider = economy != null;
+    }
+
+    /** The main money plus every currency plugins registered (API 8). */
+    public CurrencyRegistry currencies() {
+        return currencies;
     }
 
     public boolean isAvailable() {

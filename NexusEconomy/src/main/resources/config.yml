@@ -59,6 +59,23 @@ baltop:
   # Player names never shown in the ranking (e.g. server accounts).
   exclude: []
 
+# Extra currencies (Stage 5), next to the main money. Other Nexus plugins can use them by id, and
+# %nexus_economy_currency_<id>% shows a balance. /eco currency <id> [player], staff: /eco currency <id> give|take|set.
+# Example:
+#   gems:
+#     name: "<#9D7BFF>Gems"
+#     symbol: "✦"
+#     symbol-after: true
+#     decimals: 0
+#     starting-balance: 0
+currencies: {}
+
+storage:
+  # Lazy account loading keeps only online players' accounts in memory and reads others when needed; the ranking
+  # and total are read from the database. auto = on when more than lazy-threshold accounts are stored.
+  lazy-accounts: auto
+  lazy-threshold: 5000
+
 # Balance changes are written to the database in batches this many ticks after they happen (20 = 1 second).
 save-delay-ticks: 20
 

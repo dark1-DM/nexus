@@ -20,6 +20,7 @@ import org.bukkit.scheduler.BukkitTask;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Locale;
+import java.util.UUID;
 import java.util.logging.Level;
 
 /**
@@ -39,6 +40,7 @@ public class NexusEconomy extends JavaPlugin implements Listener {
     private volatile EconomySettings settings;
     private AccountRepository repository;
     private Ledger ledger;
+    private ExtraCurrencies extra;
     private Bank bank;
     private Payments payments;
     private Importer importer;
@@ -66,9 +68,13 @@ public class NexusEconomy extends JavaPlugin implements Listener {
         messages = nexus.messages().load(this, "messages.yml");
         settings = EconomySettings.from(config, getLogger());
         List<Account> stored;
+        boolean lazy;
         try {
             repository = new AccountRepository(nexus.database());
-            stored = repository.loadAll();
+            lazy = lazyAccounts(repository.count());
+            // Lazy mode reads accounts when they are needed; only the players already online are loaded now.
+            stored = lazy ? onlineAccounts() : repository.loadAll();
+            extra = new ExtraCurrencies(this, nexus.database());
         } catch (SQLException e) {
             getLogger().log(Level.SEVERE, "Could not load balances from the database; disabling NexusEconomy so no "
                     + "balance is overwritten.", e);
@@ -77,7 +83,12 @@ public class NexusEconomy extends JavaPlugin implements Listener {
         }
         ledger = new Ledger(this, repository);
         ledger.configure(settings);
+        ledger.lazy(lazy);
         ledger.load(stored);
+        if (lazy) {
+            ledger.rebuildTop();
+        }
+        extra.configure(config, nexus.economy().currencies());
         ledger.alerts(this::alert);
         bank = new Bank(this);
         payments = new Payments(this);
@@ -91,10 +102,36 @@ public class NexusEconomy extends JavaPlugin implements Listener {
         registerPlaceholders();
         startTasks();
         nexus.modules().register(this, "economy", this::reload);
-        getLogger().info("Loaded " + stored.size() + " accounts. Economy mode: "
+        getLogger().info((lazy ? "Lazy account loading on (" + ledger.accountCount() + " stored accounts). "
+                : "Loaded " + stored.size() + " accounts. ") + "Economy mode: "
                 + settings.mode().name().toLowerCase(Locale.ROOT) + ".");
         // Other economy plugins may register with Vault after us; report the final state once everything has loaded.
         getServer().getScheduler().runTask(this, this::reportProvider);
+    }
+
+    /** config.yml {@code storage.lazy-accounts}: true, false, or auto (lazy above {@code storage.lazy-threshold}). */
+    private boolean lazyAccounts(long stored) {
+        String mode = config.getString("storage.lazy-accounts", "auto").toLowerCase(Locale.ROOT);
+        return switch (mode) {
+            case "true", "on", "yes" -> true;
+            case "false", "off", "no" -> false;
+            default -> stored > Math.max(0, config.getInt("storage.lazy-threshold", 5000));
+        };
+    }
+
+    private List<Account> onlineAccounts() throws SQLException {
+        List<Account> out = new java.util.ArrayList<>();
+        for (Player p : getServer().getOnlinePlayers()) {
+            Account a = repository.loadOne(p.getUniqueId());
+            if (a != null) {
+                out.add(a);
+            }
+        }
+        return out;
+    }
+
+    public ExtraCurrencies currencies() {
+        return extra;
     }
 
     private void setUpProvider() {
@@ -189,6 +226,7 @@ public class NexusEconomy extends JavaPlugin implements Listener {
         }
         settings = fresh;
         ledger.configure(settings);
+        extra.configure(config, nexus.economy().currencies());
         nexus.commands().unregisterAll(this);
         EconomyCommands.registerAll(this);
         dev.nexus.menus.NexusMenus.closeMenusOf(this);
@@ -230,12 +268,23 @@ public class NexusEconomy extends JavaPlugin implements Listener {
         if (isNexusActive()) {
             ledger.ensure(p.getUniqueId(), p.getName());
         }
+        extra.preload(p.getUniqueId());
     }
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         ledger.forgetIncome(event.getPlayer().getUniqueId());
         payments.forget(event.getPlayer().getUniqueId());
+        UUID left = event.getPlayer().getUniqueId();
+        extra.forget(left);
+        if (ledger.isLazy()) {
+            // After the next save, unless they came back.
+            getServer().getScheduler().runTaskLater(this, () -> {
+                if (getServer().getPlayer(left) == null) {
+                    ledger.unload(left);
+                }
+            }, Math.max(100L, settings.saveDelayTicks() * 3));
+        }
     }
 
     // ---- alerts ----
@@ -271,6 +320,17 @@ public class NexusEconomy extends JavaPlugin implements Listener {
             }
             if (p.equals("total")) {
                 return settings.format().format(ledger.totalMoney());
+            }
+            if (p.startsWith("currency_")) {
+                // currency_<id> (formatted) and currency_<id>_raw
+                String rest = p.substring("currency_".length());
+                boolean raw = rest.endsWith("_raw");
+                var currency = extra.get(raw ? rest.substring(0, rest.length() - 4) : rest);
+                if (currency.isEmpty() || player == null) {
+                    return null;
+                }
+                long units = currency.get().units(player.getUniqueId());
+                return raw ? currency.get().formatter().plain(units) : currency.get().formatter().format(units);
             }
             if (p.startsWith("top_")) {
                 // top_<n>_name, top_<n>_balance, top_<n>_balance_formatted

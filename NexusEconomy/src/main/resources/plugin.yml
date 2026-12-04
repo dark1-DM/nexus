@@ -20,6 +20,16 @@ permissions:
       nexuseconomy.baltop: true
       nexuseconomy.menu: true
       nexuseconomy.history: true
+      nexuseconomy.currency: true
+  nexuseconomy.currency:
+    description: See your extra currency balances (/eco currency).
+    default: true
+  nexuseconomy.currency.others:
+    description: See other players' extra currency balances (/eco currency <id> <player>).
+    default: op
+  nexuseconomy.admin.currency:
+    description: Give, take and set extra currency balances (/eco currency <id> give|take|set).
+    default: op
   nexuseconomy.balance:
     description: See your own balance (/balance).
     default: true
@@ -55,6 +65,8 @@ permissions:
       nexuseconomy.admin.give: true
       nexuseconomy.admin.take: true
       nexuseconomy.admin.set: true
+      nexuseconomy.admin.currency: true
+      nexuseconomy.currency.others: true
       nexuseconomy.admin.import: true
       nexuseconomy.admin.alerts: true
       nexuseconomy.admin.reload: true
