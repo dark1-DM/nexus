@@ -163,6 +163,22 @@ public final class WarpsCommands {
         cmd.addSub(SubCommand.of("tp").aliases("go", "teleport").playerOnly().minArgs(1)
                 .executes(ctx -> teleport(plugin, ctx.player(), ctx.arg(0)))
                 .completes(usable(plugin)));
+        cmd.addSub(SubCommand.of("rate").permission("nexuswarps.command.rate").playerOnly().minArgs(1).executes(ctx -> {
+            var warp = plugin.warps().get(ctx.arg(0)).filter(w -> plugin.warps().canUse(ctx.player(), w));
+            if (warp.isEmpty()) {
+                plugin.messages().send(ctx.sender(), "error.not-found", dev.nexus.core.message.Placeholders.of("warp", ctx.arg(0)));
+                return;
+            }
+            if (ctx.size() < 2) {
+                new dev.nexus.warps.menu.RateMenu(plugin, warp.get().name()).open(ctx.player());
+                return;
+            }
+            var stars = ctx.intArg(1, 1, 5);
+            if (stars.isPresent()) {
+                dev.nexus.warps.menu.RateMenu.rate(plugin, ctx.player(), warp.get(), stars.getAsInt());
+            }
+        }).completes((sender, args) -> args.length == 1 ? usable(plugin).apply(sender, args)
+                : args.length == 2 ? List.of("1", "2", "3", "4", "5") : List.of()));
         cmd.addSub(SubCommand.of("import").permission("nexuswarps.admin.import").minArgs(1).executes(ctx -> {
             if (!ctx.arg(0).equalsIgnoreCase("essentials")) {
                 cmd.sendUsage(ctx.sender(), ctx.label(), cmd.sub("import").orElseThrow());

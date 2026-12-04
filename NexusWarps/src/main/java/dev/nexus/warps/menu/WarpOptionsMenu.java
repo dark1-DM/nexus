@@ -65,6 +65,7 @@ public final class WarpOptionsMenu extends Menu {
             }
         });
         actions.put("set-price", this::setPrice);
+        actions.put("rate", click -> new RateMenu(plugin, warpName).parent(this).open(click.player()));
         template.apply(this, plugin.warps().placeholders(warp.get()), actions);
         // Server warps can't be private; player warps have no permission setting. Hide the button that doesn't apply.
         char hidden = warp.get().isServerWarp() ? 'V' : 'K';

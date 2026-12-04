@@ -19,6 +19,21 @@ confirm:
   # Purchases costing this much or more ask for confirmation first (0 = never ask).
   buy-above: 1000
 
+# Dynamic pricing (Stage 5). Each unit bought raises the item's demand by 1 and each unit sold lowers it by 1;
+# both prices are multiplied by 1 + step * demand, kept between min-multiplier and max-multiplier.
+# Demand fades by recovery-per-hour (0.05 = 5% an hour), so prices drift back to shop.yml when trading stops.
+# Placeholder <trend> shows the change ("+12%"). /shop resetprice puts items back on their shop.yml prices.
+dynamic-pricing:
+  enabled: false
+  step: 0.002
+  min-multiplier: 0.5
+  max-multiplier: 2.0
+  recovery-per-hour: 0.05
+  # Only these items move ("category:item" or "category:*"); empty = every item.
+  only: []
+  # Items that always keep their shop.yml price.
+  exclude: []
+
 commands:
   shop:
     enabled: true

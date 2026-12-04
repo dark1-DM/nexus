@@ -109,6 +109,15 @@ public final class HomesCommands {
                         sendList(plugin, ctx.sender(), uuid, name);
                     }
                 })).completes(onlinePlayersIf(plugin, "nexushomes.admin.others")));
+        cmd.addSub(SubCommand.of("share").permission("nexushomes.command.share").playerOnly().minArgs(2)
+                .executes(ctx -> share(plugin, ctx.player(), ctx.arg(0), ctx.arg(1), true))
+                .completes((sender, args) -> args.length == 1 && sender instanceof Player p ? plugin.homeNames(p.getUniqueId())
+                        : args.length == 2 ? dev.nexus.core.command.PlayerArgs.online(plugin, args[1]) : List.of()));
+        cmd.addSub(SubCommand.of("unshare").permission("nexushomes.command.share").playerOnly().minArgs(2)
+                .executes(ctx -> share(plugin, ctx.player(), ctx.arg(0), ctx.arg(1), false))
+                .completes(ownHomes(plugin)));
+        cmd.addSub(SubCommand.of("shared").permission("nexushomes.command.tp").playerOnly()
+                .executes(ctx -> new dev.nexus.homes.menu.SharedHomesMenu(plugin).open(ctx.player())));
         cmd.addSub(SubCommand.of("import").permission("nexushomes.admin.import").minArgs(1).executes(ctx -> {
             if (!ctx.arg(0).equalsIgnoreCase("essentials")) {
                 cmd.sendUsage(ctx.sender(), ctx.label(), cmd.sub("import").orElseThrow());
@@ -213,7 +222,44 @@ public final class HomesCommands {
         feedback(plugin, player, r, home.map(Home::name).orElse(name), null);
     }
 
+    /** Shares a home with a player (or stops sharing it). Stage 5. */
+    static void share(NexusHomes plugin, Player owner, String homeName, String target, boolean share) {
+        Optional<Home> home = plugin.homes().home(owner.getUniqueId(), homeName);
+        if (home.isEmpty()) {
+            plugin.messages().send(owner, "error.not-found", Placeholders.of("home", homeName));
+            return;
+        }
+        dev.nexus.core.command.PlayerArgs.resolve(plugin, plugin.nexus(), owner, target, (uuid, name) -> {
+            if (uuid.equals(owner.getUniqueId())) {
+                plugin.messages().send(owner, "share.self");
+                return;
+            }
+            plugin.homes().share(owner.getUniqueId(), home.get().name(), uuid, share).thenAccept(changed ->
+                    plugin.getServer().getScheduler().runTask(plugin, () -> {
+                        Placeholders ph = Placeholders.of("home", home.get().name(), "player", name);
+                        plugin.messages().send(owner, share ? "share.shared" : (changed ? "share.unshared" : "share.not-shared"), ph);
+                        Player other = plugin.getServer().getPlayer(uuid);
+                        if (other != null && share) {
+                            plugin.messages().send(other, "share.received", Placeholders.of("home", home.get().name(),
+                                    "player", owner.getName()));
+                        }
+                    }));
+        });
+    }
+
     static void teleport(NexusHomes plugin, Player player, String name) {
+        int colon = name.indexOf(':');
+        if (colon > 0) {
+            // owner:home = a home shared with this player (Stage 5)
+            Optional<Home> shared = plugin.homes().sharedHome(player.getUniqueId(), name.substring(0, colon), name.substring(colon + 1));
+            if (shared.isEmpty()) {
+                plugin.messages().send(player, "error.not-found", Placeholders.of("home", name));
+                plugin.nexus().sounds().play(player, "error");
+                return;
+            }
+            plugin.homes().teleport(player, shared.get());
+            return;
+        }
         Optional<Home> home = plugin.homes().home(player.getUniqueId(), name);
         if (home.isEmpty()) {
             plugin.messages().send(player, "error.not-found", Placeholders.of("home", name));

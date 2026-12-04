@@ -349,6 +349,9 @@ public final class WarpService {
             }
         }
         repository.rename(warp.get().name(), newName);
+        if (ratings != null) {
+            ratings.moved(warp.get().key(), Warp.key(newName));
+        }
         return WarpResult.RENAMED;
     }
 
@@ -362,6 +365,9 @@ public final class WarpService {
         }
         warps.remove(warp.get().key());
         repository.delete(warp.get().name());
+        if (ratings != null) {
+            ratings.moved(warp.get().key(), null);
+        }
         return WarpResult.DELETED;
     }
 
@@ -455,7 +461,21 @@ public final class WarpService {
                 .add("category", settings.categoryOf(warp).id())
                 .parsed("category_name", settings.categoryOf(warp).name())
                 .add("cost", warp.cost() > 0 ? nexus.economy().format(warp.cost())
-                        : messages.file().getString("free", "Free"));
+                        : messages.file().getString("free", "Free"))
+                .add("rating", ratings == null ? "-" : ratings.format(warp.key()))
+                .add("stars", ratings == null ? "" : ratings.stars(warp.key()))
+                .add("ratings", ratings == null ? 0 : ratings.score(warp.key()).count());
+    }
+
+    private WarpRatings ratings;
+
+    /** Warp ratings (Stage 5), set by NexusWarps after loading. */
+    public void ratings(WarpRatings ratings) {
+        this.ratings = ratings;
+    }
+
+    public WarpRatings ratings() {
+        return ratings;
     }
 
     public void report(CommandSender sender, WarpResult result, String name, String extra) {

@@ -33,14 +33,23 @@ public final class CategoryMenu extends PaginatedMenu {
         this(plugin, viewer, categoryId, false);
     }
 
+    /** Every category's items, filtered by {@code query} (null = ask on the search button). */
+    public static CategoryMenu searchAll(NexusShop plugin, Player viewer, String query) {
+        CategoryMenu menu = new CategoryMenu(plugin, MenuTemplate.from(plugin.menus().getSection("category")), viewer,
+                null, false);
+        menu.search(query);
+        return menu;
+    }
+
     /** {@code editing}: clicks open the item editor and an "add item" button replaces the balance. */
     public CategoryMenu(NexusShop plugin, Player viewer, String categoryId, boolean editing) {
         this(plugin, MenuTemplate.from(plugin.menus().getSection("category")), viewer, categoryId, editing);
     }
 
     private CategoryMenu(NexusShop plugin, MenuTemplate template, Player viewer, String categoryId, boolean editing) {
-        super(plugin, template.title(Placeholders.create().parsed("category",
-                plugin.shop().catalog().category(categoryId).map(ShopCategory::name).orElse(categoryId))), template.rows());
+        super(plugin, template.title(Placeholders.create().parsed("category", categoryId == null
+                ? plugin.messages().text("search.category", "Search", viewer)
+                : plugin.shop().catalog().category(categoryId).map(ShopCategory::name).orElse(categoryId))), template.rows());
         this.plugin = plugin;
         this.template = template;
         this.viewer = viewer;
@@ -58,6 +67,23 @@ public final class CategoryMenu extends PaginatedMenu {
     }
 
     @Override
+    public boolean searchable() {
+        return !editing;
+    }
+
+    /** The items this menu lists: one category, or (search menu) every item the viewer can use. */
+    private List<ShopItem> shopItems() {
+        if (categoryId == null) {
+            if (search() == null) {
+                return List.of();
+            }
+            return plugin.shop().catalog().search(search()).stream()
+                    .filter(i -> plugin.shop().canAccess(viewer, i)).toList();
+        }
+        return category().map(ShopCategory::items).orElse(List.of());
+    }
+
+    @Override
     protected List<Integer> contentSlots() {
         return template.slots('.');
     }
@@ -65,12 +91,11 @@ public final class CategoryMenu extends PaginatedMenu {
     @Override
     protected List<MenuItem> entries() {
         List<MenuItem> out = new ArrayList<>();
-        ShopCategory category = category().orElse(null);
-        if (category == null) {
-            return out;
-        }
-        for (ShopItem item : category.items()) {
+        for (ShopItem item : shopItems()) {
             if (!editing && item.permission() != null && !viewer.hasPermission(item.permission())) {
+                continue;
+            }
+            if (categoryId != null && !matches(item.displayName(), item.id(), item.item().getType().name().replace('_', ' '))) {
                 continue;
             }
             Placeholders ph = plugin.shop().placeholders(item, viewer);
@@ -126,7 +151,8 @@ public final class CategoryMenu extends PaginatedMenu {
     @Override
     protected void renderFrame() {
         Placeholders ph = Placeholders.create()
-                .parsed("category", category().map(ShopCategory::name).orElse(categoryId))
+                .parsed("category", categoryId == null ? plugin.messages().text("search.category", "Search", viewer)
+                        : category().map(ShopCategory::name).orElse(categoryId))
                 .add("balance", plugin.nexus().economy().format(plugin.nexus().economy().getBalance(viewer)));
         template.apply(this, ph, Map.of());
         if (editing) {

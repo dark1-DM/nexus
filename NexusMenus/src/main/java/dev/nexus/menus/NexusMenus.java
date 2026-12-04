@@ -148,6 +148,7 @@ public class NexusMenus extends JavaPlugin {
                 menus.getString("sounds.open", "menu-open"),
                 menus.getString("sounds.click", "click"),
                 menus.getString("sounds.error", "error"));
+        GuiContext.layoutPresets(menus.getSection("layout-presets"));
         forms.configure(config.getSection("bedrock"));
     }
 

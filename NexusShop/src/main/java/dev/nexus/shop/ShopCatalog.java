@@ -7,7 +7,6 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -18,9 +17,23 @@ import java.util.logging.Logger;
 public final class ShopCatalog {
 
     private final Map<String, ShopCategory> categories;
+    /** Sellable items by material, in catalogue order, so /sell and /worth don't scan every item. */
+    private final Map<Material, List<ShopItem>> sellableByMaterial;
+    private final List<ShopItem> all;
 
     private ShopCatalog(Map<String, ShopCategory> categories) {
         this.categories = categories;
+        List<ShopItem> items = new ArrayList<>();
+        Map<Material, List<ShopItem>> index = new java.util.EnumMap<>(Material.class);
+        categories.values().forEach(c -> items.addAll(c.items()));
+        for (ShopItem item : items) {
+            if (item.canSell()) {
+                index.computeIfAbsent(item.item().getType(), m -> new ArrayList<>()).add(item);
+            }
+        }
+        index.replaceAll((m, l) -> List.copyOf(l));
+        this.sellableByMaterial = index;
+        this.all = List.copyOf(items);
     }
 
     public static ShopCatalog parse(ConfigFile file, Logger log) {
@@ -118,9 +131,34 @@ public final class ShopCatalog {
     }
 
     public List<ShopItem> allItems() {
-        List<ShopItem> all = new ArrayList<>();
-        categories.values().forEach(c -> all.addAll(c.items()));
-        return Collections.unmodifiableList(all);
+        return all;
+    }
+
+    /**
+     * Items whose name, id or material contains every word of the query (case-insensitive), in catalogue order.
+     * An empty query finds nothing.
+     */
+    public List<ShopItem> search(String query) {
+        if (query == null || query.isBlank()) {
+            return List.of();
+        }
+        String[] words = query.toLowerCase(java.util.Locale.ROOT).trim().split("\\s+");
+        List<ShopItem> out = new ArrayList<>();
+        for (ShopItem item : all) {
+            String text = (item.displayName() + " " + item.id() + " " + item.item().getType().name().replace('_', ' '))
+                    .toLowerCase(java.util.Locale.ROOT);
+            boolean ok = true;
+            for (String w : words) {
+                if (!text.contains(w)) {
+                    ok = false;
+                    break;
+                }
+            }
+            if (ok) {
+                out.add(item);
+            }
+        }
+        return out;
     }
 
     /** The first sellable shop item matching the stack. */
@@ -128,8 +166,8 @@ public final class ShopCatalog {
         if (stack == null || stack.getType().isAir()) {
             return Optional.empty();
         }
-        for (ShopItem item : allItems()) {
-            if (item.canSell() && item.matches(stack)) {
+        for (ShopItem item : sellableByMaterial.getOrDefault(stack.getType(), List.of())) {
+            if (item.matches(stack)) {
                 return Optional.of(item);
             }
         }

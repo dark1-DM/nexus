@@ -43,15 +43,18 @@ public class NexusWarps extends JavaPlugin {
         messages = nexus.messages().load(this, "messages.yml");
         WarpRepository repository;
         List<Warp> stored;
+        WarpRatings ratings;
         try {
             repository = new WarpRepository(nexus.database());
             stored = repository.loadAll();
+            ratings = new WarpRatings(nexus.database());
         } catch (SQLException e) {
             getLogger().log(Level.SEVERE, "Could not load warps from the database; disabling NexusWarps.", e);
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
         warps = new WarpService(nexus, repository, WarpSettings.from(config, getLogger()), messages);
+        warps.ratings(ratings);
         importer = new dev.nexus.warps.importer.EssentialsWarpsImporter(this);
         warps.load(stored);
         getLogger().info("Loaded " + stored.size() + " warps.");
@@ -79,6 +82,11 @@ public class NexusWarps extends JavaPlugin {
             };
         });
         nexus.modules().register(this, "warps", this::reload);
+        nexus.modules().statistics(this, out -> {
+            java.util.List<Warp> all = warps().all();
+            out.put("warps", String.valueOf(all.size()));
+            out.put("server_warps", String.valueOf(all.stream().filter(Warp::isServerWarp).count()));
+        });
         WarpMapMarkers.register(this);
     }
 

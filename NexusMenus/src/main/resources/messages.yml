@@ -1,5 +1,8 @@
 prefix: "<gradient:#7F5AF0:#4F8CFF><bold>NEXUS</bold></gradient> <dark_gray>» "
 
+search:
+  prompt: "<prefix><gray>Type what to search for (or <white>cancel</white>):"
+
 gui:
   no-access:
     - "<prefix><#FF5C7A>You can't open that menu."

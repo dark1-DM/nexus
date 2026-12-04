@@ -1,19 +1,15 @@
 package dev.nexus.admin;
 
-import dev.nexus.admin.stats.StatSource;
 import dev.nexus.core.integration.IntegrationInfo;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
-import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.lang.management.ManagementFactory;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.Function;
 
 /**
  * Server statistics for the dashboard, refreshed on a timer and served as the {@code admin} placeholders
@@ -23,36 +19,14 @@ public final class AdminStats {
 
     private final NexusAdmin plugin;
     private final Map<String, String> values = new ConcurrentHashMap<>();
-    private final List<StatSource> sources = new ArrayList<>();
     private BukkitTask task;
 
     public AdminStats(NexusAdmin plugin) {
         this.plugin = plugin;
     }
 
-    /** Hooks the statistics of the Nexus plugins that are running. Each hook class only loads with its plugin. */
+    /** Module statistics are published through {@code modules().statistics(...)} (API 8); nothing to hook. */
     public void hookSources() {
-        sources.clear();
-        add("NexusCrates", dev.nexus.admin.stats.CrateStats::new);
-        add("NexusQuests", dev.nexus.admin.stats.QuestStats::new);
-        add("NexusOrigins", dev.nexus.admin.stats.OriginStats::new);
-        add("NexusJobs", dev.nexus.admin.stats.JobStats::new);
-        add("NexusWarps", dev.nexus.admin.stats.WarpStats::new);
-        add("NexusClaims", dev.nexus.admin.stats.ClaimStats::new);
-        add("NexusAuction", dev.nexus.admin.stats.AuctionStats::new);
-        add("NexusKits", dev.nexus.admin.stats.KitStats::new);
-    }
-
-    private void add(String pluginName, Function<Plugin, StatSource> factory) {
-        Plugin p = Bukkit.getPluginManager().getPlugin(pluginName);
-        if (p == null || !p.isEnabled()) {
-            return;
-        }
-        try {
-            sources.add(factory.apply(p));
-        } catch (LinkageError | RuntimeException e) {
-            plugin.getLogger().warning("Could not read statistics from " + pluginName + ": " + e);
-        }
     }
 
     public void start() {
@@ -99,13 +73,7 @@ public final class AdminStats {
         values.put("economy_provider", nexus.economy().providerName());
         String total = nexus.placeholders().resolve(null, "economy_total");
         values.put("economy_total", total == null ? "-" : total);
-        for (StatSource s : sources) {
-            try {
-                s.collect(values);
-            } catch (RuntimeException | LinkageError e) {
-                plugin.nexus().logger().debug("Admin statistics source failed: " + e);
-            }
-        }
+        nexus.modules().collectStatistics(values);
         measureDatabase();
     }
 

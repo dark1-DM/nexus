@@ -4,7 +4,7 @@
 #  Built-in actions: close, back, previous-page, next-page, refresh, command:<cmd>.
 # ============================================================
 
-# Plugin actions: create, wand, toggle-world. '.' slots list the regions.
+# Plugin actions: create, wand, toggle-world (plus the built-in search). '.' slots list the regions.
 regions:
   layout:
     - "a###I###b"
@@ -12,7 +12,7 @@ regions:
     - "#.......#"
     - "#.......#"
     - "b#######a"
-    - "<#W#N#T#C>"
+    - "<WN#S#TC>"
   items:
     '#': { preset: filler }
     'a': { preset: accent-purple }
@@ -23,7 +23,8 @@ regions:
     'I': { material: GRASS_BLOCK }
     'W': { material: BLAZE_ROD, action: wand, permission: nexusworld.wand, locked: { preset: filler } }
     'N': { material: LIME_DYE, action: create, permission: nexusworld.command.define, locked: { preset: filler } }
-    'T': { material: COMPASS, action: toggle-world }
+    'T': { material: FILLED_MAP, action: toggle-world }
+    'S': { preset: search }
   # One per region; the material shows the shape. Placeholders: <region> <world> <priority> <type> <shape>
   # <parent> <flag_count> <owners> <members>
   region-item:

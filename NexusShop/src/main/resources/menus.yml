@@ -12,7 +12,7 @@ main:
     - "#.......#"
     - "#.......#"
     - "#########"
-    - "b##S#C##a"
+    - "b#S#F#C#a"
   items:
     '#': { preset: filler }
     'a': { preset: accent-purple }
@@ -34,6 +34,15 @@ main:
         - ""
         - "<#5CE1A0>Click to see the total"
       action: sell-all
+    # Search every category (Stage 5). Plugin action: search-all
+    'F':
+      material: COMPASS
+      name: "<#4F8CFF><bold>Search"
+      lore:
+        - "<gray>Find an item in every category"
+        - ""
+        - "<#4F8CFF>Click <gray>to search"
+      action: search-all
   # Placeholders: <category> <items>. The category's description lines are added below.
   category-item:
     material: CHEST
@@ -42,7 +51,7 @@ main:
       - "<gray><items> items"
       - ""
 
-# Items of a category. Placeholders: <category> <balance>; on items: <item> <unit> <buy> <sell> <buy_each> <sell_each>
+# Items of a category. Placeholders: <category> <balance>; on items: <item> <unit> <buy> <sell> <buy_each> <sell_each> <trend>
 category:
   title: "<gradient:#7F5AF0:#4F8CFF><bold>SHOP</bold></gradient> <dark_gray>› <category>"
   layout:
@@ -51,7 +60,7 @@ category:
     - "#.......#"
     - "#.......#"
     - "#.......#"
-    - "<#B#I#C#>"
+    - "<#BFI#C#>"
   items:
     '#': { preset: filler }
     'a': { preset: accent-purple }
@@ -59,6 +68,7 @@ category:
     '<': { preset: previous-page, unavailable: { preset: filler } }
     '>': { preset: next-page, unavailable: { preset: filler } }
     'B': { preset: back, unavailable: { preset: filler } }
+    'F': { preset: search, unavailable: { preset: filler } }
     'C': { preset: close }
     'I':
       material: GOLD_NUGGET

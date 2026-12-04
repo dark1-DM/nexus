@@ -82,6 +82,9 @@ public class NexusKits extends JavaPlugin {
             return null;
         });
         nexus.modules().register(this, "kits", this::reload);
+        nexus.modules().statistics(this, out -> {
+            out.put("kits", String.valueOf(catalog().all().size()));
+        });
     }
 
     @Override

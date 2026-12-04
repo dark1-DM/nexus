@@ -50,6 +50,9 @@ public final class ShopCommands {
         cmd.addSub(SubCommand.of("open").aliases("category").playerOnly().minArgs(1)
                 .executes(ctx -> openCategory(plugin, ctx.player(), ctx.arg(0)))
                 .completes(categories(plugin)));
+        cmd.addSub(SubCommand.of("search").aliases("find").playerOnly().minArgs(1)
+                .executes(ctx -> CategoryMenu.searchAll(plugin, ctx.player(), String.join(" ", ctx.args()))
+                        .open(ctx.player())));
         cmd.addSub(SubCommand.of("sellall").permission("nexusshop.sell").playerOnly()
                 .executes(ctx -> shop.reportSellAll(ctx.player(), shop.sellAll(ctx.player()))));
         String edit = dev.nexus.shop.ShopEditor.PERMISSION;
@@ -136,6 +139,34 @@ public final class ShopCommands {
             return args.length == 2 ? plugin.shop().catalog().category(args[0])
                     .map(c -> c.items().stream().filter(i -> i.stock() != null).map(ShopItem::id).toList())
                     .orElse(List.of()) : List.of();
+        }));
+        cmd.addSub(SubCommand.of("resetprice").permission(edit).minArgs(1).executes(ctx -> {
+            if (shop.prices() == null || !shop.prices().settings().enabled()) {
+                msg.send(ctx.sender(), "command.dynamic-off");
+                return;
+            }
+            List<ShopItem> items;
+            if (ctx.arg(0).equalsIgnoreCase("all")) {
+                items = shop.catalog().allItems();
+            } else if (ctx.size() >= 2) {
+                items = shop.catalog().find(ctx.arg(0), ctx.arg(1)).map(List::of).orElse(List.of());
+            } else {
+                items = shop.catalog().category(ctx.arg(0)).map(c -> c.items()).orElse(List.of());
+            }
+            items.forEach(shop.prices()::reset);
+            if (!items.isEmpty()) {
+                plugin.nexus().audit().record(ctx.sender(), plugin, "shop.reset-price", String.join(" ", ctx.args()),
+                        items.size() + " items");
+            }
+            msg.send(ctx.sender(), "command.prices-reset", Placeholders.of("count", items.size()));
+        }).completes((sender, args) -> {
+            if (args.length == 1) {
+                List<String> out = new java.util.ArrayList<>(categoryIds(plugin));
+                out.add("all");
+                return out;
+            }
+            return args.length == 2 ? plugin.shop().catalog().category(args[0])
+                    .map(c -> c.items().stream().map(ShopItem::id).toList()).orElse(List.of()) : List.of();
         }));
         cmd.addSub(SubCommand.of("log").aliases("transactions").permission("nexusshop.admin.log").executes(ctx -> {
             CommandSender sender = ctx.sender();

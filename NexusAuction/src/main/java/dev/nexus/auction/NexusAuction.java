@@ -71,6 +71,9 @@ public class NexusAuction extends JavaPlugin {
             default -> null;
         });
         nexus.modules().register(this, "auction", this::reload);
+        nexus.modules().statistics(this, out -> {
+            out.put("auctions", String.valueOf(auctions().active(AuctionSort.NEWEST, null).size()));
+        });
     }
 
     private void startExpiryTask() {

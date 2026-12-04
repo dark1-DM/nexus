@@ -95,6 +95,18 @@ public class NexusQuests extends JavaPlugin {
             };
         });
         nexus.modules().register(this, "quests", this::reload);
+        nexus.modules().statistics(this, out -> {
+            java.util.Map<QuestCategory, Integer> per = new java.util.EnumMap<>(QuestCategory.class);
+            int total = 0;
+            for (Quest q : catalog().all()) {
+                per.merge(q.category(), 1, Integer::sum);
+                total++;
+            }
+            out.put("quests", String.valueOf(total));
+            for (QuestCategory c : QuestCategory.values()) {
+                out.put("quests_" + c.id(), String.valueOf(per.getOrDefault(c, 0)));
+            }
+        });
     }
 
     @Override

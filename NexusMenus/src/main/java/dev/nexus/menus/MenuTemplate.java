@@ -69,8 +69,11 @@ public final class MenuTemplate {
     private MenuTemplate(ConfigurationSection root) {
         this.root = root;
         this.title = root.getString("title", "Menu");
+        ConfigurationSection preset = layoutPreset(root);
         List<String> rows = new ArrayList<>();
-        for (String row : root.getStringList("layout")) {
+        List<String> layoutRows = root.isList("layout") || preset == null ? root.getStringList("layout")
+                : preset.getStringList("layout");
+        for (String row : layoutRows) {
             StringBuilder sb = new StringBuilder(row);
             if (sb.length() > 9) {
                 sb.setLength(9);
@@ -90,8 +93,34 @@ public final class MenuTemplate {
             }
         }
         this.layout = Collections.unmodifiableList(rows);
-        this.items = root.getConfigurationSection("items");
+        this.items = mergeItems(preset == null ? null : preset.getConfigurationSection("items"),
+                root.getConfigurationSection("items"));
         this.textBase = "menus." + root.getCurrentPath();
+    }
+
+    /**
+     * {@code layout-preset: <name>} takes the layout and items of {@code layout-presets.<name>} from NexusMenus'
+     * menus.yml (Stage 5); the menu's own {@code layout} and {@code items} still win.
+     */
+    private static ConfigurationSection layoutPreset(ConfigurationSection root) {
+        String name = root.getString("layout-preset");
+        return name == null || name.isBlank() ? null : GuiContext.layoutPreset(name);
+    }
+
+    private static ConfigurationSection mergeItems(ConfigurationSection base, ConfigurationSection own) {
+        if (base == null) {
+            return own;
+        }
+        org.bukkit.configuration.MemoryConfiguration merged = new org.bukkit.configuration.MemoryConfiguration();
+        for (String key : base.getKeys(false)) {
+            merged.set(key, base.get(key));
+        }
+        if (own != null) {
+            for (String key : own.getKeys(false)) {
+                merged.set(key, own.get(key));
+            }
+        }
+        return merged;
     }
 
     public static MenuTemplate from(ConfigurationSection section) {
@@ -314,6 +343,9 @@ public final class MenuTemplate {
             if (!ph.has("pages")) {
                 ph.add("pages", paged.pageCount());
             }
+            if (!ph.has("search")) {
+                ph.add("search", paged.search() == null ? text("search-none", "-") : paged.search());
+            }
         }
         for (String key : items.getKeys(false)) {
             ConfigurationSection def = localized(items.getConfigurationSection(key), "items." + key);
@@ -385,6 +417,12 @@ public final class MenuTemplate {
         if (a.equals("back")) {
             return menu.hasParent();
         }
+        if (a.equals("search")) {
+            return menu instanceof PaginatedMenu paged && paged.searchable();
+        }
+        if (a.equals("clear-search")) {
+            return menu instanceof PaginatedMenu paged && paged.searchable() && paged.search() != null;
+        }
         if (menu instanceof PaginatedMenu paged) {
             if (a.equals("previous-page")) {
                 return paged.hasPrevious();
@@ -414,6 +452,13 @@ public final class MenuTemplate {
                 return menu instanceof PaginatedMenu paged ? click -> paged.previousPage() : null;
             case "next-page":
                 return menu instanceof PaginatedMenu paged ? click -> paged.nextPage() : null;
+            case "search":
+                return menu instanceof PaginatedMenu paged ? click -> SearchWidget.click(paged, click) : null;
+            case "clear-search":
+                return menu instanceof PaginatedMenu paged ? click -> {
+                    paged.search(null);
+                    paged.refresh();
+                } : null;
             default:
                 break;
         }

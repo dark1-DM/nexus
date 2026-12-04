@@ -102,6 +102,21 @@ public class NexusClaims extends JavaPlugin {
             };
         });
         nexus.modules().register(this, "claims", this::reload);
+        nexus.modules().statistics(this, out -> {
+            int count = 0;
+            long chunks = 0;
+            int server = 0;
+            for (Claim c : claims().all()) {
+                count++;
+                chunks += c.chunks().size();
+                if (c.isServerClaim()) {
+                    server++;
+                }
+            }
+            out.put("claims", String.valueOf(count));
+            out.put("claim_chunks", String.valueOf(chunks));
+            out.put("server_claims", String.valueOf(server));
+        });
         ClaimMapMarkers.register(this);
     }
 

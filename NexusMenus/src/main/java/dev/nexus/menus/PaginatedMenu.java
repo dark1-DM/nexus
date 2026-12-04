@@ -14,6 +14,7 @@ import java.util.List;
 public abstract class PaginatedMenu extends Menu {
 
     private int page;
+    private String search;
 
     protected PaginatedMenu(Plugin owner, Component title, int rows) {
         super(owner, title, rows);
@@ -89,6 +90,47 @@ public abstract class PaginatedMenu extends Menu {
 
     public void setPage(int page) {
         this.page = Math.max(0, page);
+    }
+
+    // ------------------------------------------------------------------ search widget (Stage 5)
+
+    /** Menus that filter their entries by {@link #search()} return true; the {@code search} button then shows. */
+    public boolean searchable() {
+        return false;
+    }
+
+    /** The current search text, or null. */
+    public String search() {
+        return search;
+    }
+
+    /** Sets (or with null/blank clears) the search and goes back to the first page. */
+    public void search(String query) {
+        this.search = query == null || query.isBlank() ? null : query.trim();
+        this.page = 0;
+    }
+
+    /**
+     * True when there is no search, or when every word of it appears in one of the fields (case and colour codes
+     * ignored). Menus call this while building {@link #entries()}.
+     */
+    protected boolean matches(String... fields) {
+        if (search == null) {
+            return true;
+        }
+        StringBuilder all = new StringBuilder();
+        for (String f : fields) {
+            if (f != null) {
+                all.append(' ').append(f.toLowerCase(java.util.Locale.ROOT));
+            }
+        }
+        String haystack = all.toString().replaceAll("<[^>]*>|[&\u00a7][0-9a-fk-or]", "");
+        for (String word : search.toLowerCase(java.util.Locale.ROOT).split("\\s+")) {
+            if (!word.isEmpty() && !haystack.contains(word)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     protected static List<Integer> range(int fromInclusive, int toInclusive) {

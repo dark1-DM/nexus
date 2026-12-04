@@ -7,13 +7,14 @@
 # Placeholders in frame items: <filter> <next_filter> <sort> <next_sort> <count> <owned> <limit>
 warps:
   title: "<gradient:#7F5AF0:#4F8CFF><bold>WARPS</bold></gradient> <dark_gray>› <gray>Browse"
+  # Q = search (Stage 5). Java: shift-click a warp you don't manage to rate it.
   layout:
     - "a#F#I#S#K"
     - "#.......#"
     - "#.......#"
     - "#.......#"
     - "b#######a"
-    - "<#B#N#C#>"
+    - "<#B#NQC#>"
   items:
     '#': { preset: filler }
     'a': { preset: accent-purple }
@@ -22,6 +23,7 @@ warps:
     '>': { preset: next-page, unavailable: { preset: filler } }
     'B': { preset: back, unavailable: { preset: filler } }
     'C': { preset: close }
+    'Q': { preset: search }
     'I':
       material: ENDER_EYE
       name: "<gradient:#7F5AF0:#4F8CFF><bold>Warps</bold></gradient>"
@@ -100,7 +102,7 @@ warp-options:
     - "a###i###b"
     - "#T#R#E#P#"
     - "#V#M#K#D#"
-    - "###G#$###"
+    - "###G#$#Q#"
     - "b#B###C#a"
   items:
     '#': { preset: filler }
@@ -108,6 +110,14 @@ warp-options:
     'b': { preset: accent-blue }
     'B': { preset: back, unavailable: { preset: filler } }
     'C': { preset: close }
+    'Q':
+      material: NETHER_STAR
+      name: "<gold><bold>Rate"
+      lore:
+        - "<gray>Rating: <gold><stars></gold> <white><rating></white> <dark_gray>(<ratings>)"
+        - ""
+        - "<#4F8CFF>Click <gray>to rate"
+      action: rate
     'i':
       material: ENDER_PEARL
       name: "<#4F8CFF><bold><warp>"
@@ -265,3 +275,29 @@ categories:
   empty-item:
     material: STRUCTURE_VOID
     name: "<gray>No categories"
+
+# Rate a warp (Stage 5): /warps rate <warp>, the star button in warp-options, or shift-click in the list (Java).
+# Placeholders: everything of the warp plus <rating> <stars> <ratings> <your_rating>.
+rate:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>RATE</bold></gradient> <dark_gray>› <gray><warp>"
+  layout:
+    - "a###i###b"
+    - "##12345##"
+    - "b###B###C"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'i':
+      material: NETHER_STAR
+      name: "<#4F8CFF><bold><warp>"
+      lore:
+        - "<gray>Rating: <gold><stars></gold> <white><rating></white> <dark_gray>(<ratings>)"
+        - "<gray>Your rating: <white><your_rating>"
+    '1': { material: GOLD_NUGGET, amount: 1, name: "<gold>★<dark_gray>☆☆☆☆ <gray>1 star", action: rate-1 }
+    '2': { material: GOLD_NUGGET, amount: 2, name: "<gold>★★<dark_gray>☆☆☆ <gray>2 stars", action: rate-2 }
+    '3': { material: GOLD_NUGGET, amount: 3, name: "<gold>★★★<dark_gray>☆☆ <gray>3 stars", action: rate-3 }
+    '4': { material: GOLD_INGOT, amount: 4, name: "<gold>★★★★<dark_gray>☆ <gray>4 stars", action: rate-4 }
+    '5': { material: GOLD_BLOCK, amount: 5, name: "<gold>★★★★★ <gray>5 stars", action: rate-5 }

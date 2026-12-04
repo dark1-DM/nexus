@@ -70,6 +70,9 @@ public final class WarpsMenu extends PaginatedMenu {
     protected List<MenuItem> entries() {
         List<MenuItem> out = new ArrayList<>();
         for (Warp warp : plugin.warps().visible(viewer, filter, sort, category)) {
+            if (!matches(warp.name(), warp.ownerName(), warp.description(), warp.category())) {
+                continue;
+            }
             boolean manage = plugin.warps().canManage(viewer, warp);
             String path = warp.isServerWarp() ? "server-warp-item" : "player-warp-item";
             Placeholders ph = plugin.warps().placeholders(warp)
@@ -78,6 +81,11 @@ public final class WarpsMenu extends PaginatedMenu {
             out.add(MenuItem.of(stack, click -> onWarpClick(click, warp.name())));
         }
         return out;
+    }
+
+    @Override
+    public boolean searchable() {
+        return true;
     }
 
     private void onWarpClick(MenuClick click, String warpName) {
@@ -89,6 +97,10 @@ public final class WarpsMenu extends PaginatedMenu {
         }
         boolean manage = plugin.warps().canManage(player, warp.get());
         boolean shortcut = click.isRight() || click.isShift();
+        if (!manage && click.isShift()) {
+            new RateMenu(plugin, warp.get().name()).parent(this).open(player); // Stage 5: rate (Java shift-click)
+            return;
+        }
         if (!manage || shortcut) {
             player.closeInventory();
             plugin.warps().teleport(player, warp.get());

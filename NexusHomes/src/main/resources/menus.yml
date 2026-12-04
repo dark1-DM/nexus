@@ -18,7 +18,7 @@ homes:
     - "#.......#"
     - "#.......#"
     - "b#######a"
-    - "<#B#S#C#>"
+    - "<#BHSFC#>"
   items:
     '#': { preset: filler }
     'a': { preset: accent-purple }
@@ -43,6 +43,16 @@ homes:
         - ""
         - "<#5CE1A0>Click and type a name in chat"
       action: set-home       # plugin action
+    'H':
+      material: ENDER_EYE
+      name: "<#4F8CFF><bold>Shared with you"
+      lore:
+        - "<gray>Homes other players shared"
+        - "<gray>with you: <white><shared_count>"
+        - ""
+        - "<#4F8CFF>Click <gray>to open"
+      action: shared-homes   # plugin action
+    'F': { preset: search }
   # One item per home. The material is replaced by the home's icon.
   # Placeholders: <home> <world> <x> <y> <z> <created>
   home-item:
@@ -160,3 +170,23 @@ icon-picker:
           ANVIL, ENCHANTING_TABLE, BREWING_STAND, BEACON, LANTERN, CAMPFIRE, WHEAT, PUMPKIN, MELON, SUGAR_CANE,
           IRON_PICKAXE, DIAMOND_PICKAXE, DIAMOND_SWORD, BOW, FISHING_ROD, SHIELD, DIAMOND, EMERALD, GOLD_INGOT,
           AMETHYST_SHARD, NETHER_STAR, ENDER_PEARL, HEART_OF_THE_SEA, COMPASS, MAP]
+
+# Homes other players shared with you (/homes shared). Uses the "list" layout preset from NexusMenus.
+# Placeholders: <home> <owner> <world> <x> <y> <z> <created>
+shared-homes:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>HOMES</bold></gradient> <dark_gray>› <gray>Shared with you"
+  layout-preset: list
+  home-item:
+    material: RED_BED
+    name: "<#4F8CFF><bold><home>"
+    lore:
+      - "<gray>Owner: <white><owner>"
+      - "<gray>World: <white><world>"
+      - "<gray>Location: <white><x>, <y>, <z>"
+      - ""
+      - "<#4F8CFF>Click <gray>to teleport"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Nobody shared a home with you"
+    lore:
+      - "<dark_gray>Friends can use /homes share <home> <you>"

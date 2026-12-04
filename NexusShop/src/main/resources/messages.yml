@@ -44,6 +44,8 @@ command:
   worth: "<prefix><gray><white><amount>× <item></white> sells for <#5CE1A0><money></#5CE1A0> <dark_gray>(<sell> per <unit>)"
   worth-none: "<prefix><#FF5C7A>The shop doesn't buy the item in your hand."
   restocked: "<prefix><#5CE1A0>Restocked <white><count></white> items."
+  prices-reset: "<prefix><#5CE1A0>Put <white><count></white> items back on their shop.yml prices."
+  dynamic-off: "<prefix><#FF5C7A>Dynamic pricing is off (config.yml dynamic-pricing.enabled)."
   restock-none: "<prefix><#FF5C7A>Nothing to restock: none of those items has a stock limit."
   log-header: "<prefix><gray>Last <white><count></white> shop transactions of <white><player></white>:"
   log-everyone: "everyone"
@@ -51,6 +53,11 @@ command:
   log-sell: "<dark_gray><time></dark_gray> <white><player></white> <#5CE1A0>sold</#5CE1A0> <amount>× <item> <gray>for <white><money>"
   log-empty: "<prefix><gray>No shop transactions logged."
   log-failed: "<prefix><#FF5C7A>Could not read the shop log; see the console."
+
+# Search (Stage 5)
+search:
+  prompt: "<prefix><gray>Type what to search for <dark_gray>(or <white>cancel</white>)"
+  category: "Search"
 
 editor:
   title: "<gradient:#7F5AF0:#4F8CFF><bold>SHOP EDITOR</bold></gradient>"
@@ -78,6 +85,12 @@ commands:
     open:
       usage: "/<label> open <category>"
       description: "open a shop category"
+    search:
+      usage: "/<label> search <text>"
+      description: "find an item in every category"
+    resetprice:
+      usage: "/<label> resetprice <category|all> [item]"
+      description: "put dynamic prices back to shop.yml"
     sellall:
       usage: "/<label> sellall"
       description: "sell everything the shop buys"

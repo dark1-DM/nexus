@@ -47,7 +47,7 @@ public final class ShopMenu extends Menu {
         Placeholders ph = Placeholders.create()
                 .add("balance", plugin.nexus().economy().format(plugin.nexus().economy().getBalance(viewer)))
                 .add("categories", plugin.shop().catalog().categories().size());
-        template.apply(this, ph, Map.of("sell-all", this::confirmSellAll));
+        template.apply(this, ph, Map.of("sell-all", this::confirmSellAll, "search-all", this::searchAll));
         List<Integer> free = new ArrayList<>(template.slots('.'));
         for (ShopCategory category : plugin.shop().catalog().categories()) {
             if (!editing && !plugin.shop().canAccess(viewer, category)) {
@@ -79,6 +79,19 @@ public final class ShopMenu extends Menu {
                 new CategoryMenu(plugin, viewer, category.id(), editing).parent(this).open(click.player());
             });
         }
+    }
+
+    /** Asks for a search text and lists the matching items of every category. */
+    private void searchAll(MenuClick click) {
+        Player player = click.player();
+        player.closeInventory();
+        plugin.nexus().chatInput().request(player, plugin.messages().text("search.prompt",
+                "<gray>Type what to search for (or cancel):", player)).thenAccept(input -> {
+            if (player.isOnline()) {
+                input.ifPresentOrElse(q -> CategoryMenu.searchAll(plugin, player, q).parent(this).open(player),
+                        () -> open(player));
+            }
+        });
     }
 
     private void confirmSellAll(MenuClick click) {

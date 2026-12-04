@@ -82,6 +82,9 @@ public class NexusOrigins extends JavaPlugin {
         startTimers();
         registerPlaceholders();
         nexus.modules().register(this, "origins", this::reload);
+        nexus.modules().statistics(this, out -> {
+            out.put("origins", String.valueOf(catalog().size()));
+        });
     }
 
     private void startTimers() {

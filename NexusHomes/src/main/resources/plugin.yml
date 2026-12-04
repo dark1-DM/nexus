@@ -21,6 +21,10 @@ permissions:
       nexushomes.command.tp: true
       nexushomes.command.icon: true
       nexushomes.command.list: true
+      nexushomes.command.share: true
+  nexushomes.command.share:
+    description: Share your homes with other players (/homes share, unshare). Stage 5.
+    default: true
   nexushomes.use:
     description: Use /homes and /home and open the homes menu.
     default: true

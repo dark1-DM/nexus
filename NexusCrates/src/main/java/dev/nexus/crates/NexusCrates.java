@@ -96,6 +96,9 @@ public class NexusCrates extends JavaPlugin {
             return String.valueOf(crates.virtualKeys(online.getUniqueId(), crate.id()) + crates.physicalKeys(online, crate));
         });
         nexus.modules().register(this, "crates", this::reload);
+        nexus.modules().statistics(this, out -> {
+            out.put("crates", String.valueOf(catalog().all().size()));
+        });
     }
 
     @Override

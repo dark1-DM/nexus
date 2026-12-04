@@ -7,7 +7,12 @@ import java.util.Locale;
 public enum WarpSort {
     NAME(Comparator.comparing(Warp::key)),
     VISITS(Comparator.comparingLong(Warp::visits).reversed().thenComparing(Warp::key)),
-    NEWEST(Comparator.comparingLong(Warp::createdAt).reversed().thenComparing(Warp::key));
+    NEWEST(Comparator.comparingLong(Warp::createdAt).reversed().thenComparing(Warp::key)),
+    /** Best average rating first (Stage 5); unrated warps last. */
+    RATING(Comparator.comparingDouble((Warp w) -> {
+        WarpRatings r = WarpRatings.current();
+        return r == null ? 0 : -r.score(w.key()).average();
+    }).thenComparing(Warp::key));
 
     private final Comparator<Warp> comparator;
 

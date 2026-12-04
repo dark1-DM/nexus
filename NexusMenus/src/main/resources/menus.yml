@@ -83,6 +83,16 @@ presets:
     lore:
       - "<gray>Go back without changes"
     action: cancel
+  # Search button for lists that can be searched (Stage 5). Click: type a search; right-click: clear it.
+  search:
+    material: COMPASS
+    name: "<#4F8CFF><bold>Search"
+    lore:
+      - "<gray>Now: <white><search>"
+      - ""
+      - "<#4F8CFF>Click <gray>to search"
+      - "<#4F8CFF>Right-click <gray>to clear (Java)"
+    action: search
   # Shown while a menu waits for data (history, statistics...).
   loading:
     material: CLOCK
@@ -93,6 +103,53 @@ presets:
   empty:
     material: STRUCTURE_VOID
     name: "<gray>Nothing here yet"
+
+# Layout presets (Stage 5): a menu in any Nexus menus.yml can say `layout-preset: list` instead of writing its own
+# layout; its own layout/items still win. '.' slots hold the list entries.
+layout-presets:
+  list:
+    layout:
+      - "a#######b"
+      - "#.......#"
+      - "#.......#"
+      - "#.......#"
+      - "b#######a"
+      - "<#B#S#C#>"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      '<': { preset: previous-page, unavailable: { preset: filler } }
+      '>': { preset: next-page, unavailable: { preset: filler } }
+      'B': { preset: back, unavailable: { preset: filler } }
+      'S': { preset: search, unavailable: { preset: filler } }
+      'C': { preset: close }
+  list-small:
+    layout:
+      - "a#######b"
+      - "#.......#"
+      - "#.......#"
+      - "<#B#S#C#>"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      '<': { preset: previous-page, unavailable: { preset: filler } }
+      '>': { preset: next-page, unavailable: { preset: filler } }
+      'B': { preset: back, unavailable: { preset: filler } }
+      'S': { preset: search, unavailable: { preset: filler } }
+      'C': { preset: close }
+  options:
+    layout:
+      - "a###i###b"
+      - "#.......#"
+      - "b###B###C"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      'B': { preset: back, unavailable: { preset: filler } }
+      'C': { preset: close }
 
 menus:
   confirm:

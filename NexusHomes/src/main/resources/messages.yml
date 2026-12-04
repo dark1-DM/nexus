@@ -28,6 +28,13 @@ error:
   not-loaded: "<prefix><#FF5C7A>Your homes are still loading. Try again in a moment."
   world-missing: "<prefix><#FF5C7A>The world of <white><home></white> (<world>) doesn't exist anymore."
 
+share:
+  shared: "<prefix><#5CE1A0>Home <white><home></white> is now shared with <white><player></white>."
+  unshared: "<prefix><#5CE1A0>Home <white><home></white> is no longer shared with <white><player></white>."
+  not-shared: "<prefix><gray>Home <white><home></white> wasn't shared with <white><player></white>."
+  received: "<prefix><gray><white><player></white> shared the home <white><home></white> with you. <dark_gray>/home <player>:<home>"
+  self: "<prefix><#FF5C7A>You can't share a home with yourself."
+
 prompt:
   new-home: "<prefix><gray>Type a name for your new home in chat:"
   rename: "<prefix><gray>Type a new name for <white><home></white> in chat:"
@@ -72,6 +79,15 @@ commands:
     others:
       usage: "/<label> others <player>"
       description: "view another player's homes"
+    share:
+      usage: "/<label> share <home> <player>"
+      description: "let a player teleport to one of your homes"
+    unshare:
+      usage: "/<label> unshare <home> <player>"
+      description: "stop sharing a home"
+    shared:
+      usage: "/<label> shared"
+      description: "homes other players shared with you"
     import:
       usage: "/<label> import essentials [overwrite]"
       description: "copy homes from EssentialsX"

@@ -65,6 +65,9 @@ public final class HomesMenu extends PaginatedMenu {
         SimpleDateFormat fmt = new SimpleDateFormat(
                 plugin.settingsFile().getString("menu.date-format", "yyyy-MM-dd"), Locale.ROOT);
         for (Home home : plugin.homes().homes(owner)) {
+            if (!matches(home.name(), home.location().world())) {
+                continue;
+            }
             ItemStack stack = ItemBuilder.retype(template.item("home-item", placeholders(home, fmt)), home.icon());
             out.add(MenuItem.of(stack, click -> onHomeClick(click, home)));
         }
@@ -95,6 +98,11 @@ public final class HomesMenu extends PaginatedMenu {
         new HomeOptionsMenu(plugin, owner, ownerName, home.name()).parent(this).open(player);
     }
 
+    @Override
+    public boolean searchable() {
+        return true;
+    }
+
     boolean canTeleport(Player player) {
         return !isOther(player) || plugin.nexus().permissions().has(player, "nexushomes.admin.others");
     }
@@ -110,8 +118,10 @@ public final class HomesMenu extends PaginatedMenu {
         Player ownerOnline = plugin.getServer().getPlayer(owner);
         String limit = ownerOnline != null ? plugin.homes().limitText(ownerOnline)
                 : plugin.messages().file().getString("unknown-limit", "?");
-        Placeholders ph = Placeholders.create().add("player", ownerName).add("count", count).add("limit", limit);
-        Map<String, Consumer<MenuClick>> actions = Map.of("set-home", this::promptNewHome);
+        Placeholders ph = Placeholders.create().add("player", ownerName).add("count", count).add("limit", limit)
+                .add("shared_count", plugin.homes().shared(owner).size());
+        Map<String, Consumer<MenuClick>> actions = Map.of("set-home", this::promptNewHome,
+                "shared-homes", click -> new SharedHomesMenu(plugin).parent(this).open(click.player()));
         template.apply(this, ph, actions);
     }
 

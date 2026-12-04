@@ -55,8 +55,8 @@ public final class TransactionMenu extends Menu {
                 .add("units", units)
                 .add("owned", plugin.shop().ownedUnits(viewer, item) * item.unit())
                 .add("amount", units * item.unit())
-                .add("total_buy", item.canBuy() ? plugin.nexus().economy().format(units * item.buyPrice()) : "-")
-                .add("total_sell", item.canSell() ? plugin.nexus().economy().format(units * item.sellPrice()) : "-")
+                .add("total_buy", item.canBuy() ? plugin.nexus().economy().format(units * plugin.shop().buyPrice(item)) : "-")
+                .add("total_sell", item.canSell() ? plugin.nexus().economy().format(units * plugin.shop().sellPrice(item)) : "-")
                 .add("balance", plugin.nexus().economy().format(plugin.nexus().economy().getBalance(viewer)));
         Map<String, Consumer<MenuClick>> actions = new HashMap<>();
         actions.put("buy", click -> buy(click.player()));
@@ -110,7 +110,7 @@ public final class TransactionMenu extends Menu {
 
     /** Buys, asking first when the total is at least {@code confirm.buy-above} (0 = never ask). */
     private void buy(Player player) {
-        double total = units * item.buyPrice();
+        double total = units * plugin.shop().buyPrice(item);
         double above = plugin.settingsFile().getDouble("confirm.buy-above", 0);
         if (above <= 0 || total < above || !item.canBuy()) {
             finish(player, plugin.shop().buy(player, item, units));

@@ -24,51 +24,9 @@
         </dependency>
         <dependency>
             <groupId>dev.nexus</groupId>
-            <artifactId>nexus-quests</artifactId>
-            <version>${project.version}</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>dev.nexus</groupId>
-            <artifactId>nexus-crates</artifactId>
-            <version>${project.version}</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>dev.nexus</groupId>
-            <artifactId>nexus-auction</artifactId>
-            <version>${project.version}</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>dev.nexus</groupId>
-            <artifactId>nexus-origins</artifactId>
-            <version>${project.version}</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>dev.nexus</groupId>
-            <artifactId>nexus-jobs</artifactId>
-            <version>${project.version}</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>dev.nexus</groupId>
-            <artifactId>nexus-claims</artifactId>
-            <version>${project.version}</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>dev.nexus</groupId>
-            <artifactId>nexus-kits</artifactId>
-            <version>${project.version}</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>dev.nexus</groupId>
             <artifactId>nexus-warps</artifactId>
             <version>${project.version}</version>
-            <scope>provided</scope>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>io.papermc.paper</groupId>

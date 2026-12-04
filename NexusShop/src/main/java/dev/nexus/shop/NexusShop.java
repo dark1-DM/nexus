@@ -51,6 +51,9 @@ public class NexusShop extends JavaPlugin {
             shop = new ShopService(nexus, catalog, messages, config.getBoolean("log-transactions", true));
             StockService stock = new StockService(this, nexus.database());
             shop.stock(stock);
+            PriceService prices = new PriceService(this, nexus.database());
+            prices.configure(config);
+            shop.prices(prices);
             getServer().getPluginManager().registerEvents(stock, this);
         } catch (SQLException e) {
             getLogger().log(Level.SEVERE, "Could not create the shop tables; disabling NexusShop.", e);
@@ -76,6 +79,7 @@ public class NexusShop extends JavaPlugin {
             default -> null;
         });
         nexus.modules().register(this, "shop", this::reload);
+        nexus.modules().statistics(this, out -> out.put("shop_items", String.valueOf(shop.catalog().allItems().size())));
     }
 
     @Override
@@ -98,6 +102,7 @@ public class NexusShop extends JavaPlugin {
         messages.reload();
         dev.nexus.menus.NexusMenus.closeMenusOf(this);
         shop.update(ShopCatalog.parse(shopFile, getLogger()), messages, config.getBoolean("log-transactions", true));
+        shop.prices().configure(config);
         nexus.commands().unregisterAll(this);
         ShopCommands.registerAll(this);
     }

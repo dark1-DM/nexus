@@ -63,6 +63,7 @@ public class NexusHomes extends JavaPlugin {
         getServer().getPluginManager().registerEvents(homes, this);
         for (Player online : getServer().getOnlinePlayers()) {
             homes.load(online.getUniqueId());
+            homes.loadShared(online.getUniqueId());
         }
         HomesCommands.registerAll(this);
         nexus.placeholders().register("homes", (player, params) -> {

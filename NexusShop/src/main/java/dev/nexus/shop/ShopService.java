@@ -27,6 +27,7 @@ public final class ShopService {
     private volatile MessageBundle messages;
     private volatile boolean logTransactions;
     private StockService stock;
+    private PriceService prices;
 
     public ShopService(NexusAPI nexus, ShopCatalog catalog, MessageBundle messages, boolean logTransactions) throws SQLException {
         this.nexus = nexus;
@@ -64,6 +65,25 @@ public final class ShopService {
 
     public StockService stock() {
         return stock;
+    }
+
+    /** Dynamic pricing; without one the shop.yml prices are used. */
+    public void prices(PriceService prices) {
+        this.prices = prices;
+    }
+
+    public PriceService prices() {
+        return prices;
+    }
+
+    /** Price of one unit right now (dynamic pricing applied). */
+    public double buyPrice(ShopItem item) {
+        return prices == null ? item.buyPrice() : prices.buyPrice(item);
+    }
+
+    /** Money for one unit right now (dynamic pricing applied). */
+    public double sellPrice(ShopItem item) {
+        return prices == null ? item.sellPrice() : prices.sellPrice(item);
     }
 
     public boolean canAccess(Player player, ShopCategory category) {
@@ -115,7 +135,7 @@ public final class ShopService {
         if (!InventoryUtil.fits(inv, item.item(), count)) {
             return Transaction.fail(ShopResult.INVENTORY_FULL, item);
         }
-        double total = round(units * item.buyPrice());
+        double total = round(units * buyPrice(item));
         if (total > 0) {
             EconomyResult paid = nexus.economy().withdraw(player, total);
             if (!paid.success()) {
@@ -133,6 +153,9 @@ public final class ShopService {
         }
         if (stock != null) {
             stock.recordBuy(player, item, units);
+        }
+        if (prices != null) {
+            prices.record(item, units);
         }
         log(player, item, "BUY", count, total);
         return new Transaction(ShopResult.BOUGHT, item, units, count, total);
@@ -163,7 +186,7 @@ public final class ShopService {
         if (!InventoryUtil.remove(player.getInventory(), item.item(), count)) {
             return Transaction.fail(ShopResult.NOT_ENOUGH_ITEMS, item);
         }
-        double total = round(units * item.sellPrice());
+        double total = round(units * sellPrice(item));
         if (total > 0) {
             EconomyResult paid = nexus.economy().deposit(player, total);
             if (!paid.success()) {
@@ -174,6 +197,9 @@ public final class ShopService {
         }
         if (stock != null) {
             stock.recordSell(player, item, units);
+        }
+        if (prices != null) {
+            prices.record(item, -units);
         }
         log(player, item, "SELL", count, total);
         return new Transaction(ShopResult.SOLD, item, units, count, total);
@@ -218,13 +244,13 @@ public final class ShopService {
     /** Money for selling the whole stack (whole units only), or -1 when the shop doesn't buy it. */
     public double worth(Player player, ItemStack stack) {
         return catalog.sellableFor(stack).filter(i -> player == null || canAccess(player, i))
-                .map(i -> round(stack.getAmount() / i.unit() * i.sellPrice())).orElse(-1.0);
+                .map(i -> round(stack.getAmount() / i.unit() * sellPrice(i))).orElse(-1.0);
     }
 
     public double previewTotal(Map<ShopItem, Integer> preview) {
         double total = 0;
         for (Map.Entry<ShopItem, Integer> e : preview.entrySet()) {
-            total += e.getValue() * e.getKey().sellPrice();
+            total += e.getValue() * sellPrice(e.getKey());
         }
         return round(total);
     }
@@ -263,10 +289,11 @@ public final class ShopService {
         return Placeholders.create()
                 .add("item", item.displayName())
                 .add("unit", item.unit())
-                .add("buy", item.canBuy() ? nexus.economy().format(item.buyPrice()) : na)
-                .add("sell", item.canSell() ? nexus.economy().format(item.sellPrice()) : na)
-                .add("buy_each", item.canBuy() ? nexus.economy().format(item.buyPrice() / item.unit()) : na)
-                .add("sell_each", item.canSell() ? nexus.economy().format(item.sellPrice() / item.unit()) : na);
+                .add("buy", item.canBuy() ? nexus.economy().format(buyPrice(item)) : na)
+                .add("sell", item.canSell() ? nexus.economy().format(sellPrice(item)) : na)
+                .add("buy_each", item.canBuy() ? nexus.economy().format(buyPrice(item) / item.unit()) : na)
+                .add("sell_each", item.canSell() ? nexus.economy().format(sellPrice(item) / item.unit()) : na)
+                .add("trend", prices == null ? "0%" : prices.trend(item));
     }
 
     /** {@link #placeholders(ShopItem)} plus stock and limit values for this player. */

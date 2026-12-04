@@ -18,6 +18,10 @@ permissions:
       nexuswarps.command.create: true
       nexuswarps.command.edit: true
       nexuswarps.command.delete: true
+      nexuswarps.command.rate: true
+  nexuswarps.command.rate:
+    description: Rate warps with 1-5 stars (/warps rate). Stage 5.
+    default: true
   nexuswarps.use:
     description: Use /warps and /warp, open the warps menu and teleport to warps you can see.
     default: true

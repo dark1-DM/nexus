@@ -43,6 +43,18 @@ public final class GuiContext {
         return name == null ? null : presets.getConfigurationSection(name.toLowerCase(Locale.ROOT));
     }
 
+    private static volatile ConfigurationSection layoutPresets = new MemoryConfiguration();
+
+    /** Sets the {@code layout-presets} section of NexusMenus' menus.yml. */
+    public static void layoutPresets(ConfigurationSection section) {
+        layoutPresets = section != null ? section : new MemoryConfiguration();
+    }
+
+    /** A layout preset ({@code layout-presets.<name>}: layout + items), or null. Stage 5. */
+    public static ConfigurationSection layoutPreset(String name) {
+        return layoutPresets.getConfigurationSection(name.toLowerCase(Locale.ROOT));
+    }
+
     /** A shared menu layout from NexusMenus' menus.yml ({@code menus.<name>}), e.g. {@code confirm}. */
     public static ConfigurationSection menu(String name) {
         return menus.getConfigurationSection(name);

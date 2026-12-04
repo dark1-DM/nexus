@@ -76,6 +76,9 @@ public class NexusJobs extends JavaPlugin {
         startTimers();
         registerPlaceholders();
         nexus.modules().register(this, "jobs", this::reload);
+        nexus.modules().statistics(this, out -> {
+            out.put("jobs", String.valueOf(catalog().size()));
+        });
     }
 
     private void startTimers() {

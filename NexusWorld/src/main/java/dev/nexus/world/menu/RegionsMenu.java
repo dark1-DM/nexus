@@ -42,7 +42,13 @@ public final class RegionsMenu extends PaginatedMenu {
     }
 
     private List<Region> list() {
-        return world == null ? plugin.regions().all() : plugin.regions().inWorld(world);
+        List<Region> all = world == null ? plugin.regions().all() : plugin.regions().inWorld(world);
+        return all.stream().filter(r -> matches(r.id(), r.world(), r.shape().type())).toList();
+    }
+
+    @Override
+    public boolean searchable() {
+        return true;
     }
 
     @Override

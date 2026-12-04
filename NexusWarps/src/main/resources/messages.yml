@@ -28,6 +28,7 @@ filter:
 sort:
   name: "Name"
   visits: "Most visited"
+  rating: "Best rated"
   newest: "Newest"
 hint:
   teleport: "<#4F8CFF>Click to teleport"
@@ -152,6 +153,9 @@ commands:
     tp:
       usage: "/<label> tp <warp>"
       description: "teleport to a warp"
+    rate:
+      usage: "/<label> rate <warp> [1-5]"
+      description: "rate a warp"
     import:
       usage: "/<label> import essentials [overwrite]"
       description: "copy warps from EssentialsX"
@@ -166,3 +170,7 @@ import:
   no-data: "<prefix><#FF5C7A>No EssentialsX warps found at <white><path></white>."
   failed: "<prefix><#FF5C7A>The import failed: <white><reason></white>. See the console."
   done: "<prefix><#5CE1A0>Imported <white><imported></white> warps. <gray>Skipped <white><existing></white> that already exist and <white><invalid></white> with an invalid name or world."
+
+rating:
+  rated: "<prefix><#5CE1A0>You gave <white><warp></white> <gold><value>★</gold>. Average: <gold><stars></gold> <white><rating></white> (<ratings>)"
+  own-warp: "<prefix><#FF5C7A>You can't rate your own warp."

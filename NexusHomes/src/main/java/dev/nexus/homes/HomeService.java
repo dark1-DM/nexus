@@ -40,6 +40,8 @@ public final class HomeService implements Listener {
     private final HomeRepository repository;
     private final Map<UUID, Map<String, Home>> cache = new ConcurrentHashMap<>();
     private final Map<UUID, Long> offlineLoaded = new ConcurrentHashMap<>();
+    /** Homes shared with each online player (Stage 5), read from the database on join and after changes. */
+    private final Map<UUID, List<Home>> sharedWith = new ConcurrentHashMap<>();
     private volatile HomeSettings settings;
     private volatile MessageBundle messages;
 
@@ -66,11 +68,55 @@ public final class HomeService implements Listener {
     public void onJoin(PlayerJoinEvent event) {
         load(event.getPlayer().getUniqueId());
         offlineLoaded.remove(event.getPlayer().getUniqueId());
+        loadShared(event.getPlayer().getUniqueId());
     }
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         cache.remove(event.getPlayer().getUniqueId());
+        sharedWith.remove(event.getPlayer().getUniqueId());
+    }
+
+    // ---- shared homes (Stage 5) ----
+
+    /** (Re)reads the homes shared with a player. Completes on the main thread. */
+    public CompletableFuture<List<Home>> loadShared(UUID player) {
+        CompletableFuture<List<Home>> result = new CompletableFuture<>();
+        repository.sharedWith(player).whenComplete((list, error) -> plugin.getServer().getScheduler().runTask(plugin, () -> {
+            if (error != null) {
+                plugin.getLogger().warning("Could not load shared homes: " + error);
+                result.complete(List.of());
+                return;
+            }
+            if (plugin.getServer().getPlayer(player) != null) {
+                sharedWith.put(player, List.copyOf(list));
+            }
+            result.complete(list);
+        }));
+        return result;
+    }
+
+    /** Homes shared with a player (empty until loaded). */
+    public List<Home> shared(UUID player) {
+        return sharedWith.getOrDefault(player, List.of());
+    }
+
+    /** A home shared with {@code player}, by owner name and home name. */
+    public Optional<Home> sharedHome(UUID player, String ownerName, String home) {
+        return shared(player).stream().filter(h -> h.key().equals(Home.key(home))).filter(h -> {
+            String name = plugin.getServer().getOfflinePlayer(h.owner()).getName();
+            return name != null && name.equalsIgnoreCase(ownerName);
+        }).findFirst();
+    }
+
+    public CompletableFuture<List<UUID>> sharesOf(UUID owner, String home) {
+        return repository.sharesOf(owner, home);
+    }
+
+    /** Shares or unshares a home; refreshes the other player's list when they are online. */
+    public CompletableFuture<Boolean> share(UUID owner, String home, UUID player, boolean share) {
+        CompletableFuture<Integer> write = share ? repository.share(owner, home, player) : repository.unshare(owner, home, player);
+        return write.thenCompose(n -> loadShared(player).thenApply(list -> n > 0));
     }
 
     /** Loads (or returns the cached) homes of any player. Completes on the main thread. */
@@ -240,6 +286,7 @@ public final class HomeService implements Listener {
             return HomeResult.NOT_FOUND;
         }
         repository.delete(owner, removed.name());
+        sharedWith.replaceAll((k, v) -> v.stream().filter(h -> !(h.owner().equals(owner) && h.key().equals(removed.key()))).toList());
         return HomeResult.DELETED;
     }
 
@@ -268,6 +315,8 @@ public final class HomeService implements Listener {
             }
         }
         repository.rename(owner, home.name(), newName);
+        sharedWith.replaceAll((k, v) -> v.stream().map(h -> h.owner().equals(owner) && h.key().equals(home.key())
+                ? h.withName(newName) : h).toList());
         return HomeResult.RENAMED;
     }
 
