@@ -5,6 +5,8 @@ api-version: '26.3'
 description: Player auction house with a full GUI, part of the Nexus plugin ecosystem.
 authors: [Nexus]
 depend: [NexusCore, NexusMenus]
+# Start after NexusEconomy when it is installed, so the economy is there when this plugin checks for it.
+softdepend: [NexusEconomy]
 
 # The /ah command is registered at runtime so its name and aliases can be changed in config.yml.
 

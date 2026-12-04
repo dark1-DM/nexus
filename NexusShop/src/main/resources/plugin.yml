@@ -5,6 +5,8 @@ api-version: '26.3'
 description: Server shop with categories, buying and selling through a GUI, part of the Nexus plugin ecosystem.
 authors: [Nexus]
 depend: [NexusCore, NexusMenus]
+# Start after NexusEconomy when it is installed, so the economy is there when this plugin checks for it.
+softdepend: [NexusEconomy]
 
 # Commands (/shop, /sell, /worth) are registered at runtime so their names and aliases can be changed in config.yml.
 
