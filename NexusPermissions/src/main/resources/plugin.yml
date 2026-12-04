@@ -1,0 +1,60 @@
+name: NexusPermissions
+version: '${project.version}'
+main: dev.nexus.permissions.NexusPermissions
+api-version: '26.3'
+description: Groups, ranks, tracks, prefixes and permissions shared across a network, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [Vault, PlaceholderAPI]
+
+# The /perms command is registered at runtime so its name and aliases can be changed in config.yml.
+
+permissions:
+  nexusperms.admin:
+    description: Everything in NexusPermissions.
+    default: op
+    children:
+      nexusperms.command.use: true
+      nexusperms.command.view: true
+      nexusperms.command.group: true
+      nexusperms.command.user: true
+      nexusperms.command.track: true
+      nexusperms.command.promote: true
+      nexusperms.command.editor: true
+      nexusperms.command.sync: true
+      nexusperms.command.export: true
+      nexusperms.command.import: true
+      nexusperms.command.reload: true
+  nexusperms.command.use:
+    description: Use /perms at all (each subcommand has its own permission).
+    default: op
+  nexusperms.command.view:
+    description: See groups, tracks, users and check permissions (/perms info, groups, tracks, group <g> info, user <p> info|check).
+    default: op
+  nexusperms.command.group:
+    description: Create, delete and edit groups.
+    default: op
+  nexusperms.command.user:
+    description: Change players' permissions, groups, prefixes and meta.
+    default: op
+  nexusperms.command.track:
+    description: Create, delete and edit tracks.
+    default: op
+  nexusperms.command.promote:
+    description: Promote and demote players along a track.
+    default: op
+  nexusperms.command.editor:
+    description: Open the permissions editor menu.
+    default: op
+  nexusperms.command.sync:
+    description: Make every server reload permission data (/perms sync).
+    default: op
+  nexusperms.command.export:
+    description: Export all permission data to a file (/perms export).
+    default: op
+  nexusperms.command.import:
+    description: Import a NexusPermissions or LuckPerms export (/perms import). Replaces the groups, users and tracks in the file.
+    default: op
+  nexusperms.command.reload:
+    description: Reload config.yml, messages.yml and menus.yml.
+    default: op

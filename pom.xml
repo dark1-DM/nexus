@@ -33,6 +33,7 @@
         <module>NexusCosmetics</module>
         <module>NexusDiscord</module>
         <module>NexusAdmin</module>
+        <module>NexusPermissions</module>
     </modules>
 
     <properties>

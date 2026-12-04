@@ -1,0 +1,167 @@
+# ============================================================
+#  NexusPermissions messages. Same format as NexusCore's messages.yml:
+#  MiniMessage, hex (&#RRGGBB) and legacy colours, <prefix>, [actionbar]/[title]/[sound] lines.
+#  Set a message to "" to disable it.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>PERMS</bold></gradient> <dark_gray>»</dark_gray> "
+# Typing this in a chat prompt removes a prefix, suffix or display name.
+clear-word: "clear"
+
+word:
+  on: "<#5CE1A0>on"
+  off: "<#FF5C7A>off"
+  global: "everywhere"
+  never: "never"
+  expires-in: "expires in"
+
+info: |-
+  <prefix><gray>Server <white><server></white> · default group <white><default></white>
+  <prefix><gray>Groups: <white><groups></white> · tracks: <white><tracks></white> · storage: <white><storage></white> · network sync: <sync>
+reloaded: "<prefix><#5CE1A0>NexusPermissions reloaded."
+sync:
+  started: "<prefix><gray>Asking every server to reload permission data..."
+  done: "<prefix><#5CE1A0>Permission data reloaded here; the other servers follow within a second or two."
+
+list:
+  groups-header: "<prefix><gray>Groups (<white><count></white>), highest weight first:"
+  group: " <dark_gray>•</dark_gray> <white><group></white> <dark_gray>(weight <weight>)</dark_gray> <gray><display></gray> <chat_prefix>"
+  tracks-header: "<prefix><gray>Tracks (<white><count></white>):"
+  track: " <dark_gray>•</dark_gray> <white><track></white><gray>: <groups>"
+
+group:
+  created: "<prefix><#5CE1A0>Created group <white><group></white> with weight <white><weight></white>."
+  deleted: "<prefix><#5CE1A0>Deleted group <white><group></white>."
+  delete-confirm: "<prefix><#FFB86B>This deletes <white><group></white> and removes it from every player and group. Type <white>/<label> deletegroup <group> confirm</white> to go ahead."
+  info: "<prefix><gray>Group <white><group></white> <dark_gray>·</dark_gray> weight <white><weight></white> <dark_gray>·</dark_gray> display <white><display></white> <dark_gray>·</dark_gray> <white><count></white> nodes:"
+  members: "<prefix><gray>Players in <white><group></white> (<white><count></white>): <white><players>"
+  weight-set: "<prefix><#5CE1A0>Weight of <white><group></white> is now <white><weight></white>."
+  display-set: "<prefix><#5CE1A0>Display name of <white><group></white> is now <white><display></white>."
+
+track:
+  created: "<prefix><#5CE1A0>Created track <white><track></white>. Add groups with /perms track <track> append <group>."
+  deleted: "<prefix><#5CE1A0>Deleted track <white><track></white>."
+  delete-confirm: "<prefix><#FFB86B>Type <white>/<label> deletetrack <track> confirm</white> to delete the track <white><track></white>. Players keep their groups."
+  updated: "<prefix><#5CE1A0>Track <white><track></white> is now: <white><groups>"
+
+user:
+  info: |-
+    <prefix><gray>Player <white><player></white> <dark_gray>(<uuid>)</dark_gray> in <white><world></white>
+    <prefix><gray>Primary group: <white><primary></white> · groups: <white><groups></white>
+    <prefix><gray>Prefix: <white><chat_prefix></white> · suffix: <white><chat_suffix></white> · <white><count></white> own nodes:
+  check-true: "<prefix><white><player></white> <#5CE1A0>has</#5CE1A0> <white><node></white> <dark_gray>(in <world>)"
+  check-false: "<prefix><white><player></white> <#FF5C7A>is denied</#FF5C7A> <white><node></white> <dark_gray>(in <world>)"
+  check-unset: "<prefix><white><player></white> <gray>has no value for <white><node></white> <dark_gray>(in <world>; the server default applies)"
+  primary-set: "<prefix><#5CE1A0>Primary group of <white><player></white> is now <white><group></white>."
+  promoted: "<prefix><#5CE1A0>Promoted <white><player></white> to <white><group></white> on <white><track></white>."
+  demoted: "<prefix><#5CE1A0>Demoted <white><player></white> to <white><group></white> on <white><track></white>."
+  demoted-off: "<prefix><#5CE1A0>Removed <white><player></white> from track <white><track></white>."
+
+node:
+  set: "<prefix><#5CE1A0>Set <white><node></white> to <white><value></white> for <white><target></white> (<context>)."
+  set-temp: "<prefix><#5CE1A0>Set <white><node></white> to <white><value></white> for <white><target></white> for <white><duration></white> (<context>)."
+  unset: "<prefix><#5CE1A0>Removed <white><node></white> from <white><target></white> (<context>)."
+  line-true: " <#5CE1A0>✔</#5CE1A0> <white><node></white> <dark_gray><context> <expiry>"
+  line-false: " <#FF5C7A>✘</#FF5C7A> <white><node></white> <dark_gray><context> <expiry>"
+
+parent:
+  added: "<prefix><#5CE1A0><white><target></white> now inherits <white><group></white> (<context>)."
+  added-temp: "<prefix><#5CE1A0><white><target></white> inherits <white><group></white> for <white><duration></white> (<context>)."
+  removed: "<prefix><#5CE1A0><white><target></white> no longer inherits <white><group></white> (<context>)."
+  set: "<prefix><#5CE1A0><white><target></white> is now only in <white><group></white> (<context>)."
+
+meta:
+  prefix-set: "<prefix><#5CE1A0>Prefix of <white><target></white> set."
+  suffix-set: "<prefix><#5CE1A0>Suffix of <white><target></white> set."
+  cleared: "<prefix><#5CE1A0>Removed the <white><type></white> of <white><target></white>."
+  set: "<prefix><#5CE1A0>Set meta <white><key></white> = <white><value></white> for <white><target></white>."
+  unset: "<prefix><#5CE1A0>Removed meta <white><key></white> from <white><target></white>."
+
+usage:
+  group: |-
+    <prefix><gray>Group commands:
+    <gray> /perms group <group> info | members | setweight <n> | setdisplayname <name|none>
+    <gray> /perms group <group> permission set|settemp|unset <node> [true|false] [duration] [server=x] [world=y]
+    <gray> /perms group <group> parent add|addtemp|remove <group> [duration] [server=x] [world=y]
+    <gray> /perms group <group> meta setprefix|setsuffix <priority> <text> | removeprefix|removesuffix | set <key> <value> | unset <key>
+  user: |-
+    <prefix><gray>Player commands:
+    <gray> /perms user <player> info | check <node> | setprimary <group> | promote|demote <track>
+    <gray> /perms user <player> permission set|settemp|unset <node> [true|false] [duration] [server=x] [world=y]
+    <gray> /perms user <player> parent add|addtemp|remove|set <group> [duration] [server=x] [world=y]
+    <gray> /perms user <player> meta setprefix|setsuffix <priority> <text> | removeprefix|removesuffix | set <key> <value> | unset <key>
+  track: "<prefix><gray>/perms track <track> info | append <group> | insert <group> <position> | remove <group>"
+
+error:
+  failed: "<prefix><#FF5C7A>That didn't work: the database could not be reached. Nothing was changed. See the console."
+  unknown-player: "<prefix><#FF5C7A>No player called <white><player></white> has joined this network."
+  bad-argument: "<prefix><#FF5C7A>Can't understand <white><argument></white>. Durations look like 30m, 12h, 7d; contexts like server=lobby world=world_nether."
+  bad-node: "<prefix><#FF5C7A><white><node></white> is not a valid permission."
+  use-parent-or-meta: "<prefix><#FF5C7A>Use the parent or meta commands for groups, prefixes, suffixes and meta, not permission set."
+  need-duration: "<prefix><#FF5C7A>Add a duration, like 1h or 7d."
+
+result:
+  ok: "<prefix><#5CE1A0>Done."
+  unchanged: "<prefix><gray>Nothing changed: it was already like that."
+  no-group: "<prefix><#FF5C7A>There is no group called <white><group></white>."
+  group-exists: "<prefix><#FF5C7A>A group called <white><group></white> already exists."
+  no-track: "<prefix><#FF5C7A>There is no track called <white><track></white>."
+  track-exists: "<prefix><#FF5C7A>A track called <white><track></white> already exists."
+  not-on-track: "<prefix><#FF5C7A><white><player></white> isn't in any group of track <white><track></white>, or the group isn't on it."
+  end-of-track: "<prefix><#FFB86B><white><player></white> is already at the end of track <white><track></white>."
+  invalid-name: "<prefix><#FF5C7A>Names may use letters, digits, - and _ (up to 36 characters)."
+  in-use: "<prefix><#FF5C7A>Not allowed: that is the default group, or the change would make a group inherit itself."
+  no-user: "<prefix><#FF5C7A>That player has no permission data yet."
+  failed: "<prefix><#FF5C7A>That didn't work: the database could not be reached. Nothing was changed. See the console."
+
+transfer:
+  exported: "<prefix><#5CE1A0>Exported <white><groups></white> groups, <white><users></white> players, <white><tracks></white> tracks (<white><nodes></white> nodes) to <white><file></white>."
+  export-failed: "<prefix><#FF5C7A>Export failed: <white><error>"
+  not-found: "<prefix><#FF5C7A>No file <white><file></white> in plugins/NexusPermissions/import/, plugins/LuckPerms/ or plugins/NexusPermissions/exports/."
+  read-failed: "<prefix><#FF5C7A>Could not read <white><file></white>: <white><error>"
+  preview: "<prefix><gray><white><file></white> (<white><source></white> export) holds <white><groups></white> groups, <white><users></white> players, <white><tracks></white> tracks and <white><nodes></white> nodes. <white><skipped></white> entries can't be imported:"
+  skipped-line: " <dark_gray>•</dark_gray> <gray><line>"
+  confirm-hint: "<prefix><#FFB86B>Importing replaces the groups, players and tracks in the file (others are kept). A backup is made first. Type <white>/<label> import <file> confirm</white> to go ahead."
+  importing: "<prefix><gray>Backing up the current data and importing <white><file></white>..."
+  imported: "<prefix><#5CE1A0>Imported <white><groups></white> groups, <white><users></white> players and <white><tracks></white> tracks. Backup of the old data: <white><backup></white>. Every server has reloaded."
+  import-failed: "<prefix><#FF5C7A>Import failed and nothing was changed: <white><error>"
+
+editor:
+  saved: "<prefix><#5CE1A0>Saved."
+  bad-value: "<prefix><#FF5C7A>That value isn't valid."
+
+prompt:
+  create-group: "<prefix><gray>Type the new group's name, and optionally its weight (e.g. <white>vip 20</white>). Type <white>cancel</white> to stop."
+  find-player: "<prefix><gray>Type the player's name. Type <white>cancel</white> to stop."
+  add-permission: "<prefix><gray>Type a permission, optionally followed by <white>false</white> to deny it. Type <white>cancel</white> to stop."
+  add-parent: "<prefix><gray>Type the name of the group to inherit. Type <white>cancel</white> to stop."
+  prefix: "<prefix><gray>Type the prefix (colours allowed), or <white>clear</white>. Type <white>cancel</white> to stop."
+  suffix: "<prefix><gray>Type the suffix (colours allowed), or <white>clear</white>. Type <white>cancel</white> to stop."
+  weight: "<prefix><gray>Type the group's weight (a whole number; higher wins). Type <white>cancel</white> to stop."
+  display-name: "<prefix><gray>Type the display name, or <white>clear</white>. Type <white>cancel</white> to stop."
+
+confirm:
+  remove-node: "Remove <node>?"
+  delete-group: "Delete the group <group>?"
+
+commands:
+  perms:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusPermissions</bold></gradient> <dark_gray>- commands"
+    info: { usage: "/<label> info", description: "server name, storage and sync status" }
+    groups: { usage: "/<label> groups", description: "list groups" }
+    tracks: { usage: "/<label> tracks", description: "list tracks" }
+    creategroup: { usage: "/<label> creategroup <name> [weight]", description: "create a group" }
+    deletegroup: { usage: "/<label> deletegroup <name> [confirm]", description: "delete a group" }
+    createtrack: { usage: "/<label> createtrack <name>", description: "create a track" }
+    deletetrack: { usage: "/<label> deletetrack <name> [confirm]", description: "delete a track" }
+    group: { usage: "/<label> group <group> ...", description: "show or change a group" }
+    user: { usage: "/<label> user <player> ...", description: "show or change a player" }
+    track: { usage: "/<label> track <track> info|append|insert|remove", description: "show or change a track" }
+    promote: { usage: "/<label> promote <player> <track> [server=x] [world=y]", description: "move a player up a track" }
+    demote: { usage: "/<label> demote <player> <track> [server=x] [world=y]", description: "move a player down a track" }
+    check: { usage: "/<label> check <player> <permission>", description: "check one permission" }
+    editor: { usage: "/<label> editor", description: "open the permissions editor" }
+    sync: { usage: "/<label> sync", description: "make every server reload permission data" }
+    export: { usage: "/<label> export [name]", description: "export everything to a file" }
+    import: { usage: "/<label> import <file> [confirm]", description: "import a NexusPermissions or LuckPerms export" }
+    reload: { usage: "/<label> reload", description: "reload the config, messages and menus" }

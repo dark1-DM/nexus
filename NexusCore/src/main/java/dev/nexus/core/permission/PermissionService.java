@@ -24,9 +24,26 @@ public final class PermissionService {
 
     private final IntegrationService integrations;
     private final Map<String, String> overrides = new ConcurrentHashMap<>();
+    private volatile java.util.function.BiFunction<Player, String, String> metaSource;
 
     public PermissionService(IntegrationService integrations) {
         this.integrations = integrations;
+    }
+
+    /**
+     * Sets where meta values for {@link #getLimit} come from first (NexusPermissions sets this); LuckPerms meta is
+     * still used when this returns null. Pass null to remove.
+     * @since 2.0
+     */
+    public void setMetaSource(java.util.function.BiFunction<Player, String, String> source) {
+        this.metaSource = source;
+    }
+
+    /** A meta value of a player from NexusPermissions or LuckPerms, or null. @since 2.0 */
+    public String meta(Player player, String key) {
+        var source = metaSource;
+        String value = source == null ? null : source.apply(player, key);
+        return value != null ? value : integrations.luckPermsMeta(player, key);
     }
 
     public void setOverrides(Map<String, String> map) {
@@ -65,7 +82,7 @@ public final class PermissionService {
         }
         int best = -1;
         if (metaKey != null) {
-            String meta = integrations.luckPermsMeta(player, metaKey);
+            String meta = meta(player, metaKey);
             if (meta != null) {
                 if (meta.equalsIgnoreCase("unlimited") || meta.equals("-1")) {
                     return UNLIMITED;

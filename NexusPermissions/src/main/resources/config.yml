@@ -1,0 +1,34 @@
+# ============================================================
+#  NexusPermissions configuration
+#  Messages are in messages.yml, menus in menus.yml.
+#  Reload with /perms reload or /nexus reload permissions.
+#
+#  Data is stored in NexusCore's database (plugins/NexusCore/config.yml, "database"). With MySQL every server that
+#  uses the same database shares the same groups, players and tracks, and changes reach the other servers within
+#  about a second. With SQLite the data belongs to this server only.
+# ============================================================
+
+# This server's name in the network. Nodes can be limited to one server: /perms user Steve permission set fly.use server=lobby
+# Lowercase letters, digits, - and _ ; must be different on every server that shares a database.
+server-name: "main"
+
+# Every player is in this group when they have no other group. It is created on first start and can't be deleted.
+default-group: "default"
+
+network:
+  # auto: sync when the database is MySQL. on: always poll (also works with one SQLite file, rarely useful). off: never.
+  sync: auto
+  # How often to check for changes made by other servers, in ticks (20 = 1 second). Minimum 5.
+  interval-ticks: 20
+
+login:
+  # If a player's permissions can't be loaded from the database when they join, refuse the login instead of letting
+  # them in with no permissions. Recommended on networks.
+  deny-on-error: true
+  error-message: "Your permissions could not be loaded. Please try again in a moment."
+
+commands:
+  perms:
+    enabled: true
+    name: perms
+    aliases: [nperms, np]
