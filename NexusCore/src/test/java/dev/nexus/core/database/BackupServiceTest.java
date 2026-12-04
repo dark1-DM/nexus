@@ -93,6 +93,21 @@ class BackupServiceTest {
     }
 
     @Test
+    void newestFirstAcrossStorageTypes() throws Exception {
+        // After a switch from SQLite to MySQL, both kinds sit in the folder; the newest must come first either way,
+        // or pruning would delete the newest MySQL backups.
+        File folder = backups.folder();
+        folder.mkdirs();
+        for (String name : List.of("nexus-sqlite-20261201-100000-manual.db", "nexus-mysql-20261203-090000-manual.sql.gz",
+                "nexus-sqlite-20261202-100000-manual.db", "nexus-mysql-20261204-120000-pre-import.sql.gz")) {
+            assertTrue(new File(folder, name).createNewFile());
+        }
+        assertEquals(List.of("nexus-mysql-20261204-120000-pre-import.sql.gz", "nexus-mysql-20261203-090000-manual.sql.gz",
+                        "nexus-sqlite-20261202-100000-manual.db", "nexus-sqlite-20261201-100000-manual.db"),
+                backups.list().stream().map(File::getName).toList());
+    }
+
+    @Test
     void sqlLiteralsAreEscaped() {
         assertEquals("NULL", BackupService.literal(null));
         assertEquals("42", BackupService.literal(42L));

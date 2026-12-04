@@ -98,11 +98,19 @@ public final class ItemParser {
         return builder(section, placeholders).build();
     }
 
+    /** Items Minecraft renamed, so config files written for an older version keep working. */
+    private static final java.util.Map<String, String> RENAMED = java.util.Map.of(
+            "CHAIN", "IRON_CHAIN");
+
     public static Material parseMaterial(String name) {
         if (name == null || name.isBlank()) {
             return null;
         }
-        Material material = Material.matchMaterial(name.trim().toUpperCase(Locale.ROOT));
+        String key = name.trim().toUpperCase(Locale.ROOT);
+        Material material = Material.matchMaterial(key);
+        if (material == null && RENAMED.containsKey(key)) {
+            material = Material.matchMaterial(RENAMED.get(key)); // a name from an older Minecraft version in a kept config
+        }
         return material != null && material.isItem() ? material : null;
     }
 }

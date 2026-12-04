@@ -50,4 +50,11 @@ class ItemTextCacheTest {
         ItemStack c = ItemBuilder.of(Material.STONE).name("<white><name>", Placeholders.of("name", "<red>evil")).build();
         assertEquals("<red>evil", plain(c.getItemMeta().displayName()));
     }
+
+    @Test
+    void renamedMaterialsFromOlderConfigsStillWork() {
+        assertEquals(Material.IRON_CHAIN, dev.nexus.core.item.ItemParser.parseMaterial("CHAIN"));
+        assertEquals(Material.IRON_CHAIN, dev.nexus.core.item.ItemParser.parseMaterial("chain"));
+        assertEquals(null, dev.nexus.core.item.ItemParser.parseMaterial("NOT_A_THING"));
+    }
 }

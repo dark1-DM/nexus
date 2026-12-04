@@ -27,7 +27,8 @@ permissions:
       nexus.command.storage: true
       nexus.command.validate: true
       nexus.command.diagnostics: true
-      nexus.command.backup:
+      nexus.teleport.bypass-delay: true
+  nexus.command.backup:
     description: Write a database backup or list backups (/nexus backup).
     default: op
   nexus.command.storage:
@@ -39,7 +40,6 @@ permissions:
   nexus.command.diagnostics:
     description: Write a diagnostics report (/nexus diagnostics).
     default: op
-  nexus.teleport.bypass-delay: true
   nexus.command.help:
     description: Use /nexus help.
     default: true

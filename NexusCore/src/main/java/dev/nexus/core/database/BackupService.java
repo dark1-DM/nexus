@@ -45,6 +45,7 @@ public final class BackupService {
 
     private static final DateTimeFormatter STAMP = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss", Locale.ROOT);
     private static final Pattern FILE = Pattern.compile("nexus-(sqlite|mysql)-\\d{8}-\\d{6}-[a-z0-9-]+\\.(db|sql\\.gz)");
+    private static final Pattern STAMP_IN_NAME = Pattern.compile("\\d{8}-\\d{6}");
     private static final Pattern REASON = Pattern.compile("[^a-z0-9-]+");
     private static final int INSERT_BATCH = 200;
 
@@ -110,8 +111,16 @@ public final class BackupService {
             return List.of();
         }
         List<File> out = new ArrayList<>(Arrays.asList(files));
-        out.sort(Comparator.comparing(File::getName).reversed());
+        // By the time in the name, not the whole name: "nexus-sqlite-..." would otherwise sort above a newer
+        // "nexus-mysql-..." after a switch to MySQL, and pruning would delete the newest backups.
+        out.sort(Comparator.comparing((File f) -> stamp(f.getName())).thenComparing(File::getName).reversed());
         return out;
+    }
+
+    /** The "yyyyMMdd-HHmmss" part of a backup file name. */
+    static String stamp(String name) {
+        java.util.regex.Matcher m = STAMP_IN_NAME.matcher(name);
+        return m.find() ? m.group() : "";
     }
 
     private File write(Connection connection, String reason) throws SQLException, IOException {

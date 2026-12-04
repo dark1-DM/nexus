@@ -195,7 +195,7 @@ quest-editor:
     'K': { material: CLOCK, name: "<#4F8CFF>Cooldown: <white><cooldown>s", lore: ["<gray>Repeatable quests.", "<#4F8CFF>Click to change"], action: cooldown }
     'M': { material: GOLD_INGOT, name: "<#4F8CFF>Money reward: <white><money>", lore: ["<gray>Other rewards: quests.yml", "<#4F8CFF>Click to change"], action: money }
     'P': { material: TRIPWIRE_HOOK, name: "<#4F8CFF>Permission: <white><permission>", lore: ["<#4F8CFF>Click to change"], action: permission }
-    'F': { material: CHAIN, name: "<#4F8CFF>Next quest: <white><next>", lore: ["<gray>Starts when this one is claimed.", "<#4F8CFF>Click to change"], action: next }
+    'F': { material: IRON_CHAIN, name: "<#4F8CFF>Next quest: <white><next>", lore: ["<gray>Starts when this one is claimed.", "<#4F8CFF>Click to change"], action: next }
     'G': { material: VILLAGER_SPAWN_EGG, name: "<#4F8CFF>NPC: <white><npc>", lore: ["<gray>Citizens NPC that gives it.", "<#4F8CFF>Click to change"], action: npc }
     'O': { material: LIME_DYE, name: "<#5CE1A0>Add objective", lore: ["<gray>e.g. MINE 20 IRON_ORE"], action: add-objective }
     'V': { material: COMPASS, name: "<#5CE1A0>Add 'visit here'", lore: ["<gray>A VISIT objective where you stand."], action: visit-here }
