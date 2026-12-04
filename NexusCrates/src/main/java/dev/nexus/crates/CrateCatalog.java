@@ -30,7 +30,8 @@ public final class CrateCatalog {
 
     private final ConfigFile file;
     private final Logger log;
-    private final Map<String, Crate> crates = new LinkedHashMap<>();
+    /** Immutable snapshot, replaced on every load: PlaceholderAPI reads it off the main thread (Stage 5). */
+    private volatile Map<String, Crate> crates = Map.of();
 
     public CrateCatalog(ConfigFile file, Logger log) {
         this.file = file;
@@ -39,9 +40,9 @@ public final class CrateCatalog {
     }
 
     public void load() {
-        crates.clear();
         ConfigurationSection root = file.getSection("crates");
         if (root == null) {
+            crates = Map.of();
             return;
         }
         List<Crate> list = new ArrayList<>();
@@ -58,7 +59,9 @@ public final class CrateCatalog {
             list.add(parse(key, s));
         }
         list.sort(Comparator.comparingInt(Crate::order).thenComparing(Crate::id));
-        list.forEach(c -> crates.put(c.id(), c));
+        Map<String, Crate> next = new LinkedHashMap<>();
+        list.forEach(c -> next.put(c.id(), c));
+        crates = java.util.Collections.unmodifiableMap(next);
     }
 
     private Crate parse(String id, ConfigurationSection s) {

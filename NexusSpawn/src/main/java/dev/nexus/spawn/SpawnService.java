@@ -214,6 +214,9 @@ public final class SpawnService {
         }
         file.save();
         load();
+        if (plugin.protection() != null) {
+            plugin.protection().migrateToRegions();
+        }
         return true;
     }
 

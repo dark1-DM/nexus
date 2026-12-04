@@ -26,8 +26,11 @@ anti-exploit:
   # How often active playtime is written to the database (it is also saved when a player leaves).
   save-playtime-every-minutes: 5
   # Daily rewards claimed per IP address per day (alt accounts); 0 = no limit.
-  # Addresses are never stored, only a SHA-256 hash of them. Bypass: nexusrewards.bypass.ip-limit
+  # Addresses are never stored, only an HMAC-SHA256 of them keyed with ip-hash-secret. Bypass: nexusrewards.bypass.ip-limit
   max-daily-claims-per-ip: 0
+  # Secret key for those hashes. Left empty, a random one is created and saved here on first start. Keep it private;
+  # give every server of a network the same secret so they share IP limits. Changing it resets today's IP counts.
+  ip-hash-secret: ""
   # Minutes a new player must play (NexusCore playtime) before claiming any reward; 0 = right away.
   min-playtime-minutes: 0
 

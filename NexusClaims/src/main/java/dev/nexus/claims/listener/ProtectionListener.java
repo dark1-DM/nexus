@@ -57,6 +57,9 @@ import org.bukkit.event.player.PlayerBucketFillEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.player.PlayerFishEvent;
+import org.bukkit.event.inventory.InventoryMoveItemEvent;
+import org.bukkit.event.world.StructureGrowEvent;
 import org.bukkit.event.player.PlayerShearEntityEvent;
 import org.bukkit.event.player.PlayerTakeLecternBookEvent;
 import org.bukkit.event.vehicle.VehicleDamageEvent;
@@ -90,8 +93,24 @@ public final class ProtectionListener implements Listener {
         return plugin.rules();
     }
 
-    /** True if allowed; otherwise tells the player (rate-limited) and returns false. */
+    /** The NexusWorld flag that decides the same thing as a trust level. */
+    private static String regionFlag(TrustLevel level) {
+        return switch (level) {
+            case ACCESS -> "interact";
+            case CONTAINER -> "containers";
+            default -> "build";
+        };
+    }
+
+    /**
+     * True if allowed; otherwise tells the player (rate-limited) and returns false. Where a NexusWorld region sets the
+     * matching flag, the region decides (Stage 5: NexusWorld wins over claims).
+     */
     private boolean check(Player player, Location at, TrustLevel level) {
+        java.util.Optional<Boolean> region = plugin.nexus().regions().state(at, regionFlag(level), player);
+        if (region.isPresent()) {
+            return region.get();
+        }
         Claim c = claims().claimAt(at);
         if (c == null || claims().canDo(player, c, level)) {
             return true;
@@ -286,6 +305,10 @@ public final class ProtectionListener implements Listener {
             if (attacker == null || attacker.equals(target)) {
                 return;
             }
+            if (plugin.nexus().regions().state(target.getLocation(), "pvp", null).isPresent()
+                    || plugin.nexus().regions().state(attacker.getLocation(), "pvp", null).isPresent()) {
+                return; // a NexusWorld region decides PvP here
+            }
             Claim at = claims().claimAt(target.getLocation());
             Claim from = claims().claimAt(attacker.getLocation());
             if ((at != null && !at.flag(ClaimFlag.PVP)) || (from != null && !from.flag(ClaimFlag.PVP))) {
@@ -463,6 +486,10 @@ public final class ProtectionListener implements Listener {
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     public void onEntityTrample(EntityInteractEvent event) {
+        if (event.getEntity() instanceof Projectile proj) {
+            projectileActivates(event, proj);
+            return;
+        }
         if (event.getBlock().getType() != Material.FARMLAND && event.getBlock().getType() != Material.TURTLE_EGG) {
             return;
         }
@@ -485,6 +512,90 @@ public final class ProtectionListener implements Listener {
         Claim c = claims().claimAt(event.getLocation());
         if (c != null && !c.flag(ClaimFlag.MOB_SPAWNING)) {
             event.setCancelled(true);
+        }
+    }
+
+    /**
+     * Arrows and other projectiles pressing buttons, pressure plates and tripwires (Stage 5 fix): the shooter needs
+     * access trust in the claim; projectiles without a player shooter (dispensers, skeletons) only work when they came
+     * from inside the same claim.
+     */
+    private void projectileActivates(EntityInteractEvent event, Projectile proj) {
+        Claim c = claims().claimAt(event.getBlock().getLocation());
+        if (c == null) {
+            return;
+        }
+        if (proj.getShooter() instanceof Player shooter) {
+            if (!claims().canDo(shooter, c, TrustLevel.ACCESS)) {
+                event.setCancelled(true);
+                deny(shooter, c, "protection." + TrustLevel.ACCESS.id());
+            }
+            return;
+        }
+        Location origin = proj.getOrigin();
+        if (origin == null || claims().claimAt(origin) != c) {
+            event.setCancelled(true);
+        }
+    }
+
+    /** Hoppers (and hopper minecarts) pulling items out of a claimed container from outside the claim (Stage 5 fix). */
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onInventoryMove(InventoryMoveItemEvent event) {
+        Location source = event.getSource().getLocation();
+        Location dest = event.getDestination().getLocation();
+        if (source == null || dest == null || source.getWorld() != dest.getWorld()) {
+            return;
+        }
+        if (crosses(source, dest) || crosses(dest, source)) {
+            event.setCancelled(true);
+        }
+    }
+
+    /** Trees and huge mushrooms growing from outside into a claim (Stage 5 fix): blocks inside other claims are dropped. */
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onGrow(StructureGrowEvent event) {
+        Location origin = event.getLocation();
+        Player p = event.getPlayer();
+        event.getBlocks().removeIf(state -> {
+            Location at = state.getLocation();
+            if (p != null) {
+                Claim c = claims().claimAt(at);
+                return c != null && !claims().canDo(p, c, TrustLevel.BUILD);
+            }
+            return crossesAnyChunk(origin, at);
+        });
+    }
+
+    /** Like {@link #crosses} but also for blocks in the same chunk column check (structures span chunks freely). */
+    private boolean crossesAnyChunk(Location from, Location to) {
+        Claim target = claims().claimAt(to);
+        if (target == null) {
+            return false;
+        }
+        Claim source = claims().claimAt(from);
+        if (source == null) {
+            return true;
+        }
+        return source != target && (source.owner() == null ? target.owner() != null : !source.owner().equals(target.owner()));
+    }
+
+    /** Fishing rods pulling animals, villagers, frames and stands out of a claim (Stage 5 fix). */
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onFish(PlayerFishEvent event) {
+        if (event.getState() != PlayerFishEvent.State.CAUGHT_ENTITY || event.getCaught() == null
+                || event.getCaught() instanceof Player) {
+            return;
+        }
+        Entity caught = event.getCaught();
+        TrustLevel need = entityLevel(caught);
+        if (caught instanceof org.bukkit.entity.Item || need == null) {
+            return;
+        }
+        if (!check(event.getPlayer(), caught.getLocation(), need)) {
+            event.setCancelled(true);
+            if (event.getHook() != null) {
+                event.getHook().remove();
+            }
         }
     }
 

@@ -141,6 +141,25 @@ public class NexusClaims extends JavaPlugin {
      */
     private void registerHooks() {
         claims.clearProtections();
+        if (config.getBoolean("compatibility.nexusworld.respect-regions", true)) {
+            // Checked live, so it also works when NexusWorld starts later or is reloaded.
+            claims.addProtection(new ExternalProtection() {
+                @Override
+                public String name() {
+                    return "NexusWorld";
+                }
+
+                @Override
+                public String overlap(org.bukkit.World world, ChunkPos chunk) {
+                    java.util.Set<String> allowed = new java.util.HashSet<>();
+                    config.getStringList("compatibility.nexusworld.allowed-regions")
+                            .forEach(r -> allowed.add(r.toLowerCase(java.util.Locale.ROOT)));
+                    String id = nexus.regions().overlap(world, chunk.x() << 4, chunk.z() << 4,
+                            (chunk.x() << 4) + 15, (chunk.z() << 4) + 15);
+                    return id == null || allowed.contains(id) ? null : "region " + id;
+                }
+            });
+        }
         if (config.getBoolean("compatibility.worldguard.respect-regions", true)
                 && getServer().getPluginManager().isPluginEnabled("WorldGuard")) {
             try {

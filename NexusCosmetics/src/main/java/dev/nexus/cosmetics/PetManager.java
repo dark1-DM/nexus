@@ -50,8 +50,8 @@ public final class PetManager implements Listener {
 
     private final NexusCosmetics plugin;
     private final NamespacedKey key;
-    private final Map<UUID, Pet> pets = new HashMap<>();
-    private final Map<UUID, Pet> previews = new HashMap<>();
+    private final Map<UUID, Pet> pets = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UUID, Pet> previews = new java.util.concurrent.ConcurrentHashMap<>();
 
     PetManager(NexusCosmetics plugin) {
         this.plugin = plugin;

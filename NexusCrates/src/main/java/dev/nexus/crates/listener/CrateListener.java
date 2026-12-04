@@ -97,6 +97,7 @@ public final class CrateListener implements Listener {
         plugin.getServer().getScheduler().runTask(plugin, () -> {
             if (plugin.getServer().getPlayer(event.getPlayer().getUniqueId()) == null) {
                 plugin.crates().forget(event.getPlayer().getUniqueId());
+                plugin.crates().forgetKeys(event.getPlayer().getUniqueId());
             }
         });
     }

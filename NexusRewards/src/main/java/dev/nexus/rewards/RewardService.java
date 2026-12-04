@@ -223,13 +223,39 @@ public final class RewardService implements Listener {
 
     // ---------------------------------------------------------------- anti-exploit: IP limit, minimum playtime
 
-    static String hashIp(String address) {
+    /**
+     * HMAC-SHA256 of the address keyed with the server's secret ({@code anti-exploit.ip-hash-secret}). Unlike a plain
+     * hash, the stored value can't be reversed by hashing all ~4 billion IPv4 addresses without the secret (Stage 5
+     * security fix). Hex, 64 characters.
+     */
+    static String hashIp(String address, byte[] secret) {
         try {
-            byte[] digest = java.security.MessageDigest.getInstance("SHA-256")
-                    .digest(("nexus-rewards:" + address).getBytes(java.nio.charset.StandardCharsets.UTF_8));
-            return java.util.HexFormat.of().formatHex(digest);
-        } catch (java.security.NoSuchAlgorithmException e) {
+            javax.crypto.Mac mac = javax.crypto.Mac.getInstance("HmacSHA256");
+            mac.init(new javax.crypto.spec.SecretKeySpec(secret, "HmacSHA256"));
+            return java.util.HexFormat.of().formatHex(mac.doFinal(address.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+        } catch (java.security.GeneralSecurityException e) {
             throw new IllegalStateException(e);
+        }
+    }
+
+    /**
+     * The secret for IP hashes. Created (32 random bytes, Base64) and saved in config.yml on first use. Servers of a
+     * network that should share IP limits need the same secret.
+     */
+    byte[] ipSecret() {
+        String value = plugin.settingsFile().getString("anti-exploit.ip-hash-secret", "");
+        if (value == null || value.isBlank()) {
+            byte[] fresh = new byte[32];
+            new java.security.SecureRandom().nextBytes(fresh);
+            value = java.util.Base64.getEncoder().encodeToString(fresh);
+            plugin.settingsFile().set("anti-exploit.ip-hash-secret", value);
+            plugin.settingsFile().save();
+            plugin.getLogger().info("Created a new secret for IP hashes (anti-exploit.ip-hash-secret in config.yml).");
+        }
+        try {
+            return java.util.Base64.getDecoder().decode(value.trim());
+        } catch (IllegalArgumentException e) {
+            return value.trim().getBytes(java.nio.charset.StandardCharsets.UTF_8);
         }
     }
 
@@ -239,7 +265,7 @@ public final class RewardService implements Listener {
         if (address == null || address.getAddress() == null) {
             return;
         }
-        String hash = hashIp(address.getAddress().getHostAddress());
+        String hash = hashIp(address.getAddress().getHostAddress(), ipSecret());
         ipHashes.put(player.getUniqueId(), hash);
         long day = ipDay();
         repository.ipClaims(hash, day).whenComplete((count, error) -> plugin.getServer().getScheduler().runTask(plugin, () -> {

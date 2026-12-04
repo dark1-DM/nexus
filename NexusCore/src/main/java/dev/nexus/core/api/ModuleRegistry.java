@@ -35,6 +35,29 @@ public final class ModuleRegistry {
 
     public void unregister(Plugin plugin) {
         modules.values().removeIf(m -> m.plugin() == plugin);
+        statistics.keySet().removeIf(p -> p == plugin);
+    }
+
+    private final Map<Plugin, java.util.function.Consumer<Map<String, String>>> statistics =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
+    /**
+     * Publishes a plugin's dashboard statistics (NexusAdmin shows them as {@code %nexus_admin_<key>%}). The collector
+     * runs on the main thread and puts plain string values, e.g. {@code out.put("warps", "12")}. API 8.
+     */
+    public void statistics(Plugin plugin, java.util.function.Consumer<Map<String, String>> collector) {
+        statistics.put(plugin, collector);
+    }
+
+    /** Runs every published statistics collector; a failing one is skipped. API 8. */
+    public void collectStatistics(Map<String, String> out) {
+        statistics.forEach((plugin, collector) -> {
+            try {
+                collector.accept(out);
+            } catch (RuntimeException | LinkageError e) {
+                logger.debug("Statistics of " + plugin.getName() + " failed: " + e);
+            }
+        });
     }
 
     public Optional<NexusModule> get(String id) {

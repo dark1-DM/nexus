@@ -1,0 +1,231 @@
+# ============================================================
+#  NexusWorld messages. MiniMessage, hex (&#RRGGBB) and legacy colours, <prefix>, [actionbar]/[title]/[sound].
+#  Translate any key in lang/messages_<code>.yml (menu texts too, under "menus:"). Set a message to "" to disable it.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>WORLD</bold></gradient> <dark_gray>»</dark_gray> "
+
+state:
+  allow: "<#5CE1A0>allow"
+  deny: "<#FF5C7A>deny"
+  unset: "<gray>not set"
+
+deny:
+  build: "[actionbar] <#FF5C7A>You can't build here."
+  break: "[actionbar] <#FF5C7A>You can't break blocks here."
+  interact: "[actionbar] <#FF5C7A>You can't use that here."
+  containers: "[actionbar] <#FF5C7A>You can't open containers here."
+  pvp: "[actionbar] <#FF5C7A>PvP is off here."
+  damage: ""
+  hunger: ""
+  mob-spawning: ""
+  hostile-mobs: ""
+  explosions: ""
+  fire: "[actionbar] <#FF5C7A>Fire is not allowed here."
+  entry: "[actionbar] <#FF5C7A>You can't enter this area."
+  exit: "[actionbar] <#FF5C7A>You can't leave this area."
+  fly: "[actionbar] <#FF5C7A>You can't fly here."
+  command: "<prefix><#FF5C7A>You can't use <white>/<command></white> here."
+
+wand:
+  name: "<gradient:#7F5AF0:#4F8CFF><bold>Region Wand"
+  lore:
+    - "<gray>Left-click: <white>corner 1"
+    - "<gray>Right-click: <white>corner 2"
+    - "<gray>Sneak + right-click: <white>polygon point"
+  given: "<prefix><#5CE1A0>Here is the region wand."
+  pos1: "<prefix><gray>Corner 1 set to <white><x>, <y>, <z></white>."
+  pos2: "<prefix><gray>Corner 2 set to <white><x>, <y>, <z></white>."
+  point: "<prefix><gray>Polygon point <white>#<count></white> added at <white><x>, <z></white>."
+  cleared: "<prefix><gray>Selection cleared."
+
+region:
+  created: "<prefix><#5CE1A0>Region <white><region></white> created in <white><world></white>."
+  redefined: "<prefix><#5CE1A0>Region <white><region></white> now uses your selection."
+  removed: "<prefix><#5CE1A0>Region <white><region></white> deleted."
+  priority: "<prefix><#5CE1A0>Priority of <white><region></white> is now <white><priority></white>."
+  parent: "<prefix><#5CE1A0>Parent of <white><region></white> is now <white><parent></white>."
+  greeting: "<prefix><#5CE1A0>Greeting of <white><region></white> updated."
+  farewell: "<prefix><#5CE1A0>Farewell of <white><region></white> updated."
+  commands: "<prefix><#5CE1A0>Blocked commands in <white><region></white>: <white><commands></white>"
+  teleported: "<prefix><gray>Teleported to region <white><region></white>."
+  none-here: "<prefix><gray>There is no region where you stand."
+
+flag:
+  set: "<prefix><#5CE1A0>Flag <white><flag></white> of <white><region></white> is now <value><#5CE1A0>."
+
+member:
+  added: "<prefix><#5CE1A0><white><player></white> is now a <role> of <white><region></white>."
+  removed: "<prefix><#5CE1A0><white><player></white> is no longer a <role> of <white><region></white>."
+  unchanged: "<prefix><gray>Nothing changed for <white><player></white> in <white><region></white>."
+
+info:
+  - "<gradient:#7F5AF0:#4F8CFF><bold><region></bold></gradient> <dark_gray>(<world>, priority <priority>)"
+  - " <gray>Shape: <white><shape>"
+  - " <gray>Parent: <white><parent>"
+  - " <gray>Flags: <white><flags>"
+  - " <gray>Owners: <white><owners></white> <dark_gray>| <gray>Members: <white><members>"
+  - " <gray>Greeting: <white><greeting></white> <dark_gray>| <gray>Farewell: <white><farewell>"
+  - " <gray>Blocked commands: <white><commands>"
+
+list:
+  header: "<prefix><gray>Regions (<white><count></white>) in <white><world></white>:"
+  entry: " <dark_gray>• <white><region></white> <gray>(<world>, <type>, priority <priority>)"
+
+import:
+  nothing: "<prefix><#FF5C7A>No WorldGuard region files found under <white><path></white>."
+  done: "<prefix><#5CE1A0>WorldGuard import: <white><added></white> of <white><found></white> regions added (<existing> already existed, <skipped> skipped, <skipped_flags> unsupported flags skipped)."
+
+error:
+  invalid-id: "<prefix><#FF5C7A>Region names use letters, numbers, - and _ (max 48). __global__ is only for /region global."
+  exists: "<prefix><#FF5C7A>A region called <white><region></white> already exists in <white><world></white>."
+  not-found: "<prefix><#FF5C7A>No region called <white><region></white>."
+  no-world: "<prefix><#FF5C7A>The world <white><world></white> isn't loaded."
+  no-selection: "<prefix><#FF5C7A>Select an area first: /region wand (or a WorldEdit selection)."
+  parent-cycle: "<prefix><#FF5C7A>That parent would make a loop."
+  parent-world: "<prefix><#FF5C7A>The parent must be in the same world."
+  invalid: "<prefix><#FF5C7A>That can't be done with this region."
+  unknown-flag: "<prefix><#FF5C7A>Unknown flag <white><flag></white>. Flags: <gray><flags>"
+  flag-value: "<prefix><#FF5C7A>Use allow, deny or clear (not <white><value></white>)."
+
+prompt:
+  new-region: "<prefix><gray>Type a name for the new region (it uses your wand or WorldEdit selection):"
+  member: "<prefix><gray>Type <white>add <player></white> or <white>remove <player></white>:"
+  greeting: "<prefix><gray>Type the greeting text (or <white>clear</white>):"
+  farewell: "<prefix><gray>Type the farewell text (or <white>clear</white>):"
+  commands: "<prefix><gray>Type the commands to block, separated by spaces (or <white>clear</white>):"
+
+confirm:
+  delete: "Delete the region <region>?"
+
+flag-descriptions:
+  build: "Placing blocks, buckets, frames"
+  break: "Breaking blocks and decorations"
+  interact: "Doors, buttons, levers, animals"
+  containers: "Chests, furnaces, barrels, hoppers"
+  pvp: "Players hurting players"
+  damage: "Players taking damage"
+  hunger: "Players getting hungry"
+  mob-spawning: "Natural mob spawning"
+  hostile-mobs: "Natural hostile mob spawning"
+  explosions: "Explosions breaking blocks"
+  fire: "Fire starting and spreading"
+  entry: "Players walking in"
+  exit: "Players walking out"
+  fly: "Flying (allow turns flight on)"
+
+command:
+  reloaded: "<prefix><#5CE1A0>NexusWorld reloaded in <white><ms></white> ms (<count> regions)."
+
+commands:
+  region:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusWorld</bold></gradient> <dark_gray>- region commands"
+    menu: { usage: "/<label> menu", description: "open the regions menu" }
+    wand: { usage: "/<label> wand", description: "get the selection wand" }
+    pos1: { usage: "/<label> pos1", description: "corner 1 where you stand" }
+    pos2: { usage: "/<label> pos2", description: "corner 2 where you stand" }
+    point: { usage: "/<label> point", description: "add a polygon point where you stand" }
+    clear: { usage: "/<label> clear", description: "clear your selection" }
+    define: { usage: "/<label> define <name>", description: "create a region from your selection" }
+    redefine: { usage: "/<label> redefine <region>", description: "reshape a region to your selection" }
+    global: { usage: "/<label> global [world]", description: "create the world-wide __global__ region" }
+    remove: { usage: "/<label> remove <region>", description: "delete a region" }
+    info: { usage: "/<label> info [region]", description: "region details (or the regions where you stand)" }
+    list: { usage: "/<label> list [world]", description: "list regions" }
+    flag: { usage: "/<label> flag <region> <flag> <allow|deny|clear>", description: "set a flag" }
+    flags: { usage: "/<label> flags <region>", description: "open the flag editor" }
+    priority: { usage: "/<label> priority <region> <number>", description: "set the priority" }
+    parent: { usage: "/<label> parent <region> <parent|none>", description: "inherit flags and members from a parent" }
+    member: { usage: "/<label> member <add|remove> <region> <player>", description: "region members" }
+    owner: { usage: "/<label> owner <add|remove> <region> <player>", description: "region owners" }
+    greeting: { usage: "/<label> greeting <region> <text|clear>", description: "message when entering" }
+    farewell: { usage: "/<label> farewell <region> <text|clear>", description: "message when leaving" }
+    commands: { usage: "/<label> commands <region> <cmd ...|clear>", description: "commands blocked inside" }
+    tp: { usage: "/<label> tp <region>", description: "teleport to a region" }
+    import: { usage: "/<label> import worldguard [overwrite]", description: "copy WorldGuard regions" }
+    reload: { usage: "/<label> reload", description: "reload NexusWorld" }
+
+# ------------------------------------------------------------ menu texts (layouts are in menus.yml)
+menus:
+  regions:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>REGIONS</bold></gradient> <dark_gray>› <gray><world>"
+    items:
+      I:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold>Regions</bold></gradient>"
+        lore:
+          - "<gray>World: <white><world>"
+          - "<gray>Shown: <white><count></white> <dark_gray>| <gray>All worlds: <white><total>"
+      W:
+        name: "<#4F8CFF><bold>Selection wand"
+        lore: ["<gray>Left/right-click blocks for corners,", "<gray>sneak + right-click for polygon points."]
+      N:
+        name: "<#5CE1A0><bold>+ New region"
+        lore: ["<gray>Creates a region from your", "<gray>wand or WorldEdit selection.", "", "<#5CE1A0>Click and type a name"]
+      T:
+        name: "<#4F8CFF><bold>World filter"
+        lore: ["<gray>Showing: <white><world>", "<dark_gray>Click to switch between this", "<dark_gray>world and every world"]
+    region-item:
+      name: "<#4F8CFF><bold><region>"
+      lore:
+        - "<gray>World: <white><world></white> <dark_gray>| <gray>Priority: <white><priority>"
+        - "<gray>Shape: <white><shape>"
+        - "<gray>Parent: <white><parent></white> <dark_gray>| <gray>Flags: <white><flag_count>"
+        - ""
+        - "<#4F8CFF>Click <gray>to manage"
+    empty-item:
+      name: "<gray>No regions yet"
+      lore: ["<dark_gray>Use the wand and the green button,", "<dark_gray>or /region define <name>"]
+  region:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>REGION</bold></gradient> <dark_gray>› <gray><region>"
+    items:
+      i:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold><region>"
+        lore:
+          - "<gray>World: <white><world>"
+          - "<gray>Shape: <white><shape>"
+          - "<gray>Priority: <white><priority></white> <dark_gray>| <gray>Parent: <white><parent>"
+          - "<gray>Owners: <white><owners>"
+          - "<gray>Members: <white><members>"
+          - "<gray>Created by: <white><created_by>"
+      F:
+        name: "<#4F8CFF><bold>Flags"
+        lore: ["<gray>Set flags: <white><flag_count>", "", "<#4F8CFF>Click <gray>to edit"]
+      P:
+        name: "<#4F8CFF><bold>Priority: <white><priority>"
+        lore: ["<gray>Higher priority wins where", "<gray>regions overlap.", "", "<#5CE1A0>Left-click <gray>+1  <#FF5C7A>Right-click <gray>-1", "<dark_gray>Shift: steps of 10"]
+      M:
+        name: "<#4F8CFF><bold>Owners & members"
+        lore: ["<gray>Owners: <white><owners>", "<gray>Members: <white><members>", "<dark_gray>Members ignore build, break,", "<dark_gray>interact, container, entry and exit flags.", "", "<#4F8CFF>Click <gray>and type add/remove <player>"]
+      T:
+        name: "<#4F8CFF><bold>Teleport"
+        lore: ["<gray>Go to the middle of the region."]
+      G:
+        name: "<#4F8CFF><bold>Greeting"
+        lore: ["<gray>Now: <white><greeting>", "", "<#4F8CFF>Click <gray>to change"]
+      L:
+        name: "<#4F8CFF><bold>Farewell"
+        lore: ["<gray>Now: <white><farewell>", "", "<#4F8CFF>Click <gray>to change"]
+      R:
+        name: "<#4F8CFF><bold>Reshape"
+        lore: ["<gray>Use your current wand or", "<gray>WorldEdit selection as the area."]
+      D:
+        name: "<#FF5C7A><bold>Delete region"
+        lore: ["<gray>Asks for confirmation first."]
+  flags:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>FLAGS</bold></gradient> <dark_gray>› <gray><region>"
+    items:
+      i:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold><region></bold></gradient> <gray>flags"
+        lore: ["<gray>Click a flag: <white>not set → allow → deny", "<gray>Right-click clears it (Java)."]
+      K:
+        name: "<#4F8CFF><bold>Blocked commands"
+        lore: ["<gray>Now: <white><commands>", "", "<#4F8CFF>Click <gray>to change"]
+    flag-item-allow:
+      name: "<#5CE1A0><bold><flag></bold> <dark_gray>» <#5CE1A0>allow"
+      lore: ["<gray><description>", "", "<#4F8CFF>Click <gray>to deny"]
+    flag-item-deny:
+      name: "<#FF5C7A><bold><flag></bold> <dark_gray>» <#FF5C7A>deny"
+      lore: ["<gray><description>", "", "<#4F8CFF>Click <gray>to clear"]
+    flag-item-unset:
+      name: "<gray><bold><flag></bold> <dark_gray>» <gray>not set"
+      lore: ["<gray><description>", "<gray>Inherited: <white><inherited>", "", "<#4F8CFF>Click <gray>to allow"]

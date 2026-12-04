@@ -107,12 +107,12 @@ public final class SpawnListener implements Listener {
     @EventHandler(ignoreCancelled = true)
     public void onMove(PlayerMoveEvent event) {
         Location to = event.getTo();
-        if (!plugin.settingsFile().getBoolean("void-rescue.enabled", true) || to.getWorld() == null
-                || to.getBlockY() >= to.getWorld().getMinHeight() - plugin.settingsFile().getInt("void-rescue.depth", 10)) {
+        var settings = protection.settings();
+        if (!settings.voidRescue() || to.getWorld() == null
+                || to.getBlockY() >= to.getWorld().getMinHeight() - settings.voidDepth()) {
             return;
         }
-        if (!plugin.settingsFile().getStringList("void-rescue.worlds").isEmpty()
-                && !plugin.settingsFile().getStringList("void-rescue.worlds").contains(to.getWorld().getName())) {
+        if (!settings.voidWorlds().isEmpty() && !settings.voidWorlds().contains(to.getWorld().getName())) {
             return;
         }
         Location spawn = plugin.spawns().target(event.getPlayer());

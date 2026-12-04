@@ -28,7 +28,8 @@ public final class PlayerJobs {
         }
     }
 
-    public final Map<String, Entry> jobs = new LinkedHashMap<>();
+    /** Read by PlaceholderAPI off the main thread, so concurrent (Stage 5); iterate in catalog order where order matters. */
+    public final Map<String, Entry> jobs = new java.util.concurrent.ConcurrentHashMap<>();
     /** Day (epoch day in the server's time zone) the daily counters belong to. */
     public long day;
     public double moneyToday;

@@ -93,6 +93,22 @@ public final class KitItemsEditor implements InventoryHolder {
         plugin.messages().send(player, "admin.items-set", Placeholders.of("kit", kitId, "count", items.size()));
     }
 
+    /**
+     * Saves every open kit item chest and closes it (plugin disable or reload). Returns how many were saved.
+     */
+    public static int saveAllOpen(NexusKits plugin) {
+        int saved = 0;
+        for (Player online : plugin.getServer().getOnlinePlayers()) {
+            Inventory top = online.getOpenInventory().getTopInventory();
+            if (top != null && top.getHolder(false) instanceof KitItemsEditor editor) {
+                editor.save(online);
+                online.closeInventory(InventoryCloseEvent.Reason.PLUGIN);
+                saved++;
+            }
+        }
+        return saved;
+    }
+
     /** Saves on close and goes back to the kit's editor. */
     public static final class EditorListener implements Listener {
 

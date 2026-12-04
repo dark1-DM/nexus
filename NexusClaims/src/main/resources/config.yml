@@ -62,6 +62,12 @@ claim-blocks:
 
 # Other land-protection plugins. NexusClaims never claims land they protect, and never replaces them.
 compatibility:
+  nexusworld:
+    # Players can't claim a chunk that touches a NexusWorld region (the global region is ignored). Where a region
+    # sets a flag, it wins over claims anyway.
+    respect-regions: true
+    # Region ids players may claim inside anyway.
+    allowed-regions: []
   worldguard:
     # Players can't claim a chunk that overlaps a WorldGuard region (__global__ is ignored).
     respect-regions: true

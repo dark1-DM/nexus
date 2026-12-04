@@ -1,0 +1,72 @@
+name: NexusWorld
+version: '${project.version}'
+main: dev.nexus.world.NexusWorld
+api-version: '26.3'
+description: Admin regions with flags (build, PvP, mobs, entry, fly, ...), part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [WorldEdit, FastAsyncWorldEdit, WorldGuard]
+# Loaded before the plugins that move their protection into regions on first start.
+loadbefore: [NexusClaims, NexusCombat, NexusSpawn]
+
+# /region (aliases /nregion, /nrg) is registered at runtime so its name and aliases can be changed in config.yml.
+
+permissions:
+  nexusworld.admin:
+    description: Every NexusWorld permission, including bypassing all region flags.
+    default: op
+    children:
+      nexusworld.command.use: true
+      nexusworld.command.info: true
+      nexusworld.command.list: true
+      nexusworld.command.define: true
+      nexusworld.command.remove: true
+      nexusworld.command.flag: true
+      nexusworld.command.members: true
+      nexusworld.command.tp: true
+      nexusworld.command.import: true
+      nexusworld.admin.reload: true
+      nexusworld.wand: true
+      nexusworld.bypass: true
+  nexusworld.command.use:
+    description: Use /region and open the regions menu.
+    default: op
+  nexusworld.command.info:
+    description: See region details (/region info).
+    default: op
+  nexusworld.command.list:
+    description: List regions (/region list).
+    default: op
+  nexusworld.command.define:
+    description: Create and reshape regions (/region define, redefine, global).
+    default: op
+  nexusworld.command.remove:
+    description: Delete regions.
+    default: op
+  nexusworld.command.flag:
+    description: Change flags, priority, parent, greeting/farewell and blocked commands.
+    default: op
+  nexusworld.command.members:
+    description: Add and remove region owners and members.
+    default: op
+  nexusworld.command.tp:
+    description: Teleport to a region (/region tp).
+    default: op
+  nexusworld.command.import:
+    description: Import WorldGuard regions (/region import worldguard).
+    default: op
+  nexusworld.admin.reload:
+    description: Reload NexusWorld and re-read the region files.
+    default: op
+  nexusworld.wand:
+    description: Use the selection wand, /region wand, pos1, pos2, point and clear.
+    default: op
+  nexusworld.bypass:
+    description: Ignore every player flag (build, break, interact, containers, PvP, damage, hunger, entry, exit, fly, blocked commands).
+    default: op
+  nexusworld.bypass.build:
+    description: Ignore the build flag. Every flag has one (nexusworld.bypass.<flag>), plus nexusworld.bypass.commands.
+    default: false
+  nexusworld.bypass.commands:
+    description: Use commands a region blocks.
+    default: false

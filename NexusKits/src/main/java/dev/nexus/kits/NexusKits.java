@@ -89,13 +89,9 @@ public class NexusKits extends JavaPlugin {
         if (dependenciesMissing) {
             return;
         }
-        // Save any kit item chests that are still open.
-        for (Player online : getServer().getOnlinePlayers()) {
-            org.bukkit.inventory.Inventory top = online.getOpenInventory().getTopInventory();
-            if (top != null && top.getHolder(false) instanceof dev.nexus.kits.editor.KitItemsEditor) {
-                online.closeInventory(org.bukkit.event.inventory.InventoryCloseEvent.Reason.PLUGIN);
-            }
-        }
+        // Save any kit item chests that are still open. The close event isn't delivered to a plugin that is being
+        // disabled (Bukkit skips listeners of disabled plugins), so save directly first, then close (Stage 5 fix).
+        dev.nexus.kits.editor.KitItemsEditor.saveAllOpen(this);
         if (nexus != null) {
             nexus.placeholders().unregister("kits");
             nexus.modules().unregister(this);
@@ -105,6 +101,7 @@ public class NexusKits extends JavaPlugin {
     }
 
     public void reload() {
+        dev.nexus.kits.editor.KitItemsEditor.saveAllOpen(this); // reloading kits.yml would drop unsaved chest edits
         config.reload();
         kitsFile.reload();
         menus.reload();

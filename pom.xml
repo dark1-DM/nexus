@@ -34,6 +34,7 @@
         <module>NexusDiscord</module>
         <module>NexusAdmin</module>
         <module>NexusPermissions</module>
+        <module>NexusWorld</module>
     </modules>
 
     <properties>

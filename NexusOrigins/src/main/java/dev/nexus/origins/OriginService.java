@@ -59,7 +59,7 @@ public final class OriginService implements Listener {
     private final NexusAPI nexus;
     private final OriginRepository repository;
     private final Map<UUID, PlayerOrigin> cache = new java.util.concurrent.ConcurrentHashMap<>();
-    private final Map<UUID, Long> lastTick = new HashMap<>();
+    private final Map<UUID, Long> lastTick = new java.util.concurrent.ConcurrentHashMap<>();
     private final NamespacedKey modifierKey;
 
     public OriginService(NexusOrigins plugin, NexusAPI nexus, OriginRepository repository) {

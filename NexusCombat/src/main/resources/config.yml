@@ -70,7 +70,11 @@ safe-zones:
   # Tagged players can't walk, ride or teleport into a safe zone until their tag ends.
   block-entry-while-tagged: true
   # Your own safe zones: a box (from/to corners) or a sphere (x, y, z, radius).
+  # With NexusWorld installed, zones here are moved into NexusWorld regions (combat-<name>, pvp deny) on the next
+  # start and this list is emptied; make new safe zones with /region and the pvp flag instead.
   zones: {}
+  # Set by NexusCombat after that move. Regions with pvp deny are safe zones either way.
+  migrated-to-nexusworld: false
   #  spawn:
   #    world: world
   #    from: [-50, -64, -50]

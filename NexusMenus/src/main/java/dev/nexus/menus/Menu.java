@@ -36,6 +36,7 @@ public abstract class Menu implements InventoryHolder {
     private Boolean bedrockForm;
 
     private Player viewer;
+    private java.util.function.Function<Player, Component> titleResolver;
 
     protected Menu(Plugin owner, Component title, int rows) {
         this.owner = owner;
@@ -76,6 +77,14 @@ public abstract class Menu implements InventoryHolder {
     }
 
     /** Sets the menu the back button returns to. Returns this menu for chaining. */
+    /**
+     * Works out the title for the player the menu is first opened for (menu texts can be translated per player).
+     * Set by {@link MenuTemplate#configure(Menu)}.
+     */
+    public void titleResolver(java.util.function.Function<Player, Component> resolver) {
+        this.titleResolver = resolver;
+    }
+
     public Menu parent(Menu parent) {
         this.parent = parent;
         return this;
@@ -175,6 +184,12 @@ public abstract class Menu implements InventoryHolder {
             return false;
         }
         if (inventory == null) {
+            if (titleResolver != null) {
+                Component resolved = titleResolver.apply(player);
+                if (resolved != null) {
+                    title = resolved;
+                }
+            }
             inventory = Bukkit.createInventory(this, size(), title);
         }
         viewer = player;

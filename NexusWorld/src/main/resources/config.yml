@@ -1,0 +1,49 @@
+# ============================================================
+#  NexusWorld - admin regions. Players protect their own land with NexusClaims; NexusWorld is for the server's
+#  own areas (spawn, arenas, markets). Where a region sets a flag it wins over claims and other Nexus rules.
+#  Regions are stored per server in plugins/NexusWorld/regions/<world>.yml.
+# ============================================================
+config-version: 1
+
+wand:
+  # Selection wand (/region wand): left-click corner 1, right-click corner 2, sneak + right-click adds a polygon point.
+  material: BLAZE_ROD
+
+defaults:
+  # Applied to new regions made with /region define.
+  priority: 0
+  # e.g. ["build=deny", "break=deny"]
+  flags: []
+
+greetings:
+  # How greeting/farewell texts show: actionbar, chat or title.
+  display: actionbar
+
+fly:
+  # Turn flight on where a region allows fly and off where it denies it (survival/adventure players only).
+  manage: true
+
+blocked-commands:
+  # Let region members use commands the region blocks.
+  members-exempt: false
+
+protection:
+  # Items that change blocks when used on them; they need the build flag (wildcards allowed).
+  build-items: ["FLINT_AND_STEEL", "FIRE_CHARGE", "BONE_MEAL", "*_HOE", "*_SHOVEL", "*_AXE", "*_SPAWN_EGG",
+                "ARMOR_STAND", "*_BOAT", "*_RAFT", "*MINECART", "END_CRYSTAL", "ITEM_FRAME", "GLOW_ITEM_FRAME",
+                "PAINTING", "LEAD", "WATER_BUCKET", "LAVA_BUCKET", "POWDER_SNOW_BUCKET", "BRUSH"]
+
+# Milliseconds between "you can't do that here" messages for the same player and flag.
+deny-message-cooldown-ms: 1500
+
+migration:
+  # Done once on first start: NexusCombat safe zones and NexusSpawn spawn protection become regions.
+  # NexusCombat and NexusSpawn do the move themselves through the Nexus region API and record it in their configs.
+  combat-priority: 10
+  spawn-priority: 20
+
+commands:
+  region:
+    enabled: true
+    name: "region"
+    aliases: ["nregion", "nrg"]

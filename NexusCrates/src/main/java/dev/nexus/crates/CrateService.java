@@ -36,7 +36,7 @@ public final class CrateService {
     private final OpeningLog log;
     private final NamespacedKey keyTag;
     private final Map<UUID, Map<String, Integer>> virtualKeys = new java.util.concurrent.ConcurrentHashMap<>();
-    private final Set<UUID> busy = new HashSet<>();
+    private final Set<UUID> busy = java.util.concurrent.ConcurrentHashMap.newKeySet();
     private RandomGenerator random = RandomGenerator.getDefault();
 
     public CrateService(NexusCrates plugin, NexusAPI nexus, KeyRepository repo, OpeningLog log) {
@@ -136,8 +136,27 @@ public final class CrateService {
         }
     }
 
+    /** Last counted key items per player and crate, for placeholder requests from other threads. */
+    private final Map<String, Integer> physicalKeyCache = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /**
+     * Key items in the player's inventory. Inventories may only be read on the main thread; requests from other
+     * threads (PlaceholderAPI) get the last count made on the main thread (Stage 5).
+     */
     public int physicalKeys(Player player, Crate crate) {
-        return InventoryUtil.count(player.getInventory(), s -> crate.id().equals(keyCrate(s)));
+        String key = player.getUniqueId() + ":" + crate.id();
+        if (!org.bukkit.Bukkit.isPrimaryThread()) {
+            return physicalKeyCache.getOrDefault(key, 0);
+        }
+        int count = InventoryUtil.count(player.getInventory(), s -> crate.id().equals(keyCrate(s)));
+        physicalKeyCache.put(key, count);
+        return count;
+    }
+
+    /** Forgets cached counts of a player who left. */
+    public void forgetKeys(UUID uuid) {
+        String prefix = uuid + ":";
+        physicalKeyCache.keySet().removeIf(k -> k.startsWith(prefix));
     }
 
     // ---------------------------------------------------------------- opening

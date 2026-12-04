@@ -87,6 +87,10 @@ protection:
     hunger: true         # food doesn't go down
     hostile-mobs: true   # no natural hostile mob spawns
     explosions: true     # explosions don't break blocks
+  # With NexusWorld installed, this protection becomes the NexusWorld region "spawn" (same square, these flags as
+  # deny flags) once a main spawn exists; NexusWorld enforces it from then on (/region flags spawn to change it).
+  # Set by NexusSpawn after that move.
+  migrated-to-nexusworld: false
 
 commands:
   spawn:

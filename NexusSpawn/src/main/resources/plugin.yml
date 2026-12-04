@@ -6,7 +6,7 @@ description: Spawn points, first-join spawn, join and quit messages, respawning 
 authors: [Nexus]
 depend: [NexusCore, NexusMenus]
 # Loads after these so its join message and protection settle on top of theirs.
-softdepend: [NexusClaims, NexusCombat]
+softdepend: [NexusClaims, NexusCombat, NexusWorld]
 
 permissions:
   nexusspawn.use:

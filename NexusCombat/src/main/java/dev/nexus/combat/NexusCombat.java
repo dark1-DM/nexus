@@ -128,6 +128,13 @@ public class NexusCombat extends JavaPlugin {
         zones.load(config);
         zones.clearSources();
         CombatSettings s = combat.settings();
+        if (nexus.regions().available()) {
+            migrateZonesToRegions();
+            zones.load(config);
+            if (s.safeZones()) {
+                zones.addSource(new dev.nexus.combat.zone.RegionZones(nexus.regions()));
+            }
+        }
         if (s.safeZones() && s.worldGuard() && getServer().getPluginManager().isPluginEnabled("WorldGuard")) {
             try {
                 zones.addSource(new WorldGuardZones(s.worldGuardPvpDeny(), s.worldGuardRegions()));
@@ -140,6 +147,59 @@ public class NexusCombat extends JavaPlugin {
         if (s.safeZones() && !zones.areas().isEmpty()) {
             getLogger().info("Safe zones: " + String.join(", ", zones.areas().keySet()));
         }
+    }
+
+    /**
+     * Stage 5: safe zones from config.yml become NexusWorld regions (pvp deny) once, named {@code combat-<zone>}.
+     * Spheres become their bounding box. The zones are then removed from config.yml and the move is recorded under
+     * {@code safe-zones.migrated-to-nexusworld}.
+     */
+    private void migrateZonesToRegions() {
+        if (config.getBoolean("safe-zones.migrated-to-nexusworld", false) || zones.areas().isEmpty()) {
+            return;
+        }
+        int priority = 10;
+        org.bukkit.plugin.Plugin world = getServer().getPluginManager().getPlugin("NexusWorld");
+        if (world instanceof org.bukkit.plugin.java.JavaPlugin jp) {
+            priority = jp.getConfig().getInt("migration.combat-priority", 10);
+        }
+        java.util.List<String> moved = new java.util.ArrayList<>();
+        for (var e : zones.areas().entrySet()) {
+            dev.nexus.core.util.Area a = e.getValue();
+            int x1;
+            int y1;
+            int z1;
+            int x2;
+            int y2;
+            int z2;
+            if (a.isBox()) {
+                x1 = (int) Math.floor(a.min()[0]);
+                y1 = (int) Math.floor(a.min()[1]);
+                z1 = (int) Math.floor(a.min()[2]);
+                x2 = (int) Math.ceil(a.max()[0]) - 1;
+                y2 = (int) Math.ceil(a.max()[1]) - 1;
+                z2 = (int) Math.ceil(a.max()[2]) - 1;
+            } else {
+                int r = (int) Math.ceil(a.radius());
+                x1 = (int) Math.floor(a.x()) - r;
+                y1 = (int) Math.floor(a.y()) - r;
+                z1 = (int) Math.floor(a.z()) - r;
+                x2 = (int) Math.floor(a.x()) + r;
+                y2 = (int) Math.floor(a.y()) + r;
+                z2 = (int) Math.floor(a.z()) + r;
+            }
+            String id = ("combat-" + e.getKey()).toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9_-]", "-");
+            boolean created = nexus.regions().define(new dev.nexus.core.region.RegionSpec(id, a.world(), x1, y1, z1, x2, y2, z2,
+                    priority, java.util.Map.of("pvp", false), null, null, "NexusCombat migration"));
+            if (created || nexus.regions().exists(a.world(), id)) {
+                moved.add(e.getKey() + " -> " + id);
+            }
+        }
+        config.set("safe-zones.zones", new java.util.LinkedHashMap<>());
+        config.set("safe-zones.migrated-to-nexusworld", true);
+        config.save();
+        getLogger().info("Moved " + moved.size() + " safe zone(s) to NexusWorld regions: " + String.join(", ", moved));
+        nexus.audit().record(null, "CONSOLE", getName(), "migrate.safe-zones", "NexusWorld", String.join(", ", moved));
     }
 
     public void reload() {

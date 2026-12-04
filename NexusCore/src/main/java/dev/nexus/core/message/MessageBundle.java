@@ -127,6 +127,26 @@ public final class MessageBundle {
         return null;
     }
 
+    /**
+     * Raw value (a String or a List of Strings) of {@code key} from the viewer's language file, or null when no
+     * language file for that viewer defines it. Used for menu texts (API 8).
+     */
+    public Object translatedValue(String key, Player viewer) {
+        YamlConfiguration translated = translationFor(key, viewer);
+        if (translated == null) {
+            return null;
+        }
+        return translated.isList(key) ? translated.getStringList(key) : translated.getString(key);
+    }
+
+    /** Raw value (a String or a List of Strings) of {@code key} in the main messages file, or null (API 8). */
+    public Object mainValue(String key) {
+        if (file.raw().isList(key)) {
+            return file.raw().getStringList(key);
+        }
+        return file.raw().isString(key) ? file.raw().getString(key) : null;
+    }
+
     public ConfigFile file() {
         return file;
     }

@@ -32,6 +32,11 @@ public final class MessageService {
                 k -> new MessageBundle(plugin, configs.load(plugin, path), externalPlaceholders, soundPlayer, language));
     }
 
+    /** The already-loaded bundle at {@code path} for a plugin, or null (does not create one). API 8. */
+    public MessageBundle find(Plugin plugin, String path) {
+        return plugin == null ? null : bundles.get(plugin.getName() + ":" + path);
+    }
+
     /** Server language and per-player language switch (config.yml {@code language}, {@code per-player-language}). */
     public LanguageSettings language() {
         return language;

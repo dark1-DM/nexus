@@ -5,7 +5,7 @@ api-version: '26.3'
 description: Combat tagging, combat-log punishment, PvP toggles and new-player protection, part of the Nexus plugin ecosystem.
 authors: [Nexus]
 depend: [NexusCore, NexusMenus]
-softdepend: [WorldGuard]
+softdepend: [WorldGuard, NexusWorld]
 
 # /combat and /pvp are registered at runtime so their names and aliases can be changed in config.yml.
 

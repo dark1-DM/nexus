@@ -255,6 +255,10 @@ public final class ItemBuilder {
         if (placeholders == null || !placeholders.usedIn(text)) {
             return TextFormatter.parseItemCached(text);
         }
+        String inlined = placeholders.inline(text);
+        if (inlined != null) {
+            return TextFormatter.parseItemCached(inlined);
+        }
         return TextFormatter.parseItem(text, r != null ? r : resolvers(placeholders));
     }
 

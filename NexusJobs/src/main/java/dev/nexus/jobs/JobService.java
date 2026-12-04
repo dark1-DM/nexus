@@ -59,12 +59,12 @@ public final class JobService implements Listener {
     private final NexusAPI nexus;
     private final JobRepository repository;
     private final Map<UUID, PlayerJobs> cache = new java.util.concurrent.ConcurrentHashMap<>();
-    private final Map<UUID, Double> unpaid = new HashMap<>();
-    private final Map<UUID, Long> lastAction = new HashMap<>();
-    private final Map<UUID, Long> lastActionbar = new HashMap<>();
-    private final Map<UUID, Set<String>> limitNotified = new HashMap<>();
-    private final Map<UUID, Set<Long>> exploredChunks = new HashMap<>();
-    private final Map<String, Long> placePaid = new HashMap<>();
+    private final Map<UUID, Double> unpaid = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UUID, Long> lastAction = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UUID, Long> lastActionbar = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UUID, Set<String>> limitNotified = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UUID, Set<Long>> exploredChunks = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<String, Long> placePaid = new java.util.concurrent.ConcurrentHashMap<>();
     private final Map<String, List<JobRepository.TopEntry>> boards = new ConcurrentHashMap<>();
     private final Map<String, Integer> members = new ConcurrentHashMap<>();
     private boolean handedOver;
@@ -328,12 +328,12 @@ public final class JobService implements Listener {
         if (d == null) {
             return out;
         }
-        d.jobs.forEach((id, e) -> {
-            Job j = catalog().get(id);
-            if (e.active && j != null) {
+        for (Job j : catalog().all()) {
+            PlayerJobs.Entry e = d.jobs.get(j.id());
+            if (e != null && e.active) {
                 out.add(j);
             }
-        });
+        }
         return out;
     }
 

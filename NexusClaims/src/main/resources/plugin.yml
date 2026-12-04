@@ -6,7 +6,7 @@ description: Chunk claims with trust levels, flags, protection, claim blocks, tr
 authors: [Nexus]
 depend: [NexusCore, NexusMenus]
 # Load after these so their regions and claims can be checked.
-softdepend: [WorldGuard, GriefPrevention, WorldEdit, FastAsyncWorldEdit]
+softdepend: [WorldGuard, GriefPrevention, WorldEdit, FastAsyncWorldEdit, NexusWorld]
 
 # Commands (/claim, /claims, /unclaim, /trust, /untrust) are registered at runtime so their names and aliases
 # can be changed in config.yml.

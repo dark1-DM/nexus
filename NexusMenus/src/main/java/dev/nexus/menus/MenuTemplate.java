@@ -48,6 +48,13 @@ import java.util.function.Consumer;
  * Pages are available as {@code <page>} and {@code <pages>} in item text.
  * An item with {@code permission: some.node} is only shown and clickable for viewers with that permission; others
  * see its {@code locked} item instead (for example {@code locked: { preset: filler }}), or nothing.
+ * <p>
+ * Texts ({@code title}, item {@code name} and {@code lore}, and plugin texts read with {@link #text}/{@link #lines})
+ * are translatable: for a menu at {@code homes} in menus.yml, the item 'I' name is looked up as
+ * {@code menus.homes.items.I.name} in the plugin's messages.yml and its {@code lang/messages_<code>.yml} files.
+ * Order: the viewer's language file, then the value in menus.yml (servers that still have their own texts there keep
+ * them), then messages.yml. Preset buttons (back, close, ...) are translated with {@code presets.<preset>.name} and
+ * {@code .lore} in NexusMenus' language files.
  */
 public final class MenuTemplate {
 
@@ -55,6 +62,9 @@ public final class MenuTemplate {
     private final List<String> layout;
     private final ConfigurationSection items;
     private final ConfigurationSection root;
+    private final String textBase;
+    private Menu boundMenu;
+    private Placeholders titlePlaceholders;
 
     private MenuTemplate(ConfigurationSection root) {
         this.root = root;
@@ -81,6 +91,7 @@ public final class MenuTemplate {
         }
         this.layout = Collections.unmodifiableList(rows);
         this.items = root.getConfigurationSection("items");
+        this.textBase = "menus." + root.getCurrentPath();
     }
 
     public static MenuTemplate from(ConfigurationSection section) {
@@ -95,12 +106,21 @@ public final class MenuTemplate {
     }
 
     public Component title(Placeholders placeholders) {
-        String text = placeholders == null ? title : placeholders.applyBraces(title);
+        this.titlePlaceholders = placeholders;
+        return titleFor(viewer(), placeholders);
+    }
+
+    private Component titleFor(Player viewer, Placeholders placeholders) {
+        String raw = text("title", title, viewer);
+        String text = placeholders == null ? raw : placeholders.applyBraces(raw);
         return TextFormatter.parse(text, placeholders == null ? new TagResolver[0] : placeholders.toResolvers());
     }
 
-    /** Applies the menu-level settings (permission, open sound) to a menu. */
+    /** Applies the menu-level settings (permission, open sound, per-player title) to a menu. */
     public <M extends Menu> M configure(M menu) {
+        bind(menu);
+        Placeholders ph = titlePlaceholders;
+        menu.titleResolver(player -> titleFor(player, ph));
         String perm = root.getString("permission", "");
         if (!perm.isBlank()) {
             menu.permission(perm);
@@ -132,11 +152,146 @@ public final class MenuTemplate {
 
     /** Builds an item from a sub-section of this menu's config, e.g. {@code entry-item}. */
     public ItemStack item(String path, Placeholders placeholders) {
-        return ItemParser.parse(root.getConfigurationSection(path), placeholders);
+        return ItemParser.parse(localized(root.getConfigurationSection(path), path), placeholders);
     }
 
     public ItemBuilder itemBuilder(String path, Placeholders placeholders) {
-        return ItemParser.builder(root.getConfigurationSection(path), placeholders);
+        return ItemParser.builder(localized(root.getConfigurationSection(path), path), placeholders);
+    }
+
+    // ------------------------------------------------------------------ translations
+
+    /** Ties this template to the menu it draws, so texts follow the menu viewer's language. */
+    public MenuTemplate bind(Menu menu) {
+        this.boundMenu = menu;
+        return this;
+    }
+
+    private Player viewer() {
+        return boundMenu == null ? null : boundMenu.viewer();
+    }
+
+    private List<dev.nexus.core.message.MessageBundle> bundles() {
+        List<dev.nexus.core.message.MessageBundle> out = new ArrayList<>(2);
+        dev.nexus.core.api.NexusAPI api = dev.nexus.core.api.Nexus.isAvailable() ? dev.nexus.core.api.Nexus.api() : null;
+        if (api == null) {
+            return out;
+        }
+        if (boundMenu != null) {
+            dev.nexus.core.message.MessageBundle own = api.messages().find(boundMenu.owner(), "messages.yml");
+            if (own != null) {
+                out.add(own);
+            }
+        }
+        NexusMenus menus = NexusMenus.get();
+        if (menus != null) {
+            dev.nexus.core.message.MessageBundle shared = api.messages().find(menus, "messages.yml");
+            if (shared != null && !out.contains(shared)) {
+                out.add(shared);
+            }
+        }
+        return out;
+    }
+
+    /** The text value (String or List) at {@code sub} below this menu, or null. See the class comment for the order. */
+    private Object value(String sub, Player viewer) {
+        String key = textBase + "." + sub;
+        List<dev.nexus.core.message.MessageBundle> bundles = bundles();
+        for (dev.nexus.core.message.MessageBundle b : bundles) {
+            Object t = b.translatedValue(key, viewer);
+            if (t != null) {
+                return t;
+            }
+        }
+        if (root.isString(sub) || root.isList(sub)) {
+            return root.isList(sub) ? root.getStringList(sub) : root.getString(sub);
+        }
+        for (dev.nexus.core.message.MessageBundle b : bundles) {
+            Object m = b.mainValue(key);
+            if (m != null) {
+                return m;
+            }
+        }
+        return null;
+    }
+
+    /** A translatable single-line text below this menu (e.g. {@code reward-name}), or {@code def}. */
+    public String text(String sub, String def) {
+        return text(sub, def, viewer());
+    }
+
+    private String text(String sub, String def, Player viewer) {
+        Object v = value(sub, viewer);
+        if (v instanceof String str) {
+            return str;
+        }
+        if (v instanceof List<?> list) {
+            return String.join("\n", list.stream().map(String::valueOf).toList());
+        }
+        return def;
+    }
+
+    /** Translatable lines below this menu (e.g. {@code crate-lore}); empty when absent. */
+    public List<String> lines(String sub) {
+        Object v = value(sub, viewer());
+        if (v instanceof List<?> list) {
+            return list.stream().map(String::valueOf).toList();
+        }
+        if (v instanceof String str) {
+            return str.isEmpty() ? List.of() : List.of(str);
+        }
+        return List.of();
+    }
+
+    /**
+     * The item section at {@code sub} with its name and lore replaced by their translations; the section itself when
+     * nothing changes.
+     */
+    ConfigurationSection localized(ConfigurationSection def, String sub) {
+        if (def == null) {
+            return null;
+        }
+        Player viewer = viewer();
+        Object name = value(sub + ".name", viewer);
+        Object lore = value(sub + ".lore", viewer);
+        String preset = def.getString("preset");
+        if (preset != null && !def.contains("name")) {
+            for (dev.nexus.core.message.MessageBundle b : bundles()) {
+                Object pn = b.translatedValue("presets." + preset.toLowerCase(Locale.ROOT) + ".name", viewer);
+                Object pl = b.translatedValue("presets." + preset.toLowerCase(Locale.ROOT) + ".lore", viewer);
+                if (pn != null || pl != null) {
+                    name = name == null ? pn : name;
+                    lore = lore == null ? pl : lore;
+                    break;
+                }
+            }
+        }
+        ConfigurationSection unavailable = def.getConfigurationSection("unavailable");
+        ConfigurationSection locked = def.getConfigurationSection("locked");
+        ConfigurationSection unavailableL = unavailable == null ? null : localized(unavailable, sub + ".unavailable");
+        ConfigurationSection lockedL = locked == null ? null : localized(locked, sub + ".locked");
+        boolean sameName = name == null || java.util.Objects.equals(name, def.get("name"));
+        boolean sameLore = lore == null || (def.isList("lore") && java.util.Objects.equals(lore, def.getStringList("lore")));
+        if (sameName && sameLore && unavailableL == unavailable && lockedL == locked) {
+            return def;
+        }
+        org.bukkit.configuration.MemoryConfiguration copy = new org.bukkit.configuration.MemoryConfiguration();
+        for (String key : def.getKeys(false)) {
+            copy.set(key, def.get(key));
+        }
+        if (name != null) {
+            copy.set("name", name instanceof List<?> l ? String.join(" ", l.stream().map(String::valueOf).toList()) : name);
+        }
+        if (lore != null) {
+            copy.set("lore", lore instanceof String str ? List.of(str) : lore);
+        }
+        if (unavailableL != null) {
+            copy.set("unavailable", unavailableL);
+        }
+        if (lockedL != null) {
+            copy.set("locked", lockedL);
+        }
+        return copy;
     }
 
     /**
@@ -145,6 +300,9 @@ public final class MenuTemplate {
      * @param handlers handlers for custom action names (may be empty or null)
      */
     public void apply(Menu menu, Placeholders placeholders, Map<String, Consumer<MenuClick>> handlers) {
+        if (boundMenu == null) {
+            bind(menu);
+        }
         if (items == null) {
             return;
         }
@@ -158,7 +316,7 @@ public final class MenuTemplate {
             }
         }
         for (String key : items.getKeys(false)) {
-            ConfigurationSection def = items.getConfigurationSection(key);
+            ConfigurationSection def = localized(items.getConfigurationSection(key), "items." + key);
             if (def == null) {
                 continue;
             }

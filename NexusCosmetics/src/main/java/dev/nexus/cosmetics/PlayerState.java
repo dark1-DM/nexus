@@ -11,7 +11,7 @@ import java.util.Set;
 final class PlayerState {
 
     final Set<String> unlocked = java.util.concurrent.ConcurrentHashMap.newKeySet();
-    final Map<CosmeticType, String> equipped = new EnumMap<>(CosmeticType.class);
+    final Map<CosmeticType, String> equipped = new java.util.concurrent.ConcurrentHashMap<>(); // read by PlaceholderAPI threads
     boolean hideOthers;
     Location lastLocation;
     long lastMoveMillis = System.currentTimeMillis();

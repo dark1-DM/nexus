@@ -80,6 +80,7 @@ public class NexusCore extends JavaPlugin implements NexusAPI, Listener {
     private ConfigFile integrationsConfig;
     private VersionService versions;
     private AuditLog audit;
+    private final dev.nexus.core.region.RegionService regions = new dev.nexus.core.region.RegionService(java.util.logging.Logger.getLogger("NexusCore"));
     private PlacedBlockTracker placedBlocks;
     private dev.nexus.core.item.CustomItemService customItems;
     private ProgressListener progress;
@@ -548,6 +549,11 @@ public class NexusCore extends JavaPlugin implements NexusAPI, Listener {
     @Override
     public VersionService versions() {
         return versions;
+    }
+
+    @Override
+    public dev.nexus.core.region.RegionService regions() {
+        return regions;
     }
 
     @Override

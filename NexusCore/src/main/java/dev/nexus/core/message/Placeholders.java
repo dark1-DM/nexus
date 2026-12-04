@@ -20,6 +20,8 @@ import java.util.Map;
 public final class Placeholders {
 
     private final Map<String, TagResolver> resolvers = new LinkedHashMap<>();
+    /** Plain-text values (added with {@link #add}), so templates using only these can be cached once filled in. */
+    private final Map<String, String> plainValues = new java.util.HashMap<>();
 
     private Placeholders() {
     }
@@ -45,8 +47,11 @@ public final class Placeholders {
         String k = normalise(key);
         if (value instanceof Component component) {
             resolvers.put(k, Placeholder.component(k, component));
+            plainValues.remove(k);
         } else {
-            resolvers.put(k, Placeholder.unparsed(k, String.valueOf(value)));
+            String text = String.valueOf(value);
+            resolvers.put(k, Placeholder.unparsed(k, text));
+            plainValues.put(k, text);
         }
         return this;
     }
@@ -55,12 +60,21 @@ public final class Placeholders {
     public Placeholders parsed(String key, String value) {
         String k = normalise(key);
         resolvers.put(k, Placeholder.component(k, TextFormatter.parse(value)));
+        plainValues.remove(k);
         return this;
     }
 
     public Placeholders addAll(Placeholders other) {
         if (other != null) {
             resolvers.putAll(other.resolvers);
+            for (String key : other.resolvers.keySet()) {
+                String plain = other.plainValues.get(key);
+                if (plain != null) {
+                    plainValues.put(key, plain);
+                } else {
+                    plainValues.remove(key);
+                }
+            }
         }
         return this;
     }
@@ -87,6 +101,34 @@ public final class Placeholders {
             }
         }
         return false;
+    }
+
+    /**
+     * The template with every placeholder it uses filled in as escaped text, or null when it uses a placeholder whose
+     * value is a component (those need the resolver). The result is the same for the same values, so its parsed form
+     * can be cached: a menu parses each line once per distinct text (and language) instead of on every render.
+     */
+    public String inline(String text) {
+        if (text == null || text.indexOf('<') < 0) {
+            return text;
+        }
+        String out = text;
+        for (Map.Entry<String, TagResolver> e : resolvers.entrySet()) {
+            String tag = "<" + e.getKey() + ">";
+            if (!out.contains("<" + e.getKey())) {
+                continue;
+            }
+            String plain = plainValues.get(e.getKey());
+            if (plain == null || plain.indexOf('&') >= 0 || plain.indexOf('\u00a7') >= 0
+                    || out.contains("<" + e.getKey() + ":")) {
+                return null;
+            }
+            out = out.replace(tag, TextFormatter.escape(plain));
+            if (out.contains("<" + e.getKey())) {
+                return null; // e.g. <key> used as a closing/argument form we can't inline
+            }
+        }
+        return out;
     }
 
     public TagResolver[] toResolvers() {

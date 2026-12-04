@@ -43,6 +43,7 @@ public class NexusSpawn extends JavaPlugin {
         messages = nexus.messages().load(this, "messages.yml");
         spawns = new SpawnService(this, nexus, spawnsFile);
         protection = new SpawnProtection(this);
+        protection.migrateToRegions();
         onboarding = new Onboarding(this);
         getServer().getPluginManager().registerEvents(onboarding, this);
         if (spawns.all().isEmpty()) {
@@ -90,6 +91,8 @@ public class NexusSpawn extends JavaPlugin {
         menus.reload();
         messages.reload();
         spawns.load();
+        protection.reload();
+        protection.migrateToRegions();
         nexus.commands().unregisterAll(this);
         SpawnCommands.registerAll(this);
         dev.nexus.menus.NexusMenus.closeMenusOf(this);

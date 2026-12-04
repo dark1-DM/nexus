@@ -63,11 +63,11 @@ public final class SkillService implements Listener {
     private final NexusAPI nexus;
     private final SkillRepository repository;
     private final Map<UUID, PlayerSkills> cache = new java.util.concurrent.ConcurrentHashMap<>();
-    private final Map<UUID, Map<String, Double>> pending = new HashMap<>();
-    private final Set<Location> doubleDrops = new HashSet<>();
-    private final Map<UUID, BossBar> bars = new HashMap<>();
-    private final Map<UUID, Integer> barTasks = new HashMap<>();
-    private final Map<UUID, Long> lastActionbar = new HashMap<>();
+    private final Map<UUID, Map<String, Double>> pending = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Set<Location> doubleDrops = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    private final Map<UUID, BossBar> bars = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UUID, Integer> barTasks = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UUID, Long> lastActionbar = new java.util.concurrent.ConcurrentHashMap<>();
     private final Map<String, List<SkillRepository.TopEntry>> boards = new ConcurrentHashMap<>();
     private final NamespacedKey healthKey;
     private AuraSkillsHook aura;

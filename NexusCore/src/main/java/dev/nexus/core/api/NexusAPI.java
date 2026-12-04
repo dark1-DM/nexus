@@ -97,6 +97,9 @@ public interface NexusAPI {
     /** Custom items by {@code namespace:id} (NexusItems, ItemsAdder, MMOItems, MythicMobs). API 3. */
     dev.nexus.core.item.CustomItemService customItems();
 
+    /** Admin regions (NexusWorld) when installed; safe to call without it. API 8. */
+    dev.nexus.core.region.RegionService regions();
+
     /** Reloads NexusCore and every registered module; returns the names of modules that failed. */
     java.util.List<String> reloadAll();
 }

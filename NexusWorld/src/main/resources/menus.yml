@@ -1,0 +1,79 @@
+# ============================================================
+#  NexusWorld menus: layout, materials and actions. The texts (title, names, lore) are in messages.yml under
+#  "menus:" so they can be translated in lang/messages_<code>.yml. A name or lore written here still wins.
+#  Built-in actions: close, back, previous-page, next-page, refresh, command:<cmd>.
+# ============================================================
+
+# Plugin actions: create, wand, toggle-world. '.' slots list the regions.
+regions:
+  layout:
+    - "a###I###b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<#W#N#T#C>"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    '<': { preset: previous-page, unavailable: { preset: filler } }
+    '>': { preset: next-page, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'I': { material: GRASS_BLOCK }
+    'W': { material: BLAZE_ROD, action: wand, permission: nexusworld.wand, locked: { preset: filler } }
+    'N': { material: LIME_DYE, action: create, permission: nexusworld.command.define, locked: { preset: filler } }
+    'T': { material: COMPASS, action: toggle-world }
+  # One per region; the material shows the shape. Placeholders: <region> <world> <priority> <type> <shape>
+  # <parent> <flag_count> <owners> <members>
+  region-item:
+    material: MAP
+  empty-item:
+    material: STRUCTURE_VOID
+
+# Plugin actions: flags, teleport, priority, members, greeting, farewell, redefine, delete.
+region:
+  layout:
+    - "a###i###b"
+    - "#F#P#M#T#"
+    - "#G#L#R#D#"
+    - "b###B###C"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'i': { material: MAP }
+    'F': { material: WHITE_BANNER, action: flags }
+    'P': { material: COMPARATOR, action: priority }
+    'M': { material: PLAYER_HEAD, action: members }
+    'T': { material: ENDER_PEARL, action: teleport }
+    'G': { material: OAK_SIGN, action: greeting }
+    'L': { material: DARK_OAK_SIGN, action: farewell }
+    'R': { material: BLAZE_ROD, action: redefine }
+    'D': { material: BARRIER, action: delete }
+
+# Plugin action: commands. '.' slots list the flags. The item material is the flag's icon (flag-icons below).
+flags:
+  layout:
+    - "a###i###b"
+    - "#.......#"
+    - "#.......#"
+    - "b###K###a"
+    - "<##B#C##>"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    '<': { preset: previous-page, unavailable: { preset: filler } }
+    '>': { preset: next-page, unavailable: { preset: filler } }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'i': { material: WHITE_BANNER }
+    'K': { material: COMMAND_BLOCK, action: commands }
+  flag-item-allow: { material: LIME_DYE }
+  flag-item-deny: { material: RED_DYE }
+  flag-item-unset: { material: GRAY_DYE }
+  # Leave empty to use the built-in icon of each flag.
+  flag-icons: {}
