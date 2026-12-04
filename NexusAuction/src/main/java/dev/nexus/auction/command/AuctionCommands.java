@@ -72,6 +72,46 @@ public final class AuctionCommands {
                 }).completes((sender, args) -> args.length == 1 ? List.of("100", "1k", "10k")
                         : args.length == 2 && sender instanceof Player p
                         ? List.of(String.valueOf(Math.max(1, p.getInventory().getItemInMainHand().getAmount()))) : List.of()));
+        cmd.addSub(SubCommand.of("auction").aliases("start").permission("nexusauction.bid.create").playerOnly().minArgs(1)
+                .executes(ctx -> {
+                    double price = AuctionService.parsePrice(ctx.arg(0));
+                    int amount = 0;
+                    if (ctx.size() >= 2) {
+                        var parsed = ctx.intArg(1, 1, 64 * 64);
+                        if (parsed.isEmpty()) {
+                            return;
+                        }
+                        amount = parsed.getAsInt();
+                    }
+                    Player player = ctx.player();
+                    auctions.create(player, price, amount, true).thenAccept(result -> {
+                        if (result.result() == AuctionResult.LISTED) {
+                            msg.send(player, "auction.started", auctions.placeholders(result.listing()));
+                            if (result.fee() > 0) {
+                                msg.send(player, "auction.fee-paid", Placeholders.of("fee",
+                                        plugin.nexus().economy().format(result.fee())));
+                            }
+                        } else {
+                            auctions.report(player, result.result(), result.listing());
+                        }
+                    });
+                }).completes((sender, args) -> args.length == 1 ? List.of("100", "1k", "10k") : List.of()));
+        cmd.addSub(SubCommand.of("bid").permission("nexusauction.bid").playerOnly().minArgs(2).executes(ctx -> {
+            Player player = ctx.player();
+            var listing = auctions.get(ctx.arg(0)).filter(Listing::isActive);
+            if (listing.isEmpty()) {
+                auctions.report(player, AuctionResult.NOT_FOUND, null);
+                return;
+            }
+            Listing l = listing.get();
+            double amount = ctx.arg(1).equalsIgnoreCase("min") ? auctions.minimumBid(l)
+                    : AuctionService.parsePrice(ctx.arg(1));
+            auctions.placeBid(player, l.id(), amount).thenAccept(r ->
+                    auctions.report(player, r, auctions.get(l.id()).orElse(l)));
+        }).completes((sender, args) -> args.length == 1
+                ? auctions.active(AuctionSort.ENDING, null).stream().filter(auctions::isAuction)
+                        .map(Listing::shortId).limit(50).toList()
+                : args.length == 2 ? List.of("min") : List.of()));
         cmd.addSub(SubCommand.of("search").aliases("find").playerOnly().minArgs(1)
                 .executes(ctx -> new AuctionMenu(plugin, ctx.player(), ctx.joined(0)).open(ctx.player())));
         cmd.addSub(SubCommand.of("category").aliases("cat").playerOnly().minArgs(1).executes(ctx -> {

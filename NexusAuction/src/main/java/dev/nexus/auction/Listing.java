@@ -50,6 +50,11 @@ public record Listing(String id, UUID seller, String sellerName, ItemStack item,
                 true, sellerNotified, fee, tax, removedBy);
     }
 
+    public Listing withExpiry(long at) {
+        return new Listing(id, seller, sellerName, item, price, createdAt, at, status, buyer, buyerName, closedAt,
+                claimed, sellerNotified, fee, tax, removedBy);
+    }
+
     public Listing withNotified() {
         return notified(true);
     }

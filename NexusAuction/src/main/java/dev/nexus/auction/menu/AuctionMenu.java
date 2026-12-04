@@ -35,6 +35,7 @@ public final class AuctionMenu extends PaginatedMenu {
     private AuctionSort sort;
     private String search;
     private AuctionCategories.Category category;
+    private AuctionService.Filter filter = AuctionService.Filter.NONE;
 
     public AuctionMenu(NexusAuction plugin, Player viewer, String search) {
         this(plugin, viewer, search, false);
@@ -69,6 +70,16 @@ public final class AuctionMenu extends PaginatedMenu {
         return category;
     }
 
+    public AuctionService.Filter filter() {
+        return filter;
+    }
+
+    /** Sets the listing kind and price range filter (Stage 5). */
+    public AuctionMenu filter(AuctionService.Filter filter) {
+        this.filter = filter == null ? AuctionService.Filter.NONE : filter;
+        return this;
+    }
+
     /** Shows only one category (null = all). */
     public AuctionMenu category(AuctionCategories.Category category) {
         this.category = category;
@@ -85,13 +96,15 @@ public final class AuctionMenu extends PaginatedMenu {
         AuctionService auctions = plugin.auctions();
         boolean admin = plugin.nexus().permissions().has(viewer, "nexusauction.admin.manage");
         List<MenuItem> out = new ArrayList<>();
-        for (Listing l : auctions.active(sort, search, category)) {
+        for (Listing l : auctions.active(sort, search, category, filter)) {
             boolean own = l.seller().equals(viewer.getUniqueId());
+            boolean auction = auctions.isAuction(l);
             Placeholders ph = auctions.placeholders(l);
-            String action = moderation ? "remove-lines" : own ? "own-lines" : "buy-lines";
+            String action = moderation ? "remove-lines" : own ? "own-lines" : auction ? "bid-lines" : "buy-lines";
+            String info = auction ? "auction-lines" : "listing-lines";
             var stack = admin
-                    ? AuctionMenus.display(template, l, ph, "listing-lines", action, "admin-lines")
-                    : AuctionMenus.display(template, l, ph, "listing-lines", action);
+                    ? AuctionMenus.display(template, l, ph, info, action, "admin-lines")
+                    : AuctionMenus.display(template, l, ph, info, action);
             out.add(MenuItem.of(stack, click -> onListingClick(click.player(), l.id())));
         }
         return out;
@@ -115,6 +128,10 @@ public final class AuctionMenu extends PaginatedMenu {
             confirmCancel(plugin, this, player, l);
             return;
         }
+        if (auctions.isAuction(l)) {
+            promptBid(plugin, this, player, l);
+            return;
+        }
         if (!plugin.nexus().permissions().has(player, "nexusauction.buy")) {
             plugin.nexus().coreMessages().send(player, "general.no-permission");
             return;
@@ -131,6 +148,38 @@ public final class AuctionMenu extends PaginatedMenu {
                     }
                 }))
                 .open(player);
+    }
+
+    /**
+     * Asks for a bid in chat (the minimum is suggested; typing "min" or nothing but the minimum bids exactly that)
+     * and places it. Reopens {@code parent} afterwards.
+     */
+    static void promptBid(NexusAuction plugin, PaginatedMenu parent, Player player, Listing l) {
+        AuctionService auctions = plugin.auctions();
+        if (!plugin.nexus().permissions().has(player, "nexusauction.bid")) {
+            plugin.nexus().coreMessages().send(player, "general.no-permission");
+            return;
+        }
+        player.closeInventory();
+        plugin.nexus().chatInput().request(player, plugin.messages().text("prompt.bid",
+                "<gray>Type your bid (at least <min_bid>):", player).replace("<min_bid>",
+                plugin.nexus().economy().format(auctions.minimumBid(l)))).thenAccept(input -> {
+            if (!player.isOnline()) {
+                return;
+            }
+            if (input.isEmpty()) {
+                parent.open(player);
+                return;
+            }
+            String text = input.get().trim();
+            double amount = text.equalsIgnoreCase("min") ? auctions.minimumBid(l) : AuctionService.parsePrice(text);
+            auctions.placeBid(player, l.id(), amount).thenAccept(r -> {
+                auctions.report(player, r, auctions.get(l.id()).orElse(l));
+                if (player.isOnline()) {
+                    parent.open(player);
+                }
+            });
+        });
     }
 
     /** Staff: asks to remove a listing; the item goes back to the seller's collection box. */
@@ -189,7 +238,10 @@ public final class AuctionMenu extends PaginatedMenu {
                 .parsed("category", category == null ? all : category.name())
                 .parsed("next_category", nextCategory == null ? all : nextCategory.name())
                 .add("search", search == null ? none : search)
-                .add("count", auctions.active(sort, search, category).size())
+                .add("count", auctions.active(sort, search, category, filter).size())
+                .parsed("mode", label("filter." + filter.mode().id()))
+                .parsed("next_mode", label("filter." + filter.mode().next().id()))
+                .add("price_range", filter.hasPriceRange() ? rangeText() : label("filter.any-price"))
                 .add("my_listings", auctions.activeBy(viewer.getUniqueId()).size())
                 .add("limit", auctions.limitText(viewer))
                 .add("collect", auctions.returns(viewer.getUniqueId()).size())
@@ -216,7 +268,14 @@ public final class AuctionMenu extends PaginatedMenu {
         actions.put("my-listings", click -> new MyListingsMenu(plugin, viewer.getUniqueId(), viewer.getName())
                 .parent(this).open(click.player()));
         actions.put("collection", click -> new CollectionMenu(plugin, click.player()).parent(this).open(click.player()));
-        actions.put("sell-item", this::promptSell);
+        actions.put("sell-item", click -> promptSell(click, false));
+        actions.put("auction-item", click -> promptSell(click, true));
+        actions.put("cycle-mode", click -> {
+            filter = filter.mode(filter.mode().next());
+            setPage(0);
+            refresh();
+        });
+        actions.put("price-range", this::promptRange);
         template.apply(this, ph, actions);
         if (category != null) {
             for (int slot : template.slots('K')) {
@@ -252,9 +311,44 @@ public final class AuctionMenu extends PaginatedMenu {
         });
     }
 
-    private void promptSell(MenuClick click) {
+    private String rangeText() {
+        var eco = plugin.nexus().economy();
+        String min = filter.minPrice() > 0 ? eco.format(filter.minPrice()) : "0";
+        String max = filter.maxPrice() < Double.MAX_VALUE ? eco.format(filter.maxPrice()) : "∞";
+        return min + " - " + max;
+    }
+
+    private void promptRange(MenuClick click) {
         Player player = click.player();
-        if (!plugin.nexus().permissions().has(player, "nexusauction.sell")) {
+        if (click.isRight() && filter.hasPriceRange()) {
+            filter = filter.price(0, 0);
+            setPage(0);
+            refresh();
+            return;
+        }
+        player.closeInventory();
+        plugin.nexus().chatInput().request(player, plugin.messages().text("prompt.price-range",
+                "<gray>Type a price range, e.g. <white>100-5k</white>, <white>1k-</white> or <white>any</white>:",
+                player)).thenAccept(input -> {
+            if (!player.isOnline()) {
+                return;
+            }
+            input.ifPresent(text -> {
+                double[] range = AuctionService.Filter.parseRange(text);
+                if (range == null) {
+                    plugin.messages().send(player, "error.invalid-range");
+                } else {
+                    filter = filter.price(range[0], range[1] == Double.MAX_VALUE ? 0 : range[1]);
+                }
+            });
+            setPage(0);
+            open(player);
+        });
+    }
+
+    private void promptSell(MenuClick click, boolean bidding) {
+        Player player = click.player();
+        if (!plugin.nexus().permissions().has(player, bidding ? "nexusauction.bid.create" : "nexusauction.sell")) {
             plugin.nexus().coreMessages().send(player, "general.no-permission");
             return;
         }
@@ -263,13 +357,14 @@ public final class AuctionMenu extends PaginatedMenu {
             return;
         }
         player.closeInventory();
-        plugin.nexus().chatInput().request(player, plugin.messages().text("prompt.price",
-                "<gray>Type the price for the item in your hand:", player)).thenAccept(input -> {
+        plugin.nexus().chatInput().request(player, plugin.messages().text(bidding ? "prompt.starting-bid" : "prompt.price",
+                bidding ? "<gray>Type the starting bid for the item in your hand:"
+                        : "<gray>Type the price for the item in your hand:", player)).thenAccept(input -> {
             if (!player.isOnline() || input.isEmpty()) {
                 return;
             }
             double price = AuctionService.parsePrice(input.get());
-            plugin.auctions().create(player, price, 0).thenAccept(result -> {
+            plugin.auctions().create(player, price, 0, bidding).thenAccept(result -> {
                 plugin.auctions().report(player, result.result(), result.listing());
                 if (player.isOnline()) {
                     open(player);

@@ -9,16 +9,18 @@
 # Frame placeholders: <sort> <next_sort> <category> <next_category> <search> <count> <my_listings> <limit>
 #                     <collect> <balance>
 # Listing placeholders (all auction menus): <id> <item> <amount> <price> <tax> <fee> <seller> <buyer> <category>
-#                     <time_left> <date> <removed_by>
+#                     <time_left> <date> <removed_by> <mode>; bidding auctions also <bid> <bids> <bidder> <min_bid>
+# Stage 5 actions: auction-item (start a bidding auction), cycle-mode (all / buy now / auctions),
+#                  price-range (click: type a range; right-click: clear). Frame: <mode> <next_mode> <price_range>
 browse:
   title: "<gradient:#7F5AF0:#4F8CFF><bold>AUCTION</bold></gradient> <dark_gray>› <gray>Browse"
   layout:
-    - "K#S#I#F#X"
+    - "KTS#I#FRX"
     - "#.......#"
     - "#.......#"
     - "#.......#"
     - "#.......#"
-    - "<M#HCL#P>"
+    - "<M#HCLAP>"
   items:
     '#': { preset: filler }
     'a': { preset: accent-purple }
@@ -94,15 +96,52 @@ browse:
         - ""
         - "<#5CE1A0>Click and type a price in chat"
       action: sell-item
+    'A':
+      material: CLOCK
+      name: "<#FFB86B><bold>+ Auction item in hand"
+      lore:
+        - "<gray>Players bid; the highest bid"
+        - "<gray>wins when the auction ends."
+        - ""
+        - "<#FFB86B>Click and type a starting bid"
+      action: auction-item
+    'T':
+      material: NAME_TAG
+      name: "<#FFB86B>Show: <white><mode>"
+      lore:
+        - "<gray>Next: <white><next_mode>"
+        - ""
+        - "<#FFB86B>Click to change"
+      action: cycle-mode
+    'R':
+      material: GOLD_NUGGET
+      name: "<#5CE1A0>Price: <white><price_range>"
+      lore:
+        - "<gray>Only listings in this price range"
+        - ""
+        - "<#5CE1A0>Click <gray>to type a range"
+        - "<#5CE1A0>Right-click <gray>to clear"
+      action: price-range
   listing-lines:
     - ""
     - "<dark_gray>────────────"
     - "<gray>Price: <#5CE1A0><price>"
     - "<gray>Seller: <white><seller>"
     - "<gray>Ends in: <white><time_left>"
+  # Used instead of listing-lines for bidding auctions.
+  auction-lines:
+    - ""
+    - "<dark_gray>────────────"
+    - "<#FFB86B>Auction <dark_gray>· <gray><bids> bids"
+    - "<gray>Highest bid: <#5CE1A0><bid> <dark_gray>(<bidder>)"
+    - "<gray>Seller: <white><seller>"
+    - "<gray>Ends in: <white><time_left>"
   buy-lines:
     - ""
     - "<#5CE1A0>Click to buy"
+  bid-lines:
+    - ""
+    - "<#FFB86B>Click to bid <gray>(at least <white><min_bid></white>)"
   own-lines:
     - ""
     - "<#FF5C7A>Your listing · click to cancel"

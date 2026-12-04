@@ -44,9 +44,11 @@ public class NexusAuction extends JavaPlugin {
         menus = nexus.configs().load(this, "menus.yml");
         messages = nexus.messages().load(this, "messages.yml");
         List<Listing> open;
+        java.util.Map<String, Bid> bids;
         try {
             repository = new ListingRepository(nexus.database(), getLogger());
             open = repository.loadOpen();
+            bids = repository.loadBids();
         } catch (SQLException e) {
             getLogger().log(Level.SEVERE, "Could not load the auction house from the database; disabling NexusAuction.", e);
             getServer().getPluginManager().disablePlugin(this);
@@ -55,6 +57,7 @@ public class NexusAuction extends JavaPlugin {
         auctions = new AuctionService(this, nexus, repository, AuctionSettings.from(config),
                 AuctionCategories.from(config, getLogger()), messages);
         auctions.load(open);
+        auctions.loadBids(bids);
         auctions.onChange(v -> AuctionMenus.refreshAll(this));
         getServer().getPluginManager().registerEvents(auctions, this);
         getLogger().info("Loaded " + open.stream().filter(Listing::isActive).count() + " active listings.");
@@ -91,6 +94,10 @@ public class NexusAuction extends JavaPlugin {
         }
         if (expiryTask != null) {
             expiryTask.cancel();
+        }
+        if (auctions != null && !auctions.awaitPending(config.getInt("shutdown.await-writes-ms", 5000))) {
+            getLogger().warning(auctions.pendingWrites() + " auction changes were still being written at shutdown; "
+                    + "they finish in the background if the database allows it.");
         }
         if (nexus != null) {
             nexus.placeholders().unregister("auction");

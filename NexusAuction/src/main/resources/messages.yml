@@ -16,6 +16,16 @@ sort:
   cheapest: "Lowest price"
   priciest: "Highest price"
   ending: "Ending soon"
+# Browse filter (Stage 5)
+filter:
+  all: "Everything"
+  buy-now: "Buy now"
+  auctions: "Auctions"
+  any-price: "Any"
+mode:
+  auction: "<#FFB86B>Auction"
+  buy-now: "<#5CE1A0>Buy now"
+no-bidder: "nobody"
 reason:
   expired: "<#FF5C7A>Expired"
   cancelled: "<gray>Cancelled"
@@ -42,6 +52,14 @@ auction:
   claimed: "<prefix><#5CE1A0>Collected <white><amount>× <item></white>."
   claimed-all: "<prefix><#5CE1A0>Collected <white><count></white> items."
   claimed-some: "<prefix><yellow>Collected <white><count></white> items; <white><left></white> didn't fit in your inventory."
+  bid-placed:
+    - "<prefix><#5CE1A0>You bid <white><bid></white> on <white><amount>× <item></white>. Ends in <white><time_left></white>."
+  outbid: "<prefix><#FF5C7A>You were outbid on <white><amount>× <item></white>; your <white><money></white> was returned. <#4F8CFF>/ah"
+  new-bid: "<prefix><gray><white><bidder></white> bid <#5CE1A0><bid></#5CE1A0> on your <white><amount>× <item></white>."
+  won: "<prefix><#5CE1A0>You won the auction for <white><amount>× <item></white> at <white><price></white>!"
+  bid-refunded: "<prefix><gray>The auction of <white><amount>× <item></white> was removed; your bid of <white><money></white> was returned."
+  started:
+    - "<prefix><#5CE1A0>Auction started: <white><amount>× <item></white>, starting bid <white><price></white> (ends in <time_left>)."
   broadcast: "<prefix><gray><white><seller></white> listed <white><amount>× <item></white> for <#5CE1A0><price></#5CE1A0>. <#4F8CFF>/ah"
 
 error:
@@ -62,11 +80,20 @@ error:
   no-listings: "<prefix><#FF5C7A><player> has no active listings."
   busy: "<prefix><yellow>That listing is being processed, try again in a moment."
   database: "<prefix><#FF5C7A>The auction house couldn't save that change, nothing was charged or moved. Please try again."
+  bid-too-low: "<prefix><#FF5C7A>Your bid must be at least <white><min_bid></white> (someone may have just bid)."
+  bidding-only: "<prefix><#FF5C7A>That item is sold by auction; place a bid instead (<#4F8CFF>/ah bid <id> <amount></#4F8CFF>)."
+  has-bids: "<prefix><#FF5C7A>Someone has bid on that auction, so it can't be cancelled any more."
+  already-highest: "<prefix><yellow>You already have the highest bid."
+  bidding-disabled: "<prefix><#FF5C7A>You can't start bidding auctions here."
+  invalid-range: "<prefix><#FF5C7A>Type a range like <white>100-5k</white>, <white>1k-</white>, <white>-500</white> or <white>any</white>."
   unknown-category: "<prefix><#FF5C7A>There is no category called <white><category></white>."
 
 prompt:
   price: "<prefix><gray>Type the price for the item in your hand (e.g. 250, 1.5k):"
   search: "<prefix><gray>Type an item or player name to search for:"
+  starting-bid: "<prefix><gray>Type the starting bid for the item in your hand (e.g. 100, 1k):"
+  bid: "<prefix><gray>Type your bid, at least <white><min_bid></white> (or <white>min</white>):"
+  price-range: "<prefix><gray>Type a price range, e.g. <white>100-5k</white>, <white>1k-</white> or <white>any</white>:"
   search-sales: "<prefix><gray>Type an item name to see what it sold for:"
 
 confirm:
@@ -91,6 +118,12 @@ commands:
     sell:
       usage: "/<label> sell <price> [amount]"
       description: "list the item in your hand"
+    auction:
+      usage: "/<label> auction <starting bid> [amount]"
+      description: "auction the item in your hand to the highest bidder"
+    bid:
+      usage: "/<label> bid <id> <amount|min>"
+      description: "bid on an auction"
     search:
       usage: "/<label> search <text>"
       description: "search listings by item or seller"

@@ -18,6 +18,8 @@ permissions:
       nexusauction.use: true
       nexusauction.buy: true
       nexusauction.sell: true
+      nexusauction.bid: true
+      nexusauction.bid.create: true
   nexusauction.use:
     description: Open the auction house (/ah), search, categories, history, recent sales, collect returned items.
     default: true
@@ -27,6 +29,12 @@ permissions:
   nexusauction.sell:
     description: List items for sale (/ah sell). Limited by nexusauction.limit.<n>.
     default: true
+  nexusauction.bid:
+    description: Bid on auctions (/ah bid, or clicking an auction in /ah).
+    default: false
+  nexusauction.bid.create:
+    description: Start bidding auctions (/ah auction).
+    default: false
   nexusauction.admin:
     description: Every NexusAuction admin permission.
     default: op

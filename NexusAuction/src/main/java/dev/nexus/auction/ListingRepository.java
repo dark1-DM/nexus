@@ -30,6 +30,7 @@ public final class ListingRepository {
 
     private final DatabaseService db;
     private final String table;
+    private final String bidTable;
     private final Logger log;
 
     public ListingRepository(DatabaseService db, Logger log) throws SQLException {
@@ -61,7 +62,115 @@ public final class ListingRepository {
                         "ALTER TABLE " + table + " ADD COLUMN removed_by VARCHAR(16) NULL",
                         "CREATE INDEX " + d.table("auction_seller_idx") + " ON " + table + " (seller, closed_at)",
                         "CREATE INDEX " + d.table("auction_buyer_idx") + " ON " + table + " (buyer, closed_at)",
-                        "CREATE INDEX " + d.table("auction_sold_idx") + " ON " + table + " (status, closed_at)"))));
+                        "CREATE INDEX " + d.table("auction_sold_idx") + " ON " + table + " (status, closed_at)")),
+                Migration.of(3, "bidding auctions", db, d -> List.of(
+                        "CREATE TABLE IF NOT EXISTS " + d.table("auction_bids") + " ("
+                                + "listing_id CHAR(36) NOT NULL PRIMARY KEY, "
+                                + "bid DOUBLE NOT NULL, "
+                                + "bidder CHAR(36) NULL, "
+                                + "bidder_name VARCHAR(16) NULL, "
+                                + "bids INT NOT NULL)"))));
+        this.bidTable = db.table("auction_bids");
+    }
+
+    /** Bidding state of every active auction-mode listing. */
+    public java.util.Map<String, Bid> loadBids() throws SQLException {
+        java.util.Map<String, Bid> out = new java.util.HashMap<>();
+        db.select("SELECT b.listing_id, b.bid, b.bidder, b.bidder_name, b.bids FROM " + bidTable + " b JOIN " + table
+                + " l ON l.id = b.listing_id WHERE l.status = 'ACTIVE'", rs -> {
+                    Bid b = mapBid(rs);
+                    out.put(b.listingId(), b);
+                    return null;
+                });
+        return out;
+    }
+
+    /** The stored bidding state of one listing (null when it is not an auction). */
+    public CompletableFuture<Bid> bid(String listingId) {
+        return db.selectAsync("SELECT listing_id, bid, bidder, bidder_name, bids FROM " + bidTable
+                + " WHERE listing_id = ?", ListingRepository::mapBid, listingId)
+                .thenApply(list -> list.isEmpty() ? null : list.getFirst());
+    }
+
+    private static Bid mapBid(ResultSet rs) throws SQLException {
+        String bidder = rs.getString("bidder");
+        return new Bid(rs.getString("listing_id"), rs.getDouble("bid"),
+                bidder == null ? null : UUID.fromString(bidder), rs.getString("bidder_name"), rs.getInt("bids"));
+    }
+
+    /** Inserts a new auction-mode listing together with its (empty) bidding row, in one transaction. */
+    public CompletableFuture<Void> insertAuction(Listing l) {
+        String sql = "INSERT INTO " + table + " (" + String.join(", ", COLUMNS) + ") VALUES ("
+                + String.join(", ", COLUMNS.stream().map(c -> "?").toList()) + ")";
+        return db.transactionAsync(c -> {
+            try (PreparedStatement ps = c.prepareStatement(sql)) {
+                DatabaseService.bind(ps, values(l));
+                ps.executeUpdate();
+            }
+            try (PreparedStatement ps = c.prepareStatement("INSERT INTO " + bidTable
+                    + " (listing_id, bid, bidder, bidder_name, bids) VALUES (?, 0, NULL, NULL, 0)")) {
+                DatabaseService.bind(ps, l.id());
+                ps.executeUpdate();
+            }
+            return null;
+        });
+    }
+
+    /**
+     * Records a bid if nobody bid since {@code previous} and the listing is still active; when {@code newExpiry} is
+     * later than the stored end time, the auction is extended (snipe protection). False when the bid lost a race.
+     */
+    public CompletableFuture<Boolean> placeBid(Bid previous, Bid next, long newExpiry) {
+        return db.transactionAsync(c -> {
+            int changed;
+            try (PreparedStatement ps = c.prepareStatement("UPDATE " + bidTable
+                    + " SET bid = ?, bidder = ?, bidder_name = ?, bids = ? WHERE listing_id = ? AND bids = ? AND EXISTS ("
+                    + "SELECT 1 FROM " + table + " WHERE id = ? AND status = 'ACTIVE')")) {
+                DatabaseService.bind(ps, next.amount(), next.bidder(), next.bidderName(), next.count(),
+                        next.listingId(), previous.count(), next.listingId());
+                changed = ps.executeUpdate();
+            }
+            if (changed != 1) {
+                return false;
+            }
+            try (PreparedStatement ps = c.prepareStatement("UPDATE " + table
+                    + " SET expires_at = ? WHERE id = ? AND status = 'ACTIVE' AND expires_at < ?")) {
+                DatabaseService.bind(ps, newExpiry, next.listingId(), newExpiry);
+                ps.executeUpdate();
+            }
+            return true;
+        });
+    }
+
+    /**
+     * Ends an auction that has bids: marks it sold to the highest bidder for the highest bid, but only while it is
+     * still active and due. Completes with the final bid as stored (null when it was not due or no longer active).
+     */
+    public CompletableFuture<Bid> finishAuction(String listingId, long now, boolean sellerNotified,
+                                                java.util.function.DoubleUnaryOperator taxOf) {
+        return db.transactionAsync(c -> {
+            Bid finalBid;
+            try (PreparedStatement ps = c.prepareStatement("SELECT listing_id, bid, bidder, bidder_name, bids FROM "
+                    + bidTable + " WHERE listing_id = ?")) {
+                DatabaseService.bind(ps, listingId);
+                try (ResultSet rs = ps.executeQuery()) {
+                    finalBid = rs.next() ? mapBid(rs) : null;
+                }
+            }
+            if (finalBid == null || !finalBid.hasBids()) {
+                return null;
+            }
+            try (PreparedStatement ps = c.prepareStatement("UPDATE " + table + " SET status = 'SOLD', buyer = ?, "
+                    + "buyer_name = ?, closed_at = ?, claimed = 1, seller_notified = ?, tax = ?, price = ? "
+                    + "WHERE id = ? AND status = 'ACTIVE' AND expires_at <= ?")) {
+                DatabaseService.bind(ps, finalBid.bidder(), finalBid.bidderName(), now, sellerNotified ? 1 : 0,
+                        taxOf.applyAsDouble(finalBid.amount()), finalBid.amount(), listingId, now);
+                if (ps.executeUpdate() != 1) {
+                    return null;
+                }
+            }
+            return finalBid;
+        });
     }
 
     /** Listings that still matter: active, unclaimed returns and sales the seller hasn't heard about. */

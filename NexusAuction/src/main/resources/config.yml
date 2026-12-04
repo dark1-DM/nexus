@@ -19,6 +19,23 @@ listings:
   # How often expired listings are moved to collection boxes.
   expiry-check-seconds: 30
 
+# Bidding auctions (Stage 5): /ah auction <starting bid>, or the clock button in /ah. Bids are taken from the bidder's
+# balance and held until they are outbid (then returned). When the auction ends the highest bidder gets the item and
+# the seller the bid minus sales tax; without bids the item goes back to the seller's collection box.
+bidding:
+  enabled: true
+  # How long bidding auctions run (empty = listings.duration).
+  duration: "1d"
+  # A new bid must beat the highest by at least this amount and this percentage (the larger counts).
+  min-increment: 1
+  min-increment-percent: 5
+  # A bid this close to the end extends the auction to this long from the bid, so others can answer (0 = off).
+  snipe-protection: "1m"
+
+# On shutdown or reload, wait up to this long for purchases and bids that are still being saved.
+shutdown:
+  await-writes-ms: 5000
+
 fees:
   # Paid when listing (percent of the price, at least the minimum). Not refunded on cancel. 0 = free.
   listing-fee-percent: 0

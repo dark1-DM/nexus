@@ -381,7 +381,9 @@ public final class MenuTemplate {
                 }
                 continue;
             }
-            boolean available = isAvailable(menu, action);
+            // A plugin's own handler for an action name (e.g. its own "search") replaces the built-in rules.
+            boolean available = handlers != null && action != null
+                    && handlers.containsKey(action.toLowerCase(Locale.ROOT)) || isAvailable(menu, action);
             ItemStack stack = null;
             Consumer<MenuClick> handler = null;
             if (available || effective.getBoolean("show-when-unavailable", false)) {

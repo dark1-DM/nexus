@@ -57,6 +57,10 @@ public final class AuctionService implements Listener {
     private final Map<String, Listing> listings = Collections.synchronizedMap(new LinkedHashMap<>());
     private final Set<String> busy = new HashSet<>();
     private final Map<UUID, Integer> pendingCreates = new HashMap<>();
+    /** Bidding state of auction-mode listings (Stage 5); listings without an entry are buy-now. */
+    private final Map<String, Bid> bids = new java.util.concurrent.ConcurrentHashMap<>();
+    /** Database work still running; {@link #awaitPending} waits for it when the plugin is disabled. */
+    private final Set<CompletableFuture<?>> inflight = java.util.concurrent.ConcurrentHashMap.newKeySet();
     private volatile AuctionSettings settings;
     private volatile AuctionCategories categories;
     private volatile MessageBundle messages;
@@ -77,6 +81,41 @@ public final class AuctionService implements Listener {
             listings.clear();
             open.forEach(l -> listings.put(l.id(), l));
         }
+    }
+
+    public void loadBids(Map<String, Bid> stored) {
+        bids.clear();
+        bids.putAll(stored);
+    }
+
+    /**
+     * Waits (up to {@code timeoutMillis}) for listing, purchase, bid and expiry writes that are still running, so a
+     * shutdown or reload doesn't cut a sale in half. Returns false when some were still running at the timeout.
+     */
+    public boolean awaitPending(long timeoutMillis) {
+        long end = System.currentTimeMillis() + timeoutMillis;
+        while (!inflight.isEmpty()) {
+            long left = end - System.currentTimeMillis();
+            if (left <= 0) {
+                return false;
+            }
+            try {
+                CompletableFuture.allOf(inflight.toArray(new CompletableFuture<?>[0]))
+                        .get(left, java.util.concurrent.TimeUnit.MILLISECONDS);
+            } catch (java.util.concurrent.TimeoutException e) {
+                return false;
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return false;
+            } catch (java.util.concurrent.ExecutionException e) {
+                // Failures are reported by the step that ran; only completion matters here.
+            }
+        }
+        return true;
+    }
+
+    public int pendingWrites() {
+        return inflight.size();
     }
 
     public void update(AuctionSettings settings, AuctionCategories categories, MessageBundle messages) {
@@ -126,6 +165,97 @@ public final class AuctionService implements Listener {
 
     public List<Listing> active(AuctionSort sort, String search) {
         return active(sort, search, null);
+    }
+
+    /** Listing kinds the browse menu can show (Stage 5 filter). */
+    public enum Mode {
+        ALL, BUY_NOW, AUCTIONS;
+
+        public Mode next() {
+            return values()[(ordinal() + 1) % values().length];
+        }
+
+        public String id() {
+            return name().toLowerCase(Locale.ROOT).replace('_', '-');
+        }
+    }
+
+    /** Browse filters: listing kind and a price range (current bid for auctions); 0 / max = no bound. */
+    public record Filter(Mode mode, double minPrice, double maxPrice) {
+        public static final Filter NONE = new Filter(Mode.ALL, 0, Double.MAX_VALUE);
+
+        public boolean hasPriceRange() {
+            return minPrice > 0 || maxPrice < Double.MAX_VALUE;
+        }
+
+        public Filter mode(Mode m) {
+            return new Filter(m, minPrice, maxPrice);
+        }
+
+        public Filter price(double min, double max) {
+            return new Filter(mode, Math.max(0, min), max <= 0 ? Double.MAX_VALUE : max);
+        }
+
+        /**
+         * Parses a price range like {@code 100-5k}, {@code 1k-} (at least) or {@code -500} (at most); null when
+         * invalid. "any", "all" or "-" clear the range.
+         */
+        public static double[] parseRange(String text) {
+            if (text == null) {
+                return null;
+            }
+            String t = text.trim().toLowerCase(Locale.ROOT).replace(" ", "");
+            if (t.equals("any") || t.equals("all") || t.equals("-") || t.isEmpty()) {
+                return new double[]{0, Double.MAX_VALUE};
+            }
+            int dash = t.indexOf('-');
+            if (dash < 0) {
+                double exact = parsePrice(t);
+                return Double.isNaN(exact) ? null : new double[]{exact, exact};
+            }
+            String a = t.substring(0, dash);
+            String b = t.substring(dash + 1);
+            double min = a.isEmpty() ? 0 : parsePrice(a);
+            double max = b.isEmpty() ? Double.MAX_VALUE : parsePrice(b);
+            if (Double.isNaN(min) || Double.isNaN(max) || min > max) {
+                return null;
+            }
+            return new double[]{min, max};
+        }
+    }
+
+    /** Active listings matching the search, category and filter, sorted. */
+    public List<Listing> active(AuctionSort sort, String search, AuctionCategories.Category category, Filter filter) {
+        Filter f = filter == null ? Filter.NONE : filter;
+        return active(sort, search, category).stream().filter(l -> {
+            boolean auction = isAuction(l);
+            if (f.mode() == Mode.BUY_NOW && auction || f.mode() == Mode.AUCTIONS && !auction) {
+                return false;
+            }
+            double price = currentPrice(l);
+            return price >= f.minPrice() && price <= f.maxPrice();
+        }).toList();
+    }
+
+    /** True for a listing sold by bidding. */
+    public boolean isAuction(Listing l) {
+        return bids.containsKey(l.id());
+    }
+
+    public Optional<Bid> bid(String listingId) {
+        return Optional.ofNullable(bids.get(listingId));
+    }
+
+    /** The price a buyer would pay now: the highest bid (or the starting bid), or the buy-now price. */
+    public double currentPrice(Listing l) {
+        Bid b = bids.get(l.id());
+        return b != null && b.hasBids() ? b.amount() : l.price();
+    }
+
+    /** The lowest bid accepted now on an auction listing. */
+    public double minimumBid(Listing l) {
+        Bid b = bids.get(l.id());
+        return settings.bidding().minimumAfter(b == null || !b.hasBids() ? 0 : b.amount(), l.price());
     }
 
     /** Active listings matching the search text and category (null = all), sorted. */
@@ -197,6 +327,17 @@ public final class AuctionService implements Listener {
      * given back.
      */
     public CompletableFuture<CreateResult> create(Player seller, double price, int amount) {
+        return create(seller, price, amount, false);
+    }
+
+    /**
+     * {@code bidding}: the item is sold by auction, {@code price} is the starting bid and the highest bidder wins when
+     * it ends (Stage 5).
+     */
+    public CompletableFuture<CreateResult> create(Player seller, double price, int amount, boolean bidding) {
+        if (bidding && (!settings.bidding().enabled() || !seller.hasPermission("nexusauction.bid.create"))) {
+            return done(new CreateResult(AuctionResult.BIDDING_DISABLED, null, 0));
+        }
         ItemStack hand = seller.getInventory().getItemInMainHand();
         if (hand.getType().isAir()) {
             return done(new CreateResult(AuctionResult.NO_ITEM, null, 0));
@@ -237,9 +378,9 @@ public final class AuctionService implements Listener {
         }
         String sellerName = seller.getName();
         Listing listing = Listing.create(sellerId, sellerName, listed, roundedPrice, System.currentTimeMillis(),
-                settings.durationMillis(), fee);
+                bidding ? settings.bidding().durationMillis() : settings.durationMillis(), fee);
         pendingCreates.merge(sellerId, 1, Integer::sum);
-        return thenOnMain(repository.insert(listing), (v, error) -> {
+        return thenOnMain(bidding ? repository.insertAuction(listing) : repository.insert(listing), (v, error) -> {
             pendingCreates.computeIfPresent(sellerId, (k, n) -> n <= 1 ? null : n - 1);
             if (error != null) {
                 plugin.getLogger().log(Level.SEVERE, "Could not store the auction listing of " + sellerName
@@ -249,6 +390,9 @@ public final class AuctionService implements Listener {
                     refund(sellerId, fee, "listing fee " + listing.id());
                 }
                 return new CreateResult(AuctionResult.DATABASE_ERROR, null, 0);
+            }
+            if (bidding) {
+                bids.put(listing.id(), Bid.none(listing.id()));
             }
             listings.put(listing.id(), listing);
             if (settings.broadcastNew()) {
@@ -268,6 +412,9 @@ public final class AuctionService implements Listener {
         }
         if (busy.contains(id)) {
             return done(AuctionResult.BUSY);
+        }
+        if (isAuction(listing)) {
+            return done(AuctionResult.BIDDING_ONLY);
         }
         if (listing.seller().equals(buyer.getUniqueId())) {
             return done(AuctionResult.OWN_LISTING);
@@ -335,6 +482,138 @@ public final class AuctionService implements Listener {
             plugin.getServer().getPluginManager().callEvent(new dev.nexus.auction.event.AuctionSoldEvent(sold, net));
             changed();
             return AuctionResult.BOUGHT;
+        });
+    }
+
+    /**
+     * Bids on an auction listing. The bid is taken from the bidder's balance straight away and held; the previous
+     * highest bidder gets their bid back. A bid in the last {@code bidding.snipe-protection} extends the auction so
+     * others can answer. When another bid (perhaps on another server) got in first, the bidder is refunded and the
+     * listing's bidding state is re-read.
+     */
+    public CompletableFuture<AuctionResult> placeBid(Player bidder, String id, double amount) {
+        Listing listing = listings.get(id);
+        long now = System.currentTimeMillis();
+        if (listing == null || !listing.isActive() || listing.expiresAt() <= now) {
+            return done(AuctionResult.NOT_FOUND);
+        }
+        Bid previous = bids.get(id);
+        if (previous == null) {
+            return done(AuctionResult.NOT_FOUND);
+        }
+        if (busy.contains(id)) {
+            return done(AuctionResult.BUSY);
+        }
+        if (listing.seller().equals(bidder.getUniqueId())) {
+            return done(AuctionResult.OWN_LISTING);
+        }
+        if (previous.hasBids() && bidder.getUniqueId().equals(previous.bidder())) {
+            return done(AuctionResult.ALREADY_HIGHEST);
+        }
+        double bid = AuctionSettings.round(amount);
+        if (!Double.isFinite(bid) || bid < minimumBid(listing) || bid > settings.maxPrice()) {
+            return done(AuctionResult.BID_TOO_LOW);
+        }
+        if (!nexus.economy().isAvailable()) {
+            return done(AuctionResult.ECONOMY_UNAVAILABLE);
+        }
+        if (!nexus.economy().has(bidder, bid) || !nexus.economy().withdraw(bidder, bid).success()) {
+            return done(AuctionResult.NOT_ENOUGH_MONEY);
+        }
+        busy.add(id);
+        UUID bidderId = bidder.getUniqueId();
+        Bid next = previous.next(bid, bidderId, clip(bidder.getName()));
+        long window = settings.bidding().snipeWindowMillis();
+        long newExpiry = window > 0 && listing.expiresAt() - now < window ? now + window : listing.expiresAt();
+        return thenComposeOnMain(repository.placeBid(previous, next, newExpiry), (ok, error) -> {
+            busy.remove(id);
+            if (error != null || !Boolean.TRUE.equals(ok)) {
+                refund(bidderId, bid, "bid on listing " + id);
+                if (error != null) {
+                    plugin.getLogger().log(Level.SEVERE, "Could not record a bid on auction listing " + id
+                            + "; the bidder was refunded.", error);
+                    return done(AuctionResult.DATABASE_ERROR);
+                }
+                // Outbid elsewhere in the meantime (or the auction ended): read the current state.
+                return thenOnMain(repository.bid(id), (fresh, e) -> {
+                    if (fresh != null) {
+                        bids.put(id, fresh);
+                    }
+                    changed();
+                    return AuctionResult.BID_TOO_LOW;
+                });
+            }
+            bids.put(id, next);
+            if (newExpiry > listing.expiresAt()) {
+                listings.computeIfPresent(id, (k, l) -> l.isActive() ? l.withExpiry(newExpiry) : l);
+            }
+            if (previous.hasBids()) {
+                refund(previous.bidder(), previous.amount(), "outbid on listing " + id);
+                Player outbid = plugin.getServer().getPlayer(previous.bidder());
+                if (outbid != null) {
+                    messages.send(outbid, "auction.outbid", placeholders(listing)
+                            .add("money", nexus.economy().format(previous.amount())));
+                    nexus.sounds().play(outbid, "error");
+                }
+            }
+            Player seller = plugin.getServer().getPlayer(listing.seller());
+            if (seller != null) {
+                messages.send(seller, "auction.new-bid", placeholders(listing));
+            }
+            changed();
+            return done(AuctionResult.BID_PLACED);
+        });
+    }
+
+    /** Ends a due auction that has bids: the highest bidder gets the item and the seller the bid minus tax. */
+    private void finishAuction(Listing l, long now) {
+        boolean sellerOnline = plugin.getServer().getPlayer(l.seller()) != null;
+        busy.add(l.id());
+        thenOnMain(repository.finishAuction(l.id(), now, sellerOnline, settings::tax), (finalBid, error) -> {
+            busy.remove(l.id());
+            if (error != null) {
+                plugin.getLogger().log(Level.WARNING, "Could not end auction " + l.id() + "; trying again later.", error);
+                return null;
+            }
+            if (finalBid == null) {
+                // Extended by a late bid elsewhere, or already ended by another server: re-read on the next check.
+                repository.bid(l.id()).thenAccept(fresh -> runMain(() -> {
+                    if (fresh != null) {
+                        bids.put(l.id(), fresh);
+                    }
+                }));
+                return null;
+            }
+            bids.remove(l.id());
+            double price = finalBid.amount();
+            double tax = settings.tax(price);
+            double net = AuctionSettings.round(price - tax);
+            Listing sold = new Listing(l.id(), l.seller(), l.sellerName(), l.item(), price, l.createdAt(), l.expiresAt(),
+                    Listing.Status.SOLD, finalBid.bidder(), finalBid.bidderName(), now, true, sellerOnline, l.fee(), tax,
+                    null);
+            if (net > 0 && !nexus.economy().deposit(plugin.getServer().getOfflinePlayer(l.seller()), net).success()) {
+                plugin.getLogger().severe("Auction " + l.id() + " was won by " + finalBid.bidderName()
+                        + " but paying the seller " + l.sellerName() + " " + net + " failed; pay them by hand.");
+            }
+            listings.remove(l.id());
+            if (!sold.sellerNotified()) {
+                listings.put(sold.id(), sold);
+            }
+            deliver(finalBid.bidder(), finalBid.bidderName(), l, now);
+            Player winner = plugin.getServer().getPlayer(finalBid.bidder());
+            if (winner != null) {
+                messages.send(winner, "auction.won", placeholders(sold));
+                nexus.sounds().play(winner, "purchase");
+            }
+            Player seller = plugin.getServer().getPlayer(l.seller());
+            if (seller != null) {
+                messages.send(seller, "auction.sold", placeholders(sold).add("buyer", finalBid.bidderName())
+                        .add("money", nexus.economy().format(net)));
+                nexus.sounds().play(seller, "success");
+            }
+            plugin.getServer().getPluginManager().callEvent(new dev.nexus.auction.event.AuctionSoldEvent(sold, net));
+            changed();
+            return null;
         });
     }
 
@@ -406,6 +685,10 @@ public final class AuctionService implements Listener {
         if (!own && !nexus.permissions().has(actor, "nexusauction.admin.manage")) {
             return done(AuctionResult.NOT_ALLOWED);
         }
+        Bid bidState = bids.get(id);
+        if (own && bidState != null && bidState.hasBids()) {
+            return done(AuctionResult.HAS_BIDS);
+        }
         busy.add(id);
         boolean sellerOnline = plugin.getServer().getPlayer(listing.seller()) != null;
         long now = System.currentTimeMillis();
@@ -424,6 +707,16 @@ public final class AuctionService implements Listener {
                 return done(AuctionResult.NOT_FOUND);
             }
             listings.put(closed.id(), closed);
+            Bid held = bids.remove(id);
+            if (held != null && held.hasBids()) {
+                // Staff removed an auction with bids: the highest bidder gets their bid back.
+                refund(held.bidder(), held.amount(), "removed auction " + id);
+                Player bidder = plugin.getServer().getPlayer(held.bidder());
+                if (bidder != null) {
+                    messages.send(bidder, "auction.bid-refunded", placeholders(listing)
+                            .add("money", nexus.economy().format(held.amount())));
+                }
+            }
             changed();
             Player seller = plugin.getServer().getPlayer(listing.seller());
             if (!own) {
@@ -519,6 +812,11 @@ public final class AuctionService implements Listener {
                 continue;
             }
             due++;
+            Bid b = bids.get(l.id());
+            if (b != null && b.hasBids()) {
+                finishAuction(l, now);
+                continue;
+            }
             busy.add(l.id());
             Listing closed = l.close(Listing.Status.EXPIRED, now, null);
             thenOnMain(repository.close(closed), (ok, error) -> {
@@ -529,6 +827,7 @@ public final class AuctionService implements Listener {
                     return null;
                 }
                 if (Boolean.TRUE.equals(ok)) {
+                    bids.remove(l.id());
                     listings.put(closed.id(), closed);
                     Player seller = plugin.getServer().getPlayer(l.seller());
                     if (seller != null) {
@@ -621,6 +920,8 @@ public final class AuctionService implements Listener {
     /** Runs {@code step} on the main thread with the result (or error) of {@code future}. */
     private <T, R> CompletableFuture<R> thenOnMain(CompletableFuture<T> future, BiFunction<T, Throwable, R> step) {
         CompletableFuture<R> out = new CompletableFuture<>();
+        inflight.add(out);
+        out.whenComplete((v, e) -> inflight.remove(out));
         future.whenComplete((value, error) -> runMain(() -> {
             try {
                 out.complete(step.apply(value, unwrap(error)));
@@ -677,6 +978,13 @@ public final class AuctionService implements Listener {
                 .add("removed_by", l.removedBy() == null ? "" : l.removedBy())
                 .parsed("category", categoryName(l.item()))
                 .add("time_left", nexus.time().formatMillis(left))
+                .add("bid", nexus.economy().format(currentPrice(l)))
+                .add("bids", bids.containsKey(l.id()) ? bids.get(l.id()).count() : 0)
+                .add("bidder", bids.containsKey(l.id()) && bids.get(l.id()).hasBids()
+                        ? bids.get(l.id()).bidderName() : messages.file().getString("no-bidder", "nobody"))
+                .add("min_bid", l.isActive() && bids.containsKey(l.id()) ? nexus.economy().format(minimumBid(l)) : "-")
+                .parsed("mode", messages.file().getString(bids.containsKey(l.id()) ? "mode.auction" : "mode.buy-now",
+                        bids.containsKey(l.id()) ? "Auction" : "Buy now"))
                 .add("date", nexus.time().formatDateTime(l.closedAt() > 0 ? l.closedAt() : l.createdAt()));
     }
 
