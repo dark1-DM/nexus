@@ -675,32 +675,62 @@ public final class JobService implements Listener {
 
     /** Pays the salary of every active job to online players who worked during the last interval. */
     public void paySalaries() {
+        for (Player p : plugin.getServer().getOnlinePlayers()) {
+            paySalary(p);
+        }
+    }
+
+    /** UUIDs of the online players (the keys of the staggered salary and perk tasks). */
+    public List<UUID> onlineIds() {
+        List<UUID> ids = new ArrayList<>();
+        for (Player p : plugin.getServer().getOnlinePlayers()) {
+            ids.add(p.getUniqueId());
+        }
+        return ids;
+    }
+
+    /** Staggered task action: pays one player's salary, if they are still online. */
+    public void paySalary(UUID uuid) {
+        Player p = plugin.getServer().getPlayer(uuid);
+        if (p != null) {
+            paySalary(p);
+        }
+    }
+
+    /** Staggered task action: refreshes one player's job perks, if they are still online. */
+    public void applyPerks(UUID uuid) {
+        Player p = plugin.getServer().getPlayer(uuid);
+        if (p != null) {
+            applyPerks(p);
+        }
+    }
+
+    /** Pays one player the salary of their active jobs when they worked during the last interval. */
+    public void paySalary(Player p) {
         if (handedOver || !cfg().getBoolean("salary.enabled", true)) {
             return;
         }
         long window = Math.max(1, cfg().getLong("salary.interval-minutes", 15)) * 60_000L;
         boolean requireActivity = cfg().getBoolean("salary.require-activity", true);
         long now = System.currentTimeMillis();
-        for (Player p : plugin.getServer().getOnlinePlayers()) {
-            PlayerJobs d = cache.get(p.getUniqueId());
-            if (d == null || d.activeCount() == 0 || !countsFor(p)) {
-                continue;
+        PlayerJobs d = cache.get(p.getUniqueId());
+        if (d == null || d.activeCount() == 0 || !countsFor(p)) {
+            return;
+        }
+        Long last = lastAction.get(p.getUniqueId());
+        if (requireActivity && (last == null || now - last > window)) {
+            return;
+        }
+        rollDay(d);
+        double total = 0;
+        for (Job job : activeJobs(p.getUniqueId())) {
+            double s = job.salaryAt(d.get(job.id()).level);
+            if (s > 0) {
+                total += pay(p, d, job, SALARY, s, 0, false);
             }
-            Long last = lastAction.get(p.getUniqueId());
-            if (requireActivity && (last == null || now - last > window)) {
-                continue;
-            }
-            rollDay(d);
-            double total = 0;
-            for (Job job : activeJobs(p.getUniqueId())) {
-                double s = job.salaryAt(d.get(job.id()).level);
-                if (s > 0) {
-                    total += pay(p, d, job, SALARY, s, 0, false);
-                }
-            }
-            if (total > 0) {
-                plugin.messages().send(p, "salary.paid", Placeholders.of("money", nexus.economy().format(total)));
-            }
+        }
+        if (total > 0) {
+            plugin.messages().send(p, "salary.paid", Placeholders.of("money", nexus.economy().format(total)));
         }
     }
 

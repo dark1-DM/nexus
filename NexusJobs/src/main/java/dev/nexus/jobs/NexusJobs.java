@@ -32,6 +32,8 @@ public class NexusJobs extends JavaPlugin {
     private JobEditor editor;
     private final List<BukkitTask> timers = new ArrayList<>();
     private dev.nexus.core.util.StaggeredTask<java.util.UUID> autosave;
+    private dev.nexus.core.util.StaggeredTask<java.util.UUID> salaries;
+    private dev.nexus.core.util.StaggeredTask<java.util.UUID> perks;
 
     @Override
     public void onEnable() {
@@ -87,6 +89,12 @@ public class NexusJobs extends JavaPlugin {
         if (autosave != null) {
             autosave.cancel();
         }
+        if (salaries != null) {
+            salaries.cancel();
+        }
+        if (perks != null) {
+            perks.cancel();
+        }
         long batch = Math.max(1, config.getLong("payments.batch-ticks", 40));
         timers.add(getServer().getScheduler().runTaskTimer(this, jobs::flushPayments, batch, batch));
         long saveTicks = Math.max(20, config.getLong("storage.save-every-seconds", 60) * 20);
@@ -94,9 +102,12 @@ public class NexusJobs extends JavaPlugin {
         long boardTicks = Math.max(200, config.getLong("leaderboards.refresh-seconds", 300) * 20);
         timers.add(getServer().getScheduler().runTaskTimer(this, jobs::refreshBoards, 100L, boardTicks));
         long salaryTicks = Math.max(1, config.getLong("salary.interval-minutes", 15)) * 60 * 20;
-        timers.add(getServer().getScheduler().runTaskTimer(this, jobs::paySalaries, salaryTicks, salaryTicks));
+        // Salaries and perks run on the core staggered scheduler: each online player once per period, spread over it.
+        salaries = dev.nexus.core.util.StaggeredTask.start(this, salaryTicks, 20L,
+                salaryTicks + dev.nexus.core.util.StaggeredTask.offset("jobs-salary", 200), jobs::onlineIds, jobs::paySalary);
         long perkTicks = Math.max(20, config.getLong("perks.refresh-seconds", 5) * 20);
-        timers.add(getServer().getScheduler().runTaskTimer(this, jobs::applyAllPerks, perkTicks, perkTicks));
+        perks = dev.nexus.core.util.StaggeredTask.start(this, perkTicks, Math.min(20L, perkTicks), perkTicks,
+                jobs::onlineIds, jobs::applyPerks);
     }
 
     private void registerPlaceholders() {
@@ -203,6 +214,12 @@ public class NexusJobs extends JavaPlugin {
         timers.clear();
         if (autosave != null) {
             autosave.cancel();
+        }
+        if (salaries != null) {
+            salaries.cancel();
+        }
+        if (perks != null) {
+            perks.cancel();
         }
         if (jobs != null) {
             jobs.saveAll();
