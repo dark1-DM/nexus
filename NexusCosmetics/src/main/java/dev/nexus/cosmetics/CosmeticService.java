@@ -96,6 +96,12 @@ public final class CosmeticService implements Listener {
                         }
                     }
                     state.hideOthers = "true".equals(d.get("hide-others"));
+                    String off = d.get("off-worlds");
+                    if (off != null && !off.isBlank()) {
+                        for (String w : off.split(",")) {
+                            state.offWorlds.add(w.trim().toLowerCase(java.util.Locale.ROOT));
+                        }
+                    }
                     state.lastLocation = player.getLocation();
                     states.put(uuid, state);
                     if (state.hideOthers) {
@@ -179,7 +185,8 @@ public final class CosmeticService implements Listener {
 
     /** False in disabled worlds and (with engine.hide-when-invisible) for invisible, vanished or spectating players. */
     public boolean showsCosmetics(Player player) {
-        if (plugin.settingsFile().getStringList("engine.disabled-worlds").contains(player.getWorld().getName())) {
+        if (plugin.settingsFile().getStringList("engine.disabled-worlds").contains(player.getWorld().getName())
+                || isOffHere(player)) {
             return false;
         }
         if (!plugin.settingsFile().getBoolean("engine.hide-when-invisible", true)) {
@@ -194,6 +201,41 @@ public final class CosmeticService implements Listener {
             }
         }
         return true;
+    }
+
+    /** True when the player turned their own cosmetics off in the world they are in. */
+    public boolean isOffHere(Player player) {
+        PlayerState s = states.get(player.getUniqueId());
+        return s != null && s.offWorlds.contains(player.getWorld().getName().toLowerCase(java.util.Locale.ROOT));
+    }
+
+    /**
+     * Switches the player's own cosmetics on or off for the world they are in (stored per player). Returns true
+     * when they are now off here.
+     */
+    public boolean toggleWorld(Player player) {
+        PlayerState s = states.get(player.getUniqueId());
+        if (s == null) {
+            return false;
+        }
+        String world = player.getWorld().getName().toLowerCase(java.util.Locale.ROOT);
+        if (!s.offWorlds.remove(world)) {
+            s.offWorlds.add(world);
+        }
+        save(player.getUniqueId(), "off-worlds", String.join(",", new java.util.TreeSet<>(s.offWorlds)));
+        return s.offWorlds.contains(world);
+    }
+
+    /** Previews everything the player has equipped, one after the other effects at once. Returns how many play. */
+    public int previewEquipped(Player viewer) {
+        int shown = 0;
+        for (CosmeticType t : CosmeticType.values()) {
+            Cosmetic c = active(viewer, t);
+            if (c != null && preview(viewer, c)) {
+                shown++;
+            }
+        }
+        return shown;
     }
 
     public boolean hidesOthers(Player player) {

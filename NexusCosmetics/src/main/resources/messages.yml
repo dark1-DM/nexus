@@ -45,6 +45,14 @@ hide:
   hidden: "<prefix><gray>Other players' cosmetics are now <white>hidden</white> for you."
   shown: "<prefix><gray>Other players' cosmetics are now <white>shown</white> again."
 
+world:
+  off: "<prefix><gray>Your cosmetics are now <white>off</white> in <white><world></white>."
+  on: "<prefix><gray>Your cosmetics are now <white>on</white> in <white><world></white>."
+
+wardrobe:
+  started: "<prefix><gray>Previewing your <white><count></white> equipped cosmetics."
+  empty: "<prefix><#FFB86B>Nothing equipped to preview, or a preview is already running."
+
 admin:
   given: "<prefix><gray>Gave <white><cosmetic></white> to <white><player></white>."
   given-target: "<prefix><gray>You unlocked <white><cosmetic></white>! <dark_gray>(/cosmetics)"
@@ -79,6 +87,8 @@ commands:
     preview: { usage: "/<label> preview <cosmetic>", description: "see a cosmetic for a few seconds" }
     buy: { usage: "/<label> buy <cosmetic>", description: "buy a cosmetic" }
     hide: { usage: "/<label> hide", description: "hide or show other players' cosmetics" }
+    world: { usage: "/<label> world", description: "turn your cosmetics on or off in this world" }
+    wardrobe: { usage: "/<label> wardrobe", description: "preview everything you have equipped" }
     give: { usage: "/<label> give <player> <cosmetic>", description: "unlock a cosmetic for a player" }
     take: { usage: "/<label> take <player> <cosmetic>", description: "lock a cosmetic again" }
     victory: { usage: "/<label> victory <player>", description: "play a player's victory effect" }

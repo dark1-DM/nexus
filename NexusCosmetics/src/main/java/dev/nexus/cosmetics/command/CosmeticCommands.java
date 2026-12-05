@@ -178,6 +178,14 @@ public final class CosmeticCommands {
             boolean hidden = service.toggleHide(ctx.player());
             msg.send(ctx.player(), hidden ? "hide.hidden" : "hide.shown");
         }));
+        cmd.addSub(SubCommand.of("world").playerOnly().executes(ctx -> {
+            boolean off = service.toggleWorld(ctx.player());
+            msg.send(ctx.player(), off ? "world.off" : "world.on", Placeholders.of("world", ctx.player().getWorld().getName()));
+        }));
+        cmd.addSub(SubCommand.of("wardrobe").aliases("outfit").playerOnly().executes(ctx -> {
+            int shown = service.previewEquipped(ctx.player());
+            msg.send(ctx.player(), shown > 0 ? "wardrobe.started" : "wardrobe.empty", Placeholders.of("count", shown));
+        }));
         cmd.addSub(SubCommand.of("give").aliases("unlock").permission(GIVE).minArgs(2).executes(ctx -> {
             Cosmetic c = cosmetic(plugin, ctx.sender(), ctx.arg(1));
             if (c == null) {
