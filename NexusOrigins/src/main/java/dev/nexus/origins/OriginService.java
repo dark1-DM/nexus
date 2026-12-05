@@ -691,6 +691,40 @@ public final class OriginService implements Listener {
         return nexus.cooldowns().remaining(player.getUniqueId(), cooldownKey(a));
     }
 
+    /** A text progress bar of the ability's cooldown: full when ready, empty right after use. */
+    public String cooldownBar(Player player, Origin.Ability a) {
+        int length = Math.max(4, cfg().getInt("abilities.cooldown-ui.bar-length", 10));
+        double fraction = 1.0;
+        long total = a.cooldownSeconds() * 1000L;
+        if (total > 0) {
+            fraction = 1.0 - Math.min(1.0, abilityCooldown(player, a) / (double) total);
+        }
+        int filled = (int) Math.round(fraction * length);
+        String full = cfg().getString("abilities.cooldown-ui.filled", "<#5CE1A0>|");
+        String empty = cfg().getString("abilities.cooldown-ui.empty", "<dark_gray>|");
+        return full.repeat(filled) + empty.repeat(length - filled);
+    }
+
+    /** Tells the player (action bar and sound) when the ability can be used again. */
+    private void announceReady(Player player, Origin.Ability a) {
+        if (!cfg().getBoolean("abilities.cooldown-ui.ready-notice", true) || a.cooldownSeconds() <= 0) {
+            return;
+        }
+        UUID uuid = player.getUniqueId();
+        plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
+            Player online = plugin.getServer().getPlayer(uuid);
+            if (online == null || !online.isOnline() || abilityCooldown(online, a) > 0) {
+                return;
+            }
+            Origin current = origin(uuid);
+            if (current == null || current.ability(a.id()) == null) {
+                return;
+            }
+            plugin.messages().send(online, "ability.ready", Placeholders.create().parsed("ability", a.name()));
+            nexus.sounds().play(online, "success");
+        }, a.cooldownSeconds() * 20L + 2L);
+    }
+
     public AbilityResult useAbility(Player player, String abilityId) {
         Origin origin = origin(player.getUniqueId());
         if (origin == null) {
@@ -726,6 +760,7 @@ public final class OriginService implements Listener {
         }
         if (a.cooldownSeconds() > 0 && !nexus.permissions().has(player, "nexusorigins.bypass.ability-cooldown")) {
             nexus.cooldowns().set(player.getUniqueId(), cooldownKey(a), a.cooldownSeconds() * 1000L);
+            announceReady(player, a);
         }
         PlayerOrigin.Progress p = d.current();
         p.abilityUses++;

@@ -24,6 +24,7 @@ choose:
 ability:
   used: "[actionbar] <#5CE1A0>✦ <ability>"
   cooldown: "[actionbar] <#FF5C7A><ability> <gray>is ready in <white><time>"
+  ready: "[actionbar] <#5CE1A0>✔ <ability> <gray>is ready again"
   locked: "<prefix><#FF5C7A><ability> <#FF5C7A>unlocks at origin level <white><level></white>."
   failed: "[actionbar] <#FFB86B><ability> <gray>has nothing to do here"
   disabled-world: "[actionbar] <#FF5C7A>Abilities don't work in this world"
@@ -46,7 +47,7 @@ status:
 
 ability-state:
   ready: "<#5CE1A0>Ready <dark_gray>- click to use"
-  cooldown: "<#FFB86B>Ready in <time>"
+  cooldown: "<#FFB86B>Ready in <time> <bar>"
   locked: "<#FF5C7A>Unlocks at level <level>"
   preview: "<dark_gray>Pick this origin to use it"
 

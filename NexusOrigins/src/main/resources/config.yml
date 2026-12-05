@@ -40,6 +40,12 @@ abilities:
   trigger: sneak-swap
   # Worlds where abilities can't be used.
   disabled-worlds: []
+  # Cooldown display: a progress bar in the menu and an action bar message when an ability is ready again.
+  cooldown-ui:
+    ready-notice: true
+    bar-length: 10
+    filled: "<#5CE1A0>|"
+    empty: "<dark_gray>|"
 
 checks:
   # How often effects, sunlight and water weaknesses are checked (20 ticks = 1 second).

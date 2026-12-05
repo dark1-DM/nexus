@@ -78,6 +78,7 @@ public final class OriginMenu extends PaginatedMenu {
                     : msgs.getString("ability-state.ready", "");
             Placeholders ph = Placeholders.create().parsed("ability", a.name()).add("cooldown", a.cooldownSeconds())
                     .add("unlock_level", a.unlockLevel()).parsed("state", state)
+                    .parsed("bar", isCurrent() && unlocked ? plugin.origins().cooldownBar(viewer, a) : "")
                     .add("type", msgs.getString("ability-types." + a.type().name(), a.type().name()));
             var item = template.item(unlocked ? "ability-item" : "ability-locked-item", ph);
             var meta = item.getItemMeta();
