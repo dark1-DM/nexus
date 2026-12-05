@@ -102,3 +102,98 @@ import:
   no-data: "<prefix><#FF5C7A>No EssentialsX data found at <white><path></white>."
   failed: "<prefix><#FF5C7A>The import failed: <white><reason></white>. See the console."
   done: "<prefix><#5CE1A0>Imported <white><imported></white> homes of <white><players></white> players. <gray>Skipped <white><existing></white> that already exist and <white><invalid></white> with an invalid name or world."
+
+# Menu texts (title, item names and lore). Translate them in lang/messages_<code>.yml.
+menus:
+  homes:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>HOMES</bold></gradient> <dark_gray>› <gray><player>"
+    items:
+      I:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold>Homes</bold></gradient> <gray>of <white><player>"
+        lore:
+          - "<gray>Homes: <white><count></white><dark_gray>/</dark_gray><white><limit>"
+          - ""
+          - "<dark_gray>Click a home for its options"
+      S:
+        name: "<#5CE1A0><bold>+ Set a home here"
+        lore:
+          - "<gray>Creates a new home where"
+          - "<gray>you are standing."
+          - ""
+          - "<#5CE1A0>Click and type a name in chat"
+      H:
+        name: "<#4F8CFF><bold>Shared with you"
+        lore:
+          - "<gray>Homes other players shared"
+          - "<gray>with you: <white><shared_count>"
+          - ""
+          - "<#4F8CFF>Click <gray>to open"
+    home-item:
+      name: "<#4F8CFF><bold><home>"
+      lore:
+        - "<gray>World: <white><world>"
+        - "<gray>Location: <white><x>, <y>, <z>"
+        - "<gray>Created: <white><created>"
+        - ""
+        - "<#4F8CFF>Click <gray>for options"
+        - "<#7F5AF0>Right-click <gray>to teleport (Java)"
+    empty-item:
+      name: "<gray>No homes yet"
+      lore:
+        - "<dark_gray>Use the green button below"
+        - "<dark_gray>or /sethome <name>"
+
+# Opened by clicking a home. Plugin actions: teleport, rename, change-icon, move-here, delete.
+# 'i' shows the home with its own icon.
+  home-options:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>HOMES</bold></gradient> <dark_gray>› <gray><home>"
+    items:
+      i:
+        name: "<#4F8CFF><bold><home>"
+        lore:
+          - "<gray>Owner: <white><player>"
+          - "<gray>World: <white><world>"
+          - "<gray>Location: <white><x>, <y>, <z>"
+          - "<gray>Created: <white><created>"
+      T:
+        name: "<#5CE1A0><bold>Teleport"
+        lore:
+          - "<gray>Go to <white><home>"
+          - ""
+          - "<#5CE1A0>Click to teleport"
+      R:
+        name: "<#4F8CFF>Rename"
+        lore:
+          - "<gray>Give this home a new name."
+          - ""
+          - "<#4F8CFF>Click and type in chat"
+      P:
+        name: "<#4F8CFF>Change icon"
+        lore:
+          - "<gray>Pick the item shown"
+          - "<gray>for this home."
+          - ""
+          - "<#4F8CFF>Click to choose"
+      M:
+        name: "<#7F5AF0>Move here"
+        lore:
+          - "<gray>Move this home to"
+          - "<gray>where you are standing."
+          - ""
+          - "<#7F5AF0>Click to move"
+      D:
+        name: "<#FF5C7A><bold>Delete home"
+        lore:
+          - "<gray>Removes <white><home></white> forever."
+          - ""
+          - "<#FF5C7A>Click to delete"
+  icon-picker:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>HOMES</bold></gradient> <dark_gray>› <gray>Icon for <home>"
+    icon-item:
+      name: "<white><icon>"
+      lore:
+        - "<#4F8CFF>Click to use this icon"
+    selected-item:
+      name: "<#5CE1A0><icon> <gray>(current)"
+      lore:
+        - "<dark_gray>This icon is in use"
