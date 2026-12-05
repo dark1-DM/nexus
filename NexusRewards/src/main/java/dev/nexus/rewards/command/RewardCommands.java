@@ -88,8 +88,10 @@ public final class RewardCommands {
                 ? online(plugin) : List.of()));
         cmd.addSub(SubCommand.of("reset").permission("nexusrewards.admin.reset").minArgs(1).executes(ctx ->
                 withPlayer(plugin, ctx.sender(), ctx.arg(0), (uuid, name) -> plugin.rewards().reset(uuid).thenRun(() ->
-                        plugin.getServer().getScheduler().runTask(plugin, () ->
-                                plugin.messages().send(ctx.sender(), "admin.reset", Placeholders.of("player", name))))))
+                        plugin.getServer().getScheduler().runTask(plugin, () -> {
+                            plugin.nexus().audit().record(ctx.sender(), plugin, "rewards-reset", name, "");
+                            plugin.messages().send(ctx.sender(), "admin.reset", Placeholders.of("player", name));
+                        }))))
                 .completes((sender, args) -> args.length == 1 ? online(plugin) : List.of()));
         cmd.addSub(SubCommand.of("setstreak").permission("nexusrewards.admin.reset").minArgs(2).executes(ctx -> {
             Player target = plugin.getServer().getPlayerExact(ctx.arg(0));
@@ -102,6 +104,7 @@ public final class RewardCommands {
                 return;
             }
             plugin.rewards().setStreak(target.getUniqueId(), n.getAsInt());
+            plugin.nexus().audit().record(ctx.sender(), plugin, "rewards-setstreak", target.getName(), String.valueOf(n.getAsInt()));
             plugin.messages().send(ctx.sender(), "admin.streak-set", Placeholders.of("player", target.getName(), "streak", n.getAsInt()));
         }).completes((sender, args) -> args.length == 1 ? online(plugin) : List.of()));
         cmd.addSub(SubCommand.of("reload").permission("nexusrewards.admin.reload").executes(ctx -> {

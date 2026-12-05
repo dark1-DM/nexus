@@ -73,6 +73,7 @@ public final class KitCommands {
                 return;
             }
             plugin.kits().give(target, kit);
+            plugin.nexus().audit().record(ctx.sender(), plugin, "kit-give", target.getName(), kit.id());
             plugin.messages().send(ctx.sender(), "admin.given", plugin.kits().placeholders(kit).add("player", target.getName()));
             plugin.messages().send(target, "kit.received", plugin.kits().placeholders(kit));
         }).completes((sender, args) -> args.length == 1 ? online(plugin)
@@ -106,6 +107,7 @@ public final class KitCommands {
                 return;
             }
             plugin.catalog().setCooldown(kit.id(), seconds);
+            plugin.nexus().audit().record(ctx.sender(), plugin, "kit-setcooldown", kit.id(), ctx.arg(1));
             plugin.messages().send(ctx.sender(), "admin.cooldown-set", plugin.kits().placeholders(plugin.catalog().get(kit.id())));
         }).completes((sender, args) -> args.length == 1 ? plugin.catalog().all().stream().map(Kit::id).toList()
                 : args.length == 2 ? List.of("0", "30m", "1h", "1d", "7d") : List.of()));
@@ -116,6 +118,7 @@ public final class KitCommands {
                 return;
             }
             dev.nexus.menus.NexusMenus.closeMenusOf(plugin);
+            plugin.nexus().audit().record(ctx.sender(), plugin, "kit-delete", id, "");
             plugin.messages().send(ctx.sender(), "admin.deleted", Placeholders.of("kit", id));
         }).completes(kitNames(plugin, false)));
         cmd.addSub(SubCommand.of("reset").permission("nexuskits.admin.reset").minArgs(1).executes(ctx -> {
@@ -125,9 +128,11 @@ public final class KitCommands {
                 return;
             }
             withPlayer(plugin, ctx.sender(), ctx.arg(0), (uuid, name) -> plugin.kits().reset(uuid, kitId)
-                    .thenRun(() -> plugin.getServer().getScheduler().runTask(plugin, () ->
+                    .thenRun(() -> plugin.getServer().getScheduler().runTask(plugin, () -> {
+                        plugin.nexus().audit().record(ctx.sender(), plugin, "kit-reset", name, kitId == null ? "all" : kitId);
                             plugin.messages().send(ctx.sender(), "admin.reset", Placeholders.of("player", name,
-                                    "kit", kitId == null ? plugin.messages().file().getString("format.all-kits", "all kits") : kitId)))));
+                                    "kit", kitId == null ? plugin.messages().file().getString("format.all-kits", "all kits") : kitId));
+                    })));
         }).completes((sender, args) -> args.length == 1 ? online(plugin)
                 : args.length == 2 ? plugin.catalog().all().stream().map(Kit::id).toList() : List.of()));
         cmd.addSub(SubCommand.of("import").permission("nexuskits.admin.import").minArgs(1).executes(ctx -> {

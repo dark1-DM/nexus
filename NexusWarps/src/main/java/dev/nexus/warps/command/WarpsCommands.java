@@ -63,10 +63,16 @@ public final class WarpsCommands {
         cmd.addSub(SubCommand.of("create").aliases("set").permission("nexuswarps.command.create").playerOnly().minArgs(1)
                 .executes(ctx -> create(plugin, ctx.player(), ctx.arg(0), false)));
         cmd.addSub(SubCommand.of("server").aliases("setserver").permission("nexuswarps.admin.server").playerOnly().minArgs(1)
-                .executes(ctx -> create(plugin, ctx.player(), ctx.arg(0), true)));
+                .executes(ctx -> {
+                    plugin.nexus().audit().record(ctx.sender(), plugin, "warp-server-create", ctx.arg(0), "");
+                    create(plugin, ctx.player(), ctx.arg(0), true);
+                }));
         cmd.addSub(SubCommand.of("delete").aliases("del", "remove").permission("nexuswarps.command.delete").minArgs(1)
-                .executes(ctx -> warps.report(ctx.sender(), warps.delete(ctx.sender(), ctx.arg(0)),
-                        warps.get(ctx.arg(0)).map(Warp::name).orElse(ctx.arg(0)), null))
+                .executes(ctx -> {
+                    plugin.nexus().audit().record(ctx.sender(), plugin, "warp-delete", ctx.arg(0), "");
+                    warps.report(ctx.sender(), warps.delete(ctx.sender(), ctx.arg(0)),
+                            warps.get(ctx.arg(0)).map(Warp::name).orElse(ctx.arg(0)), null);
+                })
                 .completes(manageable(plugin)));
         cmd.addSub(SubCommand.of("rename").permission("nexuswarps.command.edit").minArgs(2)
                 .executes(ctx -> warps.report(ctx.sender(), warps.rename(ctx.sender(), ctx.arg(0), ctx.arg(1)), ctx.arg(0), ctx.arg(1)))
@@ -103,8 +109,11 @@ public final class WarpsCommands {
                         ctx.arg(0), null))
                 .completes(manageable(plugin)));
         cmd.addSub(SubCommand.of("setperm").aliases("permission").permission("nexuswarps.admin.server").minArgs(2)
-                .executes(ctx -> warps.report(ctx.sender(), warps.setPermission(ctx.sender(), ctx.arg(0), ctx.arg(1)),
-                        ctx.arg(0), ctx.arg(1)))
+                .executes(ctx -> {
+                    plugin.nexus().audit().record(ctx.sender(), plugin, "warp-setperm", ctx.arg(0), ctx.arg(1));
+                    warps.report(ctx.sender(), warps.setPermission(ctx.sender(), ctx.arg(0), ctx.arg(1)),
+                            ctx.arg(0), ctx.arg(1));
+                })
                 .completes((sender, args) -> {
                     if (args.length == 1) {
                         return warps.all().stream().filter(Warp::isServerWarp).map(Warp::name).toList();
@@ -124,6 +133,7 @@ public final class WarpsCommands {
                     } catch (NumberFormatException e) {
                         cost = -1;
                     }
+                    plugin.nexus().audit().record(ctx.sender(), plugin, "warp-price", ctx.arg(0), ctx.arg(1));
                     warps.report(ctx.sender(), warps.setCost(ctx.sender(), ctx.arg(0), cost), ctx.arg(0), ctx.arg(1));
                 })
                 .completes((sender, args) -> args.length == 1 ? manageable(plugin).apply(sender, args)

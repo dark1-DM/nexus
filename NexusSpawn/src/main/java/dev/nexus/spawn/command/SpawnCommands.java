@@ -52,6 +52,7 @@ public final class SpawnCommands {
                 }
             }
             plugin.spawns().teleport(target, spawn, false);
+            plugin.nexus().audit().record(ctx.sender(), plugin, "spawn-send", target.getName(), spawn == null ? "" : spawn.name());
             plugin.messages().send(ctx.sender(), "admin.sent", Placeholders.of("player", target.getName()));
         }).completes((sender, args) -> args.length == 1 ? online(plugin) : args.length == 2 ? names(plugin) : List.of()));
         cmd.addSub(SubCommand.of("list").executes(ctx -> {
@@ -168,6 +169,7 @@ public final class SpawnCommands {
             }
             if (ctx.arg(1).equalsIgnoreCase("none") || ctx.arg(1).equals("-")) {
                 plugin.spawns().setWorldSpawn(world, null);
+                plugin.nexus().audit().record(ctx.sender(), plugin, "spawn-world", world, "none");
                 plugin.spawns().load();
                 plugin.messages().send(ctx.sender(), "worlds.removed", Placeholders.of("world", world));
                 return;
@@ -178,6 +180,7 @@ public final class SpawnCommands {
                 return;
             }
             plugin.spawns().setWorldSpawn(world, spawn.name());
+            plugin.nexus().audit().record(ctx.sender(), plugin, "spawn-world", world, spawn.name());
             plugin.spawns().load();
             plugin.messages().send(ctx.sender(), "worlds.set", Placeholders.of("world", world, "spawn", spawn.name()));
         }).completes((sender, args) -> args.length == 1
@@ -191,6 +194,7 @@ public final class SpawnCommands {
                 return;
             }
             boolean stop = ctx.size() >= 2 && ctx.arg(1).equalsIgnoreCase("stop");
+            plugin.nexus().audit().record(ctx.sender(), plugin, "spawn-onboarding", target.getName(), stop ? "stop" : "start");
             if (stop) {
                 plugin.onboarding().stop(target.getUniqueId());
                 plugin.messages().send(ctx.sender(), "onboarding-admin.stopped", Placeholders.of("player", target.getName()));

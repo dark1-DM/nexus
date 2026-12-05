@@ -122,6 +122,9 @@ public final class HomeOptionsMenu extends Menu {
             if (input.isPresent()) {
                 String old = homeName;
                 HomeResult result = plugin.homes().rename(owner, old, input.get());
+                if (isOther(player) && result.success()) {
+                    plugin.nexus().audit().record(player, plugin, "home-rename", owner.toString(), old + " -> " + input.get());
+                }
                 plugin.homes().report(player, result, old, input.get());
                 plugin.nexus().sounds().play(player, result.success() ? "success" : "error");
                 if (result.success()) {
@@ -158,7 +161,10 @@ public final class HomeOptionsMenu extends Menu {
                 .parent(this)
                 .onConfirm(p -> {
                     HomeResult result = plugin.homes().relocate(owner, homeName, p.getLocation(), isOther(p) ? null : p);
-                    plugin.homes().report(p, result, homeName, null);
+                    if (isOther(p) && result.success()) {
+                        plugin.nexus().audit().record(p, plugin, "home-move", owner.toString(), homeName);
+                    }
+                                        plugin.homes().report(p, result, homeName, null);
                     plugin.nexus().sounds().play(p, result.success() ? "success" : "error");
                     open(p);
                 })
@@ -176,7 +182,10 @@ public final class HomeOptionsMenu extends Menu {
                 .parent(this)
                 .onConfirm(p -> {
                     HomeResult result = plugin.homes().delete(owner, homeName);
-                    plugin.homes().report(p, result, homeName, null);
+                    if (isOther(p) && result.success()) {
+                        plugin.nexus().audit().record(p, plugin, "home-delete", owner.toString(), homeName);
+                    }
+                                        plugin.homes().report(p, result, homeName, null);
                     plugin.nexus().sounds().play(p, result.success() ? "success" : "error");
                     back(p);
                 })
