@@ -104,9 +104,13 @@ public final class Ledger {
         return lazy;
     }
 
-    /** Lazy mode: makes sure {@code uuid}'s stored account is in memory (one primary-key read when it isn't). */
+    /**
+     * Makes sure {@code uuid}'s stored account is in memory (one primary-key read when it isn't). Done in eager mode
+     * too, so an account another server sharing the database already created is picked up instead of being
+     * replaced by a new account with the starting balance.
+     */
     private void preload(UUID uuid) {
-        if (!lazy || uuid == null) {
+        if (uuid == null) {
             return;
         }
         synchronized (lock) {
