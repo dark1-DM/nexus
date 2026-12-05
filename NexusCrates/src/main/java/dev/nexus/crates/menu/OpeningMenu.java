@@ -80,6 +80,28 @@ public final class OpeningMenu extends Menu {
             }
             return;
         }
+        if (crate.animation() == Animation.FLASH) {
+            int middle = slots.size() / 2;
+            for (int i = 0; i < slots.size(); i++) {
+                set(slots.get(i), step >= steps ? (i == middle ? reward.iconCopy() : template.item("shuffle-filler", null))
+                        : strip.get(step));
+            }
+            return;
+        }
+        if (crate.animation() == Animation.CASCADE) {
+            int middle = slots.size() / 2;
+            int filled = Math.min(slots.size(), (int) Math.ceil((double) step * slots.size() / steps));
+            for (int i = 0; i < slots.size(); i++) {
+                if (step >= steps) {
+                    set(slots.get(i), i == middle ? reward.iconCopy() : template.item("shuffle-filler", null));
+                } else if (i < filled) {
+                    set(slots.get(i), strip.get(i + step % 7));
+                } else {
+                    set(slots.get(i), template.item("shuffle-filler", null));
+                }
+            }
+            return;
+        }
         for (int i = 0; i < slots.size(); i++) {
             set(slots.get(i), strip.get(Math.min(step, steps) + i));
         }

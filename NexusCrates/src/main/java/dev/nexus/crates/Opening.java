@@ -12,6 +12,10 @@ public final class Opening {
     private final Crate crate;
     private final CrateReward reward;
     private boolean given;
+    /** Milestone bonuses reached by this opening, handed out with the prize. */
+    final java.util.List<Crate.Milestone> milestones = new java.util.ArrayList<>();
+    /** True when pity decided the prize (Stage 5). */
+    boolean pity;
     /** Completes when the PENDING row is in the database. */
     java.util.concurrent.CompletableFuture<Void> written = java.util.concurrent.CompletableFuture.completedFuture(null);
 
@@ -30,6 +34,14 @@ public final class Opening {
 
     public CrateReward reward() {
         return reward;
+    }
+
+    public boolean pity() {
+        return pity;
+    }
+
+    public java.util.List<Crate.Milestone> milestones() {
+        return java.util.List.copyOf(milestones);
     }
 
     public boolean given() {

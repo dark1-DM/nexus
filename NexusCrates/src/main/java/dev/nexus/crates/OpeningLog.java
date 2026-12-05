@@ -60,7 +60,16 @@ public final class OpeningLog {
                                 + "opened_at BIGINT NOT NULL, "
                                 + "status VARCHAR(16) NOT NULL)",
                         "CREATE INDEX " + d.table("crate_openings_player") + " ON " + table + " (uuid, status)",
-                        "CREATE INDEX " + d.table("crate_openings_crate") + " ON " + table + " (crate, opened_at)"))));
+                        "CREATE INDEX " + d.table("crate_openings_crate") + " ON " + table + " (crate, opened_at)")),
+                Migration.of(3, "pity, milestones and daily limits", db, d -> List.of(
+                        "CREATE TABLE IF NOT EXISTS " + d.table("crate_progress") + " ("
+                                + "uuid CHAR(36) NOT NULL, "
+                                + "crate VARCHAR(32) NOT NULL, "
+                                + "opens INT NOT NULL, "
+                                + "since_pity INT NOT NULL, "
+                                + "day BIGINT NOT NULL, "
+                                + "day_opens INT NOT NULL, "
+                                + "PRIMARY KEY (uuid, crate))"))));
     }
 
     public CompletableFuture<Void> insert(Entry e) {

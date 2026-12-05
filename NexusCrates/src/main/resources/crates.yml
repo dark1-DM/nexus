@@ -20,6 +20,19 @@ crates:
     animation: roll
     permission: ""
     preview: true
+    # Stage 5, all optional:
+    # animation: roll | shuffle | cascade | flash | instant
+    # pity:                      # after 25 openings without these rarities, the next prize is one of them
+    #   after: 25
+    #   rarities: [rare, epic]
+    # limits:
+    #   per-day: 20              # openings per player per day (nexuscrates.bypass.limit ignores it)
+    # milestones:                # bonus for opening the crate often; repeat: true = every <opens> openings
+    #   ten:
+    #     name: "<#FFB86B>10 openings bonus"
+    #     opens: 10
+    #     repeat: false
+    #     items: [{ material: DIAMOND, amount: 3 }]
     key:
       material: TRIPWIRE_HOOK
       name: "<#4F8CFF><bold>Vote Key"

@@ -12,6 +12,12 @@ permissions:
   nexuscrates.use:
     description: Use /crate, the crates menu, previews and crate blocks.
     default: true
+  nexuscrates.massopen:
+    description: Open many crates at once with no animation (/crate openmany).
+    default: true
+  nexuscrates.bypass.limit:
+    description: Ignore a crate's daily opening limit.
+    default: op
   nexuscrates.bypass.permission:
     description: Open crates that have their own permission.
     default: op

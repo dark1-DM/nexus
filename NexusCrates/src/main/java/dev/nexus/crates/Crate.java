@@ -15,7 +15,58 @@ import java.util.random.RandomGenerator;
  */
 public record Crate(String id, String displayName, ItemStack icon, String permission, KeyMode keyMode,
                     Animation animation, boolean preview, ConfigurationSection keySection, List<String> hologram,
-                    List<Location> blocks, List<CrateReward> rewards, int order) {
+                    List<Location> blocks, List<CrateReward> rewards, int order, Pity pity, List<Milestone> milestones,
+                    int dailyLimit) {
+
+    /**
+     * Pity (Stage 5): after {@code after} openings without a prize of one of {@code rarities}, the next opening
+     * is a prize of those rarities (picked by weight among them).
+     */
+    public record Pity(int after, java.util.Set<String> rarities) {
+        public boolean enabled() {
+            return after > 0 && !rarities.isEmpty();
+        }
+    }
+
+    /** A bonus for reaching {@code opens} openings of this crate; {@code repeat} gives it every {@code opens} again. */
+    public record Milestone(String id, String name, int opens, boolean repeat,
+                            dev.nexus.core.reward.RewardBundle rewards) {
+        public boolean reachedAt(int total) {
+            return opens > 0 && (repeat ? total % opens == 0 : total == opens);
+        }
+    }
+
+    /** Weighted random prize among {@code candidates}, or null. */
+    public CrateReward pickFrom(List<CrateReward> candidates, RandomGenerator random) {
+        double total = 0;
+        for (CrateReward r : candidates) {
+            total += r.weight();
+        }
+        if (total <= 0) {
+            return null;
+        }
+        double roll = random.nextDouble() * total;
+        for (CrateReward r : candidates) {
+            roll -= r.weight();
+            if (roll < 0) {
+                return r;
+            }
+        }
+        return candidates.getLast();
+    }
+
+    /** True when {@code reward} counts as a pity prize. */
+    public boolean isPityPrize(CrateReward reward) {
+        return pity.enabled() && pity.rarities().contains(reward.rarity().toLowerCase(java.util.Locale.ROOT));
+    }
+
+    /** The pity pool: prizes of the pity rarities that can be won. */
+    public List<CrateReward> pityPool() {
+        if (!pity.enabled()) {
+            return List.of();
+        }
+        return rewards.stream().filter(r -> r.weight() > 0 && isPityPrize(r)).toList();
+    }
 
     public double totalWeight() {
         double total = 0;

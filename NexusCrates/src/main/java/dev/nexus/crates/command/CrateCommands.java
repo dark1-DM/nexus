@@ -53,6 +53,33 @@ public final class CrateCommands {
                 plugin.openFromMenu(ctx.player(), crate);
             }
         }).completes(crateNames(plugin)));
+        cmd.addSub(SubCommand.of("openmany").aliases("massopen", "openall").permission("nexuscrates.massopen")
+                .playerOnly().minArgs(1).executes(ctx -> {
+                    Crate crate = crate(plugin, ctx.sender(), ctx.arg(0));
+                    if (crate == null) {
+                        return;
+                    }
+                    int amount = Integer.MAX_VALUE;
+                    if (ctx.size() >= 2 && !ctx.arg(1).equalsIgnoreCase("all")) {
+                        var n = ctx.intArg(1, 1, 1000);
+                        if (n.isEmpty()) {
+                            return;
+                        }
+                        amount = n.getAsInt();
+                    }
+                    Player p = ctx.player();
+                    plugin.crates().openMany(p, crate, amount).thenAccept(r -> {
+                        if (r.opened() == 0) {
+                            plugin.crates().report(p, crate, r.result(), null);
+                            return;
+                        }
+                        Placeholders ph = plugin.crates().placeholders(crate).add("count", r.opened());
+                        plugin.messages().send(p, "mass.header", ph);
+                        r.won().forEach((name, n) -> plugin.messages().send(p, "mass.entry",
+                                Placeholders.create().parsed("reward", name).add("amount", n)));
+                    });
+                }).completes((sender, args) -> args.length == 1 ? crateNames(plugin).apply(sender, args)
+                        : args.length == 2 ? List.of("5", "10", "all") : List.of()));
         cmd.addSub(SubCommand.of("preview").aliases("view").playerOnly().minArgs(1).executes(ctx -> {
             Crate crate = crate(plugin, ctx.sender(), ctx.arg(0));
             if (crate != null) {

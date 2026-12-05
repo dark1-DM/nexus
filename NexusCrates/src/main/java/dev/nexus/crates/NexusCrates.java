@@ -53,6 +53,7 @@ public class NexusCrates extends JavaPlugin {
         try {
             OpeningLog log = new OpeningLog(nexus.database()); // runs the migrations, so before KeyRepository
             crates = new CrateService(this, nexus, new KeyRepository(nexus.database()), log);
+            crates.progress(new ProgressRepository(nexus.database()));
         } catch (SQLException e) {
             getLogger().log(Level.SEVERE, "Could not create the crate tables; disabling NexusCrates.", e);
             getServer().getPluginManager().disablePlugin(this);

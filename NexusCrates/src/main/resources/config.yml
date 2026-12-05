@@ -20,6 +20,8 @@ opening:
   # Only openings older than recover-after-seconds are delivered (so one still running on another server isn't).
   recover-delay-ticks: 100
   recover-after-seconds: 30
+  # Most crates /crate openmany opens in one go (prizes that don't fit drop at the player's feet).
+  mass-open-max: 64
   # Push players away from a crate block when they click it without a key. 0 = off.
   knockback: 0.8
 

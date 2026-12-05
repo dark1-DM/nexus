@@ -116,7 +116,41 @@ public final class CrateCatalog {
         return new Crate(id, s.getString("name", id), icon, s.getString("permission", ""),
                 KeyMode.parse(s.getString("key-mode", "any")), Animation.parse(s.getString("animation", "roll")),
                 s.getBoolean("preview", true), key, s.getStringList("hologram"), List.copyOf(blocks),
-                List.copyOf(rewards), s.getInt("order", 100));
+                List.copyOf(rewards), s.getInt("order", 100), parsePity(id, s), parseMilestones(id, s),
+                Math.max(0, s.getInt("limits.per-day", 0)));
+    }
+
+    private Crate.Pity parsePity(String id, ConfigurationSection s) {
+        ConfigurationSection p = s.getConfigurationSection("pity");
+        if (p == null) {
+            return new Crate.Pity(0, java.util.Set.of());
+        }
+        java.util.Set<String> rarities = new java.util.HashSet<>();
+        for (String r : p.getStringList("rarities")) {
+            rarities.add(r.toLowerCase(java.util.Locale.ROOT));
+        }
+        if (p.isString("rarity")) {
+            rarities.add(p.getString("rarity").toLowerCase(java.util.Locale.ROOT));
+        }
+        return new Crate.Pity(Math.max(0, p.getInt("after", 0)), java.util.Set.copyOf(rarities));
+    }
+
+    private List<Crate.Milestone> parseMilestones(String id, ConfigurationSection s) {
+        ConfigurationSection root = s.getConfigurationSection("milestones");
+        List<Crate.Milestone> out = new ArrayList<>();
+        if (root == null) {
+            return out;
+        }
+        for (String key : root.getKeys(false)) {
+            ConfigurationSection m = root.getConfigurationSection(key);
+            if (m == null || m.getInt("opens", 0) <= 0) {
+                log.warning("Crate " + id + ": milestone " + key + " needs opens: <number>.");
+                continue;
+            }
+            out.add(new Crate.Milestone(key, m.getString("name", key), m.getInt("opens"), m.getBoolean("repeat", false),
+                    RewardBundle.parse(m, log)));
+        }
+        return List.copyOf(out);
     }
 
     static Location parseLocation(String raw) {

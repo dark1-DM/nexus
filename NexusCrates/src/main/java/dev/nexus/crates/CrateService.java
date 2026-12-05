@@ -16,6 +16,7 @@ import org.bukkit.util.Vector;
 
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -28,7 +29,8 @@ public final class CrateService {
     public static final String BYPASS_PERMISSION = "nexuscrates.bypass.permission";
 
     /** Outcome of an attempt to open a crate. */
-    public enum OpenResult { STARTED, PENDING, NO_KEY, NO_PERMISSION, NO_REWARDS, INVENTORY_FULL, BUSY, LOADING }
+    public enum OpenResult { STARTED, PENDING, NO_KEY, NO_PERMISSION, NO_REWARDS, INVENTORY_FULL, BUSY, LOADING,
+        LIMIT_REACHED }
 
     private final NexusCrates plugin;
     private final NexusAPI nexus;
@@ -38,6 +40,9 @@ public final class CrateService {
     private final Map<UUID, Map<String, Integer>> virtualKeys = new java.util.concurrent.ConcurrentHashMap<>();
     private final Set<UUID> busy = java.util.concurrent.ConcurrentHashMap.newKeySet();
     private RandomGenerator random = RandomGenerator.getDefault();
+    private ProgressRepository progressRepo;
+    /** crate id -> progress, per online player. */
+    private final Map<UUID, Map<String, ProgressRepository.Progress>> progress = new java.util.concurrent.ConcurrentHashMap<>();
 
     public CrateService(NexusCrates plugin, NexusAPI nexus, KeyRepository repo, OpeningLog log) {
         this.plugin = plugin;
@@ -45,6 +50,65 @@ public final class CrateService {
         this.repo = repo;
         this.log = log;
         this.keyTag = new NamespacedKey(plugin, "crate_key");
+    }
+
+    void progress(ProgressRepository repo) {
+        this.progressRepo = repo;
+    }
+
+    static long today() {
+        return java.time.LocalDate.now().toEpochDay();
+    }
+
+    /** The player's progress in a crate (zeroes while loading). */
+    public ProgressRepository.Progress progress(UUID uuid, String crate) {
+        Map<String, ProgressRepository.Progress> map = progress.get(uuid);
+        return map == null ? ProgressRepository.Progress.NONE : map.getOrDefault(crate, ProgressRepository.Progress.NONE);
+    }
+
+    /** Openings the player may still do today in this crate (Integer.MAX_VALUE = no limit). */
+    public int openingsLeftToday(Player player, Crate crate) {
+        if (crate.dailyLimit() <= 0 || nexus.permissions().has(player, "nexuscrates.bypass.limit")) {
+            return Integer.MAX_VALUE;
+        }
+        return Math.max(0, crate.dailyLimit() - progress(player.getUniqueId(), crate.id()).today(today()));
+    }
+
+    /** Openings left until pity guarantees a prize (0 = off or due now). */
+    public int untilPity(UUID uuid, Crate crate) {
+        if (!crate.pity().enabled() || crate.pityPool().isEmpty()) {
+            return 0;
+        }
+        return Math.max(0, crate.pity().after() - progress(uuid, crate.id()).sincePity());
+    }
+
+    /** The prize of the next opening: pity when it is due, otherwise a weighted pick. */
+    CrateReward pickFor(UUID uuid, Crate crate, boolean[] pityOut) {
+        if (crate.pity().enabled() && progress(uuid, crate.id()).sincePity() >= crate.pity().after()) {
+            CrateReward forced = crate.pickFrom(crate.pityPool(), random);
+            if (forced != null) {
+                pityOut[0] = true;
+                return forced;
+            }
+        }
+        return crate.pick(random);
+    }
+
+    /** Counts an opening, saves the progress and returns the milestones it reached. */
+    private List<Crate.Milestone> record(UUID uuid, Crate crate, CrateReward reward) {
+        if (progressRepo == null || !progress.containsKey(uuid)) {
+            return List.of();
+        }
+        ProgressRepository.Progress next = progress.get(uuid).merge(crate.id(), ProgressRepository.Progress.NONE.opened(
+                crate.isPityPrize(reward), today()), (old, fresh) -> old.opened(crate.isPityPrize(reward), today()));
+        progressRepo.save(uuid, crate.id(), next).exceptionally(e -> warn("save crate progress", e));
+        List<Crate.Milestone> reached = new java.util.ArrayList<>();
+        for (Crate.Milestone m : crate.milestones()) {
+            if (m.reachedAt(next.opens())) {
+                reached.add(m);
+            }
+        }
+        return reached;
     }
 
     void setRandom(RandomGenerator random) {
@@ -58,6 +122,13 @@ public final class CrateService {
     // ---------------------------------------------------------------- virtual keys
 
     public void load(UUID uuid) {
+        if (progressRepo != null) {
+            progressRepo.load(uuid).thenAccept(map -> plugin.getServer().getScheduler().runTask(plugin, () -> {
+                if (plugin.getServer().getPlayer(uuid) != null) {
+                    progress.put(uuid, new java.util.concurrent.ConcurrentHashMap<>(map));
+                }
+            })).exceptionally(e -> warn("read crate progress", e));
+        }
         repo.load(uuid).thenAccept(map -> plugin.getServer().getScheduler().runTask(plugin, () -> {
             if (plugin.getServer().getPlayer(uuid) != null) {
                 virtualKeys.put(uuid, new java.util.concurrent.ConcurrentHashMap<>(map));
@@ -67,6 +138,7 @@ public final class CrateService {
 
     public void forget(UUID uuid) {
         virtualKeys.remove(uuid);
+        progress.remove(uuid);
         busy.remove(uuid);
     }
 
@@ -181,7 +253,11 @@ public final class CrateService {
         if (crate.totalWeight() <= 0) {
             return OpenResult.NO_REWARDS;
         }
-        CrateReward reward = crate.pick(random);
+        if (openingsLeftToday(player, crate) <= 0) {
+            return OpenResult.LIMIT_REACHED;
+        }
+        boolean[] pity = new boolean[1];
+        CrateReward reward = pickFor(id, crate, pity);
         if (plugin.settingsFile().getBoolean("opening.require-inventory-space", true) && !reward.rewards().fits(player)) {
             return OpenResult.INVENTORY_FULL;
         }
@@ -196,7 +272,7 @@ public final class CrateService {
                 taken = InventoryUtil.remove(player.getInventory(), s -> crate.id().equals(keyCrate(s)), 1);
             }
             if (taken) {
-                start(player, crate, reward, "physical");
+                start(player, crate, reward, "physical", pity[0]);
                 return OpenResult.STARTED;
             }
         }
@@ -219,7 +295,7 @@ public final class CrateService {
                         report(online, crate, OpenResult.NO_KEY, from);
                         return;
                     }
-                    start(online, crate, reward, "virtual");
+                    start(online, crate, reward, "virtual", pity[0]);
                 });
                 return OpenResult.PENDING;
             }
@@ -247,6 +323,7 @@ public final class CrateService {
             case INVENTORY_FULL -> plugin.messages().send(player, "open.inventory-full", ph);
             case BUSY -> plugin.messages().send(player, "open.busy", ph);
             case LOADING -> plugin.messages().send(player, "open.loading", ph);
+            case LIMIT_REACHED -> plugin.messages().send(player, "open.limit", ph.add("limit", crate.dailyLimit()));
             default -> {
                 return;
             }
@@ -254,8 +331,10 @@ public final class CrateService {
         nexus.sounds().play(player, plugin.settingsFile().getString("sounds.error", "error"));
     }
 
-    private void start(Player player, Crate crate, CrateReward reward, String keyType) {
+    private void start(Player player, Crate crate, CrateReward reward, String keyType, boolean pity) {
         Opening opening = new Opening(crate, reward);
+        opening.pity = pity;
+        opening.milestones.addAll(record(player.getUniqueId(), crate, reward));
         // Written before the animation: if the server stops hard before the prize is given, the next join delivers it.
         opening.written = log.insert(new OpeningLog.Entry(opening.id(), player.getUniqueId(), player.getName(), crate.id(),
                 reward.id(), reward.name(), keyType, System.currentTimeMillis(), OpeningLog.PENDING));
@@ -278,9 +357,116 @@ public final class CrateService {
             return;
         }
         give(player, opening.crate(), opening.reward());
+        giveMilestones(player, opening.crate(), opening.milestones());
         // Only after the PENDING row is written (MySQL runs queries on several threads).
         opening.written.thenCompose(v -> log.settle(opening.id(), OpeningLog.GIVEN))
                 .exceptionally(e -> warn("log a crate prize", e));
+    }
+
+    private void giveMilestones(Player player, Crate crate, List<Crate.Milestone> reached) {
+        for (Crate.Milestone m : reached) {
+            Placeholders ph = placeholders(crate).parsed("milestone", m.name()).add("opens", m.opens());
+            m.rewards().give(nexus, player, RewardBundle.Overflow.DROP, ph);
+            plugin.messages().send(player, "milestone.reached", ph);
+            nexus.sounds().play(player, plugin.settingsFile().getString("sounds.win", "success"));
+        }
+    }
+
+    /**
+     * Opens up to {@code amount} crates at once with no animation (Stage 5). Takes physical keys first, then virtual
+     * ones; stops at the daily limit. Prizes that don't fit drop at the player's feet. Completes on the main thread
+     * with the prizes won, by name (empty when nothing could be opened); {@code result} says why when it is empty.
+     */
+    public CompletableFuture<MassResult> openMany(Player player, Crate crate, int amount) {
+        UUID id = player.getUniqueId();
+        if (busy.contains(id)) {
+            return CompletableFuture.completedFuture(new MassResult(OpenResult.BUSY, Map.of(), 0));
+        }
+        if (!crate.permission().isEmpty() && !nexus.permissions().has(player, crate.permission())
+                && !nexus.permissions().has(player, BYPASS_PERMISSION)) {
+            return CompletableFuture.completedFuture(new MassResult(OpenResult.NO_PERMISSION, Map.of(), 0));
+        }
+        if (crate.totalWeight() <= 0) {
+            return CompletableFuture.completedFuture(new MassResult(OpenResult.NO_REWARDS, Map.of(), 0));
+        }
+        if (!loaded(id) && crate.keyMode().virtual()) {
+            return CompletableFuture.completedFuture(new MassResult(OpenResult.LOADING, Map.of(), 0));
+        }
+        int max = Math.max(1, plugin.settingsFile().getInt("opening.mass-open-max", 64));
+        int want = Math.min(Math.max(1, amount), max);
+        int left = openingsLeftToday(player, crate);
+        if (left <= 0) {
+            return CompletableFuture.completedFuture(new MassResult(OpenResult.LIMIT_REACHED, Map.of(), 0));
+        }
+        want = Math.min(want, left);
+        int physical = 0;
+        if (crate.keyMode().physical()) {
+            int have = physicalKeys(player, crate);
+            physical = Math.min(have, want);
+            if (physical > 0) {
+                InventoryUtil.remove(player.getInventory(), s -> crate.id().equals(keyCrate(s)), physical);
+            }
+        }
+        int virtual = 0;
+        if (crate.keyMode().virtual() && want - physical > 0) {
+            virtual = Math.min(virtualKeys(id, crate.id()), want - physical);
+        }
+        int usedPhysical = physical;
+        if (physical + virtual == 0) {
+            return CompletableFuture.completedFuture(new MassResult(OpenResult.NO_KEY, Map.of(), 0));
+        }
+        busy.add(id);
+        CompletableFuture<MassResult> out = new CompletableFuture<>();
+        int virtualWanted = virtual;
+        CompletableFuture<Integer> took = virtualWanted > 0 ? giveVirtual(id, crate.id(), -virtualWanted)
+                : CompletableFuture.completedFuture(0);
+        took.whenComplete((n, err) -> {
+            busy.remove(id);
+            Player online = plugin.getServer().getPlayer(id);
+            boolean virtualOk = virtualWanted == 0 || (err == null && n >= 0);
+            int count = usedPhysical + (virtualOk ? virtualWanted : 0);
+            if (online == null) {
+                if (usedPhysical > 0) {
+                    repo.add(id, crate.id(), usedPhysical); // their key items can't be returned any more
+                }
+                out.complete(new MassResult(OpenResult.NO_KEY, Map.of(), 0));
+                return;
+            }
+            if (count == 0) {
+                out.complete(new MassResult(OpenResult.NO_KEY, Map.of(), 0));
+                return;
+            }
+            Map<String, Integer> won = new java.util.LinkedHashMap<>();
+            List<Crate.Milestone> reached = new java.util.ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                boolean[] pity = new boolean[1];
+                CrateReward reward = pickFor(id, crate, pity);
+                if (reward == null) {
+                    break;
+                }
+                reached.addAll(record(id, crate, reward));
+                String key = i < usedPhysical ? "physical" : "virtual";
+                log.insert(new OpeningLog.Entry(UUID.randomUUID().toString(), id, online.getName(), crate.id(),
+                        reward.id(), reward.name(), key, System.currentTimeMillis(), OpeningLog.GIVEN))
+                        .exceptionally(e -> warn("log a crate opening", e));
+                Placeholders ph = placeholders(crate).parsed("reward", reward.name())
+                        .parsed("rarity", rarity(reward.rarity())).add("chance", formatChance(crate.chance(reward)));
+                reward.rewards().give(nexus, online, RewardBundle.Overflow.DROP, ph);
+                if (reward.broadcast()) {
+                    plugin.messages().broadcast("open.broadcast", ph.add("player", online.getName()));
+                }
+                plugin.getServer().getPluginManager().callEvent(
+                        new dev.nexus.crates.event.CrateWinEvent(online, crate, reward, crate.chance(reward)));
+                won.merge(reward.name(), 1, Integer::sum);
+            }
+            giveMilestones(online, crate, reached);
+            out.complete(new MassResult(OpenResult.STARTED, won, count));
+        });
+        return out;
+    }
+
+    /** What {@link #openMany} did. */
+    public record MassResult(OpenResult result, Map<String, Integer> won, int opened) {
     }
 
     private void give(Player player, Crate crate, CrateReward reward) {

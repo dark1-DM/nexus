@@ -14,11 +14,19 @@ open:
   no-rewards: "<prefix><#FF5C7A>The <crate> <#FF5C7A>has no prizes yet."
   inventory-full: "<prefix><#FF5C7A>Make room in your inventory first. <gray>Your key was not used."
   busy: "<prefix><#FF5C7A>You're already opening a crate."
+  limit: "<prefix><#FF5C7A>You can open the <crate> <#FF5C7A>only <white><limit></white> times a day. Come back tomorrow."
   loading: "<prefix><gray>Your keys are still loading, try again in a moment."
   at-block: "<prefix><#FF5C7A>Open the <crate> <#FF5C7A>at its block."
   won: "<prefix><gray>You won <reward> <dark_gray>(<rarity><dark_gray>, <chance>)</dark_gray> <gray>from the <crate><gray>!"
   recovered: "<prefix><gray>Your last <crate> <gray>opening was interrupted. Here is your prize: <reward><gray>."
   broadcast: "<prefix><white><player></white> <gray>won <reward> <gray>from the <crate><gray>!"
+
+# Mass open and milestones (Stage 5)
+mass:
+  header: "<prefix><gray>Opened <white><count></white> x <crate><gray>:"
+  entry: "<gray>  <white><amount>x</white> <reward>"
+milestone:
+  reached: "<prefix><#FFB86B>Milestone! <gray>You opened the <crate> <white><opens></white> times: <milestone><gray>."
 
 keys:
   received: "<prefix><#5CE1A0>You received <white><amount></white> key(s) for the <crate><#5CE1A0>."
@@ -80,6 +88,7 @@ commands:
     help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusCrates</bold></gradient> <dark_gray>- commands"
     menu: { usage: "/<label> menu", description: "the crates menu" }
     open: { usage: "/<label> open <crate>", description: "open a crate with a key" }
+    openmany: { usage: "/<label> openmany <crate> [amount|all]", description: "open several crates at once" }
     preview: { usage: "/<label> preview <crate>", description: "see a crate's prizes and chances" }
     keys: { usage: "/<label> keys [player]", description: "your keys" }
     givekey: { usage: "/<label> givekey <player|*> <crate> [amount] [physical|virtual]", description: "give keys" }
