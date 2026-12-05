@@ -31,6 +31,8 @@ public final class KitService implements Listener {
     private final NexusAPI nexus;
     private final KitRepository repository;
     private final Map<UUID, Map<String, KitRepository.Usage>> cache = new ConcurrentHashMap<>();
+    /** Claim writes that were queued but not yet confirmed by the database (kept in order per player by the lanes). */
+    private final java.util.Set<CompletableFuture<Void>> pending = ConcurrentHashMap.newKeySet();
 
     public KitService(NexusKits plugin, NexusAPI nexus, KitRepository repository) {
         this.plugin = plugin;
@@ -192,10 +194,31 @@ public final class KitService implements Listener {
         KitRepository.Usage old = data.get(kit.id());
         KitRepository.Usage usage = new KitRepository.Usage(System.currentTimeMillis(), old == null ? 1 : old.uses() + 1);
         data.put(kit.id(), usage);
-        repository.save(uuid, kit.id(), usage).exceptionally(e -> {
-            plugin.getLogger().warning("Could not save kit claim of " + uuid + ": " + e);
+        track(repository.save(uuid, kit.id(), usage));
+    }
+
+    /** Remembers a queued write so a shutdown can wait for it; failures are logged. */
+    private CompletableFuture<Void> track(CompletableFuture<Void> write) {
+        CompletableFuture<Void> tracked = write.exceptionally(e -> {
+            plugin.getLogger().warning("Could not save kit data: " + e);
             return null;
         });
+        pending.add(tracked);
+        tracked.whenComplete((v, e) -> pending.remove(tracked));
+        return tracked;
+    }
+
+    /** Waits until every queued claim and reset write has reached the database (used on shutdown and in tests). */
+    public boolean awaitPending(long timeoutMillis) {
+        long end = System.currentTimeMillis() + timeoutMillis;
+        for (CompletableFuture<Void> f : new java.util.ArrayList<>(pending)) {
+            try {
+                f.get(Math.max(1, end - System.currentTimeMillis()), java.util.concurrent.TimeUnit.MILLISECONDS);
+            } catch (Exception e) {
+                return false;
+            }
+        }
+        return pending.isEmpty();
     }
 
     /** Clears cooldowns (one kit, or all when {@code kit} is null) for a player, online or not. */
@@ -208,7 +231,7 @@ public final class KitService implements Listener {
                 data.remove(kit);
             }
         }
-        return repository.reset(uuid, kit);
+        return track(repository.reset(uuid, kit));
     }
 
     public Placeholders placeholders(Kit kit) {

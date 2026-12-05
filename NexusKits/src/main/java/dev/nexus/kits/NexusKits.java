@@ -95,6 +95,9 @@ public class NexusKits extends JavaPlugin {
         // Save any kit item chests that are still open. The close event isn't delivered to a plugin that is being
         // disabled (Bukkit skips listeners of disabled plugins), so save directly first, then close (Stage 5 fix).
         dev.nexus.kits.editor.KitItemsEditor.saveAllOpen(this);
+        if (kits != null) {
+            kits.awaitPending(config.getLong("shutdown.await-writes-ms", 5000));
+        }
         if (nexus != null) {
             nexus.placeholders().unregister("kits");
             nexus.modules().unregister(this);

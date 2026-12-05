@@ -27,3 +27,7 @@ commands:
     enabled: true
     name: "kit"
     aliases: ["kits", "nkit"]
+
+shutdown:
+  # Milliseconds to wait for queued claim writes when the plugin is disabled.
+  await-writes-ms: 5000

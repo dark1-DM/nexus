@@ -11,7 +11,11 @@ import dev.nexus.kits.command.KitCommands;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
+import dev.nexus.core.item.ItemBuilder;
+import dev.nexus.kits.KitService;
+
 import java.util.ArrayList;
+import java.util.Locale;
 import java.util.List;
 import java.util.Map;
 
@@ -72,8 +76,20 @@ public final class KitPreviewMenu extends PaginatedMenu {
                 refresh();
             }
         }));
+        KitService.Status status = plugin.kits().status(viewer, kit);
         for (int slot : template.slots('i')) {
-            set(slot, KitsMenu.item(plugin, template, viewer, kit, plugin.kits().status(viewer, kit)));
+            set(slot, KitsMenu.item(plugin, template, viewer, kit, status));
+        }
+        if (status != KitService.Status.AVAILABLE) {
+            // The claim button shows why the kit can't be claimed right now instead of failing on click.
+            Placeholders ph = plugin.kits().placeholders(kit)
+                    .add("remaining", plugin.nexus().time().formatMillis(plugin.kits().remaining(viewer, kit)));
+            ItemStack blocked = template.item("claim-blocked", ph);
+            ItemBuilder b = ItemBuilder.from(blocked);
+            b.addLore(template.section().getStringList("status." + status.name().toLowerCase(Locale.ROOT)), ph);
+            for (int slot : template.slots('K')) {
+                set(slot, MenuItem.display(b.build()));
+            }
         }
     }
 }

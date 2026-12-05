@@ -70,6 +70,10 @@ preview:
         - ""
         - "<#5CE1A0>Click to claim"
       action: claim
+  claim-blocked:
+    material: BARRIER
+    name: "<#FF5C7A><bold>Can't claim right now"
+    lore: []
   kit-item:
     material: CHEST
     name: "<kit_name>"
