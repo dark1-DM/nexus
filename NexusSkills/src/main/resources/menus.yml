@@ -56,7 +56,7 @@ skill:
     - "#.......#"
     - "#.......#"
     - "#.......#"
-    - "<#BLC##>#"
+    - "<#BLCT#>#"
   items:
     '#': { preset: filler }
     'a': { preset: accent-purple }
@@ -70,6 +70,11 @@ skill:
       name: "<#FFB86B><bold>Leaderboard"
       lore: ["<gray>Best players in <skill><gray>.", "", "<#FFB86B>Click to open"]
       action: leaderboard
+    'T':
+      material: OAK_SAPLING
+      name: "<#5CE1A0><bold>Ability tree"
+      lore: ["<gray>Bonuses and rewards of <skill><gray>.", "", "<#5CE1A0>Click to open"]
+      action: tree
   info-item:
     name: "<skill> <gray>Level <white><level></white><dark_gray>/<max_level>"
     lore:
@@ -159,3 +164,55 @@ stats:
       - "<gray>Rank: <white>#<rank>"
   loading-item: { preset: loading }
   empty-item: { preset: empty }
+
+# The ability tree of one skill: rows 1-3 are the bonus branches (in the order of the skill's bonuses), r the level
+# rewards. Nodes: <skill> <level> <bonus> <levels_left>; frame: the skill placeholders. 'I' shows the skill.
+tree:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>SKILLS</bold></gradient> <dark_gray>› <skill> <dark_gray>› tree"
+  layout:
+    - "a###I###b"
+    - "#1111111#"
+    - "#2222222#"
+    - "#3333333#"
+    - "#rrrrrrr#"
+    - "#B#####C#"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'C': { preset: close }
+  info-item:
+    name: "<skill> <gray>Level <white><level></white><dark_gray>/<max_level>"
+    lore:
+      - "<bar> <white><percent>%"
+      - "<gray>Bonus now: <bonuses>"
+  empty-node:
+    material: BLACK_STAINED_GLASS_PANE
+    name: "<dark_gray> "
+  node:
+    unlocked:
+      material: LIME_DYE
+      name: "<#5CE1A0>Level <level> <dark_gray>✔"
+      lore: ["<bonus>"]
+    next:
+      material: YELLOW_DYE
+      name: "<#FFB86B>Level <level> <gray>(next)"
+      lore: ["<bonus>", "", "<gray>Levels to go: <white><levels_left>"]
+    locked:
+      material: GRAY_DYE
+      name: "<gray>Level <level>"
+      lore: ["<bonus>", "", "<gray>Levels to go: <white><levels_left>"]
+  reward:
+    unlocked:
+      material: CHEST
+      name: "<#5CE1A0>Reward at level <level> <dark_gray>✔"
+      lore: []
+    next:
+      material: ENDER_CHEST
+      name: "<#FFB86B>Reward at level <level> <gray>(next)"
+      lore: ["<gray>Levels to go: <white><levels_left>"]
+    locked:
+      material: ENDER_CHEST
+      name: "<gray>Reward at level <level>"
+      lore: ["<gray>Levels to go: <white><levels_left>"]

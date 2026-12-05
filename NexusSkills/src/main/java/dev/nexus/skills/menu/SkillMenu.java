@@ -91,7 +91,8 @@ public final class SkillMenu extends PaginatedMenu {
         Placeholders ph = SkillsMenu.skillPlaceholders(plugin, viewer, skill);
         ItemBuilder info = template.itemBuilder("info-item", ph);
         template.apply(this, ph, Map.of(
-                "leaderboard", c -> new TopMenu(plugin, viewer, skill.id()).parent(this).open(viewer)));
+                "leaderboard", c -> new TopMenu(plugin, viewer, skill.id()).parent(this).open(viewer),
+                "tree", c -> new SkillTreeMenu(plugin, viewer, skill).parent(this).open(viewer)));
         for (int slot : template.slots('I')) {
             set(slot, MenuItem.display(ItemBuilder.retype(info.build(), skill.icon())));
         }
