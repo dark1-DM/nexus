@@ -26,8 +26,46 @@ public final class QuestCatalog {
         load(file, log);
     }
 
+    /** VISIT objectives by lower-case world name, so a move only looks at the places of the player's own world. */
+    private volatile Map<String, List<VisitSpot>> visitIndex = Map.of();
+
+    /** One VISIT objective: the quest it belongs to, its position in the quest and its place. */
+    public record VisitSpot(Quest quest, int index, dev.nexus.core.util.Area area) {
+    }
+
+    /** The VISIT objectives in a world (empty when there are none). */
+    public List<VisitSpot> visitsIn(String world) {
+        return visitIndex.getOrDefault(world.toLowerCase(Locale.ROOT), List.of());
+    }
+
+    /** True when any quest has a VISIT objective. */
+    public boolean hasVisits() {
+        return !visitIndex.isEmpty();
+    }
+
+    private void indexVisits() {
+        Map<String, List<VisitSpot>> index = new java.util.HashMap<>();
+        for (Quest q : quests.values()) {
+            for (int i = 0; i < q.objectives().size(); i++) {
+                Objective o = q.objectives().get(i);
+                if (o.type() == ObjectiveType.VISIT && o.area() != null) {
+                    index.computeIfAbsent(o.area().world().toLowerCase(Locale.ROOT), w -> new ArrayList<>())
+                            .add(new VisitSpot(q, i, o.area()));
+                }
+            }
+        }
+        index.replaceAll((w, l) -> List.copyOf(l));
+        visitIndex = Map.copyOf(index);
+    }
+
     public void load(ConfigFile file, Logger log) {
         quests.clear();
+        visitIndex = Map.of();
+        loadQuests(file, log);
+        indexVisits();
+    }
+
+    private void loadQuests(ConfigFile file, Logger log) {
         ConfigurationSection root = file.getSection("quests");
         if (root == null) {
             log.warning("quests.yml has no 'quests' section.");

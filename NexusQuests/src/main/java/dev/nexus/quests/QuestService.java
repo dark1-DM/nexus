@@ -732,32 +732,43 @@ public final class QuestService implements Listener {
 
     /** True when any quest has a VISIT objective (so moves are only checked when needed). */
     public boolean hasVisitObjectives() {
-        for (Quest q : plugin.catalog().all()) {
-            for (Objective o : q.objectives()) {
-                if (o.type() == ObjectiveType.VISIT) {
-                    return true;
-                }
-            }
-        }
-        return false;
+        return plugin.catalog().hasVisits();
     }
 
     /** VISIT objectives: the player reached the place. */
     public void checkVisit(Player player) {
+        if (player.getWorld() == null) {
+            return;
+        }
+        // Only the places of the player's world are looked at (indexed in the catalog); most moves end here.
+        java.util.Map<Quest, java.util.List<Integer>> hits = new java.util.LinkedHashMap<>();
+        org.bukkit.Location at = player.getLocation();
+        for (QuestCatalog.VisitSpot spot : plugin.catalog().visitsIn(player.getWorld().getName())) {
+            if (spot.area().contains(at)) {
+                hits.computeIfAbsent(spot.quest(), k -> new ArrayList<>()).add(spot.index());
+            }
+        }
+        if (hits.isEmpty()) {
+            return;
+        }
         PlayerQuests d = data(player.getUniqueId());
         if (d == null || !tracking(player)) {
             return;
         }
         for (QuestCategory c : QuestCategory.values()) {
             for (Quest q : active(player, c)) {
+                java.util.List<Integer> indexes = hits.get(q);
+                if (indexes == null) {
+                    continue;
+                }
                 QuestProgress p = progress(d, q);
                 if (p.isCompleted()) {
                     continue;
                 }
                 boolean changed = false;
-                for (int i = 0; i < q.objectives().size(); i++) {
+                for (int i : indexes) {
                     Objective o = q.objectives().get(i);
-                    if (o.type() == ObjectiveType.VISIT && o.area().contains(player.getLocation()) && p.add(i, 1, 1)) {
+                    if (p.add(i, 1, 1)) {
                         changed = true;
                         showProgress(player, q, o, 1);
                     }
