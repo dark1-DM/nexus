@@ -363,9 +363,62 @@ public final class ItemService implements Listener {
         return changed;
     }
 
+    /** Refreshes stale items in a container's slots; returns how many changed. */
+    private int refreshContents(org.bukkit.inventory.Inventory inv) {
+        int changed = 0;
+        for (int i = 0; i < inv.getSize(); i++) {
+            ItemStack fresh = factory().refreshed(inv.getItem(i));
+            if (fresh != null) {
+                inv.setItem(i, fresh);
+                changed++;
+            }
+        }
+        return changed;
+    }
+
+    /** Containers (chests, ender chests, shulker boxes...) are refreshed when a player opens them. */
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onOpen(org.bukkit.event.inventory.InventoryOpenEvent event) {
+        if (!cfg().getBoolean("updates.refresh-items", true) || !cfg().getBoolean("updates.refresh-containers", true)
+                || event.getInventory().getHolder() instanceof dev.nexus.menus.Menu) {
+            return;
+        }
+        org.bukkit.event.inventory.InventoryType type = event.getInventory().getType();
+        if (type == org.bukkit.event.inventory.InventoryType.CHEST || type == org.bukkit.event.inventory.InventoryType.ENDER_CHEST
+                || type == org.bukkit.event.inventory.InventoryType.SHULKER_BOX
+                || type == org.bukkit.event.inventory.InventoryType.BARREL) {
+            refreshContents(event.getInventory());
+        }
+    }
+
+    /** Dropped stale items are refreshed as they are picked up. */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onPickup(org.bukkit.event.entity.EntityPickupItemEvent event) {
+        if (!(event.getEntity() instanceof Player) || !cfg().getBoolean("updates.refresh-items", true)) {
+            return;
+        }
+        ItemStack fresh = factory().refreshed(event.getItem().getItemStack());
+        if (fresh != null) {
+            event.getItem().setItemStack(fresh);
+        }
+    }
+
+    /** Refreshes every online player's stale items (staff command). Returns the stacks changed. */
+    public int refreshOnline() {
+        int total = 0;
+        for (Player p : plugin.getServer().getOnlinePlayers()) {
+            total += refreshInventory(p);
+            total += refreshContents(p.getEnderChest());
+        }
+        return total;
+    }
+
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
         refreshInventory(event.getPlayer());
+        if (cfg().getBoolean("updates.refresh-containers", true)) {
+            refreshContents(event.getPlayer().getEnderChest());
+        }
         plugin.recipes().discover(event.getPlayer());
     }
 

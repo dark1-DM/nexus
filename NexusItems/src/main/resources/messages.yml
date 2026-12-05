@@ -68,6 +68,12 @@ error:
 admin:
   reloaded: "<prefix><#5CE1A0>NexusItems reloaded <gray>(<count> items, <recipes> recipes)."
 
+version:
+  info:
+    - "<prefix><white><bold><item></bold></white> <dark_gray>(<id>) <gray>revision <white><revision>"
+    - "<gray>  Last changed: <white><changed></white> <dark_gray>|</dark_gray> Online copies: <white><total></white> (<#FFB86B><stale></#FFB86B> out of date)"
+  refreshed: "<prefix><#5CE1A0>Refreshed <white><count></white> out-of-date stack(s) of online players."
+
 commands:
   items:
     help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusItems</bold></gradient> <dark_gray>- commands"
@@ -79,4 +85,6 @@ commands:
     list: { usage: "/<label> list [category]", description: "list custom items" }
     create: { usage: "/<label> create <id>", description: "make a custom item from the item in your hand" }
     editor: { usage: "/<label> editor [item]", description: "create and change items in-game" }
+    version: { usage: "/<label> version <item>", description: "revision of an item and how many copies are out of date" }
+    refresh: { usage: "/<label> refresh", description: "update out-of-date items of online players now" }
     reload: { usage: "/<label> reload", description: "reload NexusItems" }

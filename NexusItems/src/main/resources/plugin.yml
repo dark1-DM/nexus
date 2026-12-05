@@ -27,11 +27,15 @@ permissions:
       nexusitems.admin.give: true
       nexusitems.admin.edit: true
       nexusitems.admin.reload: true
+      nexusitems.admin.refresh: true
   nexusitems.admin.give:
     description: Give, get and list items, including other plugins' items by id (/nitems give, get, list).
     default: op
   nexusitems.admin.edit:
     description: Create, change and delete custom items in-game (/nitems editor, /nitems create).
+    default: op
+  nexusitems.admin.refresh:
+    description: Refresh out-of-date items of online players now (/nitems refresh).
     default: op
   nexusitems.admin.reload:
     description: Reload NexusItems (/nitems reload).

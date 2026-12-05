@@ -28,11 +28,13 @@ public final class ItemFactory {
     private final NexusItems plugin;
     private final NamespacedKey idKey;
     private final NamespacedKey versionKey;
+    private final NamespacedKey revisionKey;
 
     public ItemFactory(NexusItems plugin) {
         this.plugin = plugin;
         this.idKey = new NamespacedKey(plugin, "id");
         this.versionKey = new NamespacedKey(plugin, "version");
+        this.revisionKey = new NamespacedKey(plugin, "revision");
     }
 
     private ConfigFile cfg() {
@@ -54,6 +56,7 @@ public final class ItemFactory {
         PersistentDataContainer pdc = meta.getPersistentDataContainer();
         pdc.set(idKey, PersistentDataType.STRING, item.id());
         pdc.set(versionKey, PersistentDataType.STRING, item.version());
+        pdc.set(revisionKey, PersistentDataType.INTEGER, plugin.versions() == null ? 1 : plugin.versions().revision(item.id()));
         item.enchantments().forEach((e, lv) -> meta.addEnchant(e, lv, true));
         int n = 0;
         for (CustomItem.ItemAttribute a : item.attributes()) {
@@ -167,6 +170,21 @@ public final class ItemFactory {
     public CustomItem itemOf(ItemStack stack) {
         String id = idOf(stack);
         return id == null ? null : plugin.catalog().get(id);
+    }
+
+    /** The revision a stack was made at (0 for stacks from before revisions existed). */
+    public int revisionOf(ItemStack stack) {
+        if (stack == null || !stack.hasItemMeta()) {
+            return 0;
+        }
+        Integer r = stack.getItemMeta().getPersistentDataContainer().get(revisionKey, PersistentDataType.INTEGER);
+        return r == null ? 0 : r;
+    }
+
+    /** The stack refreshed when it is outdated, otherwise null (not a custom item or already current). */
+    public ItemStack refreshed(ItemStack stack) {
+        CustomItem item = itemOf(stack);
+        return item != null && isOutdated(stack, item) ? refresh(stack, item) : null;
     }
 
     public boolean isOutdated(ItemStack stack, CustomItem item) {

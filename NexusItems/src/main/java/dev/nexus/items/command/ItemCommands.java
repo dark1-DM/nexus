@@ -147,6 +147,35 @@ public final class ItemCommands {
             }
             new EditorMenu(plugin, ctx.player()).open(ctx.player());
         }).completes((s, a) -> a.length == 1 ? plugin.editor().ids() : List.of()));
+        cmd.addSub(SubCommand.of("version").aliases("versions").permission(GIVE).minArgs(1).executes(ctx -> {
+            CustomItem item = plugin.catalog().get(ctx.arg(0).toLowerCase(java.util.Locale.ROOT));
+            if (item == null) {
+                msg.send(ctx.sender(), "error.unknown-item", Placeholders.of("item", ctx.arg(0)));
+                return;
+            }
+            int stale = 0;
+            int total = 0;
+            for (Player p : plugin.getServer().getOnlinePlayers()) {
+                for (ItemStack s : p.getInventory().getContents()) {
+                    if (item.id().equals(plugin.factory().idOf(s))) {
+                        total += s.getAmount();
+                        if (plugin.factory().isOutdated(s, item)) {
+                            stale += s.getAmount();
+                        }
+                    }
+                }
+            }
+            long changed = plugin.versions().changedAt(item.id());
+            msg.send(ctx.sender(), "version.info", Placeholders.create().add("id", item.id()).parsed("item", item.name())
+                    .add("revision", plugin.versions().revision(item.id())).add("total", total).add("stale", stale)
+                    .add("changed", changed == 0 ? "-" : plugin.nexus().time().formatDateTime(changed)));
+        }).completes((s, a) -> a.length == 1 ? new java.util.ArrayList<>(plugin.catalog().all().stream()
+                .map(CustomItem::id).toList()) : List.of()));
+        cmd.addSub(SubCommand.of("refresh").permission("nexusitems.admin.refresh").executes(ctx -> {
+            int changed = plugin.items().refreshOnline();
+            plugin.nexus().audit().record(ctx.sender(), plugin, "items.refresh", "online players", changed + " stacks");
+            msg.send(ctx.sender(), "version.refreshed", Placeholders.of("count", changed));
+        }));
         cmd.addSub(SubCommand.of("reload").permission("nexusitems.admin.reload").executes(ctx -> {
             plugin.reload();
             msg.send(ctx.sender(), "admin.reloaded", Placeholders.create().add("count", plugin.catalog().size())

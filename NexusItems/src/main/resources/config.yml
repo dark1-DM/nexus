@@ -54,6 +54,8 @@ display:
 updates:
   refresh-items: true
   keep-renames: true
+  # Also refresh chests, barrels, shulker boxes and ender chests when they are opened (and ender chests on join).
+  refresh-containers: true
 
 restrictions:
   # Cancel melee hits with an item the player may not use (wrong origin, level, world or permission).

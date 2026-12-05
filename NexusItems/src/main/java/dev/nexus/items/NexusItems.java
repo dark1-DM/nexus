@@ -24,6 +24,7 @@ public class NexusItems extends JavaPlugin {
     private MessageBundle messages;
     private ItemCatalog catalog;
     private ItemFactory factory;
+    private ItemVersions versions;
     private ItemService items;
     private ItemRecipes recipes;
     private ItemEditor editor;
@@ -51,6 +52,8 @@ public class NexusItems extends JavaPlugin {
         menus = nexus.configs().load(this, "menus.yml");
         messages = nexus.messages().load(this, "messages.yml");
         catalog = ItemCatalog.load(itemsFile, config, getLogger());
+        versions = new ItemVersions(this);
+        versions.update(catalog);
         factory = new ItemFactory(this);
         items = new ItemService(this, nexus);
         recipes = new ItemRecipes(this);
@@ -142,6 +145,7 @@ public class NexusItems extends JavaPlugin {
         menus.reload();
         messages.reload();
         catalog = ItemCatalog.load(itemsFile, config, getLogger());
+        versions.update(catalog);
         recipes.load();
         startTimer();
         nexus.commands().unregisterAll(this);
@@ -155,7 +159,12 @@ public class NexusItems extends JavaPlugin {
     /** After an editor change: rebuilds items and recipes (menus stay open). */
     public void rebuild() {
         catalog = ItemCatalog.load(itemsFile, config, getLogger());
+        versions.update(catalog);
         recipes.load();
+    }
+
+    public ItemVersions versions() {
+        return versions;
     }
 
     public NexusAPI nexus() {
