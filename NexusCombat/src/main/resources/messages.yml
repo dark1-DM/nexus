@@ -77,14 +77,51 @@ admin:
 commands:
   combat:
     help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusCombat</bold></gradient> <dark_gray>- commands"
-    menu: { usage: "/<label> menu", description: "your combat status menu" }
-    status: { usage: "/<label> status [player]", description: "combat status in chat" }
-    tag: { usage: "/<label> tag <player>", description: "combat-tag a player" }
-    untag: { usage: "/<label> untag <player>", description: "remove a combat tag" }
-    zones: { usage: "/<label> zones", description: "list safe zones and check where you stand" }
-    reload: { usage: "/<label> reload", description: "reload NexusCombat" }
+    menu: {usage: "/<label> menu", description: "your combat status menu"}
+    status: {usage: "/<label> status [player]", description: "combat status in chat"}
+    tag: {usage: "/<label> tag <player>", description: "combat-tag a player"}
+    untag: {usage: "/<label> untag <player>", description: "remove a combat tag"}
+    zones: {usage: "/<label> zones", description: "list safe zones and check where you stand"}
+    reload: {usage: "/<label> reload", description: "reload NexusCombat"}
   pvp:
     help-header: "<gradient:#7F5AF0:#4F8CFF><bold>PvP</bold></gradient> <dark_gray>- commands"
-    "on": { usage: "/<label> on", description: "turn PvP on (ends new-player protection)" }
-    "off": { usage: "/<label> off", description: "turn PvP off" }
-    status: { usage: "/<label> status", description: "your PvP and combat status" }
+    "on": {usage: "/<label> on", description: "turn PvP on (ends new-player protection)"}
+    "off": {usage: "/<label> off", description: "turn PvP off"}
+    status: {usage: "/<label> status", description: "your PvP and combat status"}
+
+# Menu texts (title, item names and lore). Translate them in lang/messages_<code>.yml.
+menus:
+  status:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>COMBAT</bold></gradient> <dark_gray>› <gray><player>"
+    tag-item:
+      tagged:
+        name: "<#FF5C7A><bold>In combat"
+        lore:
+          - "<gray>Opponent: <white><opponent>"
+          - "<gray>Time left: <white><seconds>s"
+          - ""
+          - "<dark_gray>Logging out now kills you."
+      safe:
+        name: "<#5CE1A0><bold>Not in combat"
+        lore:
+          - "<gray>You can log out safely."
+    pvp-item:
+      on:
+        name: "<#FF5C7A><bold>PvP: on"
+        lore:
+          - "<gray>Players can attack you."
+          - ""
+          - "<#4F8CFF>Click to turn PvP off"
+      off:
+        name: "<#5CE1A0><bold>PvP: off"
+        lore:
+          - "<gray>Players can't attack you,"
+          - "<gray>and you can't attack them."
+          - ""
+          - "<#4F8CFF>Click to turn PvP on"
+    protection-item:
+      name: "<#FFB86B><bold>New-player protection"
+      lore:
+        - "<gray>Time left: <white><protection>"
+        - ""
+        - "<#FF5C7A>Click to end it early"

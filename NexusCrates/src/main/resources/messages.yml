@@ -86,21 +86,142 @@ stats:
 commands:
   crate:
     help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusCrates</bold></gradient> <dark_gray>- commands"
-    menu: { usage: "/<label> menu", description: "the crates menu" }
-    open: { usage: "/<label> open <crate>", description: "open a crate with a key" }
-    openmany: { usage: "/<label> openmany <crate> [amount|all]", description: "open several crates at once" }
-    preview: { usage: "/<label> preview <crate>", description: "see a crate's prizes and chances" }
-    keys: { usage: "/<label> keys [player]", description: "your keys" }
-    givekey: { usage: "/<label> givekey <player|*> <crate> [amount] [physical|virtual]", description: "give keys" }
-    takekey: { usage: "/<label> takekey <player> <crate> [amount]", description: "take virtual keys" }
-    create: { usage: "/<label> create <id>", description: "create a crate" }
-    setblock: { usage: "/<label> setblock <crate>", description: "turn the block you look at into a crate" }
-    removeblock: { usage: "/<label> removeblock", description: "remove the crate you look at" }
-    addreward: { usage: "/<label> addreward <crate> <id> [weight]", description: "add the held item as a prize" }
-    removereward: { usage: "/<label> removereward <crate> <id>", description: "remove a prize" }
-    setweight: { usage: "/<label> setweight <crate> <id> <weight>", description: "change a prize's chance" }
-    list: { usage: "/<label> list", description: "all crates" }
-    editor: { usage: "/<label> editor [crate]", description: "edit crates in a menu" }
-    delete: { usage: "/<label> delete <crate> confirm", description: "delete a crate" }
-    stats: { usage: "/<label> stats [crate]", description: "how often crates were opened and prizes won" }
-    reload: { usage: "/<label> reload", description: "reload NexusCrates" }
+    menu: {usage: "/<label> menu", description: "the crates menu"}
+    open: {usage: "/<label> open <crate>", description: "open a crate with a key"}
+    openmany: {usage: "/<label> openmany <crate> [amount|all]", description: "open several crates at once"}
+    preview: {usage: "/<label> preview <crate>", description: "see a crate's prizes and chances"}
+    keys: {usage: "/<label> keys [player]", description: "your keys"}
+    givekey: {usage: "/<label> givekey <player|*> <crate> [amount] [physical|virtual]", description: "give keys"}
+    takekey: {usage: "/<label> takekey <player> <crate> [amount]", description: "take virtual keys"}
+    create: {usage: "/<label> create <id>", description: "create a crate"}
+    setblock: {usage: "/<label> setblock <crate>", description: "turn the block you look at into a crate"}
+    removeblock: {usage: "/<label> removeblock", description: "remove the crate you look at"}
+    addreward: {usage: "/<label> addreward <crate> <id> [weight]", description: "add the held item as a prize"}
+    removereward: {usage: "/<label> removereward <crate> <id>", description: "remove a prize"}
+    setweight: {usage: "/<label> setweight <crate> <id> <weight>", description: "change a prize's chance"}
+    list: {usage: "/<label> list", description: "all crates"}
+    editor: {usage: "/<label> editor [crate]", description: "edit crates in a menu"}
+    delete: {usage: "/<label> delete <crate> confirm", description: "delete a crate"}
+    stats: {usage: "/<label> stats [crate]", description: "how often crates were opened and prizes won"}
+    reload: {usage: "/<label> reload", description: "reload NexusCrates"}
+
+# Menu texts (title, item names and lore). Translate them in lang/messages_<code>.yml.
+menus:
+  crates:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>CRATES</bold></gradient> <dark_gray>› <gray><player>"
+  preview:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>PREVIEW</bold></gradient> <dark_gray>› <crate>"
+    items:
+      K:
+        name: "<crate>"
+        lore:
+          - "<gray>Virtual keys: <white><virtual_keys>"
+          - "<gray>Key items: <white><physical_keys>"
+      O:
+        name: "<#5CE1A0><bold>Open"
+        lore: ["<gray>Uses one key", "", "<#5CE1A0>Click to open"]
+  opening:
+    title: "<dark_gray>Opening <crate><dark_gray>..."
+    items:
+      v:
+        name: "<#4F8CFF>▼"
+      ^:
+        name: "<#4F8CFF>▲"
+    shuffle-filler:
+      name: " "
+  editor:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>CRATE EDITOR</bold></gradient>"
+    items:
+      I:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold>Crate editor</bold></gradient>"
+        lore: ["<gray>Crates: <white><count>", "<gray>Click a crate to edit it."]
+      N:
+        name: "<#5CE1A0><bold>Create a crate"
+        lore: ["<gray>Type an id in chat", "", "<#5CE1A0>Click to create"]
+    empty-item:
+      name: "<gray>No crates yet"
+  crate-editor:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>EDIT</bold></gradient> <dark_gray>› <gray><crate_id>"
+    items:
+      N:
+        name: "<#4F8CFF>Rename"
+        lore: ["<gray>Now: <crate>", "", "<#4F8CFF>Click and type a name"]
+      O:
+        name: "<#4F8CFF>Icon"
+        lore: ["<gray>Now: <white><icon>", "", "<#4F8CFF>Click while holding an item"]
+      M:
+        name: "<#4F8CFF>Key type: <white><mode>"
+        lore: ["<gray>physical: key items", "<gray>virtual: stored keys", "<gray>any: both", "", "<#4F8CFF>Click to change"]
+      A:
+        name: "<#4F8CFF>Animation: <white><animation>"
+        lore: ["<gray>roll, shuffle or instant", "", "<#4F8CFF>Click to change"]
+      V:
+        name: "<#4F8CFF>Preview: <preview>"
+        lore: ["<gray>Players can see the prizes", "", "<#4F8CFF>Click to switch"]
+      P:
+        name: "<#4F8CFF>Permission"
+        lore: ["<gray>Now: <white><permission>", "", "<#4F8CFF>Click and type a permission"]
+      S:
+        name: "<#4F8CFF>Statistics"
+        lore: ["<gray>Openings and prizes won", "", "<#4F8CFF>Click to open"]
+      R:
+        name: "<#7F5AF0><bold>Prizes (<rewards>)"
+        lore: ["<gray>Add, remove and change chances", "", "<#7F5AF0>Click to open"]
+      X:
+        name: "<#FF5C7A>Delete crate"
+        lore: ["<gray>Asks for confirmation"]
+  prize-list-editor:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>PRIZES</bold></gradient> <dark_gray>› <gray><crate_id>"
+    items:
+      I:
+        name: "<crate>"
+        lore: ["<gray>Prizes: <white><rewards>", "<gray>Click a prize to edit it."]
+      H:
+        name: "<#5CE1A0><bold>Add held item"
+        lore: ["<gray>Adds the item in your hand", "<gray>(exactly as it is) as a prize.", "", "<#5CE1A0>Click while holding an item"]
+    empty-item:
+      name: "<gray>No prizes yet"
+      lore: ["<gray>Hold an item and click the hopper."]
+  prize-editor:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>PRIZE</bold></gradient> <dark_gray>› <gray><reward_id>"
+    items:
+      '1':
+        name: "<#FF5C7A>Weight -10"
+        lore: ["<gray>Now: <white><weight></white> (<chance>)"]
+      '2':
+        name: "<#FF5C7A>Weight -1"
+        lore: ["<gray>Now: <white><weight></white> (<chance>)"]
+      '3':
+        name: "<#5CE1A0>Weight +1"
+        lore: ["<gray>Now: <white><weight></white> (<chance>)"]
+      '4':
+        name: "<#5CE1A0>Weight +10"
+        lore: ["<gray>Now: <white><weight></white> (<chance>)"]
+      W:
+        name: "<#4F8CFF>Weight: <white><weight></white> <dark_gray>(<chance>)"
+        lore: ["<gray>Chance = weight / all weights", "", "<#4F8CFF>Click and type a weight"]
+      N:
+        name: "<#4F8CFF>Rename"
+        lore: ["<gray>Now: <reward>", "", "<#4F8CFF>Click and type a name"]
+      R:
+        name: "<#4F8CFF>Rarity: <rarity>"
+        lore: ["<gray>Rarities are in config.yml", "", "<#4F8CFF>Click to change"]
+      T:
+        name: "<#4F8CFF>Broadcast: <broadcast>"
+        lore: ["<gray>Tell the server when won", "", "<#4F8CFF>Click to switch"]
+      O:
+        name: "<#4F8CFF>Icon"
+        lore: ["<gray>What the preview and", "<gray>animation show", "", "<#4F8CFF>Click while holding an item"]
+      X:
+        name: "<#FF5C7A>Remove prize"
+        lore: ["<gray>Asks for confirmation"]
+  stats:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>STATS</bold></gradient> <dark_gray>› <crate>"
+    items:
+      i:
+        name: "<#9D7BFF><bold>Crate openings"
+        lore: ["<gray>Total: <white><opens>"]
+    info-item:
+      name: "<crate>"
+    empty-item:
+      name: "<gray>Nothing to show yet"

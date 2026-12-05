@@ -6,7 +6,6 @@
 # Origin placeholders: <origin> <origin_id> <level> <max_level> <impact> <status> <members> <abilities> <cost>
 # In origin-item lore the lines <description>, <strengths> and <weaknesses> become the origin's own lines.
 select:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>ORIGINS</bold></gradient> <dark_gray>› <gray>Choose"
   layout:
     - "a###I###b"
     - "#.......#"
@@ -14,218 +13,134 @@ select:
     - "b#######a"
     - "<##S#C##>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    'C': { preset: close }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
     'I':
       material: NETHER_STAR
-      name: "<gradient:#7F5AF0:#4F8CFF><bold>Origins</bold></gradient>"
-      lore:
-        - "<gray>Your origin: <current>"
-        - ""
-        - "<gray>Each origin has its own strengths,"
-        - "<gray>weaknesses and abilities."
     'S':
       material: WRITABLE_BOOK
-      name: "<#9D7BFF><bold>Statistics"
-      lore: ["<gray>Your levels per origin.", "", "<#9D7BFF>Click to open"]
       action: stats
-  origin-item:
-    name: "<origin> <dark_gray>(<impact><dark_gray>)"
-    lore:
-      - "<description>"
-      - "<strengths>"
-      - "<weaknesses>"
-      - ""
-      - "<gray>Abilities: <white><abilities>"
-      - "<status>"
-  empty-item: { preset: empty, name: "<gray>No origins are set up" }
+  origin-item: {}
+  empty-item: {preset: empty}
 
 # One origin. 'I' shows it, 'H' is the choose button. Content: abilities (click to use) and level rewards.
 # Placeholders: the origin placeholders above plus <xp> <needed> <percent> <bar>
 origin:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>ORIGINS</bold></gradient> <dark_gray>› <origin>"
   layout:
     - "a###I###b"
     - "#.......#"
     - "#.......#"
     - "<#B#H#C#>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    'B': { preset: back }
-    'C': { preset: close }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
-  info-item:
-    name: "<origin> <gray>Level <white><level></white><dark_gray>/<max_level>"
-    lore:
-      - "<bar> <white><percent>%"
-      - "<gray>XP: <white><xp></white><dark_gray>/<needed>"
-      - "<gray>Impact: <impact>"
-      - ""
-      - "<description>"
-      - "<strengths>"
-      - "<weaknesses>"
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+  info-item: {}
   choose-item:
     material: LIME_CONCRETE
-    name: "<#5CE1A0><bold>Become <origin>"
-    lore: ["<gray>Cost: <white><cost>", "", "<#5CE1A0>Click to choose"]
   current-item:
     material: BEACON
-    name: "<#5CE1A0><bold>This is your origin"
-    lore: ["<gray>Use abilities with sneak + swap hands (F)", "<gray>or click them below."]
   ability-item:
     material: BLAZE_POWDER
-    name: "<ability> <dark_gray>(<type>)"
-    lore: ["<gray>Cooldown: <white><cooldown>s", "<state>"]
   ability-locked-item:
     material: GRAY_DYE
-    name: "<ability> <dark_gray>(<type>)"
-    lore: ["<gray>Cooldown: <white><cooldown>s", "<state>"]
   level-rewards-item:
     material: CHEST
-    name: "<#FFB86B>Level rewards"
-  empty-item: { preset: empty, name: "<gray>No abilities" }
+  empty-item: {preset: empty}
 
 # Statistics. Frame: <player> <origin> <switches> <since>; origins: <origin> <level> <total_xp> <time> <ability_uses> <status>
 stats:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>ORIGINS</bold></gradient> <dark_gray>› <gray>Stats of <player>"
   layout:
     - "a###I###b"
     - "#.......#"
     - "#.......#"
     - "b###B#C#a"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    'B': { preset: back }
-    'C': { preset: close }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back}
+    'C': {preset: close}
     'I':
       material: BOOK
-      name: "<gradient:#7F5AF0:#4F8CFF><bold><player></bold></gradient>"
-      lore:
-        - "<gray>Origin: <origin>"
-        - "<gray>Since: <white><since>"
-        - "<gray>Switches: <white><switches>"
-  origin-item:
-    name: "<origin> <gray>Level <white><level>"
-    lore:
-      - "<gray>Total XP: <white><total_xp>"
-      - "<gray>Time played: <white><time>"
-      - "<gray>Abilities used: <white><ability_uses>"
-      - "<status>"
+  origin-item: {}
   status-current: "<#5CE1A0>Current origin"
   status-former: "<dark_gray>Former origin"
-  loading-item: { preset: loading }
-  empty-item: { preset: empty, name: "<gray>No origin played yet" }
+  loading-item: {preset: loading}
+  empty-item: {preset: empty}
 
 # Admin: every origin in origins.yml. Plugin action: new-origin. Click one to edit it.
 editor:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>ORIGINS</bold></gradient> <dark_gray>› <#FF5C7A>Editor"
   layout:
     - "a###I###b"
     - "#.......#"
     - "#.......#"
     - "<##NC###>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    'C': { preset: close }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
     'I':
       material: COMMAND_BLOCK
-      name: "<#FF5C7A><bold>Origin editor"
-      lore: ["<gray>Changes are saved to origins.yml", "<gray>and applied at once."]
     'N':
       material: LIME_CONCRETE
-      name: "<#5CE1A0><bold>New origin"
-      lore: ["<gray>Type an id in chat.", "", "<#5CE1A0>Click to create"]
       action: new-origin
-  origin-item:
-    name: "<origin> <dark_gray>(<origin_id>)"
-    lore:
-      - "<gray>State: <state>"
-      - "<gray>Attributes: <white><attributes>"
-      - "<gray>Abilities: <white><abilities>"
-      - ""
-      - "<#4F8CFF>Click to edit"
-  empty-item: { preset: empty, name: "<gray>No origins yet" }
+  origin-item: {}
+  empty-item: {preset: empty}
 
 # Admin: one origin. Content: attributes (left: value, shift-right: remove) and abilities (left: cooldown,
 # right: unlock level). Plugin actions: rename, icon, permission, impact, max-level, toggle, add-attribute, delete.
 origin-editor:
-  title: "<#FF5C7A>Edit <dark_gray>› <origin>"
   layout:
     - "NIPEMTa#b"
     - "#.......#"
     - "#.......#"
     - "<#BAXC#>#"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    'B': { preset: back }
-    'C': { preset: close }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
     'N':
       material: NAME_TAG
-      name: "<#4F8CFF>Name: <origin>"
-      lore: ["<#4F8CFF>Click to rename"]
       action: rename
     'I':
       material: ITEM_FRAME
-      name: "<#4F8CFF>Icon"
-      lore: ["<#4F8CFF>Click to choose"]
       action: icon
     'P':
       material: TRIPWIRE_HOOK
-      name: "<#4F8CFF>Permission: <white><permission>"
-      lore: ["<#4F8CFF>Click to change"]
       action: permission
     'E':
       material: GLOWSTONE_DUST
-      name: "<#4F8CFF>Impact: <impact>"
-      lore: ["<#4F8CFF>Click to change"]
       action: impact
     'M':
       material: EXPERIENCE_BOTTLE
-      name: "<#4F8CFF>Max level: <white><max_level>"
-      lore: ["<#4F8CFF>Click to change"]
       action: max-level
     'T':
       material: LEVER
-      name: "<#4F8CFF>State: <state>"
-      lore: ["<gray>Off = not loaded; players who", "<gray>have it pick another.", "", "<#4F8CFF>Click to switch"]
       action: toggle
     'A':
       material: LIME_CONCRETE
-      name: "<#5CE1A0><bold>Add attribute"
-      lore: ["<gray>Type it in chat.", "", "<#5CE1A0>Click to add"]
       action: add-attribute
     'X':
       material: BARRIER
-      name: "<#FF5C7A><bold>Delete origin"
-      lore: ["<gray>Players keep their saved progress.", "", "<#FF5C7A>Click to delete"]
       action: delete
   attribute-item:
     material: IRON_CHESTPLATE
-    name: "<#4F8CFF><attribute>: <white><value>"
-    lore: ["<#4F8CFF>Left: change <dark_gray>· <#FF5C7A>Shift-right: remove"]
   ability-item:
     material: BLAZE_POWDER
-    name: "<ability> <dark_gray>(<type>)"
-    lore:
-      - "<gray>Cooldown: <white><cooldown>s"
-      - "<gray>Unlocks at level: <white><unlock_level>"
-      - ""
-      - "<#4F8CFF>Left: cooldown <dark_gray>· <#4F8CFF>Right: unlock level"
-  empty-item: { preset: empty, name: "<gray>No attributes or abilities" }
+  empty-item: {preset: empty}

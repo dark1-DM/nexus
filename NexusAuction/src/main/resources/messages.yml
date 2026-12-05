@@ -157,3 +157,164 @@ commands:
     reload:
       usage: "/<label> reload"
       description: "reload NexusAuction"
+
+# Menu texts (title, item names and lore). Translate them in lang/messages_<code>.yml.
+menus:
+  browse:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>AUCTION</bold></gradient> <dark_gray>› <gray>Browse"
+    items:
+      I:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold>Auction House</bold></gradient>"
+        lore:
+          - "<gray>Listings: <white><count>"
+          - "<gray>Search: <white><search>"
+          - "<gray>Balance: <#5CE1A0><balance>"
+      S:
+        name: "<#7F5AF0>Sort: <white><sort>"
+        lore:
+          - "<gray>Next: <white><next_sort>"
+          - ""
+          - "<#7F5AF0>Click to change"
+      K:
+        name: "<#4F8CFF>Category: <white><category>"
+        lore:
+          - "<gray>Next: <white><next_category>"
+          - ""
+          - "<#4F8CFF>Click to change"
+      H:
+        name: "<#9D7BFF>History"
+        lore:
+          - "<gray>Your sales and purchases"
+          - "<gray>and the server's latest sales"
+          - ""
+          - "<#9D7BFF>Click to view"
+      F:
+        name: "<#4F8CFF>Search"
+        lore:
+          - "<gray>Current: <white><search>"
+          - ""
+          - "<#4F8CFF>Click and type in chat"
+      X:
+        name: "<#FF5C7A>Clear search"
+      M:
+        name: "<#4F8CFF>My listings"
+        lore:
+          - "<gray>Active: <white><my_listings></white><dark_gray>/</dark_gray><white><limit>"
+          - ""
+          - "<#4F8CFF>Click to view or cancel"
+      L:
+        name: "<#7F5AF0>Collection box"
+        lore:
+          - "<gray>Items waiting: <white><collect>"
+          - "<dark_gray>Expired and cancelled listings"
+          - ""
+          - "<#7F5AF0>Click to collect"
+      P:
+        name: "<#5CE1A0><bold>+ Sell item in hand"
+        lore:
+          - "<gray>Lists the item you are holding."
+          - ""
+          - "<#5CE1A0>Click and type a price in chat"
+      A:
+        name: "<#FFB86B><bold>+ Auction item in hand"
+        lore:
+          - "<gray>Players bid; the highest bid"
+          - "<gray>wins when the auction ends."
+          - ""
+          - "<#FFB86B>Click and type a starting bid"
+      T:
+        name: "<#FFB86B>Show: <white><mode>"
+        lore:
+          - "<gray>Next: <white><next_mode>"
+          - ""
+          - "<#FFB86B>Click to change"
+      R:
+        name: "<#5CE1A0>Price: <white><price_range>"
+        lore:
+          - "<gray>Only listings in this price range"
+          - ""
+          - "<#5CE1A0>Click <gray>to type a range"
+          - "<#5CE1A0>Right-click <gray>to clear"
+    empty-item:
+      name: "<gray>No listings yet"
+      lore:
+        - "<dark_gray>Hold an item and click the green button"
+    no-results-item:
+      name: "<gray>Nothing matches <white><search>"
+  moderation:
+    title: "<gradient:#FF5C7A:#7F5AF0><bold>AUCTION</bold></gradient> <dark_gray>› <gray>Moderation"
+    items:
+      I:
+        name: "<#FF5C7A><bold>Moderation</bold>"
+        lore:
+          - "<gray>Listings: <white><count>"
+          - "<gray>Search: <white><search>"
+          - ""
+          - "<dark_gray>Click a listing to remove it"
+      S:
+        name: "<#7F5AF0>Sort: <white><sort>"
+        lore:
+          - "<gray>Next: <white><next_sort>"
+      K:
+        name: "<#4F8CFF>Category: <white><category>"
+        lore:
+          - "<gray>Next: <white><next_category>"
+      F:
+        name: "<#4F8CFF>Search"
+        lore:
+          - "<gray>Item or seller name"
+      X:
+        name: "<#FF5C7A>Clear search"
+    empty-item:
+      name: "<gray>No listings"
+    no-results-item:
+      name: "<gray>Nothing matches <white><search>"
+  history:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>AUCTION</bold></gradient> <dark_gray>› <gray>History"
+    items:
+      I:
+        name: "<#9D7BFF><view>"
+        lore:
+          - "<gray>Player: <white><player>"
+          - "<gray>Sold: <white><sold></white> for <#5CE1A0><earned>"
+          - "<gray>Bought: <white><bought></white> for <#FF5C7A><spent>"
+      T:
+        name: "<#4F8CFF>Show: <white><other_view>"
+        lore:
+          - "<#4F8CFF>Click to switch"
+      F:
+        name: "<#4F8CFF>Price check"
+        lore:
+          - "<gray>Search: <white><search>"
+          - ""
+          - "<#4F8CFF>Click and type an item name"
+      X:
+        name: "<#FF5C7A>Clear search"
+    empty-item:
+      name: "<gray>No auction history yet"
+    no-sales-item:
+      name: "<gray>No sales found"
+  listings:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>AUCTION</bold></gradient> <dark_gray>› <gray>Listings of <player>"
+    items:
+      I:
+        name: "<#4F8CFF>Listings of <white><player>"
+        lore:
+          - "<gray>Active: <white><count>"
+    empty-item:
+      name: "<gray>No active listings"
+  collection:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>AUCTION</bold></gradient> <dark_gray>› <gray>Collection box"
+    items:
+      I:
+        name: "<#7F5AF0>Collection box"
+        lore:
+          - "<gray>Items waiting: <white><count>"
+      A:
+        name: "<#5CE1A0><bold>Claim all"
+        lore:
+          - "<gray>Takes everything that fits"
+          - ""
+          - "<#5CE1A0>Click to claim"
+    empty-item:
+      name: "<gray>Nothing to collect"

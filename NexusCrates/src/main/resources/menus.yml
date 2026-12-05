@@ -4,8 +4,6 @@
 # ============================================================
 
 crates:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>CRATES</bold></gradient> <dark_gray>› <gray><player>"
-  # Show crates the player has no permission for.
   show-locked: true
   layout:
     - "a#######b"
@@ -13,13 +11,13 @@ crates:
     - "#.......#"
     - "<##B#C##>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
-    'B': { preset: back, unavailable: { preset: filler } }
-    'C': { preset: close }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
   crate-lore:
     - ""
     - "<gray>Virtual keys: <white><virtual_keys>"
@@ -30,7 +28,6 @@ crates:
   hint-preview: ["<#4F8CFF>Click to preview", "<dark_gray>Open it at its block"]
 
 preview:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>PREVIEW</bold></gradient> <dark_gray>› <crate>"
   layout:
     - "a###K###b"
     - "#.......#"
@@ -38,24 +35,18 @@ preview:
     - "#.......#"
     - "<#B#O#C#>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
-    'B': { preset: back, unavailable: { preset: filler } }
-    'C': { preset: close }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
     'K':
       material: TRIPWIRE_HOOK
-      name: "<crate>"
-      lore:
-        - "<gray>Virtual keys: <white><virtual_keys>"
-        - "<gray>Key items: <white><physical_keys>"
       glow: true
     'O':
       material: LIME_DYE
-      name: "<#5CE1A0><bold>Open"
-      lore: ["<gray>Uses one key", "", "<#5CE1A0>Click to open"]
       action: open
   reward-name: "<reward>"
   reward-lore:
@@ -66,44 +57,38 @@ preview:
 # The opening animation. '-' slots form the strip (left to right); its middle slot shows the prize.
 # Shuffle crates only use the middle slot and fill the rest with shuffle-filler. 'v' and '^' point at the prize.
 opening:
-  title: "<dark_gray>Opening <crate><dark_gray>..."
   layout:
     - "a###v###b"
     - "---------"
     - "b###^###a"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    'v': { material: HOPPER, name: "<#4F8CFF>▼" }
-    '^': { material: END_ROD, name: "<#4F8CFF>▲" }
-  shuffle-filler: { material: PURPLE_STAINED_GLASS_PANE, name: " " }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'v': {material: HOPPER}
+    '^': {material: END_ROD}
+  shuffle-filler: {material: PURPLE_STAINED_GLASS_PANE}
 
 # ---------------------------------------------------------------- crate editor (/crate editor)
 # Start page: every crate ('.') and a create button. Placeholders on crates: <crate> <crate_id> <mode> <animation>
 # <preview> <permission> <rewards> <blocks>. Plugin action: create.
 editor:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>CRATE EDITOR</bold></gradient>"
   layout:
     - "a###I###b"
     - "#.......#"
     - "#.......#"
     - "<##N#C##>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
-    'C': { preset: close }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'C': {preset: close}
     'I':
       material: ANVIL
-      name: "<gradient:#7F5AF0:#4F8CFF><bold>Crate editor</bold></gradient>"
-      lore: ["<gray>Crates: <white><count>", "<gray>Click a crate to edit it."]
     'N':
       material: LIME_DYE
-      name: "<#5CE1A0><bold>Create a crate"
-      lore: ["<gray>Type an id in chat", "", "<#5CE1A0>Click to create"]
       action: create
   crate-lore:
     - ""
@@ -111,12 +96,11 @@ editor:
     - "<gray>Keys: <white><mode></white>  Animation: <white><animation>"
     - ""
     - "<#4F8CFF>Click to edit"
-  empty-item: { material: STRUCTURE_VOID, name: "<gray>No crates yet" }
+  empty-item: {material: STRUCTURE_VOID}
 
 # One crate. 'i' = the crate, 'k' = its key. Plugin actions: rename, set-icon, key-mode, animation, preview,
 # set-permission, get-key, prizes, stats, delete.
 crate-editor:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>EDIT</bold></gradient> <dark_gray>› <gray><crate_id>"
   layout:
     - "a###i###b"
     - "#N#O#M#A#"
@@ -124,55 +108,37 @@ crate-editor:
     - "#########"
     - "B##R#X##C"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    'B': { preset: back, unavailable: { preset: filler } }
-    'C': { preset: close }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
     'N':
       material: NAME_TAG
-      name: "<#4F8CFF>Rename"
-      lore: ["<gray>Now: <crate>", "", "<#4F8CFF>Click and type a name"]
       action: rename
     'O':
       material: ITEM_FRAME
-      name: "<#4F8CFF>Icon"
-      lore: ["<gray>Now: <white><icon>", "", "<#4F8CFF>Click while holding an item"]
       action: set-icon
     'M':
       material: TRIPWIRE_HOOK
-      name: "<#4F8CFF>Key type: <white><mode>"
-      lore: ["<gray>physical: key items", "<gray>virtual: stored keys", "<gray>any: both", "", "<#4F8CFF>Click to change"]
       action: key-mode
     'A':
       material: CLOCK
-      name: "<#4F8CFF>Animation: <white><animation>"
-      lore: ["<gray>roll, shuffle or instant", "", "<#4F8CFF>Click to change"]
       action: animation
     'V':
       material: SPYGLASS
-      name: "<#4F8CFF>Preview: <preview>"
-      lore: ["<gray>Players can see the prizes", "", "<#4F8CFF>Click to switch"]
       action: preview
     'P':
       material: IRON_BARS
-      name: "<#4F8CFF>Permission"
-      lore: ["<gray>Now: <white><permission>", "", "<#4F8CFF>Click and type a permission"]
       action: set-permission
     'S':
       material: BOOK
-      name: "<#4F8CFF>Statistics"
-      lore: ["<gray>Openings and prizes won", "", "<#4F8CFF>Click to open"]
       action: stats
     'R':
       material: CHEST
-      name: "<#7F5AF0><bold>Prizes (<rewards>)"
-      lore: ["<gray>Add, remove and change chances", "", "<#7F5AF0>Click to open"]
       action: prizes
     'X':
       material: LAVA_BUCKET
-      name: "<#FF5C7A>Delete crate"
-      lore: ["<gray>Asks for confirmation"]
       action: delete
   info-lore:
     - ""
@@ -184,7 +150,6 @@ crate-editor:
 # Prizes of one crate ('.'). Placeholders on prizes: <reward> <reward_id> <weight> <chance> <rarity> <broadcast>.
 # Plugin action: add-held (adds the item in your hand as a prize).
 prize-list-editor:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>PRIZES</bold></gradient> <dark_gray>› <gray><crate_id>"
   layout:
     - "a###I###b"
     - "#.......#"
@@ -192,21 +157,17 @@ prize-list-editor:
     - "#.......#"
     - "<#B#H#C#>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
-    'B': { preset: back, unavailable: { preset: filler } }
-    'C': { preset: close }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
     'I':
       material: CHEST
-      name: "<crate>"
-      lore: ["<gray>Prizes: <white><rewards>", "<gray>Click a prize to edit it."]
     'H':
       material: HOPPER
-      name: "<#5CE1A0><bold>Add held item"
-      lore: ["<gray>Adds the item in your hand", "<gray>(exactly as it is) as a prize.", "", "<#5CE1A0>Click while holding an item"]
       action: add-held
   prize-lore:
     - ""
@@ -215,56 +176,43 @@ prize-list-editor:
     - "<gray>Broadcast: <broadcast>"
     - ""
     - "<#4F8CFF>Click to edit"
-  empty-item: { material: STRUCTURE_VOID, name: "<gray>No prizes yet", lore: ["<gray>Hold an item and click the hopper."] }
+  empty-item: {material: STRUCTURE_VOID}
 
 # One prize. 'i' = the prize. Plugin actions: weight-down-10, weight-down-1, weight-up-1, weight-up-10, set-weight,
 # rarity, broadcast, set-icon, rename, remove.
 prize-editor:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>PRIZE</bold></gradient> <dark_gray>› <gray><reward_id>"
   layout:
     - "a###i###b"
     - "#12#W#34#"
     - "#N#R#T#O#"
     - "B###X###C"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    'B': { preset: back, unavailable: { preset: filler } }
-    'C': { preset: close }
-    '1': { material: RED_CONCRETE, name: "<#FF5C7A>Weight -10", lore: ["<gray>Now: <white><weight></white> (<chance>)"], action: weight-down-10 }
-    '2': { material: PINK_CONCRETE, name: "<#FF5C7A>Weight -1", lore: ["<gray>Now: <white><weight></white> (<chance>)"], action: weight-down-1 }
-    '3': { material: LIME_CONCRETE, name: "<#5CE1A0>Weight +1", lore: ["<gray>Now: <white><weight></white> (<chance>)"], action: weight-up-1 }
-    '4': { material: GREEN_CONCRETE, name: "<#5CE1A0>Weight +10", lore: ["<gray>Now: <white><weight></white> (<chance>)"], action: weight-up-10 }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+    '1': {material: RED_CONCRETE, action: weight-down-10}
+    '2': {material: PINK_CONCRETE, action: weight-down-1}
+    '3': {material: LIME_CONCRETE, action: weight-up-1}
+    '4': {material: GREEN_CONCRETE, action: weight-up-10}
     'W':
       material: COMPARATOR
-      name: "<#4F8CFF>Weight: <white><weight></white> <dark_gray>(<chance>)"
-      lore: ["<gray>Chance = weight / all weights", "", "<#4F8CFF>Click and type a weight"]
       action: set-weight
     'N':
       material: NAME_TAG
-      name: "<#4F8CFF>Rename"
-      lore: ["<gray>Now: <reward>", "", "<#4F8CFF>Click and type a name"]
       action: rename
     'R':
       material: AMETHYST_SHARD
-      name: "<#4F8CFF>Rarity: <rarity>"
-      lore: ["<gray>Rarities are in config.yml", "", "<#4F8CFF>Click to change"]
       action: rarity
     'T':
       material: BELL
-      name: "<#4F8CFF>Broadcast: <broadcast>"
-      lore: ["<gray>Tell the server when won", "", "<#4F8CFF>Click to switch"]
       action: broadcast
     'O':
       material: ITEM_FRAME
-      name: "<#4F8CFF>Icon"
-      lore: ["<gray>What the preview and", "<gray>animation show", "", "<#4F8CFF>Click while holding an item"]
       action: set-icon
     'X':
       material: LAVA_BUCKET
-      name: "<#FF5C7A>Remove prize"
-      lore: ["<gray>Asks for confirmation"]
       action: remove
   info-lore:
     - ""
@@ -278,7 +226,6 @@ prize-editor:
 # Without a crate: every crate with <opens>. With a crate: prizes with <wins>, <actual> (share of openings) and
 # <chance> (configured); 'i' shows <opens> <players> <since> and the top openers (top-line, top-openers of them).
 stats:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>STATS</bold></gradient> <dark_gray>› <crate>"
   top-openers: 5
   layout:
     - "a###i###b"
@@ -287,20 +234,17 @@ stats:
     - "#.......#"
     - "<##B#C##>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
-    'B': { preset: back, unavailable: { preset: filler } }
-    'C': { preset: close }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
     'i':
       material: BOOK
-      name: "<#9D7BFF><bold>Crate openings"
-      lore: ["<gray>Total: <white><opens>"]
   info-item:
     material: BOOK
-    name: "<crate>"
   info-lore:
     - "<gray>Opened: <white><opens></white> times"
     - "<gray>Players: <white><players>"
@@ -313,5 +257,5 @@ stats:
     - ""
     - "<gray>Won: <white><wins></white> times"
     - "<gray>Share: <white><actual></white> <dark_gray>(chance <chance>)"
-  loading-item: { preset: loading }
-  empty-item: { material: STRUCTURE_VOID, name: "<gray>Nothing to show yet" }
+  loading-item: {preset: loading}
+  empty-item: {material: STRUCTURE_VOID}

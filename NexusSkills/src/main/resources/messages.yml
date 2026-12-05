@@ -66,12 +66,132 @@ admin:
 commands:
   skills:
     help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusSkills</bold></gradient> <dark_gray>- commands"
-    menu: { usage: "/<label> [skill]", description: "open the skills menu or one skill" }
-    info: { usage: "/<label> info [player]", description: "skill levels in chat" }
-    top: { usage: "/<label> top [skill|power]", description: "leaderboards" }
-    stats: { usage: "/<label> stats [player]", description: "skill statistics" }
-    server: { usage: "/<label> server", description: "server-wide skill statistics" }
-    xp: { usage: "/<label> xp <give|take> <player> <skill> <amount>", description: "change skill XP" }
-    setlevel: { usage: "/<label> setlevel <player> <skill> <level>", description: "set a skill level" }
-    reset: { usage: "/<label> reset <player> [skill]", description: "reset skills (online or offline)" }
-    reload: { usage: "/<label> reload", description: "reload NexusSkills" }
+    menu: {usage: "/<label> [skill]", description: "open the skills menu or one skill"}
+    info: {usage: "/<label> info [player]", description: "skill levels in chat"}
+    top: {usage: "/<label> top [skill|power]", description: "leaderboards"}
+    stats: {usage: "/<label> stats [player]", description: "skill statistics"}
+    server: {usage: "/<label> server", description: "server-wide skill statistics"}
+    xp: {usage: "/<label> xp <give|take> <player> <skill> <amount>", description: "change skill XP"}
+    setlevel: {usage: "/<label> setlevel <player> <skill> <level>", description: "set a skill level"}
+    reset: {usage: "/<label> reset <player> [skill]", description: "reset skills (online or offline)"}
+    reload: {usage: "/<label> reload", description: "reload NexusSkills"}
+
+# Menu texts (title, item names and lore). Translate them in lang/messages_<code>.yml.
+menus:
+  skills:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>SKILLS</bold></gradient> <dark_gray>› <gray><player>"
+    items:
+      I:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold>Your skills</bold></gradient>"
+        lore:
+          - "<gray>Power level: <white><power>"
+          - "<gray>Power rank: <white>#<power_rank>"
+          - "<source>"
+      L:
+        name: "<#FFB86B><bold>Leaderboards"
+        lore: ["<gray>The best players per skill.", "", "<#FFB86B>Click to open"]
+      S:
+        name: "<#9D7BFF><bold>Statistics"
+        lore: ["<gray>Your XP and actions per skill.", "", "<#9D7BFF>Click to open"]
+    skill-item:
+      name: "<skill> <gray>Level <white><level></white><dark_gray>/<max_level>"
+      lore:
+        - ""
+        - "<bar> <white><percent>%"
+        - "<gray>XP: <white><xp></white><dark_gray>/<needed>"
+        - "<gray>Bonus: <bonuses>"
+        - "<gray>Rank: <white>#<rank>"
+        - ""
+        - "<#4F8CFF>Click for levels and rewards"
+    empty-item:
+      name: "<gray>No skills are set up"
+  skill:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>SKILLS</bold></gradient> <dark_gray>› <skill>"
+    items:
+      L:
+        name: "<#FFB86B><bold>Leaderboard"
+        lore: ["<gray>Best players in <skill><gray>.", "", "<#FFB86B>Click to open"]
+      T:
+        name: "<#5CE1A0><bold>Ability tree"
+        lore: ["<gray>Bonuses and rewards of <skill><gray>.", "", "<#5CE1A0>Click to open"]
+    info-item:
+      name: "<skill> <gray>Level <white><level></white><dark_gray>/<max_level>"
+      lore:
+        - "<bar> <white><percent>%"
+        - "<gray>XP: <white><xp></white><dark_gray>/<needed>"
+        - "<gray>Bonus now: <bonuses>"
+        - "<gray>Rank: <white>#<rank>"
+    level:
+      unlocked:
+        name: "<#5CE1A0>Level <level> <dark_gray>✔"
+        lore: ["<gray>Bonus: <bonuses>"]
+      next:
+        name: "<#FFB86B>Level <level> <gray>(next)"
+        lore: ["<gray>Total XP: <white><xp_total>", "<gray>Bonus: <bonuses>"]
+      locked:
+        name: "<gray>Level <level>"
+        lore: ["<gray>Total XP: <white><xp_total>", "<gray>Bonus: <bonuses>"]
+  top:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>SKILLS</bold></gradient> <dark_gray>› <gray>Leaderboard"
+    items:
+      Y:
+        name: "<#4F8CFF>Your rank: <white>#<your_rank>"
+        lore: ["<dark_gray>Updated every <minutes> minute(s)"]
+    board-item:
+      name: "<board>"
+      lore: ["<gray>Next: <next_board>", "", "<#4F8CFF>Click to switch"]
+    entry-item:
+      name: "<gray>#<rank> <white><player>"
+      lore: ["<gray>Level <white><level>", "<dark_gray><total_xp> XP"]
+    you-item:
+      name: "<#5CE1A0>#<rank> <white><player> <#5CE1A0>(you)"
+      lore: ["<gray>Level <white><level>", "<dark_gray><total_xp> XP"]
+    empty-item:
+      name: "<gray>Nobody has trained this yet"
+    auraskills-item:
+      name: "<gray>Leaderboards are in AuraSkills"
+  stats:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>SKILLS</bold></gradient> <dark_gray>› <gray>Stats of <player>"
+    items:
+      I:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold><player></bold></gradient>"
+        lore:
+          - "<gray>Power level: <white><power>"
+          - "<gray>Power rank: <white>#<power_rank>"
+          - "<gray>Total XP: <white><total_xp>"
+          - "<gray>Actions counted: <white><actions>"
+    skill-item:
+      name: "<skill> <gray>Level <white><level>"
+      lore:
+        - "<gray>Total XP: <white><total_xp>"
+        - "<gray>Actions: <white><actions>"
+        - "<gray>Rank: <white>#<rank>"
+  tree:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>SKILLS</bold></gradient> <dark_gray>› <skill> <dark_gray>› tree"
+    info-item:
+      name: "<skill> <gray>Level <white><level></white><dark_gray>/<max_level>"
+      lore:
+        - "<bar> <white><percent>%"
+        - "<gray>Bonus now: <bonuses>"
+    empty-node:
+      name: "<dark_gray> "
+    node:
+      unlocked:
+        name: "<#5CE1A0>Level <level> <dark_gray>✔"
+        lore: ["<bonus>"]
+      next:
+        name: "<#FFB86B>Level <level> <gray>(next)"
+        lore: ["<bonus>", "", "<gray>Levels to go: <white><levels_left>"]
+      locked:
+        name: "<gray>Level <level>"
+        lore: ["<bonus>", "", "<gray>Levels to go: <white><levels_left>"]
+    reward:
+      unlocked:
+        name: "<#5CE1A0>Reward at level <level> <dark_gray>✔"
+        lore: []
+      next:
+        name: "<#FFB86B>Reward at level <level> <gray>(next)"
+        lore: ["<gray>Levels to go: <white><levels_left>"]
+      locked:
+        name: "<gray>Reward at level <level>"
+        lore: ["<gray>Levels to go: <white><levels_left>"]

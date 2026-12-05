@@ -174,3 +174,188 @@ import:
 rating:
   rated: "<prefix><#5CE1A0>You gave <white><warp></white> <gold><value>★</gold>. Average: <gold><stars></gold> <white><rating></white> (<ratings>)"
   own-warp: "<prefix><#FF5C7A>You can't rate your own warp."
+
+# Menu texts (title, item names and lore). Translate them in lang/messages_<code>.yml.
+menus:
+  warps:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>WARPS</bold></gradient> <dark_gray>› <gray>Browse"
+    items:
+      I:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold>Warps</bold></gradient>"
+        lore:
+          - "<gray>Showing: <white><filter></white> (<white><count></white>)"
+          - "<gray>Your player warps: <white><owned></white><dark_gray>/</dark_gray><white><limit>"
+      F:
+        name: "<#4F8CFF>Filter: <white><filter>"
+        lore:
+          - "<gray>Next: <white><next_filter>"
+          - ""
+          - "<#4F8CFF>Click to change"
+      S:
+        name: "<#7F5AF0>Sort: <white><sort>"
+        lore:
+          - "<gray>Next: <white><next_sort>"
+          - ""
+          - "<#7F5AF0>Click to change"
+      N:
+        name: "<#5CE1A0><bold>+ Create a warp here"
+        lore:
+          - "<gray>Your player warps: <white><owned></white><dark_gray>/</dark_gray><white><limit>"
+          - ""
+          - "<#5CE1A0>Click and type a name in chat"
+      K:
+        name: "<#FFB86B>Category: <white><category_name>"
+        lore:
+          - "<gray>Browse warps by category."
+          - ""
+          - "<#FFB86B>Click to choose"
+    server-warp-item:
+      name: "<#7F5AF0><bold><warp>"
+      lore:
+        - "<type> <dark_gray>· <category_name>"
+        - "<gray><description>"
+        - ""
+        - "<gray>Visits: <white><visits></white> <dark_gray>· <gray>Price: <white><cost>"
+        - ""
+        - "<click_hint>"
+    player-warp-item:
+      name: "<#4F8CFF><bold><warp>"
+      lore:
+        - "<type> <dark_gray>by <white><owner></white> · <category_name>"
+        - "<gray><description>"
+        - ""
+        - "<gray>Visits: <white><visits></white> <dark_gray>· <visibility>"
+        - "<gray>Price: <white><cost>"
+        - ""
+        - "<click_hint>"
+    empty-item:
+      name: "<gray>No warps here"
+      lore:
+        - "<dark_gray>Nothing matches <filter>"
+
+# Opened by clicking a warp you can manage.
+# Plugin actions: teleport, rename, set-description, change-icon, toggle-visibility, move-here, delete, set-permission,
+# set-category, set-price.
+# 'V' (visibility) is replaced by unavailable-item on server warps, 'K' (permission) on player warps.
+  warp-options:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>WARPS</bold></gradient> <dark_gray>› <gray><warp>"
+    items:
+      Q:
+        name: "<gold><bold>Rate"
+        lore:
+          - "<gray>Rating: <gold><stars></gold> <white><rating></white> <dark_gray>(<ratings>)"
+          - ""
+          - "<#4F8CFF>Click <gray>to rate"
+      i:
+        name: "<#4F8CFF><bold><warp>"
+        lore:
+          - "<type> <dark_gray>· <visibility>"
+          - "<gray>Owner: <white><owner>"
+          - "<gray><description>"
+          - "<gray>Location: <white><world> <x>, <y>, <z>"
+          - "<gray>Visits: <white><visits>"
+      T:
+        name: "<#5CE1A0><bold>Teleport"
+        lore:
+          - "<gray>Go to <white><warp>"
+          - ""
+          - "<#5CE1A0>Click to teleport"
+      R:
+        name: "<#4F8CFF>Rename"
+        lore:
+          - "<#4F8CFF>Click and type in chat"
+      E:
+        name: "<#4F8CFF>Description"
+        lore:
+          - "<gray><description>"
+          - ""
+          - "<#4F8CFF>Click and type in chat"
+      P:
+        name: "<#4F8CFF>Change icon"
+        lore:
+          - "<#4F8CFF>Click to choose"
+      G:
+        name: "<#FFB86B>Category: <white><category_name>"
+        lore:
+          - "<#FFB86B>Click to choose"
+      $:
+        name: "<#FFB86B>Visit price: <white><cost>"
+        lore:
+          - "<gray>What visitors pay to use this warp."
+          - ""
+          - "<#FFB86B>Click and type in chat"
+      V:
+        name: "<#7F5AF0>Visibility: <visibility>"
+        lore:
+          - "<gray>Public warps are listed for everyone."
+          - ""
+          - "<#7F5AF0>Click to toggle"
+      M:
+        name: "<#7F5AF0>Move here"
+        lore:
+          - "<gray>Move this warp to"
+          - "<gray>where you are standing."
+          - ""
+          - "<#7F5AF0>Click to move"
+      K:
+        name: "<#7F5AF0>Permission"
+        lore:
+          - "<gray>Needed to use: <white><permission>"
+          - ""
+          - "<#7F5AF0>Click and type in chat"
+      D:
+        name: "<#FF5C7A><bold>Delete warp"
+        lore:
+          - "<gray>Removes <white><warp></white> forever."
+          - ""
+          - "<#FF5C7A>Click to delete"
+  icon-picker:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>WARPS</bold></gradient> <dark_gray>› <gray>Icon for <warp>"
+    icon-item:
+      name: "<white><icon>"
+      lore:
+        - "<#4F8CFF>Click to use this icon"
+    selected-item:
+      name: "<#5CE1A0><icon> <gray>(current)"
+      lore:
+        - "<dark_gray>This icon is in use"
+  categories:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>WARPS</bold></gradient> <dark_gray>› <gray>Categories"
+    items:
+      i:
+        name: "<#FFB86B><bold>Categories"
+        lore:
+          - "<gray>Choose a category."
+    category-item:
+      name: "<category_name>"
+      lore:
+        - "<gray><description>"
+        - ""
+        - "<gray>Warps: <white><count>"
+        - "<#4F8CFF>Click to browse"
+    pick-item:
+      name: "<category_name>"
+      lore:
+        - "<gray><description>"
+        - ""
+        - "<#5CE1A0>Click to move <white><warp></white> here"
+    empty-item:
+      name: "<gray>No categories"
+  rate:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>RATE</bold></gradient> <dark_gray>› <gray><warp>"
+    items:
+      i:
+        name: "<#4F8CFF><bold><warp>"
+        lore:
+          - "<gray>Rating: <gold><stars></gold> <white><rating></white> <dark_gray>(<ratings>)"
+          - "<gray>Your rating: <white><your_rating>"
+      '1':
+        name: "<gold>★<dark_gray>☆☆☆☆ <gray>1 star"
+      '2':
+        name: "<gold>★★<dark_gray>☆☆☆ <gray>2 stars"
+      '3':
+        name: "<gold>★★★<dark_gray>☆☆ <gray>3 stars"
+      '4':
+        name: "<gold>★★★★<dark_gray>☆ <gray>4 stars"
+      '5':
+        name: "<gold>★★★★★ <gray>5 stars"

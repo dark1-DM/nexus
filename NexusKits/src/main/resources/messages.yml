@@ -90,17 +90,169 @@ command:
 commands:
   kit:
     help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusKits</bold></gradient> <dark_gray>- commands"
-    menu: { usage: "/<label> menu", description: "open the kits menu" }
-    claim: { usage: "/<label> <kit>", description: "claim a kit" }
-    preview: { usage: "/<label> preview <kit>", description: "see what a kit gives" }
-    list: { usage: "/<label> list", description: "list kits in chat" }
-    give: { usage: "/<label> give <player> <kit>", description: "give a kit, ignoring cooldowns" }
-    create: { usage: "/<label> create <id>", description: "save your inventory as a new kit" }
-    setitems: { usage: "/<label> setitems <kit>", description: "replace a kit's items with your inventory" }
-    editor: { usage: "/<label> editor", description: "open the in-game kit editor" }
-    edit: { usage: "/<label> edit <kit>", description: "edit one kit in game" }
-    setcooldown: { usage: "/<label> setcooldown <kit> <time>", description: "change a kit's cooldown" }
-    delete: { usage: "/<label> delete <kit>", description: "delete a kit" }
-    reset: { usage: "/<label> reset <player> [kit]", description: "reset cooldowns" }
-    import: { usage: "/<label> import essentials [overwrite]", description: "copy kits from EssentialsX" }
-    reload: { usage: "/<label> reload", description: "reload NexusKits" }
+    menu: {usage: "/<label> menu", description: "open the kits menu"}
+    claim: {usage: "/<label> <kit>", description: "claim a kit"}
+    preview: {usage: "/<label> preview <kit>", description: "see what a kit gives"}
+    list: {usage: "/<label> list", description: "list kits in chat"}
+    give: {usage: "/<label> give <player> <kit>", description: "give a kit, ignoring cooldowns"}
+    create: {usage: "/<label> create <id>", description: "save your inventory as a new kit"}
+    setitems: {usage: "/<label> setitems <kit>", description: "replace a kit's items with your inventory"}
+    editor: {usage: "/<label> editor", description: "open the in-game kit editor"}
+    edit: {usage: "/<label> edit <kit>", description: "edit one kit in game"}
+    setcooldown: {usage: "/<label> setcooldown <kit> <time>", description: "change a kit's cooldown"}
+    delete: {usage: "/<label> delete <kit>", description: "delete a kit"}
+    reset: {usage: "/<label> reset <player> [kit]", description: "reset cooldowns"}
+    import: {usage: "/<label> import essentials [overwrite]", description: "copy kits from EssentialsX"}
+    reload: {usage: "/<label> reload", description: "reload NexusKits"}
+
+# Menu texts (title, item names and lore). Translate them in lang/messages_<code>.yml.
+menus:
+  kits:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>KITS</bold></gradient> <dark_gray>› <gray><player>"
+    items:
+      I:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold>Kits</bold></gradient>"
+        lore:
+          - "<gray>Ready to claim: <white><available>"
+          - ""
+          - "<dark_gray>Click a kit to preview it"
+  # Icon comes from the kit; its description and the status lines below are added to this lore.
+    kit-item:
+      name: "<kit_name>"
+      lore: []
+    empty-item:
+      name: "<gray>No kits"
+  preview:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>KITS</bold></gradient> <dark_gray>› <kit_name>"
+    items:
+      K:
+        name: "<#5CE1A0><bold>Claim kit"
+        lore:
+          - "<gray>Cooldown: <white><cooldown>"
+          - ""
+          - "<#5CE1A0>Click to claim"
+    claim-blocked:
+      name: "<#FF5C7A><bold>Can't claim right now"
+      lore: []
+    kit-item:
+      name: "<kit_name>"
+      lore: []
+    money-item:
+      name: "<#FFB86B><bold><money>"
+      lore: ["<gray>Money added to your balance"]
+    xp-item:
+      name: "<#5CE1A0><bold>Experience"
+      lore: ["<gray><levels> levels, <points> points"]
+    commands-item:
+      name: "<#7F5AF0><bold>Bonus"
+      lore: ["<gray>This kit also gives a special reward."]
+  editor:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>KITS</bold></gradient> <dark_gray>› <gray>Editor"
+    items:
+      I:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold>Kit editor</bold></gradient>"
+        lore:
+          - "<gray>Kits: <white><count>"
+          - ""
+          - "<dark_gray>Click a kit to edit it"
+      N:
+        name: "<#5CE1A0><bold>New kit"
+        lore:
+          - "<gray>The item in your hand"
+          - "<gray>becomes its icon."
+          - ""
+          - "<#5CE1A0>Click and type an id in chat"
+    kit-item:
+      name: "<kit_name> <dark_gray>(<kit>)"
+      lore:
+        - "<gray>Items: <white><item_count>"
+        - "<gray>Cooldown: <white><cooldown>"
+        - "<gray>Price: <white><cost>"
+        - "<gray>Permission: <white><permission>"
+        - "<gray>One time: <white><one_time></white> <dark_gray>·</dark_gray> <gray>First join: <white><first_join>"
+        - ""
+        - "<#4F8CFF>Click to edit"
+    empty-item:
+      name: "<gray>No kits yet"
+  edit-kit:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>KITS</bold></gradient> <dark_gray>› <gray>Edit <kit>"
+    items:
+      i:
+        name: "<kit_name> <dark_gray>(<kit>)"
+        lore: []
+      I:
+        name: "<#5CE1A0><bold>Edit items"
+        lore:
+          - "<gray>Items: <white><item_count>"
+          - ""
+          - "<#5CE1A0>Click to open the kit chest"
+      N:
+        name: "<#4F8CFF>Display name"
+        lore:
+          - "<gray>Now: <kit_name>"
+          - ""
+          - "<#4F8CFF>Click and type in chat"
+      D:
+        name: "<#4F8CFF>Description"
+        lore:
+          - "<#4F8CFF>Click and type in chat"
+      P:
+        name: "<#4F8CFF>Icon"
+        lore:
+          - "<#4F8CFF>Click to choose"
+      T:
+        name: "<#FFB86B>Cooldown: <white><cooldown>"
+        lore:
+          - "<#FFB86B>Click and type in chat"
+      $:
+        name: "<#FFB86B>Price: <white><cost>"
+        lore:
+          - "<#FFB86B>Click and type in chat"
+      K:
+        name: "<#FFB86B>Permission"
+        lore:
+          - "<gray>Now: <white><permission>"
+          - ""
+          - "<#FFB86B>Click and type in chat"
+      V:
+        name: "<#4F8CFF>Preview"
+        lore:
+          - "<#4F8CFF>Click to see the kit as players do"
+      O:
+        name: "<#7F5AF0>One time: <white><one_time>"
+        lore:
+          - "<gray>Players can claim it only once."
+          - ""
+          - "<#7F5AF0>Click to toggle"
+      F:
+        name: "<#7F5AF0>First-join kit: <white><first_join>"
+        lore:
+          - "<gray>Given automatically on a"
+          - "<gray>player's first join."
+          - ""
+          - "<#7F5AF0>Click to toggle"
+      S:
+        name: "<#7F5AF0>Available from: <white><available_from>"
+        lore:
+          - "<gray>Timed kits can only be claimed"
+          - "<gray>between these dates."
+          - ""
+          - "<#7F5AF0>Click and type in chat"
+      U:
+        name: "<#7F5AF0>Available until: <white><available_until>"
+        lore:
+          - "<#7F5AF0>Click and type in chat"
+      X:
+        name: "<#FF5C7A><bold>Delete kit"
+        lore:
+          - "<#FF5C7A>Click to delete (asks first)"
+  icon-picker:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>KITS</bold></gradient> <dark_gray>› <gray>Icon for <kit>"
+    icon-item:
+      name: "<white><icon>"
+      lore:
+        - "<#4F8CFF>Click to use this icon"
+    selected-item:
+      name: "<#5CE1A0><icon> <gray>(current)"
+      lore:
+        - "<dark_gray>This icon is in use"

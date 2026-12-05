@@ -147,21 +147,232 @@ confirm:
 commands:
   perms:
     help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusPermissions</bold></gradient> <dark_gray>- commands"
-    info: { usage: "/<label> info", description: "server name, storage and sync status" }
-    groups: { usage: "/<label> groups", description: "list groups" }
-    tracks: { usage: "/<label> tracks", description: "list tracks" }
-    creategroup: { usage: "/<label> creategroup <name> [weight]", description: "create a group" }
-    deletegroup: { usage: "/<label> deletegroup <name> [confirm]", description: "delete a group" }
-    createtrack: { usage: "/<label> createtrack <name>", description: "create a track" }
-    deletetrack: { usage: "/<label> deletetrack <name> [confirm]", description: "delete a track" }
-    group: { usage: "/<label> group <group> ...", description: "show or change a group" }
-    user: { usage: "/<label> user <player> ...", description: "show or change a player" }
-    track: { usage: "/<label> track <track> info|append|insert|remove", description: "show or change a track" }
-    promote: { usage: "/<label> promote <player> <track> [server=x] [world=y]", description: "move a player up a track" }
-    demote: { usage: "/<label> demote <player> <track> [server=x] [world=y]", description: "move a player down a track" }
-    check: { usage: "/<label> check <player> <permission>", description: "check one permission" }
-    editor: { usage: "/<label> editor", description: "open the permissions editor" }
-    sync: { usage: "/<label> sync", description: "make every server reload permission data" }
-    export: { usage: "/<label> export [name]", description: "export everything to a file" }
-    import: { usage: "/<label> import <file> [confirm]", description: "import a NexusPermissions or LuckPerms export" }
-    reload: { usage: "/<label> reload", description: "reload the config, messages and menus" }
+    info: {usage: "/<label> info", description: "server name, storage and sync status"}
+    groups: {usage: "/<label> groups", description: "list groups"}
+    tracks: {usage: "/<label> tracks", description: "list tracks"}
+    creategroup: {usage: "/<label> creategroup <name> [weight]", description: "create a group"}
+    deletegroup: {usage: "/<label> deletegroup <name> [confirm]", description: "delete a group"}
+    createtrack: {usage: "/<label> createtrack <name>", description: "create a track"}
+    deletetrack: {usage: "/<label> deletetrack <name> [confirm]", description: "delete a track"}
+    group: {usage: "/<label> group <group> ...", description: "show or change a group"}
+    user: {usage: "/<label> user <player> ...", description: "show or change a player"}
+    track: {usage: "/<label> track <track> info|append|insert|remove", description: "show or change a track"}
+    promote: {usage: "/<label> promote <player> <track> [server=x] [world=y]", description: "move a player up a track"}
+    demote: {usage: "/<label> demote <player> <track> [server=x] [world=y]", description: "move a player down a track"}
+    check: {usage: "/<label> check <player> <permission>", description: "check one permission"}
+    editor: {usage: "/<label> editor", description: "open the permissions editor"}
+    sync: {usage: "/<label> sync", description: "make every server reload permission data"}
+    export: {usage: "/<label> export [name]", description: "export everything to a file"}
+    import: {usage: "/<label> import <file> [confirm]", description: "import a NexusPermissions or LuckPerms export"}
+    reload: {usage: "/<label> reload", description: "reload the config, messages and menus"}
+
+# Menu texts (title, item names and lore). Translate them in lang/messages_<code>.yml.
+menus:
+  groups:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>PERMS</bold></gradient> <dark_gray>› <gray>Groups"
+    items:
+      I:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold>Permissions</bold></gradient>"
+        lore:
+          - "<gray>Server: <white><server>"
+          - "<gray>Groups: <white><groups></white> <dark_gray>·</dark_gray> <gray>tracks: <white><tracks>"
+          - ""
+          - "<dark_gray>Changes are saved and synced to"
+          - "<dark_gray>every server that shares the database."
+      N:
+        name: "<#5CE1A0><bold>+ Create a group"
+        lore:
+          - "<#5CE1A0>Click and type a name in chat"
+      P:
+        name: "<#4F8CFF><bold>Edit a player"
+        lore:
+          - "<#4F8CFF>Click and type a name in chat"
+    group-item:
+      name: "<#4F8CFF><bold><group></bold> <gray><display>"
+      lore:
+        - "<gray>Weight: <white><weight>"
+        - "<gray>Prefix: <chat_prefix>"
+        - "<gray>Inherits: <white><parents>"
+        - "<gray>Permissions: <white><permissions></white> <dark_gray>(<nodes> nodes)"
+        - ""
+        - "<#4F8CFF>Click to edit"
+    default-group-item:
+      name: "<#7F5AF0><bold><group></bold> <gray>(default)"
+      lore:
+        - "<gray>Every player is in this group."
+        - "<gray>Weight: <white><weight>"
+        - "<gray>Prefix: <chat_prefix>"
+        - "<gray>Permissions: <white><permissions></white> <dark_gray>(<nodes> nodes)"
+        - ""
+        - "<#7F5AF0>Click to edit"
+    empty-item:
+      name: "<gray>No groups yet"
+  group:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>PERMS</bold></gradient> <dark_gray>› <gray><group>"
+    items:
+      I:
+        name: "<#4F8CFF><bold><group></bold> <gray><display>"
+        lore:
+          - "<gray>Weight: <white><weight>"
+          - "<gray>Prefix: <chat_prefix>"
+          - "<gray>Suffix: <chat_suffix>"
+          - "<gray>Inherits: <white><parents>"
+          - ""
+          - "<dark_gray>Left-click a permission to flip it."
+          - "<dark_gray>Right-click any node to remove it."
+      +:
+        name: "<#5CE1A0><bold>+ Add permission"
+        lore:
+          - "<#5CE1A0>Click and type in chat"
+      G:
+        name: "<#4F8CFF>+ Inherit a group"
+        lore:
+          - "<#4F8CFF>Click and type in chat"
+      X:
+        name: "<#7F5AF0>Prefix: <chat_prefix>"
+        lore:
+          - "<#7F5AF0>Click and type in chat"
+      S:
+        name: "<#7F5AF0>Suffix: <chat_suffix>"
+        lore:
+          - "<#7F5AF0>Click and type in chat"
+      W:
+        name: "<#FFB86B>Weight: <white><weight>"
+        lore:
+          - "<gray>Higher weight wins when groups conflict."
+          - ""
+          - "<#FFB86B>Click and type in chat"
+      '-':
+        name: "<#FFB86B>Display name: <white><display>"
+        lore:
+          - "<#FFB86B>Click and type in chat"
+      D:
+        name: "<#FF5C7A><bold>Delete group"
+        lore:
+          - "<gray>Removes <white><group></white> from every"
+          - "<gray>player and group."
+          - ""
+          - "<#FF5C7A>Click to delete"
+    permission-true-item:
+      name: "<#5CE1A0>✔ <white><node>"
+      lore:
+        - "<gray>Where: <white><context>"
+        - "<gray>Expires: <white><expires>"
+        - ""
+        - "<#5CE1A0>Left-click: deny instead"
+        - "<#FF5C7A>Right-click: remove"
+    permission-false-item:
+      name: "<#FF5C7A>✘ <white><node>"
+      lore:
+        - "<gray>Where: <white><context>"
+        - "<gray>Expires: <white><expires>"
+        - ""
+        - "<#5CE1A0>Left-click: allow instead"
+        - "<#FF5C7A>Right-click: remove"
+    parent-item:
+      name: "<#4F8CFF>Inherits <white><group>"
+      lore:
+        - "<gray>Where: <white><context>"
+        - "<gray>Expires: <white><expires>"
+        - ""
+        - "<#FF5C7A>Click: remove"
+    prefix-item:
+      name: "<#7F5AF0>Prefix: <text>"
+      lore:
+        - "<gray>Where: <white><context>"
+        - "<dark_gray><node>"
+        - ""
+        - "<#FF5C7A>Click: remove"
+    suffix-item:
+      name: "<#7F5AF0>Suffix: <text>"
+      lore:
+        - "<gray>Where: <white><context>"
+        - "<dark_gray><node>"
+        - ""
+        - "<#FF5C7A>Click: remove"
+    meta-item:
+      name: "<#FFB86B>Meta <white><meta_key></white> = <white><meta_value>"
+      lore:
+        - "<gray>Where: <white><context>"
+        - "<dark_gray><node>"
+        - ""
+        - "<#FF5C7A>Click: remove"
+    empty-item:
+      name: "<gray>No permissions yet"
+  user:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>PERMS</bold></gradient> <dark_gray>› <gray><player>"
+    items:
+      i:
+        name: "<#4F8CFF><bold><player>"
+        lore:
+          - "<gray>Online: <online>"
+          - "<gray>Primary group: <white><primary>"
+          - "<gray>Groups: <white><groups>"
+          - "<gray>Prefix: <chat_prefix>"
+          - "<gray>Suffix: <chat_suffix>"
+          - ""
+          - "<dark_gray>Left-click a permission to flip it."
+          - "<dark_gray>Right-click any node to remove it."
+      +:
+        name: "<#5CE1A0><bold>+ Add permission"
+        lore:
+          - "<#5CE1A0>Click and type in chat"
+      G:
+        name: "<#4F8CFF>+ Add to a group"
+        lore:
+          - "<#4F8CFF>Click and type in chat"
+      X:
+        name: "<#7F5AF0>Own prefix"
+        lore:
+          - "<gray>Overrides the group prefix."
+          - ""
+          - "<#7F5AF0>Click and type in chat"
+      S:
+        name: "<#7F5AF0>Own suffix"
+        lore:
+          - "<#7F5AF0>Click and type in chat"
+    permission-true-item:
+      name: "<#5CE1A0>✔ <white><node>"
+      lore:
+        - "<gray>Where: <white><context>"
+        - "<gray>Expires: <white><expires>"
+        - ""
+        - "<#5CE1A0>Left-click: deny instead"
+        - "<#FF5C7A>Right-click: remove"
+    permission-false-item:
+      name: "<#FF5C7A>✘ <white><node>"
+      lore:
+        - "<gray>Where: <white><context>"
+        - "<gray>Expires: <white><expires>"
+        - ""
+        - "<#5CE1A0>Left-click: allow instead"
+        - "<#FF5C7A>Right-click: remove"
+    parent-item:
+      name: "<#4F8CFF>In group <white><group>"
+      lore:
+        - "<gray>Where: <white><context>"
+        - "<gray>Expires: <white><expires>"
+        - ""
+        - "<#FF5C7A>Click: remove"
+    prefix-item:
+      name: "<#7F5AF0>Prefix: <text>"
+      lore:
+        - "<gray>Where: <white><context>"
+        - ""
+        - "<#FF5C7A>Click: remove"
+    suffix-item:
+      name: "<#7F5AF0>Suffix: <text>"
+      lore:
+        - "<gray>Where: <white><context>"
+        - ""
+        - "<#FF5C7A>Click: remove"
+    meta-item:
+      name: "<#FFB86B>Meta <white><meta_key></white> = <white><meta_value>"
+      lore:
+        - "<gray>Where: <white><context>"
+        - ""
+        - "<#FF5C7A>Click: remove"
+    empty-item:
+      name: "<gray>No own permissions"
+      lore:
+        - "<dark_gray>Everything comes from groups."

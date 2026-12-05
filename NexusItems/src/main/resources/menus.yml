@@ -4,31 +4,25 @@
 
 # Categories. Frame placeholder: <items>. category-item: <category> <items> (icon from config.yml).
 browse:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>ITEMS</bold></gradient> <dark_gray>› <gray>Categories"
   layout:
     - "a###I###b"
     - "#.......#"
     - "#.......#"
     - "<###C###>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    'C': { preset: close }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
     'I':
       material: NETHER_STAR
-      name: "<gradient:#7F5AF0:#4F8CFF><bold>Custom items</bold></gradient>"
-      lore: ["<gray><items> items to discover."]
-  category-item:
-    name: "<category>"
-    lore: ["<gray><items> items", "", "<#4F8CFF>Click to open"]
-  empty-item: { preset: empty, name: "<gray>No custom items yet" }
+  category-item: {}
+  empty-item: {preset: empty}
 
 # One category: the real items with extra lore lines (item-lore always, -recipe when it has one, -admin for admins).
 category:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>ITEMS</bold></gradient> <dark_gray>› <category>"
   layout:
     - "a#######b"
     - "#.......#"
@@ -36,21 +30,20 @@ category:
     - "#.......#"
     - "<##B#C##>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    'B': { preset: back }
-    'C': { preset: close }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
   item-lore: []
   item-lore-recipe: ["", "<#4F8CFF>Click to see the recipe"]
   item-lore-admin: ["<#FFB86B>Shift-click: get one", "<#FFB86B>Shift-right-click: get a stack"]
-  empty-item: { preset: empty, name: "<gray>Nothing here" }
+  empty-item: {preset: empty}
 
 # A recipe. 'g' = the 3x3 grid (9 slots, left to right), 'f' = furnace input, 'R' = result. Placeholders: <item> <type>
 recipe:
-  title: "<#4F8CFF>Recipe <dark_gray>› <item>"
   layout:
     - "a###T###b"
     - "#ggg#####"
@@ -58,17 +51,15 @@ recipe:
     - "#ggg#####"
     - "####B####"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    'B': { preset: back }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back}
     'T':
       material: CRAFTING_TABLE
-      name: "<#4F8CFF><type>"
-  empty-cell: { material: LIGHT_GRAY_STAINED_GLASS_PANE, name: " ", hide-tooltip: true }
+  empty-cell: {material: LIGHT_GRAY_STAINED_GLASS_PANE, hide-tooltip: true}
 
 editor:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>ITEMS</bold></gradient> <dark_gray>› <#FF5C7A>Editor"
   layout:
     - "a###I###b"
     - "#.......#"
@@ -76,36 +67,24 @@ editor:
     - "#.......#"
     - "<##NC###>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    'C': { preset: close }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
     'I':
       material: COMMAND_BLOCK
-      name: "<#FF5C7A><bold>Item editor"
-      lore: ["<gray>Changes are saved to items.yml", "<gray>and used at once."]
     'N':
       material: LIME_CONCRETE
-      name: "<#5CE1A0><bold>New item"
-      lore: ["<gray>Copies the item in your hand", "<gray>(or starts from paper).", "", "<#5CE1A0>Click to create"]
       action: new-item
-  item-entry:
-    name: "<item> <dark_gray>(<item_id>)"
-    lore:
-      - "<gray>State: <state>"
-      - "<gray>Attributes: <white><attributes>"
-      - "<gray>Abilities: <white><abilities>"
-      - ""
-      - "<#4F8CFF>Click to edit"
-  empty-item: { preset: empty, name: "<gray>No items yet" }
+  item-entry: {}
+  empty-item: {preset: empty}
 
 # One item. Content: attributes (left: value, shift-right: remove) and abilities (left: cooldown, right: chance).
 # Plugin actions: rename material rarity category lore model glow unbreakable placeable permission min-level
 # add-attribute toggle get delete
 item-editor:
-  title: "<#FF5C7A>Edit <dark_gray>› <item>"
   layout:
     - "NMRKLOab#"
     - "GUPXVA#T#"
@@ -113,34 +92,30 @@ item-editor:
     - "#.......#"
     - "<#BYDC#>#"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    'B': { preset: back }
-    'C': { preset: close }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
-    'N': { material: NAME_TAG, name: "<#4F8CFF>Name: <item>", lore: ["<#4F8CFF>Click to rename"], action: rename }
-    'M': { material: ITEM_FRAME, name: "<#4F8CFF>Material: <white><material>", lore: ["<#4F8CFF>Click to choose"], action: material }
-    'R': { material: AMETHYST_SHARD, name: "<#4F8CFF>Rarity: <rarity>", lore: ["<#4F8CFF>Click for the next one"], action: rarity }
-    'K': { material: CHEST, name: "<#4F8CFF>Category: <category>", lore: ["<#4F8CFF>Click for the next one"], action: category }
-    'L': { material: WRITABLE_BOOK, name: "<#4F8CFF>Lore: <white><lore_lines> lines", lore: ["<#4F8CFF>Left: add a line", "<#FF5C7A>Right: clear"], action: lore }
-    'O': { material: ARMOR_STAND, name: "<#4F8CFF>Model: <white><model>", lore: ["<#4F8CFF>Click to change"], action: model }
-    'G': { material: GLOWSTONE_DUST, name: "<#4F8CFF>Glow: <glow>", lore: ["<#4F8CFF>Click to switch"], action: glow }
-    'U': { material: ANVIL, name: "<#4F8CFF>Unbreakable: <unbreakable>", lore: ["<#4F8CFF>Click to switch"], action: unbreakable }
-    'P': { material: GRASS_BLOCK, name: "<#4F8CFF>Placeable: <placeable>", lore: ["<gray>Only for block items.", "<#4F8CFF>Click to switch"], action: placeable }
-    'X': { material: TRIPWIRE_HOOK, name: "<#4F8CFF>Permission: <white><permission>", lore: ["<#4F8CFF>Click to change"], action: permission }
-    'V': { material: EXPERIENCE_BOTTLE, name: "<#4F8CFF>Needs level: <white><min_level>", lore: ["<#4F8CFF>Click to change"], action: min-level }
-    'A': { material: LIME_DYE, name: "<#5CE1A0>Add attribute", lore: ["<gray>e.g. attack_damage 6 mainhand"], action: add-attribute }
-    'T': { material: LEVER, name: "<#4F8CFF>State: <state>", lore: ["<#4F8CFF>Click to switch on/off"], action: toggle }
-    'Y': { material: HOPPER, name: "<#5CE1A0>Get one", lore: ["<gray>Test the item as it is now."], action: get }
-    'D': { material: BARRIER, name: "<#FF5C7A>Delete", lore: ["<gray>Asks first."], action: delete }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'N': {material: NAME_TAG, action: rename}
+    'M': {material: ITEM_FRAME, action: material}
+    'R': {material: AMETHYST_SHARD, action: rarity}
+    'K': {material: CHEST, action: category}
+    'L': {material: WRITABLE_BOOK, action: lore}
+    'O': {material: ARMOR_STAND, action: model}
+    'G': {material: GLOWSTONE_DUST, action: glow}
+    'U': {material: ANVIL, action: unbreakable}
+    'P': {material: GRASS_BLOCK, action: placeable}
+    'X': {material: TRIPWIRE_HOOK, action: permission}
+    'V': {material: EXPERIENCE_BOTTLE, action: min-level}
+    'A': {material: LIME_DYE, action: add-attribute}
+    'T': {material: LEVER, action: toggle}
+    'Y': {material: HOPPER, action: get}
+    'D': {material: BARRIER, action: delete}
   attribute-entry:
     material: IRON_SWORD
-    name: "<#9D7BFF><attribute>"
-    lore: ["<gray>Value: <white><value>", "", "<#4F8CFF>Left: new value", "<#FF5C7A>Shift-right: remove"]
   ability-entry:
     material: BLAZE_POWDER
-    name: "<ability> <dark_gray>(<type>)"
-    lore: ["<gray>Trigger: <white><trigger>", "<gray>Cooldown: <white><cooldown>s", "<gray>Chance: <white><chance>%", "", "<#4F8CFF>Left: cooldown", "<#4F8CFF>Right: chance", "<dark_gray>Other settings: items.yml"]
-  empty-item: { preset: empty, name: "<gray>No attributes or abilities" }
+  empty-item: {preset: empty}

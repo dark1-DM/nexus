@@ -121,15 +121,146 @@ admin:
 commands:
   origin:
     help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusOrigins</bold></gradient> <dark_gray>- commands"
-    select: { usage: "/<label> select", description: "browse and pick origins" }
-    choose: { usage: "/<label> choose <origin>", description: "pick or switch origin" }
-    ability: { usage: "/<label> ability [ability]", description: "use an ability (also sneak + swap hands)" }
-    info: { usage: "/<label> info [player]", description: "origin, level and abilities in chat" }
-    stats: { usage: "/<label> stats [player]", description: "origin statistics" }
-    server: { usage: "/<label> server", description: "server-wide origin statistics" }
-    set: { usage: "/<label> set <player> <origin>", description: "set a player's origin" }
-    reset: { usage: "/<label> reset <player>", description: "remove a player's origin (online or offline)" }
-    setlevel: { usage: "/<label> setlevel <player> <level>", description: "set an origin level" }
-    xp: { usage: "/<label> xp <player> <amount>", description: "give origin XP" }
-    editor: { usage: "/<label> editor [origin]", description: "create and change origins in-game" }
-    reload: { usage: "/<label> reload", description: "reload NexusOrigins" }
+    select: {usage: "/<label> select", description: "browse and pick origins"}
+    choose: {usage: "/<label> choose <origin>", description: "pick or switch origin"}
+    ability: {usage: "/<label> ability [ability]", description: "use an ability (also sneak + swap hands)"}
+    info: {usage: "/<label> info [player]", description: "origin, level and abilities in chat"}
+    stats: {usage: "/<label> stats [player]", description: "origin statistics"}
+    server: {usage: "/<label> server", description: "server-wide origin statistics"}
+    set: {usage: "/<label> set <player> <origin>", description: "set a player's origin"}
+    reset: {usage: "/<label> reset <player>", description: "remove a player's origin (online or offline)"}
+    setlevel: {usage: "/<label> setlevel <player> <level>", description: "set an origin level"}
+    xp: {usage: "/<label> xp <player> <amount>", description: "give origin XP"}
+    editor: {usage: "/<label> editor [origin]", description: "create and change origins in-game"}
+    reload: {usage: "/<label> reload", description: "reload NexusOrigins"}
+
+# Menu texts (title, item names and lore). Translate them in lang/messages_<code>.yml.
+menus:
+  select:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>ORIGINS</bold></gradient> <dark_gray>› <gray>Choose"
+    items:
+      I:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold>Origins</bold></gradient>"
+        lore:
+          - "<gray>Your origin: <current>"
+          - ""
+          - "<gray>Each origin has its own strengths,"
+          - "<gray>weaknesses and abilities."
+      S:
+        name: "<#9D7BFF><bold>Statistics"
+        lore: ["<gray>Your levels per origin.", "", "<#9D7BFF>Click to open"]
+    origin-item:
+      name: "<origin> <dark_gray>(<impact><dark_gray>)"
+      lore:
+        - "<description>"
+        - "<strengths>"
+        - "<weaknesses>"
+        - ""
+        - "<gray>Abilities: <white><abilities>"
+        - "<status>"
+    empty-item:
+      name: "<gray>No origins are set up"
+  origin:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>ORIGINS</bold></gradient> <dark_gray>› <origin>"
+    info-item:
+      name: "<origin> <gray>Level <white><level></white><dark_gray>/<max_level>"
+      lore:
+        - "<bar> <white><percent>%"
+        - "<gray>XP: <white><xp></white><dark_gray>/<needed>"
+        - "<gray>Impact: <impact>"
+        - ""
+        - "<description>"
+        - "<strengths>"
+        - "<weaknesses>"
+    choose-item:
+      name: "<#5CE1A0><bold>Become <origin>"
+      lore: ["<gray>Cost: <white><cost>", "", "<#5CE1A0>Click to choose"]
+    current-item:
+      name: "<#5CE1A0><bold>This is your origin"
+      lore: ["<gray>Use abilities with sneak + swap hands (F)", "<gray>or click them below."]
+    ability-item:
+      name: "<ability> <dark_gray>(<type>)"
+      lore: ["<gray>Cooldown: <white><cooldown>s", "<state>"]
+    ability-locked-item:
+      name: "<ability> <dark_gray>(<type>)"
+      lore: ["<gray>Cooldown: <white><cooldown>s", "<state>"]
+    level-rewards-item:
+      name: "<#FFB86B>Level rewards"
+    empty-item:
+      name: "<gray>No abilities"
+  stats:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>ORIGINS</bold></gradient> <dark_gray>› <gray>Stats of <player>"
+    items:
+      I:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold><player></bold></gradient>"
+        lore:
+          - "<gray>Origin: <origin>"
+          - "<gray>Since: <white><since>"
+          - "<gray>Switches: <white><switches>"
+    origin-item:
+      name: "<origin> <gray>Level <white><level>"
+      lore:
+        - "<gray>Total XP: <white><total_xp>"
+        - "<gray>Time played: <white><time>"
+        - "<gray>Abilities used: <white><ability_uses>"
+        - "<status>"
+    empty-item:
+      name: "<gray>No origin played yet"
+  editor:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>ORIGINS</bold></gradient> <dark_gray>› <#FF5C7A>Editor"
+    items:
+      I:
+        name: "<#FF5C7A><bold>Origin editor"
+        lore: ["<gray>Changes are saved to origins.yml", "<gray>and applied at once."]
+      N:
+        name: "<#5CE1A0><bold>New origin"
+        lore: ["<gray>Type an id in chat.", "", "<#5CE1A0>Click to create"]
+    origin-item:
+      name: "<origin> <dark_gray>(<origin_id>)"
+      lore:
+        - "<gray>State: <state>"
+        - "<gray>Attributes: <white><attributes>"
+        - "<gray>Abilities: <white><abilities>"
+        - ""
+        - "<#4F8CFF>Click to edit"
+    empty-item:
+      name: "<gray>No origins yet"
+  origin-editor:
+    title: "<#FF5C7A>Edit <dark_gray>› <origin>"
+    items:
+      N:
+        name: "<#4F8CFF>Name: <origin>"
+        lore: ["<#4F8CFF>Click to rename"]
+      I:
+        name: "<#4F8CFF>Icon"
+        lore: ["<#4F8CFF>Click to choose"]
+      P:
+        name: "<#4F8CFF>Permission: <white><permission>"
+        lore: ["<#4F8CFF>Click to change"]
+      E:
+        name: "<#4F8CFF>Impact: <impact>"
+        lore: ["<#4F8CFF>Click to change"]
+      M:
+        name: "<#4F8CFF>Max level: <white><max_level>"
+        lore: ["<#4F8CFF>Click to change"]
+      T:
+        name: "<#4F8CFF>State: <state>"
+        lore: ["<gray>Off = not loaded; players who", "<gray>have it pick another.", "", "<#4F8CFF>Click to switch"]
+      A:
+        name: "<#5CE1A0><bold>Add attribute"
+        lore: ["<gray>Type it in chat.", "", "<#5CE1A0>Click to add"]
+      X:
+        name: "<#FF5C7A><bold>Delete origin"
+        lore: ["<gray>Players keep their saved progress.", "", "<#FF5C7A>Click to delete"]
+    attribute-item:
+      name: "<#4F8CFF><attribute>: <white><value>"
+      lore: ["<#4F8CFF>Left: change <dark_gray>· <#FF5C7A>Shift-right: remove"]
+    ability-item:
+      name: "<ability> <dark_gray>(<type>)"
+      lore:
+        - "<gray>Cooldown: <white><cooldown>s"
+        - "<gray>Unlocks at level: <white><unlock_level>"
+        - ""
+        - "<#4F8CFF>Left: cooldown <dark_gray>· <#4F8CFF>Right: unlock level"
+    empty-item:
+      name: "<gray>No attributes or abilities"

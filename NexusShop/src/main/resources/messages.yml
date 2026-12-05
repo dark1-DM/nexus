@@ -131,3 +131,113 @@ commands:
     all:
       usage: "/<label> all"
       description: "sell everything the shop buys"
+
+# Menu texts (title, item names and lore). Translate them in lang/messages_<code>.yml.
+menus:
+  main:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>SHOP</bold></gradient> <dark_gray>› <gray>Categories"
+    items:
+      I:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold>Server Shop</bold></gradient>"
+        lore:
+          - "<gray>Your balance: <#5CE1A0><balance>"
+          - ""
+          - "<dark_gray>Pick a category below"
+      S:
+        name: "<#5CE1A0><bold>Sell all"
+        lore:
+          - "<gray>Sell everything the shop buys"
+          - "<gray>from your inventory."
+          - ""
+          - "<#5CE1A0>Click to see the total"
+      F:
+        name: "<#4F8CFF><bold>Search"
+        lore:
+          - "<gray>Find an item in every category"
+          - ""
+          - "<#4F8CFF>Click <gray>to search"
+    category-item:
+      name: "<category>"
+      lore:
+        - "<gray><items> items"
+        - ""
+
+# Items of a category. Placeholders: <category> <balance>; on items: <item> <unit> <buy> <sell> <buy_each> <sell_each> <trend>
+  category:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>SHOP</bold></gradient> <dark_gray>› <category>"
+    items:
+      I:
+        name: "<gray>Balance: <#5CE1A0><balance>"
+    item-entry:
+      name: "<white><bold><item></bold> <dark_gray>x<unit>"
+      lore:
+        - ""
+    empty-item:
+      name: "<gray>Nothing for sale here"
+  transaction:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>SHOP</bold></gradient> <dark_gray>› <gray><item>"
+    items:
+      '1':
+        name: "<#FF5C7A>-64 units"
+      '2':
+        name: "<#FF5C7A>-16 units"
+      '3':
+        name: "<#FF5C7A>-1 unit"
+      '4':
+        name: "<#5CE1A0>+1 unit"
+      '5':
+        name: "<#5CE1A0>+16 units"
+      '6':
+        name: "<#5CE1A0>+64 units"
+      i:
+        name: "<white><bold><item>"
+        lore:
+          - "<gray>Amount: <white><units></white> × <white><unit></white> = <white><amount></white> items"
+          - "<gray>You have: <white><owned>"
+          - "<gray>Balance: <#5CE1A0><balance>"
+          - "<gray>Stock: <white><stock></white> · you can buy <white><buy_left>"
+      B:
+        name: "<#5CE1A0><bold>Buy <amount>"
+        lore:
+          - "<gray>Cost: <#FF5C7A><total_buy>"
+          - ""
+          - "<#5CE1A0>Click to buy"
+      S:
+        name: "<#4F8CFF><bold>Sell <amount>"
+        lore:
+          - "<gray>You get: <#5CE1A0><total_sell>"
+          - ""
+          - "<#4F8CFF>Click to sell"
+      A:
+        name: "<#7F5AF0><bold>Sell all <item>"
+        lore:
+          - "<gray>Sell all <white><owned></white> you have"
+          - ""
+          - "<#7F5AF0>Click to sell"
+  item-editor:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>EDITOR</bold></gradient> <dark_gray>› <gray><item>"
+    items:
+      P:
+        name: "<#FF5C7A><bold>Buy price: <buy>"
+        lore: ["<gray>Click and type a price in chat.", "<gray>Type <white>off</white> so it can't be bought."]
+      S:
+        name: "<#5CE1A0><bold>Sell price: <sell>"
+        lore: ["<gray>Click and type a price in chat.", "<gray>Type <white>off</white> so it can't be sold."]
+      U:
+        name: "<#4F8CFF><bold>Units per sale: <unit>"
+        lore: ["<gray>Left-click <white>+1</white>, right-click <white>-1</white>", "<gray>Shift for <white>16</white>"]
+      K:
+        name: "<#FFB86B><bold>Stock: <stock_amount>"
+        lore: ["<gray>Units the server sells per restock.", "<gray>Now left: <white><stock>", "<gray>Click and type a number or <white>off</white>."]
+      R:
+        name: "<#FFB86B><bold>Restock every: <restock_every>"
+        lore: ["<gray>Stock and player limits reset", "<gray>at this interval (from midnight).", "<gray>Click and type e.g. <white>1d</white> or <white>never</white>."]
+      L:
+        name: "<#9D7BFF><bold>Buy limit per player: <player_limit>"
+        lore: ["<gray>Click and type a number or <white>off</white>."]
+      Q:
+        name: "<#9D7BFF><bold>Sell limit per player: <player_sell_limit>"
+        lore: ["<gray>Click and type a number or <white>off</white>."]
+      X:
+        name: "<#FF5C7A><bold>Delete item"
+        lore: ["<gray>Removes it from the shop"]

@@ -6,7 +6,6 @@
 # Frame placeholders: <player> <count> <max> <money_today> <money_limit>
 # Job placeholders: <job> <level> <max_level> <xp> <needed> <percent> <bar> <rank> <status> <salary> <members>
 jobs:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>JOBS</bold></gradient> <dark_gray>› <gray><player>"
   layout:
     - "a###I###b"
     - "#.......#"
@@ -14,48 +13,27 @@ jobs:
     - "b#######a"
     - "<##LCS##>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    'C': { preset: close }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
     'I':
       material: NETHER_STAR
-      name: "<gradient:#7F5AF0:#4F8CFF><bold>Your jobs</bold></gradient> <gray>(<count>/<max>)"
-      lore:
-        - "<gray>Earned today: <white><money_today></white><dark_gray>/<money_limit>"
-        - ""
-        - "<gray>Join a job and get paid for"
-        - "<gray>the work you already do."
     'L':
       material: GOLDEN_HELMET
-      name: "<#FFB86B><bold>Leaderboards"
-      lore: ["<gray>The best players per job.", "", "<#FFB86B>Click to open"]
       action: leaderboard
     'S':
       material: WRITABLE_BOOK
-      name: "<#9D7BFF><bold>Statistics"
-      lore: ["<gray>Your levels, XP and money per job.", "", "<#9D7BFF>Click to open"]
       action: stats
-  job-item:
-    name: "<job> <gray>Level <white><level></white><dark_gray>/<max_level>"
-    lore:
-      - ""
-      - "<bar> <white><percent>%"
-      - "<gray>XP: <white><xp></white><dark_gray>/<needed>"
-      - "<gray>Salary: <white><salary>"
-      - "<gray>Workers: <white><members>"
-      - ""
-      - "<status>"
-      - "<#4F8CFF>Right-click for details"
+  job-item: {}
   joined-glow: true
-  empty-item: { preset: empty, name: "<gray>No jobs are set up" }
+  empty-item: {preset: empty}
 
 # One job: what pays, perks, rewards. Plugin actions: join-leave, leaderboard. 'I' shows the job.
 # Placeholders: the job placeholders above plus <income_bonus> <perks>
 job:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>JOBS</bold></gradient> <dark_gray>› <job>"
   layout:
     - "a###I###b"
     - "#.......#"
@@ -63,52 +41,30 @@ job:
     - "#.......#"
     - "<#BJLC#>#"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    'B': { preset: back }
-    'C': { preset: close }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
     'L':
       material: GOLDEN_HELMET
-      name: "<#FFB86B><bold>Leaderboard"
-      lore: ["<gray>Best players in <job><gray>.", "", "<#FFB86B>Click to open"]
       action: leaderboard
-  info-item:
-    name: "<job> <gray>Level <white><level></white><dark_gray>/<max_level>"
-    lore:
-      - "<bar> <white><percent>%"
-      - "<gray>XP: <white><xp></white><dark_gray>/<needed>"
-      - "<gray>Income bonus: <white>+<income_bonus>%"
-      - "<gray>Salary: <white><salary>"
-      - "<gray>Rank: <white>#<rank>"
-      - ""
-      - "<#9D7BFF>Perks:"
-      - "<perks>"
+  info-item: {}
   join-item:
     material: LIME_DYE
-    name: "<#5CE1A0><bold>Join <job>"
-    lore: ["<gray>Start getting paid as <job><gray>.", "", "<status>"]
   leave-item:
     material: RED_DYE
-    name: "<#FF5C7A><bold>Leave <job>"
-    lore: ["<gray>Your level is kept for when", "<gray>you come back.", "", "<#FF5C7A>Click to leave"]
   # Slot 'J' shows join-item or leave-item.
-  action-item:
-    name: "<#4F8CFF><type>"
-    lore:
-      - "<gray>Targets: <white><targets>"
-      - "<gray>Pays: <#5CE1A0><money> <gray>and <#9D7BFF><xp> XP"
+  action-item: {}
   level-rewards-item:
     material: CHEST
-    name: "<#FFB86B>Level rewards"
-  empty-item: { preset: empty, name: "<gray>This job pays for nothing yet" }
+  empty-item: {preset: empty}
 
 # Leaderboard. Plugin action: cycle-board ('K' also cycles).
 # Frame: <board> <next_board> <your_rank> <minutes>; rows: <rank> <player> <level> <value> <board>
 top:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>JOBS</bold></gradient> <dark_gray>› <gray>Leaderboard"
   layout:
     - "a###K###b"
     - "#.......#"
@@ -116,106 +72,71 @@ top:
     - "#.......#"
     - "<##BYC##>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    'B': { preset: back }
-    'C': { preset: close }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
     'Y':
       material: PLAYER_HEAD
-      name: "<#4F8CFF>Your rank: <white>#<your_rank>"
-      lore: ["<dark_gray>Updated every <minutes> minute(s)"]
   board-item:
     material: NETHER_STAR
-    name: "<board>"
-    lore: ["<gray>Next: <next_board>", "", "<#4F8CFF>Click to switch"]
   entry-item:
     material: PLAYER_HEAD
-    name: "<gray>#<rank> <white><player>"
-    lore: ["<gray>Level <white><level>", "<dark_gray><value>"]
   you-item:
     material: PLAYER_HEAD
-    name: "<#5CE1A0>#<rank> <white><player> <#5CE1A0>(you)"
-    lore: ["<gray>Level <white><level>", "<dark_gray><value>"]
     glow: true
-  empty-item: { preset: empty, name: "<gray>Nobody has worked here yet" }
+  empty-item: {preset: empty}
 
 # Statistics. Frame: <player> <count> <earned> <actions> <money_today> <money_limit>
 # Jobs: <job> <level> <total_xp> <earned> <actions> <rank> <status>
 stats:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>JOBS</bold></gradient> <dark_gray>› <gray>Stats of <player>"
   layout:
     - "a###I###b"
     - "#.......#"
     - "#.......#"
     - "b###B#C#a"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    'B': { preset: back }
-    'C': { preset: close }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back}
+    'C': {preset: close}
     'I':
       material: BOOK
-      name: "<gradient:#7F5AF0:#4F8CFF><bold><player></bold></gradient>"
-      lore:
-        - "<gray>Jobs now: <white><count>"
-        - "<gray>Money earned: <white><earned>"
-        - "<gray>Actions paid: <white><actions>"
-        - "<gray>Today: <white><money_today></white><dark_gray>/<money_limit>"
-  job-item:
-    name: "<job> <gray>Level <white><level>"
-    lore:
-      - "<gray>Total XP: <white><total_xp>"
-      - "<gray>Money earned: <white><earned>"
-      - "<gray>Actions: <white><actions>"
-      - "<gray>Rank: <white>#<rank>"
-      - "<status>"
+  job-item: {}
   status-member: "<#5CE1A0>Works here"
   status-former: "<dark_gray>Left this job"
-  loading-item: { preset: loading }
-  empty-item: { preset: empty, name: "<gray>No jobs yet" }
+  loading-item: {preset: loading}
+  empty-item: {preset: empty}
 
 # Admin: every job. Plugin action: new-job. Click a job to edit it.
 editor:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>JOBS</bold></gradient> <dark_gray>› <#FF5C7A>Editor"
   layout:
     - "a###I###b"
     - "#.......#"
     - "#.......#"
     - "<##NC###>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    'C': { preset: close }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
     'I':
       material: COMMAND_BLOCK
-      name: "<#FF5C7A><bold>Job editor"
-      lore: ["<gray>Changes are saved to jobs.yml", "<gray>at once."]
     'N':
       material: LIME_CONCRETE
-      name: "<#5CE1A0><bold>New job"
-      lore: ["<gray>Type an id in chat.", "", "<#5CE1A0>Click to create"]
       action: new-job
-  job-item:
-    name: "<job> <dark_gray>(<job_id>)"
-    lore:
-      - "<gray>Actions: <white><actions>"
-      - "<gray>Max level: <white><max_level>"
-      - "<gray>Permission: <white><permission>"
-      - ""
-      - "<#4F8CFF>Click to edit"
-  empty-item: { preset: empty, name: "<gray>No jobs yet" }
+  job-item: {}
+  empty-item: {preset: empty}
 
 # Admin: one job. Content slots list its actions (left: money, right: XP, shift-left: targets, shift-right: delete).
 # Plugin actions: rename, icon, permission, max-level, income, salary, add-action, delete.
 job-editor:
-  title: "<#FF5C7A>Edit <dark_gray>› <job>"
   layout:
     - "NIPMRSa#b"
     - "#.......#"
@@ -223,61 +144,37 @@ job-editor:
     - "#.......#"
     - "<#BAXC#>#"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    'B': { preset: back }
-    'C': { preset: close }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
     'N':
       material: NAME_TAG
-      name: "<#4F8CFF>Name: <job>"
-      lore: ["<#4F8CFF>Click to rename"]
       action: rename
     'I':
       material: ITEM_FRAME
-      name: "<#4F8CFF>Icon"
-      lore: ["<#4F8CFF>Click to choose"]
       action: icon
     'P':
       material: TRIPWIRE_HOOK
-      name: "<#4F8CFF>Permission: <white><permission>"
-      lore: ["<#4F8CFF>Click to change"]
       action: permission
     'M':
       material: EXPERIENCE_BOTTLE
-      name: "<#4F8CFF>Max level: <white><max_level>"
-      lore: ["<#4F8CFF>Click to change"]
       action: max-level
     'R':
       material: GOLD_INGOT
-      name: "<#4F8CFF>Income bonus: <white>+<income_bonus>% per level"
-      lore: ["<#4F8CFF>Click to change"]
       action: income
     'S':
       material: CLOCK
-      name: "<#4F8CFF>Salary: <white><salary>"
-      lore: ["<#4F8CFF>Click to change"]
       action: salary
     'A':
       material: LIME_CONCRETE
-      name: "<#5CE1A0><bold>Add action"
-      lore: ["<gray>Type it in chat.", "", "<#5CE1A0>Click to add"]
       action: add-action
     'X':
       material: BARRIER
-      name: "<#FF5C7A><bold>Delete job"
-      lore: ["<gray>Players keep their saved levels.", "", "<#FF5C7A>Click to delete"]
       action: delete
   action-item:
     material: PAPER
-    name: "<#4F8CFF>#<index> <type>"
-    lore:
-      - "<gray>Targets: <white><targets>"
-      - "<gray>Money: <#5CE1A0><money></#5CE1A0> <gray>XP: <#9D7BFF><xp>"
-      - "<status>"
-      - ""
-      - "<#4F8CFF>Left: money <dark_gray>· <#4F8CFF>Right: XP"
-      - "<#4F8CFF>Shift-left: targets <dark_gray>· <#FF5C7A>Shift-right: delete"
-  empty-item: { preset: empty, name: "<gray>No actions yet" }
+  empty-item: {preset: empty}

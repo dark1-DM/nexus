@@ -279,3 +279,311 @@ commands:
     help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusClaims</bold></gradient> <dark_gray>- /trust"
   untrust:
     help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusClaims</bold></gradient> <dark_gray>- /untrust"
+
+# Menu texts (title, item names and lore). Translate them in lang/messages_<code>.yml.
+menus:
+  claims:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>CLAIMS</bold></gradient> <dark_gray>› <gray><player>"
+    items:
+      I:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold>Your land</bold></gradient>"
+        lore:
+          - "<gray>Claims: <white><count></white><dark_gray>/</dark_gray><white><claim_limit>"
+          - "<gray>Chunks: <white><used></white><dark_gray>/</dark_gray><white><limit>"
+          - "<dark_gray>  playtime +<earned>, bonus +<bonus>, bought +<bought>"
+          - "<gray>Price per chunk: <white><cost>"
+          - ""
+          - "<dark_gray>Click a claim to manage it"
+      H:
+        name: "<#5CE1A0><bold>+ Claim this chunk"
+        lore:
+          - "<gray>Claims the chunk you stand in."
+          - "<gray>Next to your claim, it joins it."
+          - ""
+          - "<#5CE1A0>Click to claim"
+      M:
+        name: "<#4F8CFF><bold>Claim map"
+        lore:
+          - "<gray>See and claim the chunks"
+          - "<gray>around you."
+          - ""
+          - "<#4F8CFF>Click to open"
+      S:
+        name: "<#4F8CFF>Show borders"
+        lore:
+          - "<gray>Shows claim borders near"
+          - "<gray>you with particles."
+          - ""
+          - "<#4F8CFF>Click to show"
+      T:
+        name: "<#7F5AF0>Trusted in"
+        lore:
+          - "<gray>Claims of other players"
+          - "<gray>where you are trusted."
+          - ""
+          - "<#7F5AF0>Click to view"
+    claim-item:
+      name: "<#4F8CFF><bold><claim>"
+      lore:
+        - "<gray>World: <white><world>"
+        - "<gray>Location: <white><location>"
+        - "<gray>Chunks: <white><chunks>"
+        - "<gray>Trusted players: <white><member_count>"
+        - ""
+        - "<#4F8CFF>Click to manage"
+    empty-item:
+      name: "<gray>No claims yet"
+      lore:
+        - "<dark_gray>Use the green button below"
+        - "<dark_gray>or /claim"
+
+# Claims where you are trusted. A manager can click one to manage it.
+  trusted-claims:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>CLAIMS</bold></gradient> <dark_gray>› <gray>Trusted in"
+    claim-item:
+      name: "<#4F8CFF><bold><claim>"
+      lore:
+        - "<gray>Owner: <white><owner>"
+        - "<gray>Location: <white><world> <location>"
+        - "<gray>Your trust: <white><level>"
+    empty-item:
+      name: "<gray>Nobody trusted you yet"
+  claim:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>CLAIMS</bold></gradient> <dark_gray>› <gray><claim>"
+    items:
+      i:
+        name: "<#4F8CFF><bold><claim>"
+        lore:
+          - "<gray>Owner: <white><owner>"
+          - "<gray>World: <white><world>"
+          - "<gray>Location: <white><location>"
+          - "<gray>Chunks: <white><chunks>"
+          - "<gray>Created: <white><created>"
+          - "<dark_gray>#<id>"
+      P:
+        name: "<#4F8CFF><bold>Trusted players"
+        lore:
+          - "<gray>Trusted: <white><member_count>"
+          - ""
+          - "<#4F8CFF>Click to manage"
+      F:
+        name: "<#4F8CFF><bold>Flags"
+        lore:
+          - "<gray>PvP, monsters, public doors"
+          - "<gray>and containers."
+          - ""
+          - "<#4F8CFF>Click to change"
+      R:
+        name: "<#4F8CFF>Rename"
+        lore:
+          - "<gray>Give this claim a new name."
+          - ""
+          - "<#4F8CFF>Click and type in chat"
+      S:
+        name: "<#4F8CFF>Show borders"
+        lore:
+          - "<#4F8CFF>Click to show"
+      T:
+        name: "<#4F8CFF>Give away"
+        lore:
+          - "<gray>Give this claim to another"
+          - "<gray>player (they must be online)."
+          - ""
+          - "<#4F8CFF>Click and type a name"
+      X:
+        name: "<#FFB86B>Teleport here"
+        lore:
+          - "<gray>Staff only."
+      U:
+        name: "<#FFB86B>Unclaim this chunk"
+        lore:
+          - "<gray>Removes the chunk you stand"
+          - "<gray>in from this claim."
+          - ""
+          - "<#FFB86B>Click to unclaim"
+      D:
+        name: "<#FF5C7A><bold>Delete claim"
+        lore:
+          - "<gray>Unclaims all <white><chunks></white> chunks."
+          - ""
+          - "<#FF5C7A>Click to delete"
+  members:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>CLAIMS</bold></gradient> <dark_gray>› <gray><claim> › Trusted"
+    items:
+      A:
+        name: "<#5CE1A0><bold>+ Trust a player"
+        lore:
+          - "<gray>Type their name in chat."
+          - ""
+          - "<#5CE1A0>Click to add"
+    member-item:
+      name: "<#4F8CFF><bold><player>"
+      lore:
+        - "<gray>Trust: <white><level>"
+        - ""
+        - "<#4F8CFF>Click to change or remove"
+    empty-item:
+      name: "<gray>Nobody is trusted here"
+  member:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>CLAIMS</bold></gradient> <dark_gray>› <gray><player>"
+    items:
+      i:
+        name: "<#4F8CFF><bold><player>"
+        lore:
+          - "<gray>Trust in <white><claim></white>: <white><level>"
+      '1':
+        name: "<#4F8CFF>Access"
+        lore:
+          - "<gray>Doors, buttons, levers, beds."
+          - ""
+          - "<#4F8CFF>Click to set"
+      '2':
+        name: "<#4F8CFF>Container"
+        lore:
+          - "<gray>Access + chests, furnaces,"
+          - "<gray>animals and villagers."
+          - ""
+          - "<#4F8CFF>Click to set"
+      '3':
+        name: "<#4F8CFF>Build"
+        lore:
+          - "<gray>Container + break and"
+          - "<gray>place blocks."
+          - ""
+          - "<#4F8CFF>Click to set"
+      '4':
+        name: "<#7F5AF0>Manager"
+        lore:
+          - "<gray>Build + trust others and"
+          - "<gray>change flags. Owner only."
+          - ""
+          - "<#7F5AF0>Click to set"
+      X:
+        name: "<#FF5C7A><bold>Remove trust"
+        lore:
+          - "<#FF5C7A>Click to remove <white><player>"
+  flags:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>CLAIMS</bold></gradient> <dark_gray>› <gray><claim> › Flags"
+    flag-on:
+      name: "<#5CE1A0><bold><flag>"
+      lore:
+        - "<gray><description>"
+        - ""
+        - "<gray>Now: <value>"
+        - "<#4F8CFF>Click to turn off"
+    flag-off:
+      name: "<#FF5C7A><bold><flag>"
+      lore:
+        - "<gray><description>"
+        - ""
+        - "<gray>Now: <value>"
+        - "<#4F8CFF>Click to turn on"
+  map:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>CLAIMS</bold></gradient> <dark_gray>› <gray>Map"
+    items:
+      N:
+        name: "<#4F8CFF>North"
+        lore: ["<gray>Move the view north"]
+      S:
+        name: "<#4F8CFF>South"
+        lore: ["<gray>Move the view south"]
+      W:
+        name: "<#4F8CFF>West"
+        lore: ["<gray>Move the view west"]
+      E:
+        name: "<#4F8CFF>East"
+        lore: ["<gray>Move the view east"]
+      X:
+        name: "<#7F5AF0>Back to you"
+        lore:
+          - "<gray>View centre: chunk <white><x>, <z>"
+    cells:
+      wilderness:
+        name: "<gray>Wilderness"
+        lore:
+          - "<dark_gray>Chunk <x>, <z> (blocks <block_x>, <block_z>)"
+          - ""
+          - "<#5CE1A0>Click to claim <gray>(<cost>)"
+      own:
+        name: "<#5CE1A0><claim>"
+        lore:
+          - "<gray>Your claim, <white><chunks></white> chunks"
+          - "<dark_gray>Chunk <x>, <z>"
+          - ""
+          - "<#4F8CFF>Click to manage"
+      trusted:
+        name: "<#4F8CFF><claim>"
+        lore:
+          - "<gray>Owner: <white><owner></white> (you are trusted)"
+          - "<dark_gray>Chunk <x>, <z>"
+      other:
+        name: "<#FF5C7A><claim>"
+        lore:
+          - "<gray>Owner: <white><owner>"
+          - "<dark_gray>Chunk <x>, <z>"
+      server:
+        name: "<#7F5AF0><claim>"
+        lore:
+          - "<gray>Server land"
+          - "<dark_gray>Chunk <x>, <z>"
+
+# Staff: every claim (/claim all [player]). Placeholders on claims: <claim> <id> <owner> <world> <chunks> <location>
+# <member_count>; frame: <filter> <count> <chunks> <sort>. Plugin action: cycle-sort.
+  admin-claims:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>ALL CLAIMS</bold></gradient> <dark_gray>› <gray><filter>"
+    items:
+      I:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold>Claims of <filter></bold></gradient>"
+        lore:
+          - "<gray>Claims: <white><count>"
+          - "<gray>Chunks: <white><chunks>"
+      O:
+        name: "<#4F8CFF>Sort: <white><sort>"
+        lore: ["<#4F8CFF>Click to change"]
+    claim-item:
+      name: "<#4F8CFF><claim>"
+      lore:
+        - "<gray>Owner: <white><owner>"
+        - "<gray>World: <white><world></white> <dark_gray>(<location>)"
+        - "<gray>Chunks: <white><chunks></white>  Trusted: <white><member_count>"
+        - "<dark_gray>#<id>"
+        - ""
+        - "<#4F8CFF>Left-click to manage"
+        - "<#FFB86B>Right-click to teleport"
+    server-claim-item:
+      name: "<#FFB86B><claim>"
+      lore:
+        - "<gray>Server claim"
+        - "<gray>World: <white><world></white> <dark_gray>(<location>)"
+        - "<gray>Chunks: <white><chunks>"
+        - "<dark_gray>#<id>"
+        - ""
+        - "<#4F8CFF>Left-click to manage"
+        - "<#FFB86B>Right-click to teleport"
+    empty-item:
+      name: "<gray>No claims"
+  shop:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>CLAIMS</bold></gradient> <dark_gray>› <gray>Claim blocks"
+    items:
+      I:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold>Claim blocks</bold></gradient>"
+        lore:
+          - "<gray>Chunks used: <white><used></white><dark_gray>/</dark_gray><white><limit>"
+          - "<gray>Bought: <white><bought></white><dark_gray>/</dark_gray><white><max_bought>"
+          - "<gray>Balance: <#5CE1A0><balance>"
+    bundle:
+      name: "<#5CE1A0><bold><chunks> chunks"
+      lore:
+        - "<gray>Price: <white><bundle_price>"
+        - ""
+        - "<#5CE1A0>Click to buy"
+    bundle-discount:
+      name: "<#5CE1A0><bold><chunks> chunks <#FFB86B>-<discount>%"
+      lore:
+        - "<gray>Price: <white><bundle_price>"
+        - ""
+        - "<#5CE1A0>Click to buy"
+    disabled-item:
+      name: "<#FF5C7A>Buying chunks is off"
+      lore:
+        - "<gray>Ask staff about more claim space."

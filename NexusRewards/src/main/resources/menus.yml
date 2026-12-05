@@ -5,7 +5,6 @@
 # Daily calendar. One '.' per day of the cycle. Plugin actions: playtime, rank, weekly, monthly, history.
 # Placeholders: <streak> <best> <total> <next> <claimable>; on days: <day> <reward> <next>.
 rewards:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>REWARDS</bold></gradient> <dark_gray>› <gray>Daily"
   layout:
     - "a###I###b"
     - "#.......#"
@@ -13,51 +12,35 @@ rewards:
     - "b#######a"
     - "<PWHCMR#>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
-    'C': { preset: close }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'C': {preset: close}
     'I':
       material: CLOCK
-      name: "<gradient:#7F5AF0:#4F8CFF><bold>Daily rewards</bold></gradient>"
-      lore:
-        - "<gray>Streak: <white><streak></white> day(s)"
-        - "<gray>Best streak: <white><best>"
-        - "<gray>Rewards claimed: <white><total>"
-        - "<gray>Ready to claim: <white><claimable>"
     'P':
       material: COMPASS
-      name: "<#4F8CFF><bold>Playtime rewards"
-      lore: ["<gray>Rewards for time played.", "", "<#4F8CFF>Click to open"]
       action: playtime
     'R':
       material: GOLD_BLOCK
-      name: "<#7F5AF0><bold>Rank rewards"
-      lore: ["<gray>Bonus rewards for ranks.", "", "<#7F5AF0>Click to open"]
       action: rank
     'W':
       material: BARREL
-      name: "<#4F8CFF><bold>Weekly rewards"
-      lore: ["<gray>Once every week.", "", "<#4F8CFF>Click to open"]
       action: weekly
     'M':
       material: ENDER_CHEST
-      name: "<#7F5AF0><bold>Monthly rewards"
-      lore: ["<gray>Once every month.", "", "<#7F5AF0>Click to open"]
       action: monthly
     'H':
       material: WRITABLE_BOOK
-      name: "<#9D7BFF><bold>History"
-      lore: ["<gray>Rewards you claimed.", "", "<#9D7BFF>Click to open"]
       action: history
   # Day items by state. TODAY and UPCOMING use the day's icon; the day's lore and the footer are added.
   day:
-    claimed: { material: LIME_STAINED_GLASS_PANE, name: "<reward> <#5CE1A0>✔", lore: [] }
-    today: { material: CHEST, name: "<reward> <#FFB86B>★ Today", lore: [] }
-    claimed-today: { material: LIME_STAINED_GLASS_PANE, name: "<reward> <#5CE1A0>✔ Claimed today", lore: [] }
-    upcoming: { material: CHEST, name: "<reward>", lore: [] }
+    claimed: {material: LIME_STAINED_GLASS_PANE}
+    today: {material: CHEST}
+    claimed-today: {material: LIME_STAINED_GLASS_PANE}
+    upcoming: {material: CHEST}
   day-footer:
     claimed: ["", "<#5CE1A0>Claimed"]
     today: ["", "<#5CE1A0>Click to claim!"]
@@ -66,28 +49,23 @@ rewards:
 
 # Playtime rewards. Placeholders: <reward> <minutes> <available> <remaining>, frame: <playtime>.
 playtime:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>REWARDS</bold></gradient> <dark_gray>› <gray>Playtime"
   layout:
     - "a###I###b"
     - "#.......#"
     - "#.......#"
     - "<##B#C##>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
-    'B': { preset: back, unavailable: { preset: filler } }
-    'C': { preset: close }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
     'I':
       material: CLOCK
-      name: "<#4F8CFF><bold>Your playtime"
-      lore: ["<white><playtime>"]
   entry-item:
     material: CHEST
-    name: "<reward>"
-    lore: []
   status:
     ready: ["", "<#5CE1A0>Ready! <gray>(<white><available></white>x)", "<#5CE1A0>Click to claim"]
     waiting: ["", "<gray>Play <white><remaining></white> more"]
@@ -95,99 +73,74 @@ playtime:
     locked: ["", "<#FF5C7A>🔒 Locked"]
   empty-item:
     material: STRUCTURE_VOID
-    name: "<gray>No playtime rewards"
-
-# Rank rewards. Placeholders: <reward> <cooldown> <remaining>.
 rank:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>REWARDS</bold></gradient> <dark_gray>› <gray>Rank"
   layout:
     - "a#######b"
     - "#.......#"
     - "<##B#C##>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
-    'B': { preset: back, unavailable: { preset: filler } }
-    'C': { preset: close }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
   entry-item:
     material: CHEST
-    name: "<reward>"
-    lore: []
   status:
     ready: ["", "<gray>Every <white><cooldown>", "<#5CE1A0>Click to claim"]
     waiting: ["", "<gray>Ready in <white><remaining>"]
     locked: ["", "<#FF5C7A>🔒 Needs the rank"]
   empty-item:
     material: STRUCTURE_VOID
-    name: "<gray>No rank rewards"
-
-# Weekly and monthly rewards. Placeholders: <reward> <next> (time until the next week/month).
 weekly:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>REWARDS</bold></gradient> <dark_gray>› <gray>Weekly"
   layout:
     - "a###I###b"
     - "#.......#"
     - "<##B#C##>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
-    'B': { preset: back, unavailable: { preset: filler } }
-    'C': { preset: close }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
     'I':
       material: CLOCK
-      name: "<#4F8CFF><bold>New week in"
-      lore: ["<white><next>"]
   entry-item:
     material: CHEST
-    name: "<reward>"
-    lore: []
   status:
     ready: ["", "<#5CE1A0>Click to claim"]
     claimed: ["", "<#5CE1A0>✔ Claimed this week", "<gray>Again in <white><next>"]
     locked: ["", "<#FF5C7A>🔒 Locked"]
   empty-item:
     material: STRUCTURE_VOID
-    name: "<gray>No weekly rewards"
-
 monthly:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>REWARDS</bold></gradient> <dark_gray>› <gray>Monthly"
   layout:
     - "a###I###b"
     - "#.......#"
     - "<##B#C##>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
-    'B': { preset: back, unavailable: { preset: filler } }
-    'C': { preset: close }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
     'I':
       material: CLOCK
-      name: "<#7F5AF0><bold>New month in"
-      lore: ["<white><next>"]
   entry-item:
     material: CHEST
-    name: "<reward>"
-    lore: []
   status:
     ready: ["", "<#5CE1A0>Click to claim"]
     claimed: ["", "<#5CE1A0>✔ Claimed this month", "<gray>Again in <white><next>"]
     locked: ["", "<#FF5C7A>🔒 Locked"]
   empty-item:
     material: STRUCTURE_VOID
-    name: "<gray>No monthly rewards"
-
-# Claim history, newest first. Placeholders: <reward> <kind> <date> <ago>, frame: <player> <count>.
 history:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>REWARDS</bold></gradient> <dark_gray>› <gray>History of <player>"
   layout:
     - "a###I###b"
     - "#.......#"
@@ -195,21 +148,17 @@ history:
     - "#.......#"
     - "<##B#C##>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
-    'B': { preset: back, unavailable: { preset: filler } }
-    'C': { preset: close }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
     'I':
       material: WRITABLE_BOOK
-      name: "<#9D7BFF><bold>Claim history"
-      lore: ["<gray>Player: <white><player>", "<gray>Shown: <white><count>"]
   entry-item:
     material: PAPER
-    name: "<reward>"
-    lore: ["<gray><kind>", "<gray><date> <dark_gray>(<ago> ago)"]
   # Icon per reward kind.
   kind-icons:
     daily: CHEST
@@ -218,7 +167,6 @@ history:
     rank: GOLD_INGOT
     weekly: BARREL
     monthly: ENDER_CHEST
-  loading-item: { preset: loading }
+  loading-item: {preset: loading}
   empty-item:
     material: STRUCTURE_VOID
-    name: "<gray><player> hasn't claimed rewards yet"

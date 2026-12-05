@@ -130,21 +130,172 @@ editor:
 commands:
   quests:
     help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusQuests</bold></gradient> <dark_gray>- commands"
-    daily: { usage: "/<label> daily", description: "your daily quests" }
-    weekly: { usage: "/<label> weekly", description: "your weekly quests" }
-    story: { usage: "/<label> story", description: "story quests" }
-    repeatable: { usage: "/<label> repeatable", description: "repeatable quests" }
-    permanent: { usage: "/<label> permanent", description: "side quests" }
-    accept: { usage: "/<label> accept <quest>", description: "start a quest" }
-    abandon: { usage: "/<label> abandon <quest>", description: "give up a quest you started" }
-    level: { usage: "/<label> level", description: "your quest level" }
-    top: { usage: "/<label> top", description: "most quests completed" }
-    list: { usage: "/<label> list", description: "quest progress in chat" }
-    claim: { usage: "/<label> claim <quest>", description: "claim a completed quest's reward" }
-    complete: { usage: "/<label> complete <player> <quest>", description: "complete a quest for a player" }
-    reroll: { usage: "/<label> reroll <player>", description: "new daily and weekly quests" }
-    reset: { usage: "/<label> reset <player> [quest]", description: "reset quest progress" }
-    xp: { usage: "/<label> xp <player> <amount>", description: "give quest XP" }
-    editor: { usage: "/<label> editor [quest]", description: "create and change quests in-game" }
-    npc: { usage: "/<label> npc <quest> [npc]", description: "let an NPC give a quest (look at it)" }
-    reload: { usage: "/<label> reload", description: "reload NexusQuests" }
+    daily: {usage: "/<label> daily", description: "your daily quests"}
+    weekly: {usage: "/<label> weekly", description: "your weekly quests"}
+    story: {usage: "/<label> story", description: "story quests"}
+    repeatable: {usage: "/<label> repeatable", description: "repeatable quests"}
+    permanent: {usage: "/<label> permanent", description: "side quests"}
+    accept: {usage: "/<label> accept <quest>", description: "start a quest"}
+    abandon: {usage: "/<label> abandon <quest>", description: "give up a quest you started"}
+    level: {usage: "/<label> level", description: "your quest level"}
+    top: {usage: "/<label> top", description: "most quests completed"}
+    list: {usage: "/<label> list", description: "quest progress in chat"}
+    claim: {usage: "/<label> claim <quest>", description: "claim a completed quest's reward"}
+    complete: {usage: "/<label> complete <player> <quest>", description: "complete a quest for a player"}
+    reroll: {usage: "/<label> reroll <player>", description: "new daily and weekly quests"}
+    reset: {usage: "/<label> reset <player> [quest]", description: "reset quest progress"}
+    xp: {usage: "/<label> xp <player> <amount>", description: "give quest XP"}
+    editor: {usage: "/<label> editor [quest]", description: "create and change quests in-game"}
+    npc: {usage: "/<label> npc <quest> [npc]", description: "let an NPC give a quest (look at it)"}
+    reload: {usage: "/<label> reload", description: "reload NexusQuests"}
+
+# Menu texts (title, item names and lore). Translate them in lang/messages_<code>.yml.
+menus:
+  quests:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>QUESTS</bold></gradient> <dark_gray>› <gray><player>"
+    items:
+      I:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold>Quests</bold></gradient>"
+        lore: ["<gray>Quest level: <white><level></white> <dark_gray>(<xp>/<xp_needed>)", "<gray>Quests completed: <white><completions>", "<gray>Rewards to claim: <white><claimable>"]
+      D:
+        name: "<#4F8CFF><bold>Daily quests"
+        lore: ["<gray>Done: <white><daily_done></white>/<white><daily_total>", "<gray>New quests in <white><daily_reset>", "", "<#4F8CFF>Click to open"]
+      W:
+        name: "<#7F5AF0><bold>Weekly quests"
+        lore: ["<gray>Done: <white><weekly_done></white>/<white><weekly_total>", "<gray>New quests in <white><weekly_reset>", "", "<#7F5AF0>Click to open"]
+      S:
+        name: "<#FFB86B><bold>Story"
+        lore: ["<gray>Done: <white><story_done></white>/<white><story_total>", "", "<#FFB86B>Click to open"]
+      R:
+        name: "<#5CE1A0><bold>Repeatable quests"
+        lore: ["<gray>Done: <white><repeatable_done></white>/<white><repeatable_total>", "", "<#5CE1A0>Click to open"]
+      P:
+        name: "<#9D7BFF><bold>Side quests"
+        lore: ["<gray>Done: <white><permanent_done></white>/<white><permanent_total>", "", "<#9D7BFF>Click to open"]
+  quest-list:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>QUESTS</bold></gradient> <dark_gray>› <gray><category>"
+    items:
+      I:
+        name: "<#4F8CFF><bold><category> quests"
+        lore: ["<gray>Done: <white><done></white>/<white><total>", "<gray>Resets: <white><reset>"]
+    quest-item:
+      available:
+        name: "<quest_name> <#FFB86B>(new)"
+        lore: []
+      locked:
+        name: "<dark_gray>🔒 <quest_name>"
+        lore: []
+      in-progress:
+        name: "<quest_name>"
+        lore: []
+      completed:
+        name: "<quest_name> <#5CE1A0>✔"
+        lore: []
+      turn-in:
+        name: "<quest_name> <#5CE1A0>✔"
+        lore: []
+      claimed:
+        name: "<quest_name> <dark_gray>(done)"
+        lore: []
+      cooldown:
+        name: "<quest_name> <dark_gray>(again in <time>)"
+        lore: []
+    empty-item:
+      name: "<gray>No quests here"
+  npc:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>QUESTS</bold></gradient> <dark_gray>› <gray><npc>"
+    items:
+      I:
+        name: "<#4F8CFF><bold><npc>"
+        lore: ["<gray>Quests I have for you."]
+    quest-item:
+      available:
+        name: "<quest_name> <#FFB86B>(new)"
+        lore: []
+      locked:
+        name: "<dark_gray>🔒 <quest_name>"
+        lore: []
+      in-progress:
+        name: "<quest_name>"
+        lore: []
+      completed:
+        name: "<quest_name> <#5CE1A0>✔"
+        lore: []
+      turn-in:
+        name: "<quest_name> <#5CE1A0>✔"
+        lore: []
+      claimed:
+        name: "<quest_name> <dark_gray>(done)"
+        lore: []
+      cooldown:
+        name: "<quest_name> <dark_gray>(again in <time>)"
+        lore: []
+    empty-item:
+      name: "<gray>Nothing for you right now"
+  editor:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>QUESTS</bold></gradient> <dark_gray>› <#FF5C7A>Editor"
+    items:
+      I:
+        name: "<#FF5C7A><bold>Quest editor"
+        lore: ["<gray>Changes are saved to quests.yml", "<gray>and used at once."]
+      N:
+        name: "<#5CE1A0><bold>New quest"
+        lore: ["<gray>Type an id and a type in chat.", "", "<#5CE1A0>Click to create"]
+    quest-entry:
+      name: "<quest_name> <dark_gray>(<quest>)"
+      lore: ["<gray>Type: <white><type>", "<gray>Objectives: <white><objectives>", "<gray>State: <state>", "", "<#4F8CFF>Click to edit"]
+    empty-item:
+      name: "<gray>No quests yet"
+  quest-editor:
+    title: "<#FF5C7A>Edit <dark_gray>› <quest_name>"
+    items:
+      N:
+        name: "<#4F8CFF>Name: <quest_name>"
+        lore: ["<#4F8CFF>Click to rename"]
+      I:
+        name: "<#4F8CFF>Icon"
+        lore: ["<#4F8CFF>Click to choose"]
+      T:
+        name: "<#4F8CFF>Type: <type>"
+        lore: ["<#4F8CFF>Click for the next type"]
+      W:
+        name: "<#4F8CFF>Weight: <white><weight>"
+        lore: ["<gray>Daily/weekly pick chance.", "<#4F8CFF>Click to change"]
+      L:
+        name: "<#4F8CFF>Needs quest level: <white><min_level>"
+        lore: ["<#4F8CFF>Click to change"]
+      X:
+        name: "<#4F8CFF>Quest XP: <white><quest_xp>"
+        lore: ["<#4F8CFF>Click to change"]
+      K:
+        name: "<#4F8CFF>Cooldown: <white><cooldown>s"
+        lore: ["<gray>Repeatable quests.", "<#4F8CFF>Click to change"]
+      M:
+        name: "<#4F8CFF>Money reward: <white><money>"
+        lore: ["<gray>Other rewards: quests.yml", "<#4F8CFF>Click to change"]
+      P:
+        name: "<#4F8CFF>Permission: <white><permission>"
+        lore: ["<#4F8CFF>Click to change"]
+      F:
+        name: "<#4F8CFF>Next quest: <white><next>"
+        lore: ["<gray>Starts when this one is claimed.", "<#4F8CFF>Click to change"]
+      G:
+        name: "<#4F8CFF>NPC: <white><npc>"
+        lore: ["<gray>Citizens NPC that gives it.", "<#4F8CFF>Click to change"]
+      O:
+        name: "<#5CE1A0>Add objective"
+        lore: ["<gray>e.g. MINE 20 IRON_ORE"]
+      V:
+        name: "<#5CE1A0>Add 'visit here'"
+        lore: ["<gray>A VISIT objective where you stand."]
+      E:
+        name: "<#4F8CFF>State: <state>"
+        lore: ["<#4F8CFF>Click to switch on/off"]
+      D:
+        name: "<#FF5C7A>Delete"
+        lore: ["<gray>Asks first."]
+    objective-entry:
+      name: "<#9D7BFF><index>. <type> <white>x<amount>"
+      lore: ["<gray>Targets: <white><targets>", "", "<#4F8CFF>Left: change amount", "<#FF5C7A>Shift-right: remove"]
+    empty-item:
+      name: "<gray>No objectives"

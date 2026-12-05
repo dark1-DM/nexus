@@ -57,7 +57,7 @@ public final class SelectMenu extends PaginatedMenu {
                 b.glow(true);
             }
             ItemStack item = describe(plugin, viewer, ItemBuilder.retype(b.build(), o.icon()), o, ph,
-                    template.section().getStringList("origin-item.lore"));
+                    template.lines("origin-item.lore"));
             out.add(MenuItem.of(item, c -> new OriginMenu(plugin, viewer, o).parent(this).open(viewer)));
         }
         return out;

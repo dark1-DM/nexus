@@ -52,14 +52,106 @@ admin:
 commands:
   rewards:
     help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusRewards</bold></gradient> <dark_gray>- commands"
-    menu: { usage: "/<label> menu", description: "open the rewards menu" }
-    claim: { usage: "/<label> claim", description: "claim today's reward" }
-    playtime: { usage: "/<label> playtime", description: "playtime rewards" }
-    rank: { usage: "/<label> rank", description: "rank rewards" }
-    weekly: { usage: "/<label> weekly", description: "weekly rewards" }
-    monthly: { usage: "/<label> monthly", description: "monthly rewards" }
-    history: { usage: "/<label> history [player]", description: "rewards you claimed" }
-    streak: { usage: "/<label> streak [player]", description: "show a daily streak" }
-    reset: { usage: "/<label> reset <player>", description: "reset a player's reward data" }
-    setstreak: { usage: "/<label> setstreak <player> <days>", description: "set a player's streak" }
-    reload: { usage: "/<label> reload", description: "reload NexusRewards" }
+    menu: {usage: "/<label> menu", description: "open the rewards menu"}
+    claim: {usage: "/<label> claim", description: "claim today's reward"}
+    playtime: {usage: "/<label> playtime", description: "playtime rewards"}
+    rank: {usage: "/<label> rank", description: "rank rewards"}
+    weekly: {usage: "/<label> weekly", description: "weekly rewards"}
+    monthly: {usage: "/<label> monthly", description: "monthly rewards"}
+    history: {usage: "/<label> history [player]", description: "rewards you claimed"}
+    streak: {usage: "/<label> streak [player]", description: "show a daily streak"}
+    reset: {usage: "/<label> reset <player>", description: "reset a player's reward data"}
+    setstreak: {usage: "/<label> setstreak <player> <days>", description: "set a player's streak"}
+    reload: {usage: "/<label> reload", description: "reload NexusRewards"}
+
+# Menu texts (title, item names and lore). Translate them in lang/messages_<code>.yml.
+menus:
+  rewards:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>REWARDS</bold></gradient> <dark_gray>› <gray>Daily"
+    items:
+      I:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold>Daily rewards</bold></gradient>"
+        lore:
+          - "<gray>Streak: <white><streak></white> day(s)"
+          - "<gray>Best streak: <white><best>"
+          - "<gray>Rewards claimed: <white><total>"
+          - "<gray>Ready to claim: <white><claimable>"
+      P:
+        name: "<#4F8CFF><bold>Playtime rewards"
+        lore: ["<gray>Rewards for time played.", "", "<#4F8CFF>Click to open"]
+      R:
+        name: "<#7F5AF0><bold>Rank rewards"
+        lore: ["<gray>Bonus rewards for ranks.", "", "<#7F5AF0>Click to open"]
+      W:
+        name: "<#4F8CFF><bold>Weekly rewards"
+        lore: ["<gray>Once every week.", "", "<#4F8CFF>Click to open"]
+      M:
+        name: "<#7F5AF0><bold>Monthly rewards"
+        lore: ["<gray>Once every month.", "", "<#7F5AF0>Click to open"]
+      H:
+        name: "<#9D7BFF><bold>History"
+        lore: ["<gray>Rewards you claimed.", "", "<#9D7BFF>Click to open"]
+    day:
+      claimed:
+        name: "<reward> <#5CE1A0>✔"
+        lore: []
+      today:
+        name: "<reward> <#FFB86B>★ Today"
+        lore: []
+      claimed-today:
+        name: "<reward> <#5CE1A0>✔ Claimed today"
+        lore: []
+      upcoming:
+        name: "<reward>"
+        lore: []
+  playtime:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>REWARDS</bold></gradient> <dark_gray>› <gray>Playtime"
+    items:
+      I:
+        name: "<#4F8CFF><bold>Your playtime"
+        lore: ["<white><playtime>"]
+    entry-item:
+      name: "<reward>"
+      lore: []
+    empty-item:
+      name: "<gray>No playtime rewards"
+  rank:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>REWARDS</bold></gradient> <dark_gray>› <gray>Rank"
+    entry-item:
+      name: "<reward>"
+      lore: []
+    empty-item:
+      name: "<gray>No rank rewards"
+  weekly:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>REWARDS</bold></gradient> <dark_gray>› <gray>Weekly"
+    items:
+      I:
+        name: "<#4F8CFF><bold>New week in"
+        lore: ["<white><next>"]
+    entry-item:
+      name: "<reward>"
+      lore: []
+    empty-item:
+      name: "<gray>No weekly rewards"
+  monthly:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>REWARDS</bold></gradient> <dark_gray>› <gray>Monthly"
+    items:
+      I:
+        name: "<#7F5AF0><bold>New month in"
+        lore: ["<white><next>"]
+    entry-item:
+      name: "<reward>"
+      lore: []
+    empty-item:
+      name: "<gray>No monthly rewards"
+  history:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>REWARDS</bold></gradient> <dark_gray>› <gray>History of <player>"
+    items:
+      I:
+        name: "<#9D7BFF><bold>Claim history"
+        lore: ["<gray>Player: <white><player>", "<gray>Shown: <white><count>"]
+    entry-item:
+      name: "<reward>"
+      lore: ["<gray><kind>", "<gray><date> <dark_gray>(<ago> ago)"]
+    empty-item:
+      name: "<gray><player> hasn't claimed rewards yet"

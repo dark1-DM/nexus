@@ -150,7 +150,7 @@ public final class JobMenu extends PaginatedMenu {
             var item = ItemBuilder.retype(template.item("info-item", ph), job.icon());
             var meta = item.getItemMeta();
             List<Component> lore = new ArrayList<>();
-            for (String line : template.section().getStringList("info-item.lore")) {
+            for (String line : template.lines("info-item.lore")) {
                 if (line.trim().equals("<perks>")) {
                     perks.forEach(p -> lore.add(plugin.messages().format(p, ph, viewer)));
                 } else {

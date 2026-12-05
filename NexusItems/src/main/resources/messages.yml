@@ -77,14 +77,114 @@ version:
 commands:
   items:
     help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusItems</bold></gradient> <dark_gray>- commands"
-    browse: { usage: "/<label> browse [category]", description: "browse custom items" }
-    recipe: { usage: "/<label> recipe <item>", description: "see how an item is made" }
-    info: { usage: "/<label> info", description: "what the item in your hand is" }
-    give: { usage: "/<label> give <player> <item> [amount]", description: "give an item (any item plugin's id)" }
-    get: { usage: "/<label> get <item> [amount]", description: "get an item" }
-    list: { usage: "/<label> list [category]", description: "list custom items" }
-    create: { usage: "/<label> create <id>", description: "make a custom item from the item in your hand" }
-    editor: { usage: "/<label> editor [item]", description: "create and change items in-game" }
-    version: { usage: "/<label> version <item>", description: "revision of an item and how many copies are out of date" }
-    refresh: { usage: "/<label> refresh", description: "update out-of-date items of online players now" }
-    reload: { usage: "/<label> reload", description: "reload NexusItems" }
+    browse: {usage: "/<label> browse [category]", description: "browse custom items"}
+    recipe: {usage: "/<label> recipe <item>", description: "see how an item is made"}
+    info: {usage: "/<label> info", description: "what the item in your hand is"}
+    give: {usage: "/<label> give <player> <item> [amount]", description: "give an item (any item plugin's id)"}
+    get: {usage: "/<label> get <item> [amount]", description: "get an item"}
+    list: {usage: "/<label> list [category]", description: "list custom items"}
+    create: {usage: "/<label> create <id>", description: "make a custom item from the item in your hand"}
+    editor: {usage: "/<label> editor [item]", description: "create and change items in-game"}
+    version: {usage: "/<label> version <item>", description: "revision of an item and how many copies are out of date"}
+    refresh: {usage: "/<label> refresh", description: "update out-of-date items of online players now"}
+    reload: {usage: "/<label> reload", description: "reload NexusItems"}
+
+# Menu texts (title, item names and lore). Translate them in lang/messages_<code>.yml.
+menus:
+  browse:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>ITEMS</bold></gradient> <dark_gray>› <gray>Categories"
+    items:
+      I:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold>Custom items</bold></gradient>"
+        lore: ["<gray><items> items to discover."]
+    category-item:
+      name: "<category>"
+      lore: ["<gray><items> items", "", "<#4F8CFF>Click to open"]
+    empty-item:
+      name: "<gray>No custom items yet"
+  category:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>ITEMS</bold></gradient> <dark_gray>› <category>"
+    empty-item:
+      name: "<gray>Nothing here"
+  recipe:
+    title: "<#4F8CFF>Recipe <dark_gray>› <item>"
+    items:
+      T:
+        name: "<#4F8CFF><type>"
+    empty-cell:
+      name: " "
+  editor:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>ITEMS</bold></gradient> <dark_gray>› <#FF5C7A>Editor"
+    items:
+      I:
+        name: "<#FF5C7A><bold>Item editor"
+        lore: ["<gray>Changes are saved to items.yml", "<gray>and used at once."]
+      N:
+        name: "<#5CE1A0><bold>New item"
+        lore: ["<gray>Copies the item in your hand", "<gray>(or starts from paper).", "", "<#5CE1A0>Click to create"]
+    item-entry:
+      name: "<item> <dark_gray>(<item_id>)"
+      lore:
+        - "<gray>State: <state>"
+        - "<gray>Attributes: <white><attributes>"
+        - "<gray>Abilities: <white><abilities>"
+        - ""
+        - "<#4F8CFF>Click to edit"
+    empty-item:
+      name: "<gray>No items yet"
+  item-editor:
+    title: "<#FF5C7A>Edit <dark_gray>› <item>"
+    items:
+      N:
+        name: "<#4F8CFF>Name: <item>"
+        lore: ["<#4F8CFF>Click to rename"]
+      M:
+        name: "<#4F8CFF>Material: <white><material>"
+        lore: ["<#4F8CFF>Click to choose"]
+      R:
+        name: "<#4F8CFF>Rarity: <rarity>"
+        lore: ["<#4F8CFF>Click for the next one"]
+      K:
+        name: "<#4F8CFF>Category: <category>"
+        lore: ["<#4F8CFF>Click for the next one"]
+      L:
+        name: "<#4F8CFF>Lore: <white><lore_lines> lines"
+        lore: ["<#4F8CFF>Left: add a line", "<#FF5C7A>Right: clear"]
+      O:
+        name: "<#4F8CFF>Model: <white><model>"
+        lore: ["<#4F8CFF>Click to change"]
+      G:
+        name: "<#4F8CFF>Glow: <glow>"
+        lore: ["<#4F8CFF>Click to switch"]
+      U:
+        name: "<#4F8CFF>Unbreakable: <unbreakable>"
+        lore: ["<#4F8CFF>Click to switch"]
+      P:
+        name: "<#4F8CFF>Placeable: <placeable>"
+        lore: ["<gray>Only for block items.", "<#4F8CFF>Click to switch"]
+      X:
+        name: "<#4F8CFF>Permission: <white><permission>"
+        lore: ["<#4F8CFF>Click to change"]
+      V:
+        name: "<#4F8CFF>Needs level: <white><min_level>"
+        lore: ["<#4F8CFF>Click to change"]
+      A:
+        name: "<#5CE1A0>Add attribute"
+        lore: ["<gray>e.g. attack_damage 6 mainhand"]
+      T:
+        name: "<#4F8CFF>State: <state>"
+        lore: ["<#4F8CFF>Click to switch on/off"]
+      Y:
+        name: "<#5CE1A0>Get one"
+        lore: ["<gray>Test the item as it is now."]
+      D:
+        name: "<#FF5C7A>Delete"
+        lore: ["<gray>Asks first."]
+    attribute-entry:
+      name: "<#9D7BFF><attribute>"
+      lore: ["<gray>Value: <white><value>", "", "<#4F8CFF>Left: new value", "<#FF5C7A>Shift-right: remove"]
+    ability-entry:
+      name: "<ability> <dark_gray>(<type>)"
+      lore: ["<gray>Trigger: <white><trigger>", "<gray>Cooldown: <white><cooldown>s", "<gray>Chance: <white><chance>%", "", "<#4F8CFF>Left: cooldown", "<#4F8CFF>Right: chance", "<dark_gray>Other settings: items.yml"]
+    empty-item:
+      name: "<gray>No attributes or abilities"

@@ -80,18 +80,97 @@ state:
 commands:
   cosmetics:
     help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusCosmetics</bold></gradient> <dark_gray>- commands"
-    menu: { usage: "/<label> [type]", description: "open the cosmetics menu" }
-    list: { usage: "/<label> list [type]", description: "list cosmetics and what you own" }
-    equip: { usage: "/<label> equip <cosmetic> [player]", description: "wear a cosmetic you own" }
-    unequip: { usage: "/<label> unequip [type|all] [player]", description: "take a cosmetic off" }
-    preview: { usage: "/<label> preview <cosmetic>", description: "see a cosmetic for a few seconds" }
-    buy: { usage: "/<label> buy <cosmetic>", description: "buy a cosmetic" }
-    hide: { usage: "/<label> hide", description: "hide or show other players' cosmetics" }
-    world: { usage: "/<label> world", description: "turn your cosmetics on or off in this world" }
-    wardrobe: { usage: "/<label> wardrobe", description: "preview everything you have equipped" }
-    give: { usage: "/<label> give <player> <cosmetic>", description: "unlock a cosmetic for a player" }
-    take: { usage: "/<label> take <player> <cosmetic>", description: "lock a cosmetic again" }
-    victory: { usage: "/<label> victory <player>", description: "play a player's victory effect" }
-    info: { usage: "/<label> info <player>", description: "what a player owns and wears" }
-    stats: { usage: "/<label> stats", description: "effect engine statistics" }
-    reload: { usage: "/<label> reload", description: "reload NexusCosmetics" }
+    menu: {usage: "/<label> [type]", description: "open the cosmetics menu"}
+    list: {usage: "/<label> list [type]", description: "list cosmetics and what you own"}
+    equip: {usage: "/<label> equip <cosmetic> [player]", description: "wear a cosmetic you own"}
+    unequip: {usage: "/<label> unequip [type|all] [player]", description: "take a cosmetic off"}
+    preview: {usage: "/<label> preview <cosmetic>", description: "see a cosmetic for a few seconds"}
+    buy: {usage: "/<label> buy <cosmetic>", description: "buy a cosmetic"}
+    hide: {usage: "/<label> hide", description: "hide or show other players' cosmetics"}
+    world: {usage: "/<label> world", description: "turn your cosmetics on or off in this world"}
+    wardrobe: {usage: "/<label> wardrobe", description: "preview everything you have equipped"}
+    give: {usage: "/<label> give <player> <cosmetic>", description: "unlock a cosmetic for a player"}
+    take: {usage: "/<label> take <player> <cosmetic>", description: "lock a cosmetic again"}
+    victory: {usage: "/<label> victory <player>", description: "play a player's victory effect"}
+    info: {usage: "/<label> info <player>", description: "what a player owns and wears"}
+    stats: {usage: "/<label> stats", description: "effect engine statistics"}
+    reload: {usage: "/<label> reload", description: "reload NexusCosmetics"}
+
+# Menu texts (title, item names and lore). Translate them in lang/messages_<code>.yml.
+menus:
+  cosmetics:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>COSMETICS</bold></gradient> <dark_gray>› <gray><player>"
+    items:
+      I:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold>Your cosmetics</bold></gradient>"
+        lore: ["<gray>Owned: <white><owned></white><dark_gray>/<total>", "<gray>Others' cosmetics: <white><hidden>"]
+      P:
+        name: "<#9D7BFF><bold>Particle effects"
+        lore: ["<gray>Equipped: <white><particle_equipped>", "<gray>Owned: <white><particle_owned></white><dark_gray>/<particle_total>", "", "<#9D7BFF>Click to open"]
+      T:
+        name: "<#4F8CFF><bold>Trails"
+        lore: ["<gray>Equipped: <white><trail_equipped>", "<gray>Owned: <white><trail_owned></white><dark_gray>/<trail_total>", "", "<#4F8CFF>Click to open"]
+      J:
+        name: "<#5CE1A0><bold>Join effects"
+        lore: ["<gray>Equipped: <white><join_equipped>", "<gray>Owned: <white><join_owned></white><dark_gray>/<join_total>", "", "<#5CE1A0>Click to open"]
+      K:
+        name: "<#FF5C7A><bold>Kill effects"
+        lore: ["<gray>Equipped: <white><kill_equipped>", "<gray>Owned: <white><kill_owned></white><dark_gray>/<kill_total>", "", "<#FF5C7A>Click to open"]
+      V:
+        name: "<#FFB86B><bold>Victory effects"
+        lore: ["<gray>Equipped: <white><victory_equipped>", "<gray>Owned: <white><victory_owned></white><dark_gray>/<victory_total>", "", "<#FFB86B>Click to open"]
+      E:
+        name: "<#FF9ECF><bold>Pets"
+        lore: ["<gray>Equipped: <white><pet_equipped>", "<gray>Owned: <white><pet_owned></white><dark_gray>/<pet_total>", "", "<#FF9ECF>Click to open"]
+      H:
+        name: "<#9D7BFF>Others' cosmetics: <white><hidden>"
+        lore: ["<gray>Show or hide the cosmetics", "<gray>of other players for you.", "", "<#9D7BFF>Click to switch"]
+      U:
+        name: "<#FF5C7A>Take everything off"
+        lore: ["<gray>Unequip all your cosmetics.", "", "<#FF5C7A>Click to unequip"]
+  category:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>COSMETICS</bold></gradient> <dark_gray>› <gray><type>"
+    items:
+      I:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold><type>"
+        lore: ["<gray>Owned: <white><owned></white><dark_gray>/<total>", "<gray>Equipped: <white><equipped>"]
+    cosmetic-item:
+      equipped:
+        name: "<#5CE1A0><cosmetic> <dark_gray>(equipped)"
+        lore: ["<rarity>", "", "<#5CE1A0>● Equipped", "", "<#4F8CFF>Click for options"]
+      owned:
+        name: "<white><cosmetic>"
+        lore: ["<rarity>", "", "<#4F8CFF>● Owned", "", "<#4F8CFF>Click for options"]
+      locked:
+        name: "<gray><cosmetic>"
+        lore: ["<rarity>", "", "<dark_gray>● Locked", "<how>", "", "<#4F8CFF>Click to preview or buy"]
+    empty-item:
+      name: "<gray>No cosmetics of this type"
+  cosmetic:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>COSMETICS</bold></gradient> <dark_gray>› <cosmetic>"
+    info-item:
+      equipped:
+        name: "<#5CE1A0><cosmetic>"
+        lore: ["<rarity> <dark_gray>· <gray><type>", "", "<#5CE1A0>● Equipped"]
+      owned:
+        name: "<white><cosmetic>"
+        lore: ["<rarity> <dark_gray>· <gray><type>", "", "<#4F8CFF>● Owned"]
+      locked:
+        name: "<gray><cosmetic>"
+        lore: ["<rarity> <dark_gray>· <gray><type>", "", "<dark_gray>● Locked", "<how>"]
+    buttons:
+      equip:
+        name: "<#5CE1A0><bold>Equip"
+        lore: ["<gray>Wear <white><cosmetic></white>.", "", "<#5CE1A0>Click to equip"]
+      unequip:
+        name: "<#FF5C7A><bold>Unequip"
+        lore: ["<gray>Take <white><cosmetic></white> off.", "", "<#FF5C7A>Click to unequip"]
+      preview:
+        name: "<#9D7BFF><bold>Preview"
+        lore: ["<gray>See it for a few seconds.", "<dark_gray>Only you can see the preview.", "", "<#9D7BFF>Click to preview"]
+      buy:
+        name: "<#FFB86B><bold>Buy for <price>"
+        lore: ["<gray>Unlock <white><cosmetic></white> for good.", "", "<#FFB86B>Click to buy"]
+      locked:
+        name: "<gray>Locked"
+        lore: ["<how>"]

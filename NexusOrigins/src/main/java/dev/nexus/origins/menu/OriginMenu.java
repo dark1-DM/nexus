@@ -135,7 +135,7 @@ public final class OriginMenu extends PaginatedMenu {
         template.apply(this, ph, Map.of());
         for (int slot : template.slots('I')) {
             set(slot, MenuItem.display(SelectMenu.describe(plugin, viewer, ItemBuilder.retype(template.item("info-item", ph), o.icon()),
-                    o, ph, template.section().getStringList("info-item.lore"))));
+                    o, ph, template.lines("info-item.lore"))));
         }
         for (int slot : template.slots('H')) {
             boolean current = isCurrent();

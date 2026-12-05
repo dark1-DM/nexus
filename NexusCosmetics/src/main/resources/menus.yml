@@ -6,7 +6,6 @@
 # unequip-all. Placeholders: <player> <owned> <total> <hidden>, and per type <TYPE_equipped> <TYPE_owned> <TYPE_total>
 # (TYPE = particle, trail, join, kill, victory, pet).
 cosmetics:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>COSMETICS</bold></gradient> <dark_gray>› <gray><player>"
   layout:
     - "a###I###b"
     - "#P#T#J#K#"
@@ -14,59 +13,40 @@ cosmetics:
     - "b##H#U##a"
     - "####C####"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    'C': { preset: close }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
     'I':
       material: NETHER_STAR
-      name: "<gradient:#7F5AF0:#4F8CFF><bold>Your cosmetics</bold></gradient>"
-      lore: ["<gray>Owned: <white><owned></white><dark_gray>/<total>", "<gray>Others' cosmetics: <white><hidden>"]
     'P':
       material: BLAZE_POWDER
-      name: "<#9D7BFF><bold>Particle effects"
-      lore: ["<gray>Equipped: <white><particle_equipped>", "<gray>Owned: <white><particle_owned></white><dark_gray>/<particle_total>", "", "<#9D7BFF>Click to open"]
       action: open-particle
     'T':
       material: LEAD
-      name: "<#4F8CFF><bold>Trails"
-      lore: ["<gray>Equipped: <white><trail_equipped>", "<gray>Owned: <white><trail_owned></white><dark_gray>/<trail_total>", "", "<#4F8CFF>Click to open"]
       action: open-trail
     'J':
       material: OAK_DOOR
-      name: "<#5CE1A0><bold>Join effects"
-      lore: ["<gray>Equipped: <white><join_equipped>", "<gray>Owned: <white><join_owned></white><dark_gray>/<join_total>", "", "<#5CE1A0>Click to open"]
       action: open-join
     'K':
       material: IRON_SWORD
-      name: "<#FF5C7A><bold>Kill effects"
-      lore: ["<gray>Equipped: <white><kill_equipped>", "<gray>Owned: <white><kill_owned></white><dark_gray>/<kill_total>", "", "<#FF5C7A>Click to open"]
       action: open-kill
     'V':
       material: GOLDEN_HELMET
-      name: "<#FFB86B><bold>Victory effects"
-      lore: ["<gray>Equipped: <white><victory_equipped>", "<gray>Owned: <white><victory_owned></white><dark_gray>/<victory_total>", "", "<#FFB86B>Click to open"]
       action: open-victory
     'E':
       material: BONE
-      name: "<#FF9ECF><bold>Pets"
-      lore: ["<gray>Equipped: <white><pet_equipped>", "<gray>Owned: <white><pet_owned></white><dark_gray>/<pet_total>", "", "<#FF9ECF>Click to open"]
       action: open-pet
     'H':
       material: ENDER_EYE
-      name: "<#9D7BFF>Others' cosmetics: <white><hidden>"
-      lore: ["<gray>Show or hide the cosmetics", "<gray>of other players for you.", "", "<#9D7BFF>Click to switch"]
       action: toggle-hide
     'U':
       material: BUCKET
-      name: "<#FF5C7A>Take everything off"
-      lore: ["<gray>Unequip all your cosmetics.", "", "<#FF5C7A>Click to unequip"]
       action: unequip-all
 
 # Cosmetics of one type. Frame: <type> <owned> <total> <equipped>.
 # Item placeholders: <cosmetic> <id> <rarity> <type> <price> <state> <how>
 category:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>COSMETICS</bold></gradient> <dark_gray>› <gray><type>"
   layout:
     - "a###I###b"
     - "#.......#"
@@ -74,34 +54,25 @@ category:
     - "#.......#"
     - "<#B#C#>##"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    'B': { preset: back }
-    'C': { preset: close }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
     'I':
       material: BOOK
-      name: "<gradient:#7F5AF0:#4F8CFF><bold><type>"
-      lore: ["<gray>Owned: <white><owned></white><dark_gray>/<total>", "<gray>Equipped: <white><equipped>"]
   cosmetic-item:
     equipped:
-      name: "<#5CE1A0><cosmetic> <dark_gray>(equipped)"
       glow: true
-      lore: ["<rarity>", "", "<#5CE1A0>● Equipped", "", "<#4F8CFF>Click for options"]
-    owned:
-      name: "<white><cosmetic>"
-      lore: ["<rarity>", "", "<#4F8CFF>● Owned", "", "<#4F8CFF>Click for options"]
-    locked:
-      name: "<gray><cosmetic>"
-      lore: ["<rarity>", "", "<dark_gray>● Locked", "<how>", "", "<#4F8CFF>Click to preview or buy"]
-  empty-item: { preset: empty, name: "<gray>No cosmetics of this type" }
+    owned: {}
+    locked: {}
+  empty-item: {preset: empty}
 
 # One cosmetic. 'E' equip/unequip, 'P' preview, '$' buy (each only shown when it applies), 'I' the cosmetic.
 # Placeholders: <cosmetic> <id> <rarity> <type> <price> <state> <how>
 cosmetic:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>COSMETICS</bold></gradient> <dark_gray>› <cosmetic>"
   layout:
     - "a###I###b"
     - "#########"
@@ -109,40 +80,24 @@ cosmetic:
     - "b#######a"
     - "####B####"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    'B': { preset: back }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back}
   # 'I': the cosmetic itself, in its state.
   info-item:
     equipped:
-      name: "<#5CE1A0><cosmetic>"
       glow: true
-      lore: ["<rarity> <dark_gray>· <gray><type>", "", "<#5CE1A0>● Equipped"]
-    owned:
-      name: "<white><cosmetic>"
-      lore: ["<rarity> <dark_gray>· <gray><type>", "", "<#4F8CFF>● Owned"]
-    locked:
-      name: "<gray><cosmetic>"
-      lore: ["<rarity> <dark_gray>· <gray><type>", "", "<dark_gray>● Locked", "<how>"]
+    owned: {}
+    locked: {}
   buttons:
     equip:
       material: LIME_DYE
-      name: "<#5CE1A0><bold>Equip"
-      lore: ["<gray>Wear <white><cosmetic></white>.", "", "<#5CE1A0>Click to equip"]
     unequip:
       material: GRAY_DYE
-      name: "<#FF5C7A><bold>Unequip"
-      lore: ["<gray>Take <white><cosmetic></white> off.", "", "<#FF5C7A>Click to unequip"]
     preview:
       material: SPYGLASS
-      name: "<#9D7BFF><bold>Preview"
-      lore: ["<gray>See it for a few seconds.", "<dark_gray>Only you can see the preview.", "", "<#9D7BFF>Click to preview"]
     buy:
       material: GOLD_INGOT
-      name: "<#FFB86B><bold>Buy for <price>"
-      lore: ["<gray>Unlock <white><cosmetic></white> for good.", "", "<#FFB86B>Click to buy"]
     locked:
       material: GRAY_STAINED_GLASS_PANE
-      name: "<gray>Locked"
-      lore: ["<how>"]

@@ -141,19 +141,177 @@ admin:
 commands:
   jobs:
     help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusJobs</bold></gradient> <dark_gray>- commands"
-    browse: { usage: "/<label> [job]", description: "open the jobs menu or one job" }
-    join: { usage: "/<label> join <job>", description: "join a job" }
-    leave: { usage: "/<label> leave <job>", description: "leave a job" }
-    leaveall: { usage: "/<label> leaveall", description: "leave all your jobs" }
-    info: { usage: "/<label> info [player]", description: "jobs, levels and today's limits in chat" }
-    top: { usage: "/<label> top [job|earned]", description: "leaderboards" }
-    stats: { usage: "/<label> stats [player]", description: "job statistics" }
-    server: { usage: "/<label> server", description: "server-wide job statistics" }
-    xp: { usage: "/<label> xp <give|take> <player> <job> <amount>", description: "change job XP" }
-    setlevel: { usage: "/<label> setlevel <player> <job> <level>", description: "set a job level" }
-    hire: { usage: "/<label> hire <player> <job>", description: "put a player in a job (no limits)" }
-    fire: { usage: "/<label> fire <player> <job>", description: "take a player out of a job" }
-    reset: { usage: "/<label> reset <player> [job]", description: "reset jobs (online or offline)" }
-    editor: { usage: "/<label> editor [job]", description: "create and change jobs in-game" }
-    import: { usage: "/<label> import jobsreborn [confirm]", description: "import levels from Jobs Reborn" }
-    reload: { usage: "/<label> reload", description: "reload NexusJobs" }
+    browse: {usage: "/<label> [job]", description: "open the jobs menu or one job"}
+    join: {usage: "/<label> join <job>", description: "join a job"}
+    leave: {usage: "/<label> leave <job>", description: "leave a job"}
+    leaveall: {usage: "/<label> leaveall", description: "leave all your jobs"}
+    info: {usage: "/<label> info [player]", description: "jobs, levels and today's limits in chat"}
+    top: {usage: "/<label> top [job|earned]", description: "leaderboards"}
+    stats: {usage: "/<label> stats [player]", description: "job statistics"}
+    server: {usage: "/<label> server", description: "server-wide job statistics"}
+    xp: {usage: "/<label> xp <give|take> <player> <job> <amount>", description: "change job XP"}
+    setlevel: {usage: "/<label> setlevel <player> <job> <level>", description: "set a job level"}
+    hire: {usage: "/<label> hire <player> <job>", description: "put a player in a job (no limits)"}
+    fire: {usage: "/<label> fire <player> <job>", description: "take a player out of a job"}
+    reset: {usage: "/<label> reset <player> [job]", description: "reset jobs (online or offline)"}
+    editor: {usage: "/<label> editor [job]", description: "create and change jobs in-game"}
+    import: {usage: "/<label> import jobsreborn [confirm]", description: "import levels from Jobs Reborn"}
+    reload: {usage: "/<label> reload", description: "reload NexusJobs"}
+
+# Menu texts (title, item names and lore). Translate them in lang/messages_<code>.yml.
+menus:
+  jobs:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>JOBS</bold></gradient> <dark_gray>› <gray><player>"
+    items:
+      I:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold>Your jobs</bold></gradient> <gray>(<count>/<max>)"
+        lore:
+          - "<gray>Earned today: <white><money_today></white><dark_gray>/<money_limit>"
+          - ""
+          - "<gray>Join a job and get paid for"
+          - "<gray>the work you already do."
+      L:
+        name: "<#FFB86B><bold>Leaderboards"
+        lore: ["<gray>The best players per job.", "", "<#FFB86B>Click to open"]
+      S:
+        name: "<#9D7BFF><bold>Statistics"
+        lore: ["<gray>Your levels, XP and money per job.", "", "<#9D7BFF>Click to open"]
+    job-item:
+      name: "<job> <gray>Level <white><level></white><dark_gray>/<max_level>"
+      lore:
+        - ""
+        - "<bar> <white><percent>%"
+        - "<gray>XP: <white><xp></white><dark_gray>/<needed>"
+        - "<gray>Salary: <white><salary>"
+        - "<gray>Workers: <white><members>"
+        - ""
+        - "<status>"
+        - "<#4F8CFF>Right-click for details"
+    empty-item:
+      name: "<gray>No jobs are set up"
+  job:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>JOBS</bold></gradient> <dark_gray>› <job>"
+    items:
+      L:
+        name: "<#FFB86B><bold>Leaderboard"
+        lore: ["<gray>Best players in <job><gray>.", "", "<#FFB86B>Click to open"]
+    info-item:
+      name: "<job> <gray>Level <white><level></white><dark_gray>/<max_level>"
+      lore:
+        - "<bar> <white><percent>%"
+        - "<gray>XP: <white><xp></white><dark_gray>/<needed>"
+        - "<gray>Income bonus: <white>+<income_bonus>%"
+        - "<gray>Salary: <white><salary>"
+        - "<gray>Rank: <white>#<rank>"
+        - ""
+        - "<#9D7BFF>Perks:"
+        - "<perks>"
+    join-item:
+      name: "<#5CE1A0><bold>Join <job>"
+      lore: ["<gray>Start getting paid as <job><gray>.", "", "<status>"]
+    leave-item:
+      name: "<#FF5C7A><bold>Leave <job>"
+      lore: ["<gray>Your level is kept for when", "<gray>you come back.", "", "<#FF5C7A>Click to leave"]
+    action-item:
+      name: "<#4F8CFF><type>"
+      lore:
+        - "<gray>Targets: <white><targets>"
+        - "<gray>Pays: <#5CE1A0><money> <gray>and <#9D7BFF><xp> XP"
+    level-rewards-item:
+      name: "<#FFB86B>Level rewards"
+    empty-item:
+      name: "<gray>This job pays for nothing yet"
+  top:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>JOBS</bold></gradient> <dark_gray>› <gray>Leaderboard"
+    items:
+      Y:
+        name: "<#4F8CFF>Your rank: <white>#<your_rank>"
+        lore: ["<dark_gray>Updated every <minutes> minute(s)"]
+    board-item:
+      name: "<board>"
+      lore: ["<gray>Next: <next_board>", "", "<#4F8CFF>Click to switch"]
+    entry-item:
+      name: "<gray>#<rank> <white><player>"
+      lore: ["<gray>Level <white><level>", "<dark_gray><value>"]
+    you-item:
+      name: "<#5CE1A0>#<rank> <white><player> <#5CE1A0>(you)"
+      lore: ["<gray>Level <white><level>", "<dark_gray><value>"]
+    empty-item:
+      name: "<gray>Nobody has worked here yet"
+  stats:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>JOBS</bold></gradient> <dark_gray>› <gray>Stats of <player>"
+    items:
+      I:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold><player></bold></gradient>"
+        lore:
+          - "<gray>Jobs now: <white><count>"
+          - "<gray>Money earned: <white><earned>"
+          - "<gray>Actions paid: <white><actions>"
+          - "<gray>Today: <white><money_today></white><dark_gray>/<money_limit>"
+    job-item:
+      name: "<job> <gray>Level <white><level>"
+      lore:
+        - "<gray>Total XP: <white><total_xp>"
+        - "<gray>Money earned: <white><earned>"
+        - "<gray>Actions: <white><actions>"
+        - "<gray>Rank: <white>#<rank>"
+        - "<status>"
+    empty-item:
+      name: "<gray>No jobs yet"
+  editor:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>JOBS</bold></gradient> <dark_gray>› <#FF5C7A>Editor"
+    items:
+      I:
+        name: "<#FF5C7A><bold>Job editor"
+        lore: ["<gray>Changes are saved to jobs.yml", "<gray>at once."]
+      N:
+        name: "<#5CE1A0><bold>New job"
+        lore: ["<gray>Type an id in chat.", "", "<#5CE1A0>Click to create"]
+    job-item:
+      name: "<job> <dark_gray>(<job_id>)"
+      lore:
+        - "<gray>Actions: <white><actions>"
+        - "<gray>Max level: <white><max_level>"
+        - "<gray>Permission: <white><permission>"
+        - ""
+        - "<#4F8CFF>Click to edit"
+    empty-item:
+      name: "<gray>No jobs yet"
+  job-editor:
+    title: "<#FF5C7A>Edit <dark_gray>› <job>"
+    items:
+      N:
+        name: "<#4F8CFF>Name: <job>"
+        lore: ["<#4F8CFF>Click to rename"]
+      I:
+        name: "<#4F8CFF>Icon"
+        lore: ["<#4F8CFF>Click to choose"]
+      P:
+        name: "<#4F8CFF>Permission: <white><permission>"
+        lore: ["<#4F8CFF>Click to change"]
+      M:
+        name: "<#4F8CFF>Max level: <white><max_level>"
+        lore: ["<#4F8CFF>Click to change"]
+      R:
+        name: "<#4F8CFF>Income bonus: <white>+<income_bonus>% per level"
+        lore: ["<#4F8CFF>Click to change"]
+      S:
+        name: "<#4F8CFF>Salary: <white><salary>"
+        lore: ["<#4F8CFF>Click to change"]
+      A:
+        name: "<#5CE1A0><bold>Add action"
+        lore: ["<gray>Type it in chat.", "", "<#5CE1A0>Click to add"]
+      X:
+        name: "<#FF5C7A><bold>Delete job"
+        lore: ["<gray>Players keep their saved levels.", "", "<#FF5C7A>Click to delete"]
+    action-item:
+      name: "<#4F8CFF>#<index> <type>"
+      lore:
+        - "<gray>Targets: <white><targets>"
+        - "<gray>Money: <#5CE1A0><money></#5CE1A0> <gray>XP: <#9D7BFF><xp>"
+        - "<status>"
+        - ""
+        - "<#4F8CFF>Left: money <dark_gray>· <#4F8CFF>Right: XP"
+        - "<#4F8CFF>Shift-left: targets <dark_gray>· <#FF5C7A>Shift-right: delete"
+    empty-item:
+      name: "<gray>No actions yet"

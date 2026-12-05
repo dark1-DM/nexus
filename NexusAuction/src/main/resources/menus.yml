@@ -13,7 +13,6 @@
 # Stage 5 actions: auction-item (start a bidding auction), cycle-mode (all / buy now / auctions),
 #                  price-range (click: type a range; right-click: clear). Frame: <mode> <next_mode> <price_range>
 browse:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>AUCTION</bold></gradient> <dark_gray>› <gray>Browse"
   layout:
     - "KTS#I#FRX"
     - "#.......#"
@@ -22,105 +21,45 @@ browse:
     - "#.......#"
     - "<M#HCLAP>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
-    'C': { preset: close }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'C': {preset: close}
     'I':
       material: GOLD_BLOCK
-      name: "<gradient:#7F5AF0:#4F8CFF><bold>Auction House</bold></gradient>"
-      lore:
-        - "<gray>Listings: <white><count>"
-        - "<gray>Search: <white><search>"
-        - "<gray>Balance: <#5CE1A0><balance>"
     'S':
       material: COMPARATOR
-      name: "<#7F5AF0>Sort: <white><sort>"
-      lore:
-        - "<gray>Next: <white><next_sort>"
-        - ""
-        - "<#7F5AF0>Click to change"
       action: cycle-sort
     'K':
       material: HOPPER
-      name: "<#4F8CFF>Category: <white><category>"
-      lore:
-        - "<gray>Next: <white><next_category>"
-        - ""
-        - "<#4F8CFF>Click to change"
       action: cycle-category
     'H':
       material: WRITABLE_BOOK
-      name: "<#9D7BFF>History"
-      lore:
-        - "<gray>Your sales and purchases"
-        - "<gray>and the server's latest sales"
-        - ""
-        - "<#9D7BFF>Click to view"
       action: history
     'F':
       material: SPYGLASS
-      name: "<#4F8CFF>Search"
-      lore:
-        - "<gray>Current: <white><search>"
-        - ""
-        - "<#4F8CFF>Click and type in chat"
       action: search
     'X':
       material: BARRIER
-      name: "<#FF5C7A>Clear search"
       action: clear-search
     'M':
       material: CHEST
-      name: "<#4F8CFF>My listings"
-      lore:
-        - "<gray>Active: <white><my_listings></white><dark_gray>/</dark_gray><white><limit>"
-        - ""
-        - "<#4F8CFF>Click to view or cancel"
       action: my-listings
     'L':
       material: ENDER_CHEST
-      name: "<#7F5AF0>Collection box"
-      lore:
-        - "<gray>Items waiting: <white><collect>"
-        - "<dark_gray>Expired and cancelled listings"
-        - ""
-        - "<#7F5AF0>Click to collect"
       action: collection
     'P':
       material: LIME_DYE
-      name: "<#5CE1A0><bold>+ Sell item in hand"
-      lore:
-        - "<gray>Lists the item you are holding."
-        - ""
-        - "<#5CE1A0>Click and type a price in chat"
       action: sell-item
     'A':
       material: CLOCK
-      name: "<#FFB86B><bold>+ Auction item in hand"
-      lore:
-        - "<gray>Players bid; the highest bid"
-        - "<gray>wins when the auction ends."
-        - ""
-        - "<#FFB86B>Click and type a starting bid"
       action: auction-item
     'T':
       material: NAME_TAG
-      name: "<#FFB86B>Show: <white><mode>"
-      lore:
-        - "<gray>Next: <white><next_mode>"
-        - ""
-        - "<#FFB86B>Click to change"
       action: cycle-mode
     'R':
       material: GOLD_NUGGET
-      name: "<#5CE1A0>Price: <white><price_range>"
-      lore:
-        - "<gray>Only listings in this price range"
-        - ""
-        - "<#5CE1A0>Click <gray>to type a range"
-        - "<#5CE1A0>Right-click <gray>to clear"
       action: price-range
   listing-lines:
     - ""
@@ -149,18 +88,13 @@ browse:
     - "<dark_gray>ID <id> · <category>"
   empty-item:
     material: STRUCTURE_VOID
-    name: "<gray>No listings yet"
-    lore:
-      - "<dark_gray>Hold an item and click the green button"
   no-results-item:
     material: STRUCTURE_VOID
-    name: "<gray>Nothing matches <white><search>"
-  unavailable-item: { preset: filler }
+  unavailable-item: {preset: filler}
 
 # Staff moderation view (/ah admin): every listing; clicking one asks to remove it (the item goes back to the
 # seller's collection box and the seller is told). Same actions and placeholders as browse.
 moderation:
-  title: "<gradient:#FF5C7A:#7F5AF0><bold>AUCTION</bold></gradient> <dark_gray>› <gray>Moderation"
   layout:
     - "K#S#I#F#X"
     - "#.......#"
@@ -169,39 +103,23 @@ moderation:
     - "#.......#"
     - "<###C###>"
   items:
-    '#': { preset: filler }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
-    'C': { preset: close }
+    '#': {preset: filler}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'C': {preset: close}
     'I':
       material: IRON_BARS
-      name: "<#FF5C7A><bold>Moderation</bold>"
-      lore:
-        - "<gray>Listings: <white><count>"
-        - "<gray>Search: <white><search>"
-        - ""
-        - "<dark_gray>Click a listing to remove it"
     'S':
       material: COMPARATOR
-      name: "<#7F5AF0>Sort: <white><sort>"
-      lore:
-        - "<gray>Next: <white><next_sort>"
       action: cycle-sort
     'K':
       material: HOPPER
-      name: "<#4F8CFF>Category: <white><category>"
-      lore:
-        - "<gray>Next: <white><next_category>"
       action: cycle-category
     'F':
       material: SPYGLASS
-      name: "<#4F8CFF>Search"
-      lore:
-        - "<gray>Item or seller name"
       action: search
     'X':
       material: BARRIER
-      name: "<#FF5C7A>Clear search"
       action: clear-search
   listing-lines:
     - ""
@@ -215,17 +133,14 @@ moderation:
     - "<dark_gray>ID <id> · <category>"
   empty-item:
     material: STRUCTURE_VOID
-    name: "<gray>No listings"
   no-results-item:
     material: STRUCTURE_VOID
-    name: "<gray>Nothing matches <white><search>"
-  unavailable-item: { preset: filler }
+  unavailable-item: {preset: filler}
 
 # History (/ah history, /ah sales). Plugin actions: toggle-view (your history / server sales), search, clear-search.
 # 'F' and 'X' (search) only work in the sales view. Frame placeholders: <view> <other_view> <player> <search>
 # <sold> <bought> <earned> <spent> <count>. Extra entry placeholder: <net> (price minus tax).
 history:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>AUCTION</bold></gradient> <dark_gray>› <gray>History"
   layout:
     - "a#T#I#F#X"
     - "#.......#"
@@ -234,36 +149,22 @@ history:
     - "#.......#"
     - "<##B#C##>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
-    'B': { preset: back, unavailable: { preset: filler } }
-    'C': { preset: close }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
     'I':
       material: WRITABLE_BOOK
-      name: "<#9D7BFF><view>"
-      lore:
-        - "<gray>Player: <white><player>"
-        - "<gray>Sold: <white><sold></white> for <#5CE1A0><earned>"
-        - "<gray>Bought: <white><bought></white> for <#FF5C7A><spent>"
     'T':
       material: CLOCK
-      name: "<#4F8CFF>Show: <white><other_view>"
-      lore:
-        - "<#4F8CFF>Click to switch"
       action: toggle-view
     'F':
       material: SPYGLASS
-      name: "<#4F8CFF>Price check"
-      lore:
-        - "<gray>Search: <white><search>"
-        - ""
-        - "<#4F8CFF>Click and type an item name"
       action: search
     'X':
       material: BARRIER
-      name: "<#FF5C7A>Clear search"
       action: clear-search
   sold-lines:
     - ""
@@ -298,18 +199,15 @@ history:
     - "<gray>Sold for <#5CE1A0><price>"
     - "<gray><seller> → <buyer>"
     - "<dark_gray><date>"
-  loading-item: { preset: loading }
+  loading-item: {preset: loading}
   empty-item:
     material: STRUCTURE_VOID
-    name: "<gray>No auction history yet"
   no-sales-item:
     material: STRUCTURE_VOID
-    name: "<gray>No sales found"
-  unavailable-item: { preset: filler }
+  unavailable-item: {preset: filler}
 
 # A seller's active listings; clicking one asks to cancel it.
 listings:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>AUCTION</bold></gradient> <dark_gray>› <gray>Listings of <player>"
   layout:
     - "a###I###a"
     - "#.......#"
@@ -317,17 +215,14 @@ listings:
     - "#.......#"
     - "<##B#C##>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
-    'B': { preset: back, unavailable: { preset: filler } }
-    'C': { preset: close }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
     'I':
       material: CHEST
-      name: "<#4F8CFF>Listings of <white><player>"
-      lore:
-        - "<gray>Active: <white><count>"
   listing-lines:
     - ""
     - "<gray>Price: <#5CE1A0><price>"
@@ -336,12 +231,7 @@ listings:
     - "<#FF5C7A>Click to cancel"
   empty-item:
     material: STRUCTURE_VOID
-    name: "<gray>No active listings"
-
-# Expired, cancelled and removed listings, and bought items that didn't fit. Plugin action: claim-all.
-# Extra placeholder on items: <reason>
 collection:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>AUCTION</bold></gradient> <dark_gray>› <gray>Collection box"
   layout:
     - "a###I###a"
     - "#.......#"
@@ -349,24 +239,16 @@ collection:
     - "#.......#"
     - "<#B#A#C#>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
-    'B': { preset: back, unavailable: { preset: filler } }
-    'C': { preset: close }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
     'I':
       material: ENDER_CHEST
-      name: "<#7F5AF0>Collection box"
-      lore:
-        - "<gray>Items waiting: <white><count>"
     'A':
       material: HOPPER
-      name: "<#5CE1A0><bold>Claim all"
-      lore:
-        - "<gray>Takes everything that fits"
-        - ""
-        - "<#5CE1A0>Click to claim"
       action: claim-all
   return-lines:
     - ""
@@ -375,4 +257,3 @@ collection:
     - "<#5CE1A0>Click to claim"
   empty-item:
     material: STRUCTURE_VOID
-    name: "<gray>Nothing to collect"

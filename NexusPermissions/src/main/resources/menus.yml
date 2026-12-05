@@ -6,7 +6,6 @@
 
 # Plugin actions: create-group, find-player.  Frame placeholders: <groups> <tracks> <server>
 groups:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>PERMS</bold></gradient> <dark_gray>› <gray>Groups"
   layout:
     - "a###I###b"
     - "#.......#"
@@ -15,67 +14,32 @@ groups:
     - "b#######a"
     - "<#P#N#C#>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
-    'C': { preset: close }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'C': {preset: close}
     'I':
       material: WRITABLE_BOOK
-      name: "<gradient:#7F5AF0:#4F8CFF><bold>Permissions</bold></gradient>"
-      lore:
-        - "<gray>Server: <white><server>"
-        - "<gray>Groups: <white><groups></white> <dark_gray>·</dark_gray> <gray>tracks: <white><tracks>"
-        - ""
-        - "<dark_gray>Changes are saved and synced to"
-        - "<dark_gray>every server that shares the database."
     'N':
       material: LIME_DYE
-      name: "<#5CE1A0><bold>+ Create a group"
-      lore:
-        - "<#5CE1A0>Click and type a name in chat"
       action: create-group
       permission: nexusperms.command.group
-      locked: { preset: filler }
+      locked: {preset: filler}
     'P':
       material: PLAYER_HEAD
-      name: "<#4F8CFF><bold>Edit a player"
-      lore:
-        - "<#4F8CFF>Click and type a name in chat"
       action: find-player
       permission: nexusperms.command.user
-      locked: { preset: filler }
+      locked: {preset: filler}
   # Placeholders: <group> <display> <weight> <chat_prefix> <chat_suffix> <parents> <permissions> <nodes>
   group-item:
     material: NAME_TAG
-    name: "<#4F8CFF><bold><group></bold> <gray><display>"
-    lore:
-      - "<gray>Weight: <white><weight>"
-      - "<gray>Prefix: <chat_prefix>"
-      - "<gray>Inherits: <white><parents>"
-      - "<gray>Permissions: <white><permissions></white> <dark_gray>(<nodes> nodes)"
-      - ""
-      - "<#4F8CFF>Click to edit"
   default-group-item:
     material: BOOK
-    name: "<#7F5AF0><bold><group></bold> <gray>(default)"
-    lore:
-      - "<gray>Every player is in this group."
-      - "<gray>Weight: <white><weight>"
-      - "<gray>Prefix: <chat_prefix>"
-      - "<gray>Permissions: <white><permissions></white> <dark_gray>(<nodes> nodes)"
-      - ""
-      - "<#7F5AF0>Click to edit"
   empty-item:
     material: STRUCTURE_VOID
-    name: "<gray>No groups yet"
-
-# One group. Plugin actions: add-permission, add-parent, set-prefix, set-suffix, set-weight, set-display, delete-group.
-# Frame placeholders: as group-item above.
-# Node items (one per node): <node> <value> <context> <expires> <group> <text> <meta_key> <meta_value>
 group:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>PERMS</bold></gradient> <dark_gray>› <gray><group>"
   layout:
     - "a#W#I#D#b"
     - "#.......#"
@@ -84,130 +48,51 @@ group:
     - "b+#G#X#Sa"
     - "<#-#B#K#>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
-    'B': { preset: back, unavailable: { preset: filler } }
-    'K': { preset: close }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'K': {preset: close}
     'I':
       material: NAME_TAG
-      name: "<#4F8CFF><bold><group></bold> <gray><display>"
-      lore:
-        - "<gray>Weight: <white><weight>"
-        - "<gray>Prefix: <chat_prefix>"
-        - "<gray>Suffix: <chat_suffix>"
-        - "<gray>Inherits: <white><parents>"
-        - ""
-        - "<dark_gray>Left-click a permission to flip it."
-        - "<dark_gray>Right-click any node to remove it."
     '+':
       material: LIME_DYE
-      name: "<#5CE1A0><bold>+ Add permission"
-      lore:
-        - "<#5CE1A0>Click and type in chat"
       action: add-permission
     'G':
       material: CHAIN_COMMAND_BLOCK
-      name: "<#4F8CFF>+ Inherit a group"
-      lore:
-        - "<#4F8CFF>Click and type in chat"
       action: add-parent
     'X':
       material: OAK_SIGN
-      name: "<#7F5AF0>Prefix: <chat_prefix>"
-      lore:
-        - "<#7F5AF0>Click and type in chat"
       action: set-prefix
     'S':
       material: BIRCH_SIGN
-      name: "<#7F5AF0>Suffix: <chat_suffix>"
-      lore:
-        - "<#7F5AF0>Click and type in chat"
       action: set-suffix
     'W':
       material: ANVIL
-      name: "<#FFB86B>Weight: <white><weight>"
-      lore:
-        - "<gray>Higher weight wins when groups conflict."
-        - ""
-        - "<#FFB86B>Click and type in chat"
       action: set-weight
     '-':
       material: PAPER
-      name: "<#FFB86B>Display name: <white><display>"
-      lore:
-        - "<#FFB86B>Click and type in chat"
       action: set-display
     'D':
       material: BARRIER
-      name: "<#FF5C7A><bold>Delete group"
-      lore:
-        - "<gray>Removes <white><group></white> from every"
-        - "<gray>player and group."
-        - ""
-        - "<#FF5C7A>Click to delete"
       action: delete-group
   permission-true-item:
     material: LIME_STAINED_GLASS_PANE
-    name: "<#5CE1A0>✔ <white><node>"
-    lore:
-      - "<gray>Where: <white><context>"
-      - "<gray>Expires: <white><expires>"
-      - ""
-      - "<#5CE1A0>Left-click: deny instead"
-      - "<#FF5C7A>Right-click: remove"
   permission-false-item:
     material: RED_STAINED_GLASS_PANE
-    name: "<#FF5C7A>✘ <white><node>"
-    lore:
-      - "<gray>Where: <white><context>"
-      - "<gray>Expires: <white><expires>"
-      - ""
-      - "<#5CE1A0>Left-click: allow instead"
-      - "<#FF5C7A>Right-click: remove"
   parent-item:
     material: CHAIN_COMMAND_BLOCK
-    name: "<#4F8CFF>Inherits <white><group>"
-    lore:
-      - "<gray>Where: <white><context>"
-      - "<gray>Expires: <white><expires>"
-      - ""
-      - "<#FF5C7A>Click: remove"
   prefix-item:
     material: OAK_SIGN
-    name: "<#7F5AF0>Prefix: <text>"
-    lore:
-      - "<gray>Where: <white><context>"
-      - "<dark_gray><node>"
-      - ""
-      - "<#FF5C7A>Click: remove"
   suffix-item:
     material: BIRCH_SIGN
-    name: "<#7F5AF0>Suffix: <text>"
-    lore:
-      - "<gray>Where: <white><context>"
-      - "<dark_gray><node>"
-      - ""
-      - "<#FF5C7A>Click: remove"
   meta-item:
     material: COMPARATOR
-    name: "<#FFB86B>Meta <white><meta_key></white> = <white><meta_value>"
-    lore:
-      - "<gray>Where: <white><context>"
-      - "<dark_gray><node>"
-      - ""
-      - "<#FF5C7A>Click: remove"
   empty-item:
     material: STRUCTURE_VOID
-    name: "<gray>No permissions yet"
-
-# One player. Plugin actions: add-permission, add-parent, set-prefix, set-suffix.
-# Frame placeholders: <player> <uuid> <primary> <groups> <chat_prefix> <chat_suffix> <online>
-# 'i' items with material PLAYER_HEAD show the player's head.
 user:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>PERMS</bold></gradient> <dark_gray>› <gray><player>"
   layout:
     - "a###i###b"
     - "#.......#"
@@ -216,100 +101,38 @@ user:
     - "b+#G#X#Sa"
     - "<##B#K##>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
-    'B': { preset: back, unavailable: { preset: filler } }
-    'K': { preset: close }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'K': {preset: close}
     'i':
       material: PLAYER_HEAD
-      name: "<#4F8CFF><bold><player>"
-      lore:
-        - "<gray>Online: <online>"
-        - "<gray>Primary group: <white><primary>"
-        - "<gray>Groups: <white><groups>"
-        - "<gray>Prefix: <chat_prefix>"
-        - "<gray>Suffix: <chat_suffix>"
-        - ""
-        - "<dark_gray>Left-click a permission to flip it."
-        - "<dark_gray>Right-click any node to remove it."
     '+':
       material: LIME_DYE
-      name: "<#5CE1A0><bold>+ Add permission"
-      lore:
-        - "<#5CE1A0>Click and type in chat"
       action: add-permission
     'G':
       material: CHAIN_COMMAND_BLOCK
-      name: "<#4F8CFF>+ Add to a group"
-      lore:
-        - "<#4F8CFF>Click and type in chat"
       action: add-parent
     'X':
       material: OAK_SIGN
-      name: "<#7F5AF0>Own prefix"
-      lore:
-        - "<gray>Overrides the group prefix."
-        - ""
-        - "<#7F5AF0>Click and type in chat"
       action: set-prefix
     'S':
       material: BIRCH_SIGN
-      name: "<#7F5AF0>Own suffix"
-      lore:
-        - "<#7F5AF0>Click and type in chat"
       action: set-suffix
   permission-true-item:
     material: LIME_STAINED_GLASS_PANE
-    name: "<#5CE1A0>✔ <white><node>"
-    lore:
-      - "<gray>Where: <white><context>"
-      - "<gray>Expires: <white><expires>"
-      - ""
-      - "<#5CE1A0>Left-click: deny instead"
-      - "<#FF5C7A>Right-click: remove"
   permission-false-item:
     material: RED_STAINED_GLASS_PANE
-    name: "<#FF5C7A>✘ <white><node>"
-    lore:
-      - "<gray>Where: <white><context>"
-      - "<gray>Expires: <white><expires>"
-      - ""
-      - "<#5CE1A0>Left-click: allow instead"
-      - "<#FF5C7A>Right-click: remove"
   parent-item:
     material: CHAIN_COMMAND_BLOCK
-    name: "<#4F8CFF>In group <white><group>"
-    lore:
-      - "<gray>Where: <white><context>"
-      - "<gray>Expires: <white><expires>"
-      - ""
-      - "<#FF5C7A>Click: remove"
   prefix-item:
     material: OAK_SIGN
-    name: "<#7F5AF0>Prefix: <text>"
-    lore:
-      - "<gray>Where: <white><context>"
-      - ""
-      - "<#FF5C7A>Click: remove"
   suffix-item:
     material: BIRCH_SIGN
-    name: "<#7F5AF0>Suffix: <text>"
-    lore:
-      - "<gray>Where: <white><context>"
-      - ""
-      - "<#FF5C7A>Click: remove"
   meta-item:
     material: COMPARATOR
-    name: "<#FFB86B>Meta <white><meta_key></white> = <white><meta_value>"
-    lore:
-      - "<gray>Where: <white><context>"
-      - ""
-      - "<#FF5C7A>Click: remove"
   empty-item:
     material: STRUCTURE_VOID
-    name: "<gray>No own permissions"
-    lore:
-      - "<dark_gray>Everything comes from groups."

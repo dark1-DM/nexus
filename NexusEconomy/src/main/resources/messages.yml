@@ -114,14 +114,126 @@ commands:
     help-header: "<gradient:#7F5AF0:#4F8CFF><bold>Baltop</bold></gradient> <dark_gray>- /baltop [page]"
   eco:
     help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusEconomy</bold></gradient> <dark_gray>- commands"
-    menu: { usage: "/<label> menu", description: "open the economy menu" }
-    history: { usage: "/<label> history [player] [page]", description: "transaction history" }
-    give: { usage: "/<label> give <player> <amount>", description: "add money to a player" }
-    take: { usage: "/<label> take <player> <amount>", description: "remove money from a player" }
-    set: { usage: "/<label> set <player> <amount>", description: "set a player's balance" }
-    reset: { usage: "/<label> reset <player>", description: "reset a balance to the starting balance" }
-    currency: { usage: "/<label> currency [id] [player | give|take|set <player> <amount>]", description: "extra currencies" }
-    manage: { usage: "/<label> manage <player>", description: "open a player's account menu" }
-    import: { usage: "/<label> import <essentials|vault> [overwrite]", description: "import balances" }
-    status: { usage: "/<label> status", description: "which economy is in use" }
-    reload: { usage: "/<label> reload", description: "reload NexusEconomy" }
+    menu: {usage: "/<label> menu", description: "open the economy menu"}
+    history: {usage: "/<label> history [player] [page]", description: "transaction history"}
+    give: {usage: "/<label> give <player> <amount>", description: "add money to a player"}
+    take: {usage: "/<label> take <player> <amount>", description: "remove money from a player"}
+    set: {usage: "/<label> set <player> <amount>", description: "set a player's balance"}
+    reset: {usage: "/<label> reset <player>", description: "reset a balance to the starting balance"}
+    currency: {usage: "/<label> currency [id] [player | give|take|set <player> <amount>]", description: "extra currencies"}
+    manage: {usage: "/<label> manage <player>", description: "open a player's account menu"}
+    import: {usage: "/<label> import <essentials|vault> [overwrite]", description: "import balances"}
+    status: {usage: "/<label> status", description: "which economy is in use"}
+    reload: {usage: "/<label> reload", description: "reload NexusEconomy"}
+
+# Menu texts (title, item names and lore). Translate them in lang/messages_<code>.yml.
+menus:
+  main:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>ECONOMY</bold></gradient> <dark_gray>› <gray><player>"
+    items:
+      i:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold>Your balance</bold></gradient>"
+        lore:
+          - "<#5CE1A0><balance>"
+          - ""
+          - "<gray>Rank: <white>#<rank>"
+          - "<dark_gray><provider>"
+      P:
+        name: "<#5CE1A0><bold>Pay a player"
+        lore:
+          - "<gray>Send money to someone online."
+          - ""
+          - "<#4F8CFF>Click to choose a player"
+      H:
+        name: "<#4F8CFF><bold>Transaction history"
+        lore:
+          - "<gray>Every payment, purchase and reward."
+          - ""
+          - "<#4F8CFF>Click to open"
+      T:
+        name: "<#FFB86B><bold>Richest players"
+        lore:
+          - "<gray>Total money: <white><total>"
+          - ""
+          - "<#4F8CFF>Click to open"
+      A:
+        name: "<#FF5C7A><bold>Manage accounts"
+        lore:
+          - "<gray>Give, take or set balances."
+          - ""
+          - "<#4F8CFF>Click to choose a player"
+  players:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>ECONOMY</bold></gradient> <dark_gray>› <gray><mode>"
+    items:
+      i:
+        name: "<#5CE1A0><balance>"
+        lore: ["<gray>Your balance"]
+    player-item:
+      name: "<white><target>"
+      lore:
+        - "<gray>Balance: <white><target_balance>"
+        - ""
+        - "<#4F8CFF>Click to <mode>"
+    empty-item:
+      name: "<gray>Nobody else is online"
+  history:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>HISTORY</bold></gradient> <dark_gray>› <gray><player>"
+    items:
+      i:
+        name: "<#4F8CFF><bold>Transactions"
+        lore: ["<gray>Newest first. Kept <white><days></white> days."]
+    in:
+      name: "<amount_colored>"
+      lore:
+        - "<gray><description>"
+        - "<dark_gray><time>"
+        - "<gray>Balance after: <white><balance>"
+    out:
+      name: "<amount_colored>"
+      lore:
+        - "<gray><description>"
+        - "<dark_gray><time>"
+        - "<gray>Balance after: <white><balance>"
+    empty-item:
+      name: "<gray>No transactions yet"
+    loading-item:
+      name: "<gray>Loading…"
+  top:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>RICHEST</bold></gradient> <dark_gray>› <gray>total <total>"
+    items:
+      i:
+        name: "<#FFB86B><bold>Richest players"
+        lore:
+          - "<gray>Your rank: <white>#<rank>"
+          - "<gray>Total money: <white><total>"
+    entry:
+      name: "<#FFB86B>#<position> <white><target>"
+      lore:
+        - "<#5CE1A0><target_balance>"
+    unavailable-item:
+      name: "<gray>Ranking not available"
+      lore: ["<dark_gray>Money is handled by <provider>."]
+    empty-item:
+      name: "<gray>Nobody has money yet"
+  account:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>ACCOUNT</bold></gradient> <dark_gray>› <gray><target>"
+    items:
+      i:
+        name: "<white><target>"
+        lore:
+          - "<gray>Balance: <#5CE1A0><target_balance>"
+      G:
+        name: "<#5CE1A0><bold>Give money"
+        lore: ["<gray>Type the amount in chat."]
+      T:
+        name: "<#FF5C7A><bold>Take money"
+        lore: ["<gray>Type the amount in chat."]
+      S:
+        name: "<#4F8CFF><bold>Set balance"
+        lore: ["<gray>Type the new balance in chat."]
+      R:
+        name: "<#FF5C7A><bold>Reset balance"
+        lore: ["<gray>Back to the starting balance (<white><starting></white>)."]
+      H:
+        name: "<#4F8CFF><bold>History"
+        lore: ["<gray>This player's transactions."]

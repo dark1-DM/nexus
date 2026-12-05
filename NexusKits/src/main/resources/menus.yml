@@ -4,7 +4,6 @@
 # ============================================================
 
 kits:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>KITS</bold></gradient> <dark_gray>› <gray><player>"
   layout:
     - "a###I###b"
     - "#.......#"
@@ -12,25 +11,17 @@ kits:
     - "b#######a"
     - "<##B#C##>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
-    'B': { preset: back, unavailable: { preset: filler } }
-    'C': { preset: close }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
     'I':
       material: CHEST
-      name: "<gradient:#7F5AF0:#4F8CFF><bold>Kits</bold></gradient>"
-      lore:
-        - "<gray>Ready to claim: <white><available>"
-        - ""
-        - "<dark_gray>Click a kit to preview it"
-  # Icon comes from the kit; its description and the status lines below are added to this lore.
   kit-item:
     material: CHEST
-    name: "<kit_name>"
-    lore: []
   status:
     available: ["", "<gray>Cooldown: <white><cooldown>", "<#5CE1A0>✔ Ready to claim", "<#4F8CFF>Click to preview"]
     cooldown: ["", "<#FFB86B>Ready in <white><remaining>", "<#4F8CFF>Click to preview"]
@@ -43,11 +34,7 @@ kits:
   glow-available: true
   empty-item:
     material: STRUCTURE_VOID
-    name: "<gray>No kits"
-
-# Preview of one kit. 'i' shows the kit, 'K' claims. Items can't be taken.
 preview:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>KITS</bold></gradient> <dark_gray>› <kit_name>"
   layout:
     - "a###i###b"
     - "#.......#"
@@ -55,29 +42,20 @@ preview:
     - "#.......#"
     - "<#B#K#C#>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
-    'B': { preset: back, unavailable: { preset: filler } }
-    'C': { preset: close }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
     'K':
       material: LIME_DYE
-      name: "<#5CE1A0><bold>Claim kit"
-      lore:
-        - "<gray>Cooldown: <white><cooldown>"
-        - ""
-        - "<#5CE1A0>Click to claim"
       action: claim
   claim-blocked:
     material: BARRIER
-    name: "<#FF5C7A><bold>Can't claim right now"
-    lore: []
   kit-item:
     material: CHEST
-    name: "<kit_name>"
-    lore: []
   status:
     available: ["", "<gray>Cooldown: <white><cooldown>", "<#5CE1A0>✔ Ready to claim", "<#4F8CFF>Claim below"]
     cooldown: ["", "<#FFB86B>Ready in <white><remaining>", "<#4F8CFF>Claim below"]
@@ -90,21 +68,14 @@ preview:
   glow-available: true
   money-item:
     material: GOLD_INGOT
-    name: "<#FFB86B><bold><money>"
-    lore: ["<gray>Money added to your balance"]
   xp-item:
     material: EXPERIENCE_BOTTLE
-    name: "<#5CE1A0><bold>Experience"
-    lore: ["<gray><levels> levels, <points> points"]
   commands-item:
     material: COMMAND_BLOCK
-    name: "<#7F5AF0><bold>Bonus"
-    lore: ["<gray>This kit also gives a special reward."]
 
 # Staff kit editor (/kit editor). '.' = kits, 'N' = new kit. Kit placeholders as above plus <permission>
 # <one_time> <first_join> <item_count> <available_from> <available_until>.
 editor:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>KITS</bold></gradient> <dark_gray>› <gray>Editor"
   layout:
     - "a###I###b"
     - "#.......#"
@@ -112,49 +83,25 @@ editor:
     - "#.......#"
     - "<#B#N#C#>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
-    'B': { preset: back, unavailable: { preset: filler } }
-    'C': { preset: close }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
     'I':
       material: ANVIL
-      name: "<gradient:#7F5AF0:#4F8CFF><bold>Kit editor</bold></gradient>"
-      lore:
-        - "<gray>Kits: <white><count>"
-        - ""
-        - "<dark_gray>Click a kit to edit it"
     'N':
       material: LIME_DYE
-      name: "<#5CE1A0><bold>New kit"
-      lore:
-        - "<gray>The item in your hand"
-        - "<gray>becomes its icon."
-        - ""
-        - "<#5CE1A0>Click and type an id in chat"
       action: create
   kit-item:
     material: CHEST
-    name: "<kit_name> <dark_gray>(<kit>)"
-    lore:
-      - "<gray>Items: <white><item_count>"
-      - "<gray>Cooldown: <white><cooldown>"
-      - "<gray>Price: <white><cost>"
-      - "<gray>Permission: <white><permission>"
-      - "<gray>One time: <white><one_time></white> <dark_gray>·</dark_gray> <gray>First join: <white><first_join>"
-      - ""
-      - "<#4F8CFF>Click to edit"
   timed-lore:
     - "<#FFB86B>Available <white><available_from></white> to <white><available_until>"
   empty-item:
     material: STRUCTURE_VOID
-    name: "<gray>No kits yet"
-
-# Editing one kit. 'i' shows the kit (with its icon and description).
 edit-kit:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>KITS</bold></gradient> <dark_gray>› <gray>Edit <kit>"
   layout:
     - "a###i###b"
     - "#I#N#D#P#"
@@ -162,111 +109,55 @@ edit-kit:
     - "#O#F#S#U#"
     - "b#B#X#C#a"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    'B': { preset: back, unavailable: { preset: filler } }
-    'C': { preset: close }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
     'i':
       material: CHEST
-      name: "<kit_name> <dark_gray>(<kit>)"
-      lore: []
     'I':
       material: CHEST
-      name: "<#5CE1A0><bold>Edit items"
-      lore:
-        - "<gray>Items: <white><item_count>"
-        - ""
-        - "<#5CE1A0>Click to open the kit chest"
       action: edit-items
     'N':
       material: NAME_TAG
-      name: "<#4F8CFF>Display name"
-      lore:
-        - "<gray>Now: <kit_name>"
-        - ""
-        - "<#4F8CFF>Click and type in chat"
       action: rename
     'D':
       material: WRITABLE_BOOK
-      name: "<#4F8CFF>Description"
-      lore:
-        - "<#4F8CFF>Click and type in chat"
       action: set-description
     'P':
       material: PAINTING
-      name: "<#4F8CFF>Icon"
-      lore:
-        - "<#4F8CFF>Click to choose"
       action: change-icon
     'T':
       material: CLOCK
-      name: "<#FFB86B>Cooldown: <white><cooldown>"
-      lore:
-        - "<#FFB86B>Click and type in chat"
       action: set-cooldown
     '$':
       material: GOLD_INGOT
-      name: "<#FFB86B>Price: <white><cost>"
-      lore:
-        - "<#FFB86B>Click and type in chat"
       action: set-cost
     'K':
       material: TRIPWIRE_HOOK
-      name: "<#FFB86B>Permission"
-      lore:
-        - "<gray>Now: <white><permission>"
-        - ""
-        - "<#FFB86B>Click and type in chat"
       action: set-permission
     'V':
       material: SPYGLASS
-      name: "<#4F8CFF>Preview"
-      lore:
-        - "<#4F8CFF>Click to see the kit as players do"
       action: preview
     'O':
       material: TOTEM_OF_UNDYING
-      name: "<#7F5AF0>One time: <white><one_time>"
-      lore:
-        - "<gray>Players can claim it only once."
-        - ""
-        - "<#7F5AF0>Click to toggle"
       action: toggle-one-time
     'F':
       material: CAKE
-      name: "<#7F5AF0>First-join kit: <white><first_join>"
-      lore:
-        - "<gray>Given automatically on a"
-        - "<gray>player's first join."
-        - ""
-        - "<#7F5AF0>Click to toggle"
       action: toggle-first-join
     'S':
       material: LIME_CANDLE
-      name: "<#7F5AF0>Available from: <white><available_from>"
-      lore:
-        - "<gray>Timed kits can only be claimed"
-        - "<gray>between these dates."
-        - ""
-        - "<#7F5AF0>Click and type in chat"
       action: set-available-from
     'U':
       material: RED_CANDLE
-      name: "<#7F5AF0>Available until: <white><available_until>"
-      lore:
-        - "<#7F5AF0>Click and type in chat"
       action: set-available-until
     'X':
       material: BARRIER
-      name: "<#FF5C7A><bold>Delete kit"
-      lore:
-        - "<#FF5C7A>Click to delete (asks first)"
       action: delete
 
 # Icon choice in the kit editor (same format as NexusCore's icon picker).
 icon-picker:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>KITS</bold></gradient> <dark_gray>› <gray>Icon for <kit>"
   layout:
     - "a#######b"
     - "#.......#"
@@ -274,25 +165,15 @@ icon-picker:
     - "#.......#"
     - "<##B#C##>"
   items:
-    '#': { preset: filler }
-    'a': { preset: accent-purple }
-    'b': { preset: accent-blue }
-    '<': { preset: previous-page, unavailable: { preset: filler } }
-    '>': { preset: next-page, unavailable: { preset: filler } }
-    'B': { preset: back, unavailable: { preset: filler } }
-    'C': { preset: close }
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
   icon-item:
     material: STONE
-    name: "<white><icon>"
-    lore:
-      - "<#4F8CFF>Click to use this icon"
   selected-item:
     material: STONE
-    name: "<#5CE1A0><icon> <gray>(current)"
-    lore:
-      - "<dark_gray>This icon is in use"
-  icons: [CHEST, ENDER_CHEST, BARREL, SHULKER_BOX, STONE_SWORD, IRON_SWORD, DIAMOND_SWORD, NETHERITE_SWORD, BOW, CROSSBOW,
-          TRIDENT, SHIELD, IRON_PICKAXE, DIAMOND_PICKAXE, IRON_AXE, IRON_CHESTPLATE, DIAMOND_CHESTPLATE, NETHERITE_CHESTPLATE,
-          ELYTRA, GOLDEN_APPLE, ENCHANTED_GOLDEN_APPLE, COOKED_BEEF, BREAD, CAKE, BRICKS, OAK_LOG, STONE_BRICKS, GLASS,
-          EXPERIENCE_BOTTLE, ENCHANTED_BOOK, POTION, FIREWORK_ROCKET, TOTEM_OF_UNDYING, NETHER_STAR, BEACON, DIAMOND,
-          EMERALD, GOLD_INGOT, CLOCK, SNOWBALL, PUMPKIN, DRAGON_HEAD]
+  icons: [CHEST, ENDER_CHEST, BARREL, SHULKER_BOX, STONE_SWORD, IRON_SWORD, DIAMOND_SWORD, NETHERITE_SWORD, BOW, CROSSBOW, TRIDENT, SHIELD, IRON_PICKAXE, DIAMOND_PICKAXE, IRON_AXE, IRON_CHESTPLATE, DIAMOND_CHESTPLATE, NETHERITE_CHESTPLATE, ELYTRA, GOLDEN_APPLE, ENCHANTED_GOLDEN_APPLE, COOKED_BEEF, BREAD, CAKE, BRICKS, OAK_LOG, STONE_BRICKS, GLASS, EXPERIENCE_BOTTLE, ENCHANTED_BOOK, POTION, FIREWORK_ROCKET, TOTEM_OF_UNDYING, NETHER_STAR, BEACON, DIAMOND, EMERALD, GOLD_INGOT, CLOCK, SNOWBALL, PUMPKIN, DRAGON_HEAD]

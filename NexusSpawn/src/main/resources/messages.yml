@@ -88,16 +88,31 @@ import:
 commands:
   spawn:
     help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusSpawn</bold></gradient> <dark_gray>- commands"
-    send: { usage: "/<label> send <player> [spawn]", description: "send a player to spawn" }
-    list: { usage: "/<label> list", description: "all spawns" }
+    send: {usage: "/<label> send <player> [spawn]", description: "send a player to spawn"}
+    list: {usage: "/<label> list", description: "all spawns"}
   setspawn:
     help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusSpawn</bold></gradient> <dark_gray>- commands"
   delspawn:
     help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusSpawn</bold></gradient> <dark_gray>- commands"
   spawns:
     help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusSpawn</bold></gradient> <dark_gray>- commands"
-    worlds: { usage: "/<label> worlds", description: "list worlds with their own spawn" }
-    world: { usage: "/<label> world <world> <spawn|none>", description: "give a world its own spawn" }
-    onboarding: { usage: "/<label> onboarding <player> [stop]", description: "replay or stop a player's onboarding" }
-    import: { usage: "/<label> import essentials [overwrite]", description: "copy spawns from EssentialsSpawn" }
-    reload: { usage: "/<label> reload", description: "reload NexusSpawn" }
+    worlds: {usage: "/<label> worlds", description: "list worlds with their own spawn"}
+    world: {usage: "/<label> world <world> <spawn|none>", description: "give a world its own spawn"}
+    onboarding: {usage: "/<label> onboarding <player> [stop]", description: "replay or stop a player's onboarding"}
+    import: {usage: "/<label> import essentials [overwrite]", description: "copy spawns from EssentialsSpawn"}
+    reload: {usage: "/<label> reload", description: "reload NexusSpawn"}
+
+# Menu texts (title, item names and lore). Translate them in lang/messages_<code>.yml.
+menus:
+  spawns:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>SPAWNS</bold></gradient> <dark_gray>› <gray><player>"
+    spawn-item:
+      usable:
+        name: "<#4F8CFF><bold><spawn>"
+        lore: ["<gray><world> <dark_gray>(<coordinates>)", "", "<#4F8CFF>Click to teleport"]
+      locked:
+        name: "<gray><spawn>"
+        lore: ["<gray><world> <dark_gray>(<coordinates>)", "<#FF5C7A>Needs <permission>"]
+      unavailable:
+        name: "<gray><spawn>"
+        lore: ["<#FF5C7A>World <world> isn't loaded"]
