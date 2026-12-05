@@ -112,7 +112,7 @@ public final class ProtectionListener implements Listener {
             return region.get();
         }
         Claim c = claims().claimAt(at);
-        if (c == null || claims().canDo(player, c, level)) {
+        if (c == null || claims().canDo(player, c, level, at)) {
             return true;
         }
         deny(player, c, "protection." + level.id());
@@ -184,7 +184,7 @@ public final class ProtectionListener implements Listener {
             TrustLevel need = block.getType() == Material.FARMLAND || block.getType() == Material.TURTLE_EGG
                     || block.getType() == Material.SNIFFER_EGG ? TrustLevel.BUILD : TrustLevel.ACCESS;
             Claim c = claims().claimAt(block.getLocation());
-            if (c != null && !claims().canDo(player, c, need)) {
+            if (c != null && !claims().canDo(player, c, need, block.getLocation())) {
                 event.setCancelled(true); // stepping on plates: no message, it would spam
             }
             return;
@@ -198,7 +198,7 @@ public final class ProtectionListener implements Listener {
         }
         TrustLevel blockNeed = required(block);
         boolean usesBlock = blockNeed != null && !(player.isSneaking() && hasItem(event.getItem()));
-        if (usesBlock && !claims().canDo(player, c, blockNeed)) {
+        if (usesBlock && !claims().canDo(player, c, blockNeed, block.getLocation())) {
             event.setCancelled(true);
             deny(player, c, "protection." + blockNeed.id());
             return;
@@ -206,7 +206,8 @@ public final class ProtectionListener implements Listener {
         ItemStack item = event.getItem();
         if (!usesBlock && item != null && rules().buildItems().contains(item.getType())) {
             Location target = block.getRelative(event.getBlockFace()).getLocation();
-            if (!claims().canDo(player, c, TrustLevel.BUILD) || !claims().canDo(player, target, TrustLevel.BUILD)) {
+            if (!claims().canDo(player, c, TrustLevel.BUILD, block.getLocation())
+                    || !claims().canDo(player, target, TrustLevel.BUILD)) {
                 event.setCancelled(true);
                 deny(player, c, "protection.build");
             }

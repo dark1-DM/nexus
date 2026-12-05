@@ -110,7 +110,31 @@ blocks:
   buy-economy-unavailable: "<prefix><#FF5C7A>No economy plugin is available. Tell an admin."
   buy-loading: "<prefix><gray>Your claim data is still loading. Try again in a moment."
   buy-error: "<prefix><#FF5C7A>Something went wrong; your money was given back."
+  shop-confirm: "Buy <chunks> claim chunks for <bundle_price>?"
   bonus-changed: "<prefix><#5CE1A0><white><player></white> now has <white><bonus></white> bonus claim chunks."
+
+# Sub-claims (Stage 5)
+subclaim:
+  created: "<prefix><#5CE1A0>Sub-claim <white><name></white> created (<area>)."
+  deleted: "<prefix><#5CE1A0>Sub-claim <white><name></white> deleted."
+  updated: "<prefix><#5CE1A0>Sub-claim <white><name></white> updated (restricted: <restricted>)."
+  outside: "<prefix><#FF5C7A>The whole box must lie inside this claim."
+  overlap: "<prefix><#FF5C7A>That box overlaps another sub-claim."
+  limit: "<prefix><#FF5C7A>A claim can have at most <white><max></white> sub-claims."
+  exists: "<prefix><#FF5C7A>This claim already has a sub-claim called <white><name></white>."
+  too-small: "<prefix><#FF5C7A>That box is too small."
+  corner: "<prefix><gray>Corner <white><corner></white> set at <white><x>, <y>, <z></white>."
+  need-corners: "<prefix><#FF5C7A>Set both corners first: <white>/claim sub pos1</white> and <white>pos2</white>, inside this claim."
+  none: "<prefix><gray><claim> has no sub-claims."
+  list-header: "<prefix><gray>Sub-claims of <white><claim></white> (<count>):"
+  list-entry: "<dark_gray> • <white><name> <dark_gray>(<area>) <gray>members: <members>"
+  info:
+    - "<prefix><#4F8CFF><bold><name></bold> <dark_gray>(<area>)"
+    - "<gray>  Restricted: <white><restricted></white> <dark_gray>|</dark_gray> Members: <white><members>"
+  not-in: "<prefix><#FF5C7A>You are not standing in a sub-claim of <claim>."
+  not-found: "<prefix><#FF5C7A>No sub-claim called <white><name></white> here."
+  bad-level: "<prefix><#FF5C7A>Levels for sub-claims: access, container, build."
+  usage: "<prefix><gray>/claim sub <list|info|pos1|pos2|create <name>|delete [name]|trust <name> <player> [level]|untrust <name> <player>|restrict <name> [on|off]>"
 
 transfer:
   confirm: "Give <claim> (<chunks> chunks) to <player>?"

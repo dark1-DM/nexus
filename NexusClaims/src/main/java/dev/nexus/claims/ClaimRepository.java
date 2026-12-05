@@ -21,6 +21,8 @@ public final class ClaimRepository {
     private final String members;
     private final String players;
     private final String imports;
+    private String subclaims;
+    private String subMembers;
 
     public ClaimRepository(DatabaseService db, Logger log) throws SQLException {
         this.db = db;
@@ -61,7 +63,53 @@ public final class ClaimRepository {
                                 + "external_id VARCHAR(64) NOT NULL, "
                                 + "claim_id CHAR(36) NOT NULL, "
                                 + "imported_at BIGINT NOT NULL, "
-                                + "PRIMARY KEY (source, external_id))"))));
+                                + "PRIMARY KEY (source, external_id))")),
+                Migration.of(3, "sub-claims", db, d -> List.of(
+                        "CREATE TABLE IF NOT EXISTS " + d.table("claim_subclaims") + " ("
+                                + "id CHAR(36) NOT NULL PRIMARY KEY, "
+                                + "claim_id CHAR(36) NOT NULL, "
+                                + "name VARCHAR(32) NOT NULL, "
+                                + "min_x INT NOT NULL, min_y INT NOT NULL, min_z INT NOT NULL, "
+                                + "max_x INT NOT NULL, max_y INT NOT NULL, max_z INT NOT NULL, "
+                                + "restricted INT NOT NULL, "
+                                + "created_at BIGINT NOT NULL)",
+                        "CREATE TABLE IF NOT EXISTS " + d.table("claim_sub_members") + " ("
+                                + "sub_id CHAR(36) NOT NULL, "
+                                + "uuid CHAR(36) NOT NULL, "
+                                + "name VARCHAR(16) NOT NULL, "
+                                + "level VARCHAR(16) NOT NULL, "
+                                + "PRIMARY KEY (sub_id, uuid))"))));
+        this.subclaims = db.table("claim_subclaims");
+        this.subMembers = db.table("claim_sub_members");
+    }
+
+    public CompletableFuture<Void> saveSubclaim(SubClaim s) {
+        String sql = db.type().upsert(subclaims, List.of("id"), List.of("id", "claim_id", "name", "min_x", "min_y",
+                "min_z", "max_x", "max_y", "max_z", "restricted", "created_at"));
+        return db.updateAsync(sql, s.id(), s.claimId(), s.name(), s.minX(), s.minY(), s.minZ(), s.maxX(), s.maxY(),
+                s.maxZ(), s.restricted() ? 1 : 0, s.createdAt()).thenApply(n -> null);
+    }
+
+    public CompletableFuture<Void> deleteSubclaim(SubClaim s) {
+        return db.runAsync(conn -> {
+            for (String sql : List.of("DELETE FROM " + subMembers + " WHERE sub_id = ?",
+                    "DELETE FROM " + subclaims + " WHERE id = ?")) {
+                try (var ps = conn.prepareStatement(sql)) {
+                    ps.setString(1, s.id());
+                    ps.executeUpdate();
+                }
+            }
+        });
+    }
+
+    public CompletableFuture<Void> saveSubMember(SubClaim s, Claim.Member m) {
+        String sql = db.type().upsert(subMembers, List.of("sub_id", "uuid"), List.of("sub_id", "uuid", "name", "level"));
+        return db.updateAsync(sql, s.id(), m.uuid(), m.name(), m.level().name()).thenApply(n -> null);
+    }
+
+    public CompletableFuture<Void> removeSubMember(SubClaim s, UUID uuid) {
+        return db.updateAsync("DELETE FROM " + subMembers + " WHERE sub_id = ? AND uuid = ?", s.id(), uuid)
+                .thenApply(n -> null);
     }
 
     /** Extra chunks of a player: {bonus (staff), bought}. */
@@ -149,6 +197,25 @@ public final class ClaimRepository {
                 c.putMember(new Claim.Member(UUID.fromString((String) row[1]), (String) row[2], level));
             }
         }
+        Map<String, SubClaim> subs = new LinkedHashMap<>();
+        for (SubClaim sub : db.select("SELECT * FROM " + subclaims + " ORDER BY created_at", rs -> new SubClaim(
+                rs.getString("id"), rs.getString("claim_id"), rs.getString("name"), rs.getInt("min_x"),
+                rs.getInt("min_y"), rs.getInt("min_z"), rs.getInt("max_x"), rs.getInt("max_y"), rs.getInt("max_z"),
+                rs.getInt("restricted") != 0, rs.getLong("created_at")))) {
+            Claim c = byId.get(sub.claimId());
+            if (c != null) {
+                c.addSubclaim(sub);
+                subs.put(sub.id(), sub);
+            }
+        }
+        for (Object[] row : db.select("SELECT * FROM " + subMembers, rs -> new Object[]{
+                rs.getString("sub_id"), rs.getString("uuid"), rs.getString("name"), rs.getString("level")})) {
+            SubClaim sub = subs.get((String) row[0]);
+            TrustLevel level = TrustLevel.parse((String) row[3]);
+            if (sub != null && level != null) {
+                sub.putMember(new Claim.Member(UUID.fromString((String) row[1]), (String) row[2], level));
+            }
+        }
         return List.copyOf(byId.values());
     }
 
@@ -182,6 +249,8 @@ public final class ClaimRepository {
         return db.runAsync(conn -> {
             for (String sql : List.of("DELETE FROM " + chunks + " WHERE claim_id = ?",
                     "DELETE FROM " + members + " WHERE claim_id = ?",
+                    "DELETE FROM " + subMembers + " WHERE sub_id IN (SELECT id FROM " + subclaims + " WHERE claim_id = ?)",
+                    "DELETE FROM " + subclaims + " WHERE claim_id = ?",
                     "DELETE FROM " + claims + " WHERE id = ?")) {
                 try (var ps = conn.prepareStatement(sql)) {
                     ps.setString(1, c.id());

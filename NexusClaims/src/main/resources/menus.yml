@@ -456,3 +456,45 @@ admin-claims:
       - "<#4F8CFF>Left-click to manage"
       - "<#FFB86B>Right-click to teleport"
   empty-item: { material: STRUCTURE_VOID, name: "<gray>No claims" }
+
+# Claim blocks shop (/claim shop, Stage 5). Bundles come from config.yml claim-blocks.shop.bundles and fill the '.'
+# slots. Frame placeholders: <bought> <max_bought> <limit> <used> <price> <balance>; bundle items also <chunks>
+# <bundle_price> <discount>.
+shop:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>CLAIMS</bold></gradient> <dark_gray>› <gray>Claim blocks"
+  layout:
+    - "a###I###b"
+    - "#.......#"
+    - "b#B###C#a"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'I':
+      material: GRASS_BLOCK
+      name: "<gradient:#7F5AF0:#4F8CFF><bold>Claim blocks</bold></gradient>"
+      lore:
+        - "<gray>Chunks used: <white><used></white><dark_gray>/</dark_gray><white><limit>"
+        - "<gray>Bought: <white><bought></white><dark_gray>/</dark_gray><white><max_bought>"
+        - "<gray>Balance: <#5CE1A0><balance>"
+  bundle:
+    material: GRASS_BLOCK
+    name: "<#5CE1A0><bold><chunks> chunks"
+    lore:
+      - "<gray>Price: <white><bundle_price>"
+      - ""
+      - "<#5CE1A0>Click to buy"
+  bundle-discount:
+    material: GRASS_BLOCK
+    name: "<#5CE1A0><bold><chunks> chunks <#FFB86B>-<discount>%"
+    lore:
+      - "<gray>Price: <white><bundle_price>"
+      - ""
+      - "<#5CE1A0>Click to buy"
+  disabled-item:
+    material: BARRIER
+    name: "<#FF5C7A>Buying chunks is off"
+    lore:
+      - "<gray>Ask staff about more claim space."

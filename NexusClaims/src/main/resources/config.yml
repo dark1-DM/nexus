@@ -59,6 +59,21 @@ claim-blocks:
   buy-price: 0
   # Most chunks a player may buy in total. 0 = no limit.
   max-bought: 64
+  # Claim blocks shop (/claim shop, Stage 5): bundles priced at buy-price per chunk minus the discount.
+  shop:
+    bundles:
+      single: { chunks: 1, discount-percent: 0, icon: GRASS_BLOCK }
+      small: { chunks: 4, discount-percent: 5, icon: OAK_SAPLING }
+      medium: { chunks: 16, discount-percent: 10, icon: OAK_LOG }
+      large: { chunks: 32, discount-percent: 15, icon: EMERALD_BLOCK }
+
+# Sub-claims (Stage 5): boxes inside a claim with their own trusted players (/claim sub).
+subclaims:
+  max-per-claim: 20
+  # Smallest box in blocks.
+  min-volume: 1
+  # true: a sub-claim always spans the whole world height, whatever y the corners have.
+  full-height: false
 
 # Other land-protection plugins. NexusClaims never claims land they protect, and never replaces them.
 compatibility:

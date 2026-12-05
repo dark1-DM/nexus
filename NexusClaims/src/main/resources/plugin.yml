@@ -29,6 +29,7 @@ permissions:
       nexusclaims.command.map: true
       nexusclaims.command.show: true
       nexusclaims.command.buy: true
+      nexusclaims.command.subclaim: true
       nexusclaims.command.transfer: true
   nexusclaims.use:
     description: Use /claim and /claims and open the claims menu.
@@ -68,6 +69,9 @@ permissions:
     default: true
   nexusclaims.command.buy:
     description: Buy extra claim chunks (/claim buy), when claim-blocks.buy-price is set.
+    default: true
+  nexusclaims.command.subclaim:
+    description: Create sub-claims inside your claims (/claim sub).
     default: true
   nexusclaims.command.transfer:
     description: Give your claims to other online players (/claim transfer).

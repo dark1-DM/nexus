@@ -26,6 +26,7 @@ public final class Claim {
     private final Set<ChunkPos> chunks = new LinkedHashSet<>();
     private final Map<UUID, Member> members = new LinkedHashMap<>();
     private final EnumMap<ClaimFlag, Boolean> flags = new EnumMap<>(ClaimFlag.class);
+    private final java.util.List<SubClaim> subclaims = new java.util.ArrayList<>();
 
     public Claim(String id, UUID owner, String ownerName, String name, String world, long createdAt) {
         this.id = id;
@@ -91,6 +92,39 @@ public final class Claim {
 
     void removeChunk(ChunkPos pos) {
         chunks.remove(pos);
+    }
+
+    /** Sub-claims inside this claim (Stage 5), oldest first. */
+    public java.util.List<SubClaim> subclaims() {
+        return Collections.unmodifiableList(subclaims);
+    }
+
+    /** The smallest sub-claim containing the location, or null. */
+    public SubClaim subclaimAt(org.bukkit.Location l) {
+        SubClaim best = null;
+        for (SubClaim s : subclaims) {
+            if (s.contains(l) && (best == null || s.volume() < best.volume())) {
+                best = s;
+            }
+        }
+        return best;
+    }
+
+    public SubClaim subclaim(String nameOrId) {
+        for (SubClaim s : subclaims) {
+            if (s.name().equalsIgnoreCase(nameOrId) || s.id().startsWith(nameOrId.toLowerCase(java.util.Locale.ROOT))) {
+                return s;
+            }
+        }
+        return null;
+    }
+
+    void addSubclaim(SubClaim s) {
+        subclaims.add(s);
+    }
+
+    void removeSubclaim(SubClaim s) {
+        subclaims.remove(s);
     }
 
     public Map<UUID, Member> members() {

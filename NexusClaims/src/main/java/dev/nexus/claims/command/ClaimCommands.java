@@ -175,6 +175,9 @@ public final class ClaimCommands {
                                 r == ClaimService.BuyResult.BOUGHT ? "sounds.success" : "sounds.error", "error"));
                     });
                 }).completes((sender, args) -> args.length == 1 ? List.of("1", "4", "16") : List.of()));
+        SubclaimCommands.register(plugin, cmd);
+        cmd.addSub(SubCommand.of("shop").aliases("blockshop", "store").permission("nexusclaims.command.buy").playerOnly()
+                .executes(ctx -> new dev.nexus.claims.menu.ClaimShopMenu(plugin, ctx.player()).open(ctx.player())));
         cmd.addSub(SubCommand.of("bonus").permission("nexusclaims.admin.bonus").minArgs(3).executes(ctx -> {
             String op = ctx.arg(1).toLowerCase(Locale.ROOT);
             if (!op.equals("add") && !op.equals("take") && !op.equals("set")) {

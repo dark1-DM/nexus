@@ -216,6 +216,12 @@ public final class ClaimService {
     /** Buys chunks for claim-blocks.buy-price each, up to claim-blocks.max-bought in total. Completes on the main thread. */
     public java.util.concurrent.CompletableFuture<BuyResult> buyChunks(Player player, int amount) {
         double price = plugin.settingsFile().getDouble("claim-blocks.buy-price", 0);
+        return buyChunks(player, amount, price * amount);
+    }
+
+    /** Buys {@code amount} chunks for {@code total} (claim blocks shop bundles, Stage 5). */
+    public java.util.concurrent.CompletableFuture<BuyResult> buyChunks(Player player, int amount, double total) {
+        double price = plugin.settingsFile().getDouble("claim-blocks.buy-price", 0);
         int maxBought = plugin.settingsFile().getInt("claim-blocks.max-bought", 0);
         if (price <= 0 || amount <= 0) {
             return java.util.concurrent.CompletableFuture.completedFuture(BuyResult.DISABLED);
@@ -230,7 +236,6 @@ public final class ClaimService {
         if (!nexus.economy().isAvailable()) {
             return java.util.concurrent.CompletableFuture.completedFuture(BuyResult.ECONOMY_UNAVAILABLE);
         }
-        double total = price * amount;
         if (!nexus.economy().has(player, total) || !nexus.economy().withdraw(player, total).success()) {
             return java.util.concurrent.CompletableFuture.completedFuture(BuyResult.NOT_ENOUGH_MONEY);
         }
@@ -315,7 +320,29 @@ public final class ClaimService {
     /** True when the player may do something that needs {@code level} at {@code location}. */
     public boolean canDo(Player player, Location location, TrustLevel level) {
         Claim c = claimAt(location);
-        return c == null || canDo(player, c, level);
+        return c == null || canDo(player, c, level, location);
+    }
+
+    /**
+     * {@link #canDo(Player, Claim, TrustLevel)} at a spot, so sub-claims count: a player trusted in the sub-claim at
+     * {@code at} gets that trust there, and a restricted sub-claim shuts out the claim's members (except managers).
+     */
+    public boolean canDo(Player player, Claim claim, TrustLevel level, Location at) {
+        SubClaim sub = at == null || claim.subclaims().isEmpty() ? null : claim.subclaimAt(at);
+        if (sub == null) {
+            return canDo(player, claim, level);
+        }
+        if (claim.isOwnedBy(player.getUniqueId()) || isBypassing(player)) {
+            return true;
+        }
+        TrustLevel own = sub.levelOf(player.getUniqueId());
+        if (own != null && own.includes(level)) {
+            return true;
+        }
+        if (sub.restricted() && claim.levelOf(player.getUniqueId()) != TrustLevel.MANAGER) {
+            return false;
+        }
+        return canDo(player, claim, level);
     }
 
     public boolean canDo(Player player, Claim claim, TrustLevel level) {
@@ -596,6 +623,14 @@ public final class ClaimService {
         c.removeChunk(pos);
         index.remove(pos);
         repository.removeChunk(pos).exceptionally(e -> logError("remove chunk " + pos, e));
+        // Sub-claims reaching into the chunk no longer lie inside the claim.
+        for (SubClaim sub : List.copyOf(c.subclaims())) {
+            if (sub.minX() >> 4 <= pos.x() && sub.maxX() >> 4 >= pos.x()
+                    && sub.minZ() >> 4 <= pos.z() && sub.maxZ() >> 4 >= pos.z()) {
+                c.removeSubclaim(sub);
+                repository.deleteSubclaim(sub).exceptionally(e -> logError("delete sub-claim " + sub.name(), e));
+            }
+        }
         refund(c, 1);
         if (c.chunks().isEmpty()) {
             removeClaim(c);
@@ -693,6 +728,94 @@ public final class ClaimService {
         c.removeMember(target);
         repository.removeMember(c, target).exceptionally(e -> logError("remove member of claim " + c.shortId(), e));
         return ClaimResult.UNTRUSTED;
+    }
+
+    // ------------------------------------------------------------------ sub-claims (Stage 5)
+
+    /**
+     * Creates a sub-claim from a box. It must lie inside the claim's chunks, not overlap another sub-claim, and stay
+     * within {@code subclaims.max-per-claim}. Owner, managers and admins may create them.
+     */
+    public ClaimResult createSubclaim(Player actor, Claim c, String name, int x1, int y1, int z1, int x2, int y2, int z2) {
+        if (!canManage(actor, c)) {
+            return ClaimResult.NO_PERMISSION;
+        }
+        String trimmed = name == null ? "" : name.trim();
+        if (trimmed.isEmpty() || trimmed.length() > settings.maxNameLength() || !NAME.matcher(trimmed).matches()) {
+            return ClaimResult.INVALID_NAME;
+        }
+        if (c.subclaim(trimmed) != null) {
+            return ClaimResult.SUB_EXISTS;
+        }
+        int max = plugin.settingsFile().getInt("subclaims.max-per-claim", 20);
+        if (max >= 0 && c.subclaims().size() >= max) {
+            return ClaimResult.SUB_LIMIT;
+        }
+        SubClaim sub = new SubClaim(UUID.randomUUID().toString(), c.id(), trimmed, x1, y1, z1, x2, y2, z2, false,
+                System.currentTimeMillis());
+        if (sub.volume() < Math.max(1, plugin.settingsFile().getInt("subclaims.min-volume", 1))) {
+            return ClaimResult.SUB_TOO_SMALL;
+        }
+        // Every chunk the box touches must belong to this claim.
+        for (int cx = sub.minX() >> 4; cx <= sub.maxX() >> 4; cx++) {
+            for (int cz = sub.minZ() >> 4; cz <= sub.maxZ() >> 4; cz++) {
+                if (claimAt(new ChunkPos(c.world(), cx, cz)) != c) {
+                    return ClaimResult.SUB_OUTSIDE;
+                }
+            }
+        }
+        for (SubClaim other : c.subclaims()) {
+            if (other.overlaps(sub)) {
+                return ClaimResult.SUB_OVERLAP;
+            }
+        }
+        c.addSubclaim(sub);
+        repository.saveSubclaim(sub).exceptionally(e -> logError("save sub-claim of claim " + c.shortId(), e));
+        return ClaimResult.SUB_CREATED;
+    }
+
+    public ClaimResult deleteSubclaim(Player actor, Claim c, SubClaim sub) {
+        if (!canManage(actor, c)) {
+            return ClaimResult.NO_PERMISSION;
+        }
+        c.removeSubclaim(sub);
+        repository.deleteSubclaim(sub).exceptionally(e -> logError("delete sub-claim " + sub.name(), e));
+        return ClaimResult.SUB_DELETED;
+    }
+
+    /** Trusts a player in a sub-claim only (any level below MANAGER). */
+    public ClaimResult trustSubclaim(Player actor, Claim c, SubClaim sub, UUID target, String targetName, TrustLevel level) {
+        if (!canManage(actor, c) || level == TrustLevel.MANAGER) {
+            return ClaimResult.NO_PERMISSION;
+        }
+        if (c.isOwnedBy(target)) {
+            return ClaimResult.CANNOT_TRUST_OWNER;
+        }
+        Claim.Member m = new Claim.Member(target, targetName, level);
+        sub.putMember(m);
+        repository.saveSubMember(sub, m).exceptionally(e -> logError("save sub-claim member", e));
+        return ClaimResult.TRUSTED;
+    }
+
+    public ClaimResult untrustSubclaim(Player actor, Claim c, SubClaim sub, UUID target) {
+        if (sub.levelOf(target) == null) {
+            return ClaimResult.NOT_TRUSTED;
+        }
+        if (!actor.getUniqueId().equals(target) && !canManage(actor, c)) {
+            return ClaimResult.NO_PERMISSION;
+        }
+        sub.removeMember(target);
+        repository.removeSubMember(sub, target).exceptionally(e -> logError("remove sub-claim member", e));
+        return ClaimResult.UNTRUSTED;
+    }
+
+    public ClaimResult setSubclaimRestricted(Player actor, Claim c, SubClaim sub, boolean restricted) {
+        if (!canManage(actor, c)) {
+            return ClaimResult.NO_PERMISSION;
+        }
+        sub.setRestricted(restricted);
+        repository.saveSubclaim(sub).exceptionally(e -> logError("save sub-claim " + sub.name(), e));
+        return ClaimResult.SUB_UPDATED;
     }
 
     /** Finds a member of the claim by name (case-insensitive). */

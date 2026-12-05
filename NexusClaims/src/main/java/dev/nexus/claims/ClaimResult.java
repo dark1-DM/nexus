@@ -28,7 +28,15 @@ public enum ClaimResult {
     ALREADY_OWNER("transfer.already-owner"),
     TARGET_LIMIT("transfer.target-limit"),
     TARGET_OFFLINE("transfer.target-offline"),
-    PROTECTED_AREA("error.protected-area");
+    PROTECTED_AREA("error.protected-area"),
+    SUB_CREATED("subclaim.created"),
+    SUB_DELETED("subclaim.deleted"),
+    SUB_UPDATED("subclaim.updated"),
+    SUB_OUTSIDE("subclaim.outside"),
+    SUB_OVERLAP("subclaim.overlap"),
+    SUB_LIMIT("subclaim.limit"),
+    SUB_EXISTS("subclaim.exists"),
+    SUB_TOO_SMALL("subclaim.too-small");
 
     private final String messageKey;
 
@@ -42,7 +50,8 @@ public enum ClaimResult {
 
     public boolean success() {
         return switch (this) {
-            case CLAIMED, EXTENDED, UNCLAIMED, DELETED, RENAMED, TRUSTED, UNTRUSTED, FLAG_SET, TRANSFERRED -> true;
+            case CLAIMED, EXTENDED, UNCLAIMED, DELETED, RENAMED, TRUSTED, UNTRUSTED, FLAG_SET, TRANSFERRED, SUB_CREATED,
+                 SUB_DELETED, SUB_UPDATED -> true;
             default -> false;
         };
     }
