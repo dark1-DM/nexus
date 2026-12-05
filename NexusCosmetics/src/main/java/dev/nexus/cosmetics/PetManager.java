@@ -43,6 +43,7 @@ import java.util.UUID;
  * is teleported when it falls behind. Pets can't be hurt, tamed, leashed, bred, picked up or used, never pick up
  * items or change blocks, and leftovers (after a crash) are removed when their chunk loads.
  */
+@SuppressWarnings({"deprecation", "removal"}) // upstream API (Bukkit/Vault/JDA) that has no replacement on all supported versions
 public final class PetManager implements Listener {
 
     private record Pet(Mob entity, Cosmetic cosmetic, Player previewFor, long previewEnd) {

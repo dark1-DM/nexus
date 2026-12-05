@@ -26,6 +26,7 @@ import java.util.concurrent.TimeUnit;
  * player loads that player from the database on the calling thread (at most 2 seconds). Changes made through Vault are
  * written in the background and return true at once, like other permission plugins do.
  */
+@SuppressWarnings({"deprecation", "removal"}) // upstream API (Bukkit/Vault/JDA) that has no replacement on all supported versions
 public final class VaultHook {
 
     private final NexusPermissions plugin;

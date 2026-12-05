@@ -27,6 +27,7 @@ import java.util.logging.Logger;
  * hide-attributes: false                         # default false for reward items
  * </pre>
  */
+@SuppressWarnings({"deprecation", "removal"}) // upstream API (Bukkit/Vault/JDA) that has no replacement on all supported versions
 public final class RewardItems {
 
     private RewardItems() {

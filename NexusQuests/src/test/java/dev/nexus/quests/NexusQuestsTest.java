@@ -364,4 +364,12 @@ class NexusQuestsTest {
         }
         return sb.toString();
     }
+
+    @Test
+    void visitObjectivesAreIndexedByWorld() {
+        assertTrue(plugin.catalog().hasVisits());
+        assertFalse(plugin.catalog().visitsIn("world").isEmpty(), "the example quest visits the world centre");
+        assertTrue(plugin.catalog().visitsIn("no_such_world").isEmpty());
+        plugin.catalog().visitsIn("WORLD").forEach(v -> assertEquals("world", v.area().world().toLowerCase()));
+    }
 }

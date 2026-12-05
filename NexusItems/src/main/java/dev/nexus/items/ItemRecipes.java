@@ -40,6 +40,7 @@ import java.util.Map;
  *   cook-seconds: 10         # furnace
  * </pre>
  */
+@SuppressWarnings({"deprecation", "removal"}) // upstream API (Bukkit/Vault/JDA) that has no replacement on all supported versions
 public final class ItemRecipes implements Listener {
 
     private final NexusItems plugin;

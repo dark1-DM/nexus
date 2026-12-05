@@ -17,6 +17,7 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 /** Online players; click one for their page. The search button finds offline players too. */
+@SuppressWarnings({"deprecation", "removal"}) // upstream API (Bukkit/Vault/JDA) that has no replacement on all supported versions
 public final class PlayersMenu extends PaginatedMenu {
 
     private final NexusAdmin plugin;

@@ -18,6 +18,7 @@ import java.util.UUID;
  * NexusEconomy as a Vault (and VaultUnlocked, which keeps this API) economy. Only loaded when Vault is installed.
  * World-specific variants use the same balance; banks are not supported.
  */
+@SuppressWarnings({"deprecation", "removal"}) // upstream API (Bukkit/Vault/JDA) that has no replacement on all supported versions
 public final class NexusVaultEconomy implements Economy {
 
     private final NexusEconomy plugin;

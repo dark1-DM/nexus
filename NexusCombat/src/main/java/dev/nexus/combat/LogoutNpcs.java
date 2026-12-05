@@ -30,6 +30,7 @@ import java.util.UUID;
  * next join; if it survives, or the player comes back first, they keep everything. Bodies are never saved with the
  * world; on shutdown they are removed and the players keep their items.
  */
+@SuppressWarnings({"deprecation", "removal"}) // upstream API (Bukkit/Vault/JDA) that has no replacement on all supported versions
 public final class LogoutNpcs implements Listener {
 
     /** Player data key (namespace "combat"): the player's body was killed while they were away. */

@@ -25,6 +25,7 @@ import java.util.logging.Logger;
 import java.util.regex.Pattern;
 
 /** Items from items.yml with the rarities and categories of config.yml. Invalid entries are logged and skipped. */
+@SuppressWarnings({"deprecation", "removal"}) // upstream API (Bukkit/Vault/JDA) that has no replacement on all supported versions
 public final class ItemCatalog {
 
     public static final Pattern ID = Pattern.compile("[a-z0-9_\\-]{1,48}");

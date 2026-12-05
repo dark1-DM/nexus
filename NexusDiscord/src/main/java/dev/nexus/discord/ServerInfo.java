@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Locale;
 
 /** Server facts for the status message and the Discord commands. Call on the main thread. */
+@SuppressWarnings({"deprecation", "removal"}) // upstream API (Bukkit/Vault/JDA) that has no replacement on all supported versions
 public final class ServerInfo {
 
     private ServerInfo() {

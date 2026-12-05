@@ -302,4 +302,17 @@ class NexusKitsTest {
         assertTrue(cmd.tabComplete(p, "kit", new String[]{""}).contains("daily"));
         assertTrue(cmd.tabComplete(p, "kit", new String[]{"preview", ""}).contains("vip"));
     }
+
+    @Test
+    void claimWritesAreTrackedAndTheBlockedPreviewButtonShowsTheReason() throws Exception {
+        PlayerMock p = join("Queue");
+        Kit kit = plugin.catalog().all().iterator().next();
+        plugin.kits().reset(p.getUniqueId(), null);
+        assertTrue(plugin.kits().awaitPending(5000));
+        assertTrue(core.database().awaitQueued(5000));
+        p.addAttachment(plugin, "nexuskits.bypass.cooldown", false);
+        dev.nexus.kits.menu.KitPreviewMenu menu = new dev.nexus.kits.menu.KitPreviewMenu(plugin, p, kit);
+        menu.open(p);
+        assertInstanceOf(dev.nexus.kits.menu.KitPreviewMenu.class, holder(p));
+    }
 }

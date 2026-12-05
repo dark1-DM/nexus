@@ -33,6 +33,7 @@ import java.util.concurrent.CompletableFuture;
  * Who owns and wears what, and the game events that play one-shot cosmetics. State is loaded off the main thread
  * when a player joins and kept in memory while they are online; changes are written straight away (asynchronously).
  */
+@SuppressWarnings({"deprecation", "removal"}) // upstream API (Bukkit/Vault/JDA) that has no replacement on all supported versions
 public final class CosmeticService implements Listener {
 
     /** Result of trying to put a cosmetic on. */

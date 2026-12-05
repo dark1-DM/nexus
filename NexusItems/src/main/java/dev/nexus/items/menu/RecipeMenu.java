@@ -20,6 +20,7 @@ import java.util.List;
 import java.util.Map;
 
 /** Shows how to make an item: the 3x3 grid ('g' slots, read left to right) or the furnace input ('f'), and the result ('R'). */
+@SuppressWarnings({"deprecation", "removal"}) // upstream API (Bukkit/Vault/JDA) that has no replacement on all supported versions
 public final class RecipeMenu extends Menu {
 
     private final NexusItems plugin;

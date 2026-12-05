@@ -493,4 +493,16 @@ class NexusCosmeticsTest {
         assertNull(c("cherry-cloud"));
         assertTrue(run(p, "cosmetics stats").contains("Effects:"));
     }
+
+    @Test
+    void ownCosmeticsCanBeSwitchedOffPerWorld() throws Exception {
+        PlayerMock p = join("Worldly");
+        assertTrue(plugin.cosmetics().showsCosmetics(p));
+        assertTrue(plugin.cosmetics().toggleWorld(p), "now off in this world");
+        assertTrue(plugin.cosmetics().isOffHere(p));
+        assertFalse(plugin.cosmetics().showsCosmetics(p));
+        assertFalse(plugin.cosmetics().toggleWorld(p), "on again");
+        assertTrue(plugin.cosmetics().showsCosmetics(p));
+        assertEquals(0, plugin.cosmetics().previewEquipped(p), "nothing equipped");
+    }
 }

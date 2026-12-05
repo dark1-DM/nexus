@@ -17,6 +17,7 @@ import java.util.logging.Logger;
  * Changes items.yml from in-game (the item editor menus and /nitems create). Every change is checked, saved at once and
  * the items and recipes are rebuilt; items players already hold are refreshed when they next hold them or join.
  */
+@SuppressWarnings({"deprecation", "removal"}) // upstream API (Bukkit/Vault/JDA) that has no replacement on all supported versions
 public final class ItemEditor {
 
     public static final String PERMISSION = "nexusitems.admin.edit";

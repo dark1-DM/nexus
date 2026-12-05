@@ -24,6 +24,7 @@ import java.util.function.Consumer;
  * Sends through DiscordSRV's bot (JDA). Only loaded when DiscordSRV is installed. Messages sent before DiscordSRV is
  * connected wait in a bounded queue and go out when it is ready.
  */
+@SuppressWarnings({"deprecation", "removal"}) // upstream API (Bukkit/Vault/JDA) that has no replacement on all supported versions
 public final class DiscordSrvTransport implements Transport, DiscordService.Counted {
 
     private record Pending(Target target, DiscordMessage message, CompletableFuture<String> result) {

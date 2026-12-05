@@ -414,4 +414,21 @@ class NexusSkillsTest {
         try { y.loadFromString("auraskills:\n  mode: off\n"); } catch (Exception e) { throw new AssertionError(e); }
         assertTrue(SkillService.auraSkillsOff(y.getString("auraskills.mode", "auto")));
     }
+
+    @Test
+    void abilityTreeSpreadsMilestonesAndListsRewards() throws Exception {
+        PlayerMock p = join("Treehugger");
+        Skill mining = plugin.catalog().get("mining");
+        List<Integer> levels = dev.nexus.skills.menu.SkillTreeMenu.milestones(mining, 7);
+        assertEquals(7, levels.size());
+        assertEquals(mining.maxLevel(), levels.get(6));
+        for (int i = 1; i < levels.size(); i++) {
+            assertTrue(levels.get(i) > levels.get(i - 1));
+        }
+        List<Integer> rewards = dev.nexus.skills.menu.SkillTreeMenu.rewardLevels(mining, 1, 7);
+        assertFalse(rewards.isEmpty());
+        assertEquals(5, rewards.get(0), "every-5 rewards come first");
+        new dev.nexus.skills.menu.SkillTreeMenu(plugin, p, mining).open(p);
+        assertInstanceOf(dev.nexus.skills.menu.SkillTreeMenu.class, top(p).getHolder());
+    }
 }

@@ -76,6 +76,7 @@ import java.util.UUID;
  * Enforces claims: building, block interaction, containers, entities, PvP, explosions, fire, mob griefing,
  * mob spawning and cross-border liquids/pistons/dispensers.
  */
+@SuppressWarnings({"deprecation", "removal"}) // upstream API (Bukkit/Vault/JDA) that has no replacement on all supported versions
 public final class ProtectionListener implements Listener {
 
     private final NexusClaims plugin;

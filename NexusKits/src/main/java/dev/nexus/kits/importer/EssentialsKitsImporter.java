@@ -38,6 +38,7 @@ import java.util.Map;
  * </ul>
  * Kits whose id already exists in NexusKits are skipped unless {@code overwrite} is given.
  */
+@SuppressWarnings({"deprecation", "removal"}) // upstream API (Bukkit/Vault/JDA) that has no replacement on all supported versions
 public final class EssentialsKitsImporter {
 
     private static final Map<String, String> ENCHANT_ALIASES = Map.ofEntries(

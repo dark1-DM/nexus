@@ -493,4 +493,17 @@ class NexusOriginsTest {
         assertNotNull(find(admin, "movement_speed"));
         assertNotNull(find(admin, "Forest Leap"));
     }
+
+    @Test
+    void abilityCooldownBarIsFullWhenReadyAndEmptyRightAfterUse() throws Exception {
+        PlayerMock p = join("Barry");
+        Origin origin = plugin.catalog().all().stream().filter(o -> o.abilities().stream().anyMatch(a -> a.cooldownSeconds() > 0))
+                .findFirst().orElseThrow();
+        Origin.Ability a = origin.abilities().stream().filter(x -> x.cooldownSeconds() > 0).findFirst().orElseThrow();
+        String ready = plugin.origins().cooldownBar(p, a);
+        core.cooldowns().set(p.getUniqueId(), "nexusorigins:ability:" + a.id(), a.cooldownSeconds() * 1000L);
+        String used = plugin.origins().cooldownBar(p, a);
+        assertTrue(ready.contains("#5CE1A0") && !ready.contains("dark_gray"), ready);
+        assertTrue(used.contains("dark_gray"), used);
+    }
 }
