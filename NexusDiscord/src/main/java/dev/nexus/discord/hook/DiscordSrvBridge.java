@@ -24,7 +24,7 @@ import java.util.concurrent.CompletableFuture;
  * Everything that talks to DiscordSRV besides sending: its ready event, Discord commands and account links.
  * Only loaded when DiscordSRV is installed.
  */
-public final class DiscordSrvBridge implements dev.nexus.discord.AccountLinks {
+public final class DiscordSrvBridge implements dev.nexus.discord.AccountLinks, dev.nexus.discord.DiscordRoles {
 
     private final NexusDiscord plugin;
     private final DiscordSrvTransport transport;
@@ -117,6 +117,69 @@ public final class DiscordSrvBridge implements dev.nexus.discord.AccountLinks {
             return user == null ? id : user.getAsTag();
         } catch (RuntimeException e) {
             return null;
+        }
+    }
+
+    @Override
+    public String linkedId(UUID uuid) {
+        try {
+            return DiscordSRV.getPlugin().getAccountLinkManager().getDiscordId(uuid);
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
+    @Override
+    public dev.nexus.discord.DiscordRoles roles() {
+        return this;
+    }
+
+    private static github.scarsz.discordsrv.dependencies.jda.api.entities.Guild guild() {
+        return DiscordSRV.getPlugin().getMainGuild();
+    }
+
+    @Override
+    public Set<String> roles(String discordId) {
+        try {
+            var g = guild();
+            if (g == null) {
+                return null;
+            }
+            Member m = g.retrieveMemberById(discordId).complete();
+            Set<String> out = new HashSet<>();
+            m.getRoles().forEach(r -> out.add(r.getId()));
+            return out;
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
+    @Override
+    public boolean add(String discordId, String roleId) {
+        return change(discordId, roleId, true);
+    }
+
+    @Override
+    public boolean remove(String discordId, String roleId) {
+        return change(discordId, roleId, false);
+    }
+
+    private boolean change(String discordId, String roleId, boolean add) {
+        try {
+            var g = guild();
+            Role role = g == null ? null : g.getRoleById(roleId);
+            if (role == null) {
+                return false;
+            }
+            Member m = g.retrieveMemberById(discordId).complete();
+            if (add) {
+                g.addRoleToMember(m, role).complete();
+            } else {
+                g.removeRoleFromMember(m, role).complete();
+            }
+            return true;
+        } catch (RuntimeException e) {
+            return false;
         }
     }
 }

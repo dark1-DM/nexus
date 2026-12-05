@@ -35,6 +35,26 @@ public final class DiscordCommand {
             }
         });
         cmd.addSub(SubCommand.of("link").aliases("linked").playerOnly().executes(ctx -> link(plugin, ctx.player())));
+        cmd.addSub(SubCommand.of("sync").aliases("roles").permission("nexusdiscord.use").playerOnly().executes(ctx -> {
+            var sync = plugin.roleSync();
+            if (!sync.enabled()) {
+                plugin.messages().send(ctx.sender(), "sync.off");
+                return;
+            }
+            sync.sync(ctx.player()).thenAccept(r -> plugin.getServer().getScheduler().runTask(plugin, () -> {
+                if (r.skipped()) {
+                    plugin.messages().send(ctx.sender(), "sync.not-linked");
+                    return;
+                }
+                plugin.messages().send(ctx.sender(), "sync.done", dev.nexus.core.message.Placeholders.create()
+                        .add("added", r.added()).add("removed", r.removed()).add("failed", r.failed()));
+            }));
+        }));
+        cmd.addSub(SubCommand.of("syncall").permission("nexusdiscord.admin.sync").executes(ctx -> {
+            plugin.roleSync().syncAll();
+            plugin.nexus().audit().record(ctx.sender(), plugin, "discord.sync-all", "online players", "");
+            plugin.messages().send(ctx.sender(), "sync.started");
+        }));
         cmd.addSub(SubCommand.of("staff").aliases("note").permission("nexusdiscord.staff").minArgs(1).executes(ctx -> {
             DiscordService d = plugin.discord();
             if (!d.enabled("staff-note") || d.transportFor(d.target(plugin.settingsFile()

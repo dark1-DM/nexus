@@ -68,6 +68,21 @@ events:
   # NexusQuests: completed quests of these types (story, daily, weekly, permanent, repeatable).
   quest-complete: { enabled: true, channel: announcements, format: quest-complete, types: [story] }
 
+# Account linking (Stage 5). Players link with DiscordSRV's /discord link; NexusDiscord then keeps their Discord roles
+# in line with their permissions. The bot needs "Manage Roles" and its role must sit above the roles it hands out.
+account-linking:
+  role-sync:
+    enabled: false
+    # Players are synced when they join, then every this many seconds (at least 30), or with /ndiscord sync.
+    interval-seconds: 300
+    # Given to every player with a linked account (a Discord role id; empty = none).
+    linked-role: ""
+    # true: players without the permission lose the role again. false: roles are only ever added.
+    remove-when-missing: true
+    # Discord role id: permission node the player must have. Example (group.vip is a NexusPermissions group):
+    roles: {}
+    #  "123456789012345678": "group.vip"
+
 # A status message (online players, TPS, uptime) that is edited in place, not posted again.
 status:
   enabled: false

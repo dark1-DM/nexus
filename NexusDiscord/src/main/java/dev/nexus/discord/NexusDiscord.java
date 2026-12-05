@@ -37,6 +37,7 @@ public class NexusDiscord extends JavaPlugin implements Listener {
     private DiscordService discord;
     private DiscordCommands discordCommands;
     private StatusUpdater status;
+    private RoleSync roleSync;
     private AccountLinks links;
     private Runnable bridgeStop;
     private final Map<UUID, String> linkCache = new ConcurrentHashMap<>();
@@ -66,6 +67,7 @@ public class NexusDiscord extends JavaPlugin implements Listener {
         discord = new DiscordService(this);
         discordCommands = new DiscordCommands(this);
         status = new StatusUpdater(this);
+        roleSync = new RoleSync(this);
         var pm = getServer().getPluginManager();
         if (pm.isPluginEnabled("DiscordSRV")) {
             hookDiscordSrv();
@@ -85,6 +87,7 @@ public class NexusDiscord extends JavaPlugin implements Listener {
         registerPlaceholders();
         nexus.modules().register(this, "discord", this::reload);
         status.start();
+        roleSync.start();
         getLogger().info("Sending to Discord via " + discord.transportName() + ".");
         // After the server finished starting (the first tick).
         getServer().getScheduler().runTask(this, () -> discord.post("server-start", discord.base()));
@@ -161,11 +164,20 @@ public class NexusDiscord extends JavaPlugin implements Listener {
     @EventHandler
     public void onJoinLink(PlayerJoinEvent event) {
         lookupLink(event.getPlayer().getUniqueId());
+        if (roleSync.enabled()) {
+            Player p = event.getPlayer();
+            getServer().getScheduler().runTaskLater(this, () -> {
+                if (p.isOnline()) {
+                    roleSync.sync(p);
+                }
+            }, 60L);
+        }
     }
 
     @EventHandler
     public void onQuitLink(PlayerQuitEvent event) {
         linkCache.remove(event.getPlayer().getUniqueId());
+        roleSync.forget(event.getPlayer().getUniqueId());
     }
 
     private void lookupLink(UUID uuid) {
@@ -198,6 +210,7 @@ public class NexusDiscord extends JavaPlugin implements Listener {
             return;
         }
         status.stop();
+        roleSync.stop();
         discord.post("server-stop", discord.base());
         status.offline(2000);
         discord.shutdown(3000);
@@ -219,6 +232,7 @@ public class NexusDiscord extends JavaPlugin implements Listener {
         messages.reload();
         discord.rebuildWebhook();
         status.start();
+        roleSync.start();
         nexus.commands().unregisterAll(this);
         DiscordCommand.register(this);
     }
@@ -249,6 +263,10 @@ public class NexusDiscord extends JavaPlugin implements Listener {
 
     public DiscordCommands discordCommands() {
         return discordCommands;
+    }
+
+    public RoleSync roleSync() {
+        return roleSync;
     }
 
     public StatusUpdater status() {

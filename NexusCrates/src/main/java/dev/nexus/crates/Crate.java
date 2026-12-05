@@ -18,6 +18,14 @@ public record Crate(String id, String displayName, ItemStack icon, String permis
                     List<Location> blocks, List<CrateReward> rewards, int order, Pity pity, List<Milestone> milestones,
                     int dailyLimit) {
 
+    /** A crate without pity, milestones or a daily limit. */
+    public Crate(String id, String displayName, ItemStack icon, String permission, KeyMode keyMode, Animation animation,
+                 boolean preview, ConfigurationSection keySection, List<String> hologram, List<Location> blocks,
+                 List<CrateReward> rewards, int order) {
+        this(id, displayName, icon, permission, keyMode, animation, preview, keySection, hologram, blocks, rewards, order,
+                new Pity(0, java.util.Set.of()), List.of(), 0);
+    }
+
     /**
      * Pity (Stage 5): after {@code after} openings without a prize of one of {@code rarities}, the next opening
      * is a prize of those rarities (picked by weight among them).

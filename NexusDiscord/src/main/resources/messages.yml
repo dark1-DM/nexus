@@ -7,6 +7,11 @@ prefix: "<gradient:#7F5AF0:#4F8CFF><bold>DISCORD</bold></gradient> <dark_gray>»
 linked: "<prefix><gray>Your Discord account is linked: <white><discord></white>."
 not-linked: "<prefix><gray>Your Discord account is not linked. <white>/discord link</white> (DiscordSRV) links it."
 no-discordsrv: "<prefix><gray>Account linking needs DiscordSRV, which is not installed."
+sync:
+  off: "<prefix><gray>Role sync is not turned on (account-linking.role-sync.enabled)."
+  not-linked: "<prefix><gray>Link your Discord account first (<white>/discord link</white>), then try again."
+  done: "<prefix><gray>Discord roles synced: <white><added></white> added, <white><removed></white> removed, <white><failed></white> failed."
+  started: "<prefix><gray>Syncing the Discord roles of everyone online."
 staff-sent: "<prefix><gray>Sent to the staff channel."
 staff-disabled: "<prefix><#FF5C7A>The staff channel is not set up (events.staff-note / channels.staff)."
 test-sent: "<prefix><gray>Test message queued for <white><channel></white> via <white><transport></white>."
@@ -24,6 +29,8 @@ commands:
   ndiscord:
     help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusDiscord</bold></gradient> <dark_gray>- commands"
     link: { usage: "/<label> link", description: "is your Discord account linked?" }
+    sync: { usage: "/<label> sync", description: "update your Discord roles from your permissions" }
+    syncall: { usage: "/<label> syncall", description: "sync the Discord roles of everyone online" }
     staff: { usage: "/<label> staff <message>", description: "send a note to the staff channel" }
     status: { usage: "/<label> status", description: "bridge status" }
     test: { usage: "/<label> test <channel>", description: "send a test message" }

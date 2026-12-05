@@ -14,11 +14,14 @@
     <name>NexusDiscord</name>
 
     <repositories>
-        <!-- DiscordSRV's own Maven repository (documented at https://docs.discordsrv.com/). If it can't be reached,
-             run tools/install-discordsrv.sh once: it installs the same JAR from Modrinth into the local repository. -->
+        <!-- DiscordSRV is taken from Modrinth's Maven repository (the same JAR as the plugin download), because
+             DiscordSRV's own repository (nexus.scarsz.me) is often unreachable. If you prefer that one, add it here
+             and use com.discordsrv:discordsrv; tools/install-discordsrv.sh installs it by hand. -->
         <repository>
-            <id>discordsrv</id>
-            <url>https://nexus.scarsz.me/content/groups/public/</url>
+            <id>modrinth</id>
+            <url>https://api.modrinth.com/maven</url>
+            <releases><enabled>true</enabled></releases>
+            <snapshots><enabled>false</enabled></snapshots>
         </repository>
     </repositories>
 
@@ -72,7 +75,7 @@
         </dependency>
         <!-- Last: DiscordSRV shades old libraries (SnakeYAML) that must not shadow Paper's in tests. -->
         <dependency>
-            <groupId>com.discordsrv</groupId>
+            <groupId>maven.modrinth</groupId>
             <artifactId>discordsrv</artifactId>
             <version>1.30.5</version>
             <scope>provided</scope>

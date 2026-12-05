@@ -25,9 +25,13 @@ permissions:
       nexusdiscord.staff: true
       nexusdiscord.admin.status: true
       nexusdiscord.admin.test: true
+      nexusdiscord.admin.sync: true
       nexusdiscord.admin.reload: true
   nexusdiscord.admin.status:
     description: "See the bridge status: transport, channels, queue and errors (/ndiscord status)."
+    default: op
+  nexusdiscord.admin.sync:
+    description: Sync the Discord roles of everyone online (/ndiscord syncall).
     default: op
   nexusdiscord.admin.test:
     description: Send a test message to a channel (/ndiscord test <channel>).
