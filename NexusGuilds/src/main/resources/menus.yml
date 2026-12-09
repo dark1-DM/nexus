@@ -1,0 +1,187 @@
+# ============================================================
+#  NexusGuilds menus. Same format as every Nexus menus.yml:
+#  - layout: one string per row (9 chars); each char is a slot, items below are keyed by that char.
+#  - '.' slots hold the list entries (pages are added automatically).
+#  - items can use `preset: <name>` from NexusMenus' menus.yml (filler, back, close, previous-page, ...).
+#  - Texts (titles, names, lore) are in messages.yml under `menus:`; the lang/ files can translate them.
+#  - Plugin actions are listed next to each menu.
+# ============================================================
+
+# Shown by /guild when you are not in a guild. Actions: create, invites, browse, top
+start:
+  layout:
+    - "a###i###b"
+    - "#n#v#o#t#"
+    - "b###B#x#a"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'x': {preset: close}
+    'i': {material: SHIELD}
+    'n': {material: LIME_DYE, action: create}
+    'v': {material: WRITABLE_BOOK, action: invites}
+    'o': {material: SPYGLASS, action: browse}
+    't': {material: GOLDEN_HELMET, action: top}
+
+# Main menu of your guild. Buttons your rank may not use are hidden.
+# Actions: members, invite, bank, settings, top, home, chat, upgrade, leave
+guild:
+  layout:
+    - "a###I###b"
+    - "#m#i#k#u#"
+    - "#h#c#s#t#"
+    - "b###l#x#a"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'x': {preset: close}
+    'I': {material: SHIELD}
+    'm': {material: PLAYER_HEAD, action: members}
+    'k': {material: GOLD_INGOT, action: bank}
+    'i': {material: LIME_DYE, action: invite}
+    'u': {material: EXPERIENCE_BOTTLE, action: upgrade}
+    'h': {material: RED_BED, action: home}
+    'c': {material: WRITABLE_BOOK, action: chat}
+    's': {material: COMPARATOR, action: settings}
+    't': {material: GOLDEN_HELMET, action: top}
+    'l': {material: OAK_DOOR, action: leave}
+
+# Members of your guild. Placeholders: <player> <rank> <status> <joined> <contributed>
+members:
+  layout-preset: list
+  member-item:
+    material: PLAYER_HEAD
+  empty-item:
+    material: STRUCTURE_VOID
+
+# Options for one member. Actions: promote, demote, kick, transfer
+member:
+  layout:
+    - "a###i###b"
+    - "#p#d#k#t#"
+    - "b###B#x#a"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'x': {preset: close}
+    'p': {material: GOLDEN_HELMET, action: promote}
+    'd': {material: LEATHER_HELMET, action: demote}
+    'k': {material: BARRIER, action: kick}
+    't': {material: NETHER_STAR, action: transfer}
+  info-item:
+    material: PLAYER_HEAD
+
+# Guild bank. 'D' slots hold the quick deposit amounts and 'W' the quick withdraw amounts (bank.quick-amounts in
+# config.yml, in order). Actions: custom-deposit, custom-withdraw
+bank:
+  layout:
+    - "a###i###b"
+    - "#D#D#D#c#"
+    - "#W#W#W#w#"
+    - "b#B#H#x#a"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'x': {preset: close}
+    'i': {material: GOLD_BLOCK}
+    'c': {material: EMERALD, action: custom-deposit}
+    'w': {material: REDSTONE, action: custom-withdraw}
+    'H': {material: BOOK}
+  deposit-item:
+    material: GOLD_NUGGET
+  withdraw-item:
+    material: GOLD_INGOT
+  history-item:
+    material: BOOK
+
+# Guild settings. Actions: open, friendly-fire, rename, tag, description, motd, sethome, disband
+settings:
+  layout:
+    - "a###i###b"
+    - "#o#f#r#t#"
+    - "#d#m#h#z#"
+    - "b###B#x#a"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'x': {preset: close}
+    'i': {material: COMPARATOR}
+    'o': {material: OAK_DOOR, action: open}
+    'f': {material: IRON_SWORD, action: friendly-fire}
+    'r': {material: NAME_TAG, action: rename}
+    't': {material: OAK_SIGN, action: tag}
+    'd': {material: PAPER, action: description}
+    'm': {material: BELL, action: motd}
+    'h': {material: RED_BED, action: sethome}
+    'z': {material: TNT, action: disband}
+
+# Pending invitations. Click accepts, right-click/shift-click declines. Action: decline-all
+invites:
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<#B#D#x#>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'x': {preset: close}
+    'D': {material: RED_DYE, action: decline-all}
+  invite-item:
+    material: PAPER
+  empty-item:
+    material: STRUCTURE_VOID
+
+# Online players without a guild that you can invite. Placeholders: <player>
+picker:
+  layout-preset: list
+  player-item:
+    material: PLAYER_HEAD
+  empty-item:
+    material: STRUCTURE_VOID
+
+# Open guilds you can join. Placeholders: <guild> <tag> <leader> <size> <max> <level> <bank> <description>
+browse:
+  layout-preset: list
+  guild-item:
+    material: SHIELD
+  empty-item:
+    material: STRUCTURE_VOID
+
+# Guild ranking. Placeholders: <place> and the same as browse. Action: sort
+top:
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<#B#S#x#>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'x': {preset: close}
+    'S': {material: HOPPER, action: sort}
+  guild-item:
+    material: SHIELD
+  empty-item:
+    material: STRUCTURE_VOID

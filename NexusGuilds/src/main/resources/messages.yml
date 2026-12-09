@@ -1,0 +1,500 @@
+# ============================================================
+#  NexusGuilds messages. Same format as NexusCore's messages.yml:
+#  MiniMessage, hex (&#RRGGBB) and legacy colours, <prefix>, [actionbar]/[title]/[sound] lines.
+#  Set a message to "" to disable it.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>GUILD</bold></gradient> <dark_gray>»</dark_gray> "
+
+guild:
+  ok: ""
+  created: "<prefix><#5CE1A0>Guild <white><guild></white> <dark_gray>[<tag>]</dark_gray> <#5CE1A0>created. Invite players with <white>/guild invite <player></white>."
+  invite-sent: "<prefix><gray>Invited <white><target></white> to <white><guild></white>. It expires in <white><seconds>s</white>."
+  invite-received:
+    - "<prefix><white><player></white> <gray>invited you to the guild <#4F8CFF><guild></#4F8CFF>."
+    - "<prefix><click:run_command:/guild accept <guild>><#5CE1A0>[Accept]</#5CE1A0></click> <click:run_command:/guild deny <guild>><#FF5C7A>[Decline]</#FF5C7A></click> <dark_gray>(<seconds>s)"
+  invite-denied-self: "<prefix><gray>You declined the invitation to <white><guild></white>."
+  invite-denied: "<prefix><gray><white><player></white> declined your invitation."
+  joined: "<prefix><#5CE1A0><player></#5CE1A0> <gray>joined the guild."
+  left: "<prefix><gray><white><player></white> left the guild."
+  left-self: "<prefix><gray>You left <white><guild></white>."
+  kicked: "<prefix><gray><white><player></white> was removed from the guild by <white><actor></white>."
+  kicked-self: "<prefix><#FF5C7A>You were removed from <white><guild></white> by <white><actor></white>."
+  promoted: "<prefix><gray><white><player></white> is now an <#FFB84D>officer</#FFB84D>."
+  demoted: "<prefix><gray><white><player></white> is a normal member again."
+  transferred: "<prefix><gray><white><player></white> is the new guild leader (handed over by <white><actor></white>)."
+  disbanded: "<prefix><#FF5C7A>The guild <white><guild></white> was disbanded."
+  disbanded-staff: "<prefix><#FF5C7A>The guild <white><guild></white> was disbanded by staff."
+  bank-refunded: "<prefix><gray>The guild bank balance of <white><amount></white> was paid out to you."
+  renamed: "<prefix><gray>The guild is now called <#4F8CFF><guild></#4F8CFF>."
+  tag-changed: "<prefix><gray>The guild tag is now <white>[<tag>]</white>."
+  description-changed: "<prefix><gray>The guild description was updated by <white><actor></white>."
+  motd-changed: "<prefix><gray>New message of the day: <white><text></white>"
+  motd: "<prefix><gray>Message of the day: <white><text></white>"
+  now-open: "<prefix><gray>The guild is now <#5CE1A0>open</#5CE1A0>: anyone can join with <white>/guild join <guild></white>."
+  now-closed: "<prefix><gray>The guild is now <#FF5C7A>invite only</#FF5C7A>."
+  ff-on: "<prefix><gray>Friendly fire is now <#FF5C7A>on</#FF5C7A>."
+  ff-off: "<prefix><gray>Friendly fire is now <#5CE1A0>off</#5CE1A0>."
+  home-set: "<prefix><gray>The guild home was set by <white><actor></white>."
+  teleported: "<prefix><gray>Welcome to the home of <#4F8CFF><guild></#4F8CFF>."
+  upgraded: "<prefix><#5CE1A0>The guild reached level <white><level></white>! <gray>It now holds up to <white><max></white> members."
+  member-online: "<prefix><gray><white><player></white> is online."
+  no-friendly-fire: "<prefix><#FF5C7A>You can't hurt <white><player></white>: friendly fire is off in your guild."
+
+error:
+  already-in-guild: "<prefix><#FF5C7A>You are already in a guild. Leave it first with /guild leave."
+  target-in-guild: "<prefix><#FF5C7A><player> is already in a guild."
+  not-in-guild: "<prefix><#FF5C7A>You are not in a guild."
+  no-rank: "<prefix><#FF5C7A>Your guild rank doesn't allow that."
+  invalid-name: "<prefix><#FF5C7A>That guild name isn't allowed. Use 3-16 letters, numbers, - and _."
+  invalid-tag: "<prefix><#FF5C7A>That tag isn't allowed. Use 2-5 letters or numbers."
+  name-taken: "<prefix><#FF5C7A>A guild with that name already exists."
+  guild-full: "<prefix><#FF5C7A>The guild is full. Upgrade it to hold more members."
+  no-invite: "<prefix><#FF5C7A>You have no pending invitation."
+  already-invited: "<prefix><#FF5C7A>That player already has an invitation from your guild."
+  self: "<prefix><#FF5C7A>You can't do that to yourself."
+  not-member: "<prefix><#FF5C7A>That player is not in your guild."
+  guild-not-found: "<prefix><#FF5C7A>No such guild."
+  not-open: "<prefix><#FF5C7A>That guild is invite only."
+  leader-cannot-leave: "<prefix><#FF5C7A>The leader can't leave. Hand the guild to someone else with /guild transfer, or disband it."
+  target-too-high: "<prefix><#FF5C7A>That member's rank is as high as yours or higher."
+  already-rank: "<prefix><#FF5C7A>That member already has that rank."
+  no-economy: "<prefix><#FF5C7A>No economy plugin is running, so money can't be used."
+  cannot-afford: "<prefix><#FF5C7A>You can't afford that."
+  bank-disabled: "<prefix><#FF5C7A>The guild bank is disabled."
+  bank-insufficient: "<prefix><#FF5C7A>The guild bank doesn't hold enough money."
+  bank-full: "<prefix><#FF5C7A>The guild bank is full."
+  invalid-amount: "<prefix><#FF5C7A>Enter an amount greater than zero."
+  max-level: "<prefix><#FF5C7A>The guild is already at the highest level."
+  no-home: "<prefix><#FF5C7A>The guild has no home yet. An officer can set one with /guild sethome."
+  home-world-missing: "<prefix><#FF5C7A>The world of the guild home doesn't exist anymore."
+  text-too-long: "<prefix><#FF5C7A>That text is too long."
+  disabled: "<prefix><#FF5C7A>That feature is disabled."
+  failed: "<prefix><#FF5C7A>That didn't work. See the console if it keeps happening."
+
+bank:
+  deposited: "<prefix><#5CE1A0>Deposited <white><amount></white>. <gray>Guild bank: <white><balance></white>"
+  withdrawn: "<prefix><#5CE1A0>Withdrew <white><amount></white>. <gray>Guild bank: <white><balance></white>"
+  balance: "<prefix><gray>Bank of <white><guild></white>: <#5CE1A0><balance>"
+
+chat:
+  format: "<dark_gray>[<#7F5AF0>Guild</#7F5AF0>] <gray>(<rank>) <#4F8CFF><player></#4F8CFF><dark_gray>: <white><message>"
+  spy-format: "<dark_gray>[<#7F5AF0>GuildSpy</#7F5AF0> <guild>] <gray><player>: <white><message>"
+  mode-on: "<prefix><gray>Guild chat <#5CE1A0>on</#5CE1A0>: everything you type goes to your guild. Use <white>/gc</white> to switch back."
+  mode-off: "<prefix><gray>Guild chat <#FF5C7A>off</#FF5C7A>."
+  spy-on: "<prefix><gray>Guild chat spy <#5CE1A0>on</#5CE1A0>."
+  spy-off: "<prefix><gray>Guild chat spy <#FF5C7A>off</#FF5C7A>."
+
+info:
+  header: "<prefix><#4F8CFF><guild></#4F8CFF> <dark_gray>[<tag>]</dark_gray> <gray>led by <white><leader></white>"
+  details: "<gray>  Level <white><level></white> <dark_gray>| <gray>Members <white><size>/<max></white> (<online> online) <dark_gray>| <gray>Bank <white><bank></white> <dark_gray>| <gray>Open <white><open></white> <dark_gray>| <gray>Friendly fire <white><ff></white>"
+  description: "<gray>  <italic><text>"
+  member: "<gray>  <#4F8CFF>●</#4F8CFF> <white><player></white> <dark_gray>(<rank>, <status>)"
+  list-header: "<prefix><gray>Guilds (<white><count></white>):"
+  list-entry: "<gray>  <#4F8CFF>●</#4F8CFF> <white><guild></white> <dark_gray>[<tag>] level <level>, <size>/<max> members, leader <leader>"
+  force-disbanded: "<prefix><#5CE1A0>Disbanded <white><guild></white>."
+  history-header: "<prefix><gray>Recent history of <white><guild></white>:"
+  history-entry: "<gray>  <dark_gray><time></dark_gray> <white><player></white> <gray><text>"
+
+command:
+  reloaded:
+    - "<prefix><#5CE1A0>NexusGuilds reloaded in <ms>ms."
+    - "[sound] success"
+
+prompt:
+  name: "<prefix><gray>Type a name for your guild in chat:"
+  tag: "<prefix><gray>Type a short tag (2-5 letters or numbers) in chat:"
+  deposit: "<prefix><gray>Type the amount to deposit in chat:"
+  withdraw: "<prefix><gray>Type the amount to withdraw in chat:"
+  rename: "<prefix><gray>Type the new guild name in chat:"
+  description: "<prefix><gray>Type the new description in chat:"
+  motd: "<prefix><gray>Type the new message of the day in chat:"
+
+confirm:
+  upgrade: "Upgrade the guild to level <next>?"
+  leave: "Leave <guild>?"
+  kick: "Remove <player> from the guild?"
+  transfer: "Make <player> the guild leader?"
+  disband: "Disband <guild>?"
+
+commands:
+  guild:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusGuilds</bold></gradient> <dark_gray>- commands"
+    menu:
+      usage: "/<label> menu"
+      description: "open the guild menu"
+    create:
+      usage: "/<label> create <name> <tag>"
+      description: "create a guild"
+    invite:
+      usage: "/<label> invite <player>"
+      description: "invite a player"
+    accept:
+      usage: "/<label> accept [guild]"
+      description: "accept an invitation"
+    deny:
+      usage: "/<label> deny [guild]"
+      description: "decline an invitation"
+    join:
+      usage: "/<label> join <guild>"
+      description: "join an open guild"
+    leave:
+      usage: "/<label> leave"
+      description: "leave your guild"
+    kick:
+      usage: "/<label> kick <player>"
+      description: "remove a member"
+    promote:
+      usage: "/<label> promote <player>"
+      description: "make a member an officer"
+    demote:
+      usage: "/<label> demote <player>"
+      description: "make an officer a member"
+    transfer:
+      usage: "/<label> transfer <player>"
+      description: "hand the guild to a member"
+    disband:
+      usage: "/<label> disband"
+      description: "disband your guild"
+    rename:
+      usage: "/<label> rename <name>"
+      description: "rename your guild"
+    tag:
+      usage: "/<label> tag <tag>"
+      description: "change the guild tag"
+    description:
+      usage: "/<label> description <text>"
+      description: "set the description"
+    motd:
+      usage: "/<label> motd <text>"
+      description: "set the message of the day"
+    open:
+      usage: "/<label> open"
+      description: "let anyone join"
+    close:
+      usage: "/<label> close"
+      description: "make the guild invite only"
+    friendlyfire:
+      usage: "/<label> friendlyfire <on|off>"
+      description: "allow or stop damage between members"
+    sethome:
+      usage: "/<label> sethome"
+      description: "set the guild home where you stand"
+    home:
+      usage: "/<label> home"
+      description: "teleport to the guild home"
+    deposit:
+      usage: "/<label> deposit <amount>"
+      description: "put money in the guild bank"
+    withdraw:
+      usage: "/<label> withdraw <amount>"
+      description: "take money from the guild bank"
+    balance:
+      usage: "/<label> balance"
+      description: "show the guild bank"
+    upgrade:
+      usage: "/<label> upgrade"
+      description: "raise the guild level"
+    chat:
+      usage: "/<label> chat [message]"
+      description: "send a guild message or toggle guild chat"
+    info:
+      usage: "/<label> info [guild]"
+      description: "show a guild"
+    members:
+      usage: "/<label> members [guild]"
+      description: "list members"
+    list:
+      usage: "/<label> list"
+      description: "list the biggest guilds"
+    top:
+      usage: "/<label> top"
+      description: "open the guild ranking"
+    invites:
+      usage: "/<label> invites"
+      description: "see your invitations"
+    history:
+      usage: "/<label> history"
+      description: "show the guild history"
+    spy:
+      usage: "/<label> spy"
+      description: "read other guilds' chat (staff)"
+    forcedisband:
+      usage: "/<label> forcedisband <guild>"
+      description: "disband a guild (staff)"
+    reload:
+      usage: "/<label> reload"
+      description: "reload NexusGuilds"
+  guildchat:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusGuilds</bold></gradient> <dark_gray>- guild chat"
+
+# Menu texts (title, item names and lore). Translate them in lang/messages_<code>.yml.
+menus:
+  start:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>GUILD</bold></gradient> <dark_gray>› <gray>Start"
+    items:
+      i:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold>Guilds</bold></gradient>"
+        lore:
+          - "<gray>You are not in a guild."
+          - "<gray>There are <white><guilds></white> guilds on the server."
+      n:
+        name: "<#5CE1A0><bold>Create a guild"
+        lore:
+          - "<gray>Costs <white><cost></white>."
+          - ""
+          - "<#5CE1A0>Click and type a name and a tag"
+      v:
+        name: "<#4F8CFF><bold>Invitations"
+        lore:
+          - "<gray>Waiting for you: <white><invites>"
+          - ""
+          - "<#4F8CFF>Click to open"
+      o:
+        name: "<#7F5AF0><bold>Open guilds"
+        lore:
+          - "<gray>Guilds anyone can join."
+          - ""
+          - "<#7F5AF0>Click to browse"
+      t:
+        name: "<#FFB84D><bold>Ranking"
+        lore:
+          - "<gray>The biggest guilds."
+          - ""
+          - "<#FFB84D>Click to open"
+  guild:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>GUILD</bold></gradient> <dark_gray>› <gray><guild>"
+    items:
+      I:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold><guild></bold></gradient> <dark_gray>[<tag>]"
+        lore:
+          - "<gray>Leader: <white><leader>"
+          - "<gray>Level: <white><level>"
+          - "<gray>Members: <white><size></white><dark_gray>/</dark_gray><white><max></white> <dark_gray>(<online> online)"
+          - "<gray>Bank: <white><bank>"
+          - "<gray>Your rank: <white><rank>"
+          - "<gray>Message: <white><motd>"
+      m:
+        name: "<#4F8CFF><bold>Members"
+        lore:
+          - "<gray>See everyone in the guild."
+          - ""
+          - "<#4F8CFF>Click to open"
+      i:
+        name: "<#5CE1A0><bold>Invite a player"
+        lore:
+          - "<gray>Pick an online player."
+          - ""
+          - "<#5CE1A0>Click to choose"
+      k:
+        name: "<#FFB84D><bold>Bank"
+        lore:
+          - "<gray>Balance: <white><bank>"
+          - ""
+          - "<#FFB84D>Click to open"
+      u:
+        name: "<#7F5AF0><bold>Upgrade guild"
+        lore:
+          - "<gray>Level <white><level></white> holds <white><max></white> members."
+          - "<gray>Next: <white><next_max></white> members for <white><next_cost></white>"
+          - ""
+          - "<#7F5AF0>Click to upgrade"
+      h:
+        name: "<#5CE1A0><bold>Guild home"
+        lore:
+          - "<gray>Home: <white><home>"
+          - ""
+          - "<#5CE1A0>Click to teleport"
+      c:
+        name: "<#7F5AF0><bold>Guild chat: <chat>"
+        lore:
+          - "<gray>When on, everything you type"
+          - "<gray>goes to the guild."
+          - ""
+          - "<#7F5AF0>Click to switch"
+      s:
+        name: "<#4F8CFF><bold>Settings"
+        lore:
+          - "<gray>Access, name, tag, home..."
+          - ""
+          - "<#4F8CFF>Click to open"
+      t:
+        name: "<#FFB84D><bold>Ranking"
+        lore:
+          - "<gray>The biggest guilds."
+      l:
+        name: "<#FF5C7A><bold>Leave guild"
+        lore:
+          - "<gray>You can be invited again."
+  members:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>GUILD</bold></gradient> <dark_gray>› <gray>Members"
+    member-item:
+      name: "<#4F8CFF><bold><player>"
+      lore:
+        - "<gray>Rank: <white><rank>"
+        - "<gray>Status: <white><status>"
+        - "<gray>Joined: <white><joined>"
+        - "<gray>Contributed: <white><contributed>"
+        - ""
+        - "<#4F8CFF>Click <gray>for options"
+    empty-item:
+      name: "<gray>Nobody here"
+  member:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>GUILD</bold></gradient> <dark_gray>› <gray><player>"
+    items:
+      p:
+        name: "<#FFB84D><bold>Promote to officer"
+        lore:
+          - "<gray>Officers can invite, kick and"
+          - "<gray>more (see config.yml)."
+      d:
+        name: "<#4F8CFF><bold>Demote to member"
+      k:
+        name: "<#FF5C7A><bold>Remove from guild"
+        lore:
+          - "<gray>Kicks <white><player></white> out."
+      t:
+        name: "<#7F5AF0><bold>Make leader"
+        lore:
+          - "<gray>You become an officer."
+    info-item:
+      name: "<#4F8CFF><bold><player>"
+      lore:
+        - "<gray>Rank: <white><rank>"
+        - "<gray>Status: <white><status>"
+        - "<gray>Contributed: <white><contributed>"
+  bank:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>GUILD</bold></gradient> <dark_gray>› <gray>Bank"
+    items:
+      i:
+        name: "<#FFB84D><bold>Bank of <guild>"
+        lore:
+          - "<gray>Balance: <white><balance>"
+          - "<gray>Limit: <white><limit>"
+      c:
+        name: "<#5CE1A0><bold>Deposit another amount"
+        lore:
+          - "<#5CE1A0>Click and type an amount"
+      w:
+        name: "<#FF5C7A><bold>Withdraw another amount"
+        lore:
+          - "<#FF5C7A>Click and type an amount"
+    history-empty: "<dark_gray>Nothing yet"
+    deposit-item:
+      name: "<#5CE1A0><bold>Deposit <amount>"
+      lore:
+        - "<gray>From your wallet to the bank."
+        - ""
+        - "<#5CE1A0>Click to deposit"
+    withdraw-item:
+      name: "<#FF5C7A><bold>Withdraw <amount>"
+      lore:
+        - "<gray>From the bank to your wallet."
+        - ""
+        - "<#FF5C7A>Click to withdraw"
+    history-item:
+      name: "<#4F8CFF><bold>Recent history"
+      lore:
+        - "<gray>Latest bank and member changes:"
+  settings:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>GUILD</bold></gradient> <dark_gray>› <gray>Settings"
+    items:
+      i:
+        name: "<#4F8CFF><bold><guild> <dark_gray>[<tag>]"
+        lore:
+          - "<gray>Description: <white><description>"
+          - "<gray>Message: <white><motd>"
+      o:
+        name: "<#4F8CFF><bold>Access: <open>"
+        lore:
+          - "<gray>Open guilds can be joined"
+          - "<gray>with /guild join."
+          - ""
+          - "<#4F8CFF>Click to switch"
+      f:
+        name: "<#FF5C7A><bold>Friendly fire: <ff>"
+        lore:
+          - "<gray>Whether members can hurt"
+          - "<gray>each other."
+          - ""
+          - "<#FF5C7A>Click to switch"
+      r:
+        name: "<#FFB84D><bold>Rename"
+        lore:
+          - "<gray>Costs <white><rename_cost></white>."
+          - ""
+          - "<#FFB84D>Click and type in chat"
+      t:
+        name: "<#FFB84D><bold>Change tag"
+        lore:
+          - "<gray>Costs <white><tag_cost></white>."
+          - ""
+          - "<#FFB84D>Click and type in chat"
+      d:
+        name: "<#4F8CFF><bold>Description"
+        lore:
+          - "<gray>Click and type in chat."
+      m:
+        name: "<#4F8CFF><bold>Message of the day"
+        lore:
+          - "<gray>Shown to members when they join."
+          - "<gray>Click and type in chat."
+      h:
+        name: "<#5CE1A0><bold>Set guild home"
+        lore:
+          - "<gray>Uses the spot where you stand."
+      z:
+        name: "<#FF5C7A><bold>Disband guild"
+        lore:
+          - "<gray>Ends the guild for everyone."
+          - "<gray>The bank is paid out to you."
+  invites:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>GUILD</bold></gradient> <dark_gray>› <gray>Invitations"
+    items:
+      D:
+        name: "<#FF5C7A><bold>Decline all"
+    invite-item:
+      name: "<#4F8CFF><bold><guild>"
+      lore:
+        - "<gray>From: <white><player>"
+        - "<gray>Expires in: <white><seconds>s"
+        - ""
+        - "<#5CE1A0>Click <gray>to accept"
+        - "<#FF5C7A>Right-click <gray>to decline (Java)"
+    empty-item:
+      name: "<gray>No invitations"
+  picker:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>GUILD</bold></gradient> <dark_gray>› <gray>Invite a player"
+    player-item:
+      name: "<#4F8CFF><bold><player>"
+      lore:
+        - "<#5CE1A0>Click <gray>to invite"
+    empty-item:
+      name: "<gray>Nobody to invite"
+  browse:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>GUILD</bold></gradient> <dark_gray>› <gray>Open guilds"
+    guild-item:
+      name: "<#4F8CFF><bold><guild> <dark_gray>[<tag>]"
+      lore:
+        - "<gray>Leader: <white><leader>"
+        - "<gray>Level <white><level></white>, members <white><size></white><dark_gray>/</dark_gray><white><max>"
+        - "<gray><description>"
+        - ""
+        - "<#5CE1A0>Click <gray>to join"
+    empty-item:
+      name: "<gray>No open guilds"
+  top:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>GUILD</bold></gradient> <dark_gray>› <gray>Ranking"
+    items:
+      S:
+        name: "<#FFB84D><bold>Sorted by: <order>"
+        lore:
+          - "<#FFB84D>Click to change"
+    guild-item:
+      name: "<#FFB84D>#<place> <#4F8CFF><bold><guild> <dark_gray>[<tag>]"
+      lore:
+        - "<gray>Leader: <white><leader>"
+        - "<gray>Level <white><level></white>, members <white><size></white><dark_gray>/</dark_gray><white><max>"
+        - "<gray>Bank: <white><bank>"
+    empty-item:
+      name: "<gray>No guilds yet"

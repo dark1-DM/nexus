@@ -1,0 +1,87 @@
+# ============================================================
+#  NexusGuilds configuration
+#  Messages are in messages.yml, menus in menus.yml.
+#  Reload with /guild reload or /nexus reload guilds.
+# ============================================================
+
+guild:
+  # Allowed guild names and tags (Java regular expressions). Tags show in %nexus_guild_tag%.
+  name-pattern: "[A-Za-z0-9_-]{3,16}"
+  tag-pattern: "[A-Za-z0-9]{2,5}"
+  min-name-length: 3
+  # Names nobody may use (case-insensitive).
+  blocked-names: ["admin", "staff", "server", "owner"]
+  max-description-length: 64
+  max-motd-length: 80
+  # Seconds an invitation stays valid.
+  invite-expire-seconds: 120
+  # Leaders may make their guild open so anyone can /guild join <name>.
+  allow-open-guilds: true
+  # Friendly fire between guild members: default for new guilds and whether leaders may change it.
+  default-friendly-fire: false
+  allow-friendly-fire-toggle: true
+
+# What things cost (needs an economy plugin through Vault or NexusEconomy; 0 = free).
+# nexusguilds.bypass.cost skips every cost.
+costs:
+  create: 0
+  rename: 0
+  set-tag: 0
+
+# The lowest rank that may do each thing: member, officer or leader. The leader can always do everything.
+ranks:
+  invite: officer
+  kick: officer
+  promote: leader
+  set-home: officer
+  home: member
+  motd: officer
+  description: officer
+  bank-deposit: member
+  bank-withdraw: officer
+  upgrade: leader
+  settings: leader
+  rename: leader
+
+# Guild levels: how many members fit and what the upgrade to that level costs (paid from the guild bank).
+levels:
+  1: {max-members: 10, cost: 0}
+  2: {max-members: 15, cost: 5000}
+  3: {max-members: 20, cost: 15000}
+  4: {max-members: 30, cost: 40000}
+  5: {max-members: 50, cost: 100000}
+
+bank:
+  enabled: true
+  # Largest balance a guild bank can hold. 0 = no limit.
+  max-balance: 0
+  # Amounts of the quick deposit/withdraw buttons (up to 3 are shown).
+  quick-amounts: [100, 1000, 10000]
+
+home:
+  # Warm-up in seconds. -1 uses NexusCore's teleport.delay-seconds.
+  delay-seconds: -1
+  cooldown-seconds: 10
+
+chat:
+  # /gc and guild chat mode.
+  enabled: true
+
+log:
+  # Lines of guild history (bank and member changes) that are kept per guild.
+  size: 15
+
+top:
+  # Guilds shown in /guild top and the ranking menu.
+  size: 50
+
+# Command names and aliases. Set enabled: false to turn a command off (restart or /guild reload).
+commands:
+  guild:
+    enabled: true
+    name: "guild"
+    aliases: ["g", "guilds"]
+  guildchat:
+    enabled: true
+    name: "gc"
+    aliases: ["guildchat"]

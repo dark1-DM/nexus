@@ -1,0 +1,69 @@
+name: NexusGuilds
+version: '${project.version}'
+main: dev.nexus.guilds.NexusGuilds
+api-version: '26.3'
+description: Persistent guilds with ranks, bank, levels, home and chat, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [Vault, NexusEconomy]
+
+# Commands (/guild, /gc) are registered at runtime so their names and aliases can be changed in config.yml.
+
+permissions:
+  nexusguilds.player:
+    description: Everything a normal player needs.
+    default: true
+    children:
+      nexusguilds.use: true
+      nexusguilds.command.create: true
+      nexusguilds.command.join: true
+      nexusguilds.command.chat: true
+      nexusguilds.command.home: true
+  nexusguilds.use:
+    description: Use /guild, open the guild menus, accept invitations and use the rank-based guild actions.
+    default: true
+  nexusguilds.command.create:
+    description: Create a guild (/guild create).
+    default: true
+  nexusguilds.command.join:
+    description: Join open guilds (/guild join).
+    default: true
+  nexusguilds.command.chat:
+    description: Guild chat (/gc, /guild chat).
+    default: true
+  nexusguilds.command.home:
+    description: Teleport to the guild home (/guild home).
+    default: true
+  nexusguilds.admin:
+    description: Every NexusGuilds admin permission.
+    default: op
+    children:
+      nexusguilds.player: true
+      nexusguilds.admin.spy: true
+      nexusguilds.admin.disband: true
+      nexusguilds.admin.reload: true
+      nexusguilds.bypass.cooldown: true
+      nexusguilds.bypass.delay: true
+      nexusguilds.bypass.cost: true
+      nexusguilds.bypass.closed: true
+  nexusguilds.admin.spy:
+    description: Read guild chat of guilds you are not in (/guild spy).
+    default: op
+  nexusguilds.admin.disband:
+    description: Disband any guild (/guild forcedisband <name>).
+    default: op
+  nexusguilds.admin.reload:
+    description: Reload NexusGuilds (/guild reload).
+    default: op
+  nexusguilds.bypass.cooldown:
+    description: No cooldown between guild home teleports.
+    default: op
+  nexusguilds.bypass.delay:
+    description: Teleport to the guild home without the warm-up.
+    default: op
+  nexusguilds.bypass.cost:
+    description: Create, rename and tag guilds without paying the fees (bank deposits are never free).
+    default: op
+  nexusguilds.bypass.closed:
+    description: Join a guild that is not open (/guild join).
+    default: op
