@@ -36,6 +36,7 @@ public final class ComposeMenu extends Menu {
         this.plugin = plugin;
         this.template = template;
         template.configure(this);
+        bedrockForm(false); // items are attached by clicking the own inventory, which a form can't do
     }
 
     private MailDraft draft() {

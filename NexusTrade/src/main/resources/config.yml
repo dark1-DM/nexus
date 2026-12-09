@@ -1,0 +1,55 @@
+# ============================================================
+#  NexusTrade configuration
+#  Messages are in messages.yml, menus in menus.yml.
+#  Reload with /trade reload or /nexus reload trade (running trades are cancelled; nothing is lost).
+# ============================================================
+
+trade:
+  # Seconds a trade request stays open.
+  request-expire-seconds: 60
+  # Seconds between two requests of the same player (nexustrade.bypass.cooldown skips it).
+  request-cooldown-seconds: 5
+  # Seconds the trade waits after both players accepted. Any change of an offer resets the accepts and the countdown.
+  countdown-seconds: 3
+  # A trade nobody touches for this long is cancelled (at least 30).
+  session-timeout-seconds: 300
+  # Players must stay within this many blocks of each other (0 = no limit, any world).
+  # nexustrade.bypass.distance skips it.
+  max-distance: 0
+  # Worlds (names) where trading is not allowed.
+  disabled-worlds: []
+
+items:
+  # Most different item stacks one player can offer (1-16, the trade menu has 16 slots per side).
+  max-items: 16
+  # Items that can never be traded (Bukkit material names).
+  blocked-materials:
+    - BEDROCK
+    - BARRIER
+    - COMMAND_BLOCK
+    - STRUCTURE_BLOCK
+    - JIGSAW
+    - SPAWNER
+
+money:
+  # Allow money in trades (needs an economy plugin through Vault or NexusEconomy).
+  enabled: true
+  # Most money one player can offer (0 = no limit).
+  max: 0
+  # Percent of the money a player receives that is kept by the server (0-100). Items are never taxed.
+  tax-percent: 0
+
+# What a trade costs each player (the money is taken out of the economy). nexustrade.bypass.fee skips it.
+costs:
+  fee: 0
+
+history:
+  # Days finished trades are kept in the trade log (0 = forever).
+  retention-days: 90
+
+# Command names. Change them if another plugin uses /trade.
+commands:
+  trade:
+    enabled: true
+    name: trade
+    aliases: [ntrade, tr]

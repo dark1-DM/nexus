@@ -1,0 +1,53 @@
+name: NexusTrade
+version: '${project.version}'
+main: dev.nexus.trade.NexusTrade
+api-version: '26.3'
+description: Safe player-to-player trading with a confirmation countdown, money and a trade log, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [Vault, NexusEconomy]
+
+# The command (/trade) is registered at runtime so its name and aliases can be changed in config.yml.
+
+permissions:
+  nexustrade.player:
+    description: Everything a normal player needs.
+    default: true
+    children:
+      nexustrade.use: true
+      nexustrade.money: true
+  nexustrade.use:
+    description: Ask for trades, answer requests and trade (/trade). Both players need it.
+    default: true
+  nexustrade.money:
+    description: Put money on offer in a trade.
+    default: true
+  nexustrade.admin:
+    description: Every NexusTrade admin permission.
+    default: op
+    children:
+      nexustrade.player: true
+      nexustrade.admin.history: true
+      nexustrade.admin.cancel: true
+      nexustrade.admin.reload: true
+      nexustrade.bypass.distance: true
+      nexustrade.bypass.cooldown: true
+      nexustrade.bypass.fee: true
+  nexustrade.admin.history:
+    description: Read the trade log of other players (/trade history <player>).
+    default: op
+  nexustrade.admin.cancel:
+    description: Cancel the running trade of a player (/trade forcecancel <player>).
+    default: op
+  nexustrade.admin.reload:
+    description: Reload NexusTrade (/trade reload).
+    default: op
+  nexustrade.bypass.distance:
+    description: Trade from any distance, even when trade.max-distance is set.
+    default: op
+  nexustrade.bypass.cooldown:
+    description: Send trade requests without waiting between them.
+    default: op
+  nexustrade.bypass.fee:
+    description: Trade without paying costs.fee.
+    default: op

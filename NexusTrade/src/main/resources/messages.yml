@@ -1,0 +1,229 @@
+# ============================================================
+#  NexusTrade messages. Same format as NexusCore's messages.yml:
+#  MiniMessage, hex (&#RRGGBB) and legacy colours, <prefix>, [actionbar]/[title]/[sound] lines.
+#  Set a message to "" to disable it.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>TRADE</bold></gradient> <dark_gray>»</dark_gray> "
+
+trade:
+  ok: ""
+  request-sent: "<prefix><gray>You asked <white><player></white> to trade. The request expires in <white><seconds>s</white>."
+  request-received:
+    - "<prefix><white><player></white> <gray>wants to trade with you."
+    - "<prefix><click:run_command:/trade accept <player>><#5CE1A0>[Accept]</#5CE1A0></click> <click:run_command:/trade deny <player>><#FF5C7A>[Decline]</#FF5C7A></click> <dark_gray>(<seconds>s)"
+  request-denied-self: "<prefix><gray>You declined the trade request of <white><player></white>."
+  request-denied: "<prefix><gray><white><player></white> declined your trade request."
+  request-withdrawn: "<prefix><gray>You withdrew your trade request."
+  request-expired: "<prefix><gray>Your trade request to <white><player></white> expired."
+  started: "<prefix><#5CE1A0>Trade with <white><player></white> started. <gray>Click items in your inventory to offer them."
+  completed: "<prefix><#5CE1A0>Trade with <white><player></white> complete. <gray>You gave: <white><gave></white><gray>. You got: <white><got></white><gray>."
+  offer-changed: "<prefix><#FFB84D>An offer changed because items or money are no longer available. Both of you must accept again."
+  toggled-off: "<prefix><gray>You no longer receive trade requests."
+  toggled-on: "<prefix><gray>You receive trade requests again."
+  forcecancelled: "<prefix><gray>The trade of <white><player></white> was cancelled."
+  cancelled-closed: "<prefix><#FF5C7A>The trade was cancelled: <white><player></white> closed the window. <gray>Nothing was taken."
+  cancelled-by: "<prefix><#FF5C7A>The trade was cancelled by <white><player></white>. <gray>Nothing was taken."
+  cancelled-quit: "<prefix><#FF5C7A>The trade was cancelled: <white><player></white> left. <gray>Nothing was taken."
+  cancelled-far: "<prefix><#FF5C7A>The trade was cancelled: you moved too far apart. <gray>Nothing was taken."
+  cancelled-timeout: "<prefix><#FF5C7A>The trade was cancelled because nothing happened for a while. <gray>Nothing was taken."
+  cancelled-death: "<prefix><#FF5C7A>The trade was cancelled: <white><player></white> died. <gray>Nothing was taken."
+  cancelled-staff: "<prefix><#FF5C7A>The trade was cancelled by staff. <gray>Nothing was taken."
+  cancelled-shutdown: "<prefix><#FF5C7A>The trade was cancelled because the server is stopping. <gray>Nothing was taken."
+  cancelled-reload: "<prefix><#FF5C7A>The trade was cancelled because trading was reloaded. <gray>Nothing was taken."
+  fail-items: "<prefix><#FF5C7A>The trade failed: offered items are no longer in the inventory. <gray>Nothing was taken."
+  fail-money: "<prefix><#FF5C7A>The trade failed: money could not be moved (not enough money or no economy). <gray>Nothing was taken."
+  fail-space: "<prefix><#FF5C7A>The trade failed: there is not enough room in an inventory. <gray>Everything was given back."
+  fail-error: "<prefix><#FF5C7A>The trade failed because of an error. <gray>Tell staff if it keeps happening."
+
+error:
+  disabled: "<prefix><#FF5C7A>Trading is turned off."
+  no-permission: "<prefix><#FF5C7A>You may not do that."
+  self: "<prefix><#FF5C7A>You can't trade with yourself."
+  offline: "<prefix><#FF5C7A>That player is not available for trading."
+  target-off: "<prefix><#FF5C7A>That player does not accept trade requests."
+  already-trading: "<prefix><#FF5C7A>You are already in a trade."
+  target-trading: "<prefix><#FF5C7A>That player is already in a trade."
+  world-disabled: "<prefix><#FF5C7A>Trading is not allowed in this world."
+  too-far: "<prefix><#FF5C7A>You must be closer to that player to trade."
+  cooldown: "<prefix><#FF5C7A>Wait a moment before asking again."
+  already-requested: "<prefix><#FF5C7A>You already have an open request. Wait for the answer or use /trade cancel."
+  no-request: "<prefix><#FF5C7A>There is no such trade request."
+  cancelled-by-plugin: "<prefix><#FF5C7A>You can't trade right now."
+  not-trading: "<prefix><#FF5C7A>You are not in a trade."
+  too-many-items: "<prefix><#FF5C7A>You can offer at most <max> different stacks."
+  blocked-item: "<prefix><#FF5C7A>That item can't be traded."
+  bad-money: "<prefix><#FF5C7A>That is not a valid amount of money."
+  no-economy: "<prefix><#FF5C7A>Money needs an economy plugin, and none is running."
+  no-item: "<prefix><#FF5C7A>There is no item there."
+  cannot-afford: "<prefix><#FF5C7A>You don't have that much money."
+  nothing-offered: "<prefix><#FF5C7A>Nobody offered anything yet."
+  countdown: "<prefix><#FF5C7A>Wait for the countdown."
+  failed: "<prefix><#FF5C7A>Something went wrong. Nothing was lost."
+  player-only: "<prefix><#FF5C7A>This command is for players."
+
+info:
+  history-header: "<prefix><gray>Last trades of <white><player></white> (<count>)"
+  history-entry: "<dark_gray>#<id> <gray><date> <white><a></white> gave <white><a-gave></white> <dark_gray>|</dark_gray> <white><b></white> gave <white><b-gave>"
+
+command:
+  reloaded:
+    - "<prefix><#5CE1A0>NexusTrade reloaded in <ms>ms."
+
+commands:
+  trade:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusTrade</bold></gradient> <dark_gray>- commands"
+    menu:
+      usage: "/<label> menu"
+      description: "open the trade menu"
+    request:
+      usage: "/<label> request <player>"
+      description: "ask a player to trade (or just /<label> <player>)"
+    accept:
+      usage: "/<label> accept [player]"
+      description: "accept a trade request"
+    deny:
+      usage: "/<label> deny [player]"
+      description: "decline a trade request"
+    cancel:
+      usage: "/<label> cancel"
+      description: "cancel your trade or your open request"
+    toggle:
+      usage: "/<label> toggle"
+      description: "turn trade requests on or off"
+    requests:
+      usage: "/<label> requests"
+      description: "open the requests waiting for you"
+    history:
+      usage: "/<label> history [player]"
+      description: "show your last trades"
+    forcecancel:
+      usage: "/<label> forcecancel <player>"
+      description: "cancel the trade of a player"
+    reload:
+      usage: "/<label> reload"
+      description: "reload NexusTrade"
+
+# Menu texts. Items are keyed by their layout character (or their name in menus.yml).
+menus:
+  start:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>TRADE</bold></gradient> <dark_gray>› <gray>Start"
+    state-on: "on"
+    state-off: "off"
+    items:
+      i:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold>Trading</bold></gradient>"
+        lore:
+          - "<gray>Swap items and money safely."
+          - "<gray>Nothing changes hands until"
+          - "<gray>both of you accepted."
+      n:
+        name: "<#5CE1A0><bold>Ask a player"
+        lore:
+          - "<gray>Pick someone who is online."
+          - ""
+          - "<#5CE1A0>Click to choose"
+      q:
+        name: "<#4F8CFF><bold>Requests"
+        lore:
+          - "<gray>Waiting for you: <white><requests>"
+          - ""
+          - "<#4F8CFF>Click to open"
+      h:
+        name: "<#7F5AF0><bold>My trades"
+        lore:
+          - "<gray>Your last trades."
+          - ""
+          - "<#7F5AF0>Click to open"
+      t:
+        name: "<#FFB84D><bold>Accept requests: <white><state>"
+        lore:
+          - "<gray>Switch off to stop others"
+          - "<gray>from asking you."
+          - ""
+          - "<#FFB84D>Click to switch"
+      w:
+        name: "<#FF5C7A><bold>Withdraw my request"
+        lore:
+          - "<gray>Cancels the request you sent."
+  picker:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>TRADE</bold></gradient> <dark_gray>› <gray>Ask a player"
+    state-ok: "<#5CE1A0>Click to ask"
+    state-off: "<#FF5C7A>Not accepting requests"
+    state-busy: "<#FFB84D>In a trade"
+    player-item:
+      name: "<#4F8CFF><bold><player>"
+      lore:
+        - "<state>"
+    empty-item:
+      name: "<gray>Nobody else is online"
+  requests:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>TRADE</bold></gradient> <dark_gray>› <gray>Requests"
+    request-item:
+      name: "<#4F8CFF><bold><player>"
+      lore:
+        - "<gray>Expires in <white><seconds>s"
+        - ""
+        - "<#5CE1A0>Left click <gray>to accept"
+        - "<#FF5C7A>Right click <gray>to decline"
+    empty-item:
+      name: "<gray>No requests"
+  history:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>TRADE</bold></gradient> <dark_gray>› <gray>Trades of <player>"
+    gave: "You gave:"
+    got: "You got:"
+    trade-item:
+      name: "<#4F8CFF><bold><player> <dark_gray>#<id>"
+      lore:
+        - "<dark_gray><date>"
+        - "<gray>Money given: <white><gave-money></white><gray>, got: <white><got-money>"
+    empty-item:
+      name: "<gray>No trades yet"
+  trade:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>TRADE</bold></gradient> <dark_gray>› <gray>with <player>"
+    take-back-hint: "<#FF5C7A>Click to take back"
+    prompt-money: "<prefix><gray>Type the amount of money to offer, 0 for none (or <white>cancel</white>)."
+    status:
+      open: "<gray>Make your offer, then accept"
+      waiting: "<#FFB84D>Waiting for <player>"
+      partner-ready: "<#5CE1A0><player> accepted"
+      countdown: "<#5CE1A0>Trading in <seconds>..."
+    items:
+      i:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold>Trade with <player></bold></gradient>"
+        lore:
+          - "<status>"
+          - ""
+          - "<gray>Click items in your inventory to offer"
+          - "<gray>them (right click: one more)."
+          - "<gray>Click an offered item to take it back."
+          - "<gray>Any change cancels the accepts."
+      "$":
+        name: "<#FFB84D><bold>Your money: <white><money-mine>"
+        lore:
+          - "<gray>Fee: <white><fee></white><gray>, tax on received money: <white><tax>%"
+          - ""
+          - "<#FFB84D>Click and type an amount"
+      y:
+        name: "<#FFB84D><bold><player>'s money: <white><money-theirs>"
+      c:
+        name: "<#FF5C7A><bold>Cancel the trade"
+        lore:
+          - "<gray>Nothing is taken."
+    ready-off-item:
+      name: "<#5CE1A0><bold>Accept"
+      lore:
+        - "<gray>You offer <white><items-mine></white> stacks and <white><money-mine>"
+        - "<gray>You get <white><items-theirs></white> stacks and <white><money-theirs>"
+        - ""
+        - "<#5CE1A0>Click to accept"
+    ready-on-item:
+      name: "<#5CE1A0><bold>You accepted"
+      lore:
+        - "<status>"
+        - ""
+        - "<#FFB84D>Click to take it back"
+    partner-waiting-item:
+      name: "<gray><player> has not accepted"
+    partner-ready-item:
+      name: "<#5CE1A0><bold><player> accepted"

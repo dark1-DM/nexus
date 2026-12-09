@@ -1,0 +1,83 @@
+# ============================================================
+#  NexusTrade menus. Same format as every Nexus menus.yml:
+#  - layout: one string per row (9 chars); each char is a slot, items below are keyed by that char.
+#  - '.' slots hold the list entries (pages are added automatically).
+#  - items can use `preset: <name>` from NexusMenus' menus.yml (filler, back, close, previous-page, ...).
+#  - Texts (titles, names, lore) are in messages.yml under `menus:`; the lang/ files can translate them.
+#  - Plugin actions are listed next to each menu.
+# ============================================================
+
+# What /trade opens. Placeholders: <requests> <state> <completed>. Actions: ask, requests, history, toggle, withdraw
+start:
+  layout:
+    - "a###i###b"
+    - "#n#q#h#t#"
+    - "b#w#B#x#a"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'x': {preset: close}
+    'i': {material: EMERALD}
+    'n': {material: PLAYER_HEAD, action: ask}
+    'q': {material: BOOK, action: requests}
+    'h': {material: CLOCK, action: history}
+    't': {material: LEVER, action: toggle}
+    'w': {material: BARRIER, action: withdraw}
+
+# Online players you can ask. Placeholders: <player> <state>
+picker:
+  layout-preset: list
+  player-item:
+    material: PLAYER_HEAD
+  empty-item:
+    material: STRUCTURE_VOID
+
+# Requests waiting for you. Left click accepts, right click declines. Placeholders: <player> <seconds>
+requests:
+  layout-preset: list
+  request-item:
+    material: PLAYER_HEAD
+  empty-item:
+    material: STRUCTURE_VOID
+
+# Finished trades. Placeholders: <player> <date> <id> <gave-money> <got-money>
+history:
+  layout-preset: list
+  trade-item:
+    material: PAPER
+  empty-item:
+    material: STRUCTURE_VOID
+
+# The trade window. Your offer is the 'm' slots, theirs the 't' slots.
+# 'i' status and countdown, '$' your money (action money), 'y' their money, 'r' your accept (action is built in),
+# 'o' their accept, 'c' cancel the trade. Items are put on offer by clicking them in your own inventory.
+# Placeholders: <player> <status> <seconds> <money-mine> <money-theirs> <items-mine> <items-theirs> <max-items> <tax> <fee>
+# Actions: money, cancel
+trade:
+  layout:
+    - "a###i###b"
+    - "mmmm#tttt"
+    - "mmmm#tttt"
+    - "mmmm#tttt"
+    - "mmmm#tttt"
+    - "$#r#c#o#y"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'i': {material: CLOCK}
+    '$': {material: GOLD_INGOT, action: money}
+    'y': {material: GOLD_NUGGET}
+    'c': {material: BARRIER, action: cancel}
+    'r': {preset: filler}
+    'o': {preset: filler}
+  ready-off-item:
+    material: GRAY_DYE
+  ready-on-item:
+    material: LIME_DYE
+  partner-waiting-item:
+    material: GRAY_STAINED_GLASS_PANE
+  partner-ready-item:
+    material: LIME_STAINED_GLASS_PANE
