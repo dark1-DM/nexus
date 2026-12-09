@@ -223,10 +223,11 @@ class NexusTradeTest {
         alice.teleport(new Location(server.getWorld("world"), 0, 64, 0));
         bob.teleport(new Location(server.getWorld("world"), 5, 64, 0));
         start(alice, bob);
-        bob.teleport(new Location(server.getWorld("world"), 80, 64, 0));
+        bob.setLocation(new Location(server.getWorld("world"), 80, 64, 0)); // moved without closing the window
         trade.tick();
         assertFalse(trade.isTrading(alice.getUniqueId()));
-        assertTrue(drain(alice).contains("too far"));
+        String said = drain(alice);
+        assertTrue(said.contains("too far"), said);
     }
 
     @Test
