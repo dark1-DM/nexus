@@ -1,0 +1,61 @@
+name: NexusMail
+version: '${project.version}'
+main: dev.nexus.mail.NexusMail
+api-version: '26.3'
+description: Offline mail with money and item attachments, a mailbox menu and a block list, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [Vault, NexusEconomy]
+
+# The command (/mail) is registered at runtime so its name and aliases can be changed in config.yml.
+
+permissions:
+  nexusmail.player:
+    description: Everything a normal player needs.
+    default: true
+    children:
+      nexusmail.use: true
+      nexusmail.command.send: true
+      nexusmail.command.block: true
+      nexusmail.attach.items: true
+      nexusmail.attach.money: true
+  nexusmail.use:
+    description: Open the mailbox and read, collect and delete your mail (/mail).
+    default: true
+  nexusmail.command.send:
+    description: Write and send mail (/mail send, /mail compose, the compose menu).
+    default: true
+  nexusmail.command.block:
+    description: Block players so they can't mail you (/mail block, unblock, blocks).
+    default: true
+  nexusmail.attach.items:
+    description: Attach items to mail.
+    default: true
+  nexusmail.attach.money:
+    description: Attach money to mail.
+    default: true
+  nexusmail.admin:
+    description: Every NexusMail admin permission.
+    default: op
+    children:
+      nexusmail.player: true
+      nexusmail.admin.sendall: true
+      nexusmail.admin.purge: true
+      nexusmail.admin.reload: true
+      nexusmail.bypass.postage: true
+      nexusmail.bypass.cooldown: true
+  nexusmail.admin.sendall:
+    description: Send a server announcement to every player who ever joined (/mail sendall).
+    default: op
+  nexusmail.admin.purge:
+    description: Remove expired mail now (/mail purge).
+    default: op
+  nexusmail.admin.reload:
+    description: Reload NexusMail (/mail reload).
+    default: op
+  nexusmail.bypass.postage:
+    description: Send mail without paying the postage.
+    default: op
+  nexusmail.bypass.cooldown:
+    description: Send mail without waiting between mails.
+    default: op

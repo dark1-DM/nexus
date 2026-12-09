@@ -1,0 +1,60 @@
+# ============================================================
+#  NexusMail configuration
+#  Messages are in messages.yml, menus in menus.yml.
+#  Reload with /mail reload or /nexus reload mail.
+# ============================================================
+
+mail:
+  # Largest message a player can write (10 or more).
+  max-message-length: 200
+  # Mails one player may keep in the inbox. Permission nexusmail.limit.<number> raises it (the highest one wins).
+  inbox-limit: 50
+  # Days until a mail expires (0 = never). Expired mail is deleted by the purge task below.
+  expire-days: 30
+  # Days until server announcements (/mail sendall) expire (0 = never).
+  sendall-expire-days: 14
+  # When a mail with uncollected money or items expires, send the attachments back to the sender (as a mail from the server).
+  return-expired-attachments: true
+  # Seconds a player must wait between two mails (nexusmail.bypass.cooldown skips it).
+  send-cooldown-seconds: 5
+  # Allow players to mail themselves.
+  allow-self: false
+  # Players may delete mail whose money or items they have not collected yet (the attachments are lost).
+  allow-delete-unclaimed: false
+  # Name shown for mail from the server (announcements and returned attachments).
+  system-sender-name: "Server"
+  # Ticks after joining until the "you have mail" notice is shown.
+  join-notice-delay-ticks: 60
+  # Minutes between runs of the task that removes expired mail.
+  purge-interval-minutes: 10
+
+# What sending costs (needs an economy plugin through Vault or NexusEconomy; 0 = free).
+# nexusmail.bypass.postage skips the postage.
+costs:
+  postage: 0
+  postage-per-item: 0
+
+# What players may attach. The compose menu shows up to 21 items.
+attachments:
+  items: true
+  money: true
+  max-items: 9
+  # Most money in one mail (0 = no limit).
+  max-money: 0
+  # Items that can never be mailed (Bukkit material names).
+  blocked-materials:
+    - BEDROCK
+    - BARRIER
+    - COMMAND_BLOCK
+    - STRUCTURE_BLOCK
+    - JIGSAW
+    - SPAWNER
+  # Largest stored size (characters of Base64) of the attached items of one mail. Protects the database from huge shulker boxes.
+  max-item-bytes: 40000
+
+# Command names. Change them if another plugin uses /mail.
+commands:
+  mail:
+    enabled: true
+    name: mail
+    aliases: [nmail, post]

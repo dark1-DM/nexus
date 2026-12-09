@@ -1,0 +1,138 @@
+# ============================================================
+#  NexusMail menus. Same format as every Nexus menus.yml:
+#  - layout: one string per row (9 chars); each char is a slot, items below are keyed by that char.
+#  - '.' slots hold the list entries (pages are added automatically).
+#  - items can use `preset: <name>` from NexusMenus' menus.yml (filler, back, close, previous-page, ...).
+#  - Texts (titles, names, lore) are in messages.yml under `menus:`; the lang/ files can translate them.
+#  - Plugin actions are listed next to each menu.
+# ============================================================
+
+# Your mailbox. Left click opens a mail, right click on a mail with a gift collects it.
+# Placeholders on the mails: <id> <player> <date> <money> <items> <expires>
+# Actions: compose, claim-all, clear, blocks
+inbox:
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<BnSgekC>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'S': {preset: search, unavailable: {preset: filler}}
+    'C': {preset: close}
+    'n': {material: WRITABLE_BOOK, action: compose}
+    'g': {material: CHEST, action: claim-all}
+    'e': {material: HOPPER, action: clear}
+    'k': {material: BARRIER, action: blocks}
+  mail-item:
+    material: PAPER
+  unread-item:
+    material: MAP
+  gift-item:
+    material: CHEST_MINECART
+  empty-item:
+    material: STRUCTURE_VOID
+
+# One mail. 'M' is the text, '.' the attached items, '$' the attached money.
+# Placeholders: <id> <player> <date> <money> <items> <state> <expires>. Actions: claim, reply, delete
+view:
+  layout:
+    - "a###I###b"
+    - "###M#$###"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "B#R#C#D#x"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'x': {preset: close}
+    'I': {material: PLAYER_HEAD}
+    'R': {material: FEATHER, action: reply}
+    'C': {material: LIME_DYE, action: claim}
+    'D': {material: LAVA_BUCKET, action: delete}
+  message-item:
+    material: WRITTEN_BOOK
+  money-item:
+    material: GOLD_INGOT
+
+# Writing a mail. 'r' recipient, 'm' text, '$' money, '.' the attached items (click one to detach it).
+# Items are attached by clicking them in your own inventory while this menu is open.
+# Placeholders: <player> <money> <items> <max-items> <postage> <length> <max>
+# Actions: recipient, message, money, clear, send
+compose:
+  layout:
+    - "a###i###b"
+    - "#r#m#$#c#"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#B#s#x#b"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'x': {preset: close}
+    'i': {material: BOOK}
+    'r': {material: PLAYER_HEAD, action: recipient}
+    'm': {material: WRITABLE_BOOK, action: message}
+    '$': {material: GOLD_INGOT, action: money}
+    'c': {material: LAVA_BUCKET, action: clear}
+    's': {material: LIME_DYE, action: send}
+
+# Choose who gets the mail. Placeholders: <player>. Actions: type
+picker:
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<B#T#S#C>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'S': {preset: search, unavailable: {preset: filler}}
+    'C': {preset: close}
+    'T': {material: NAME_TAG, action: type}
+  player-item:
+    material: PLAYER_HEAD
+  empty-item:
+    material: STRUCTURE_VOID
+
+# Players you blocked. Click one to unblock. Placeholders: <player>. Actions: add
+blocks:
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<#B#A#C#>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+    'A': {material: NAME_TAG, action: add}
+  player-item:
+    material: PLAYER_HEAD
+  empty-item:
+    material: STRUCTURE_VOID

@@ -1,0 +1,270 @@
+# ============================================================
+#  NexusMail messages. Same format as NexusCore's messages.yml:
+#  MiniMessage, hex (&#RRGGBB) and legacy colours, <prefix>, [actionbar]/[title]/[sound] lines.
+#  Set a message to "" to disable it.
+#  Text written by players is never read as MiniMessage.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>MAIL</bold></gradient> <dark_gray>»</dark_gray> "
+
+mail:
+  ok: ""
+  sent: "<prefix><#5CE1A0>Mail sent to <white><player></white>."
+  received:
+    - "<prefix><gray>You got new mail from <white><player></white>. <click:run_command:/mail inbox><#4F8CFF>[Open mailbox]</#4F8CFF></click>"
+  join-notice:
+    - "<prefix><gray>You have <white><unread></white> unread mail<gray> (<white><unclaimed></white> with a gift). <click:run_command:/mail inbox><#4F8CFF>[Open mailbox]</#4F8CFF></click>"
+  claimed: "<prefix><#5CE1A0>You collected the gift from <white><player></white> <gray>(money: <white><money></white>, items: <white><items></white>)."
+  deleted: "<prefix><gray>Mail <white>#<id></white> deleted."
+  cleared: "<prefix><gray>Removed <white><count></white> mail that was read and had nothing left to collect."
+  blocked: "<prefix><gray>You blocked <white><player></white>. They can no longer mail you."
+  unblocked: "<prefix><gray>You unblocked <white><player></white>."
+  sendall-done: "<prefix><#5CE1A0>Announcement delivered to <white><count></white> players."
+  purged: "<prefix><gray>Removed <white><deleted></white> expired mail, <white><returned></white> had gifts that went back to their senders."
+
+error:
+  self: "<prefix><#FF5C7A>You can't send mail to yourself."
+  no-permission-attach: "<prefix><#FF5C7A>You may not attach that to mail."
+  empty: "<prefix><#FF5C7A>The mail is empty. Write a message or attach money or items."
+  too-long: "<prefix><#FF5C7A>That message is too long (at most <max> characters)."
+  too-many-items: "<prefix><#FF5C7A>You can attach at most <max> items."
+  blocked-item: "<prefix><#FF5C7A>That item can't be mailed."
+  bad-money: "<prefix><#FF5C7A>That is not a valid amount of money."
+  items-changed: "<prefix><#FF5C7A>The items you attached are no longer in your inventory. Nothing was sent."
+  no-economy: "<prefix><#FF5C7A>Money and postage need an economy plugin, and none is running."
+  cannot-afford: "<prefix><#FF5C7A>You can't afford that (money plus postage)."
+  cooldown: "<prefix><#FF5C7A>Wait a moment before sending another mail."
+  recipient-blocks: "<prefix><#FF5C7A>That player doesn't accept mail from you."
+  inbox-full: "<prefix><#FF5C7A>That player's mailbox is full."
+  items-too-big: "<prefix><#FF5C7A>Those items are too big to mail (for example shulker boxes full of items)."
+  mail-not-found: "<prefix><#FF5C7A>No such mail."
+  already-claimed: "<prefix><#FF5C7A>You already collected that gift."
+  nothing-to-claim: "<prefix><#FF5C7A>There is nothing to collect."
+  no-space: "<prefix><#FF5C7A>Your inventory is full. Make some room and collect again."
+  has-unclaimed: "<prefix><#FF5C7A>Collect the gift first. Mail with a gift can't be deleted."
+  not-loaded: "<prefix><#FF5C7A>Your mailbox is still loading. Try again in a moment."
+  no-recipient: "<prefix><#FF5C7A>Choose who the mail is for first."
+  disabled: "<prefix><#FF5C7A>Mail is turned off."
+  failed: "<prefix><#FF5C7A>Something went wrong. Nothing was lost; try again and tell staff if it keeps happening."
+
+info:
+  list-header: "<prefix><gray>Mailbox: <white><count></white> mail, <white><unread></white> unread."
+  list-entry: "<click:run_command:/mail read <id>><dark_gray>#<id> <#FFB84D><flag> <gray><time> <white><player> <dark_gray>- <gray><preview></click>"
+  read:
+    - "<prefix><gray>Mail <white>#<id></white> from <white><player></white> <dark_gray>(<time>)"
+    - "<white><text>"
+  read-attachments: "<prefix><gray>Gift (<state>): money <white><money></white>, items <white><items></white>. <click:run_command:/mail claim <id>><#5CE1A0>[Collect]</#5CE1A0></click>"
+
+command:
+  reloaded:
+    - "<prefix><#5CE1A0>NexusMail reloaded in <ms>ms."
+
+commands:
+  mail:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusMail</bold></gradient> <dark_gray>- commands"
+    inbox:
+      usage: "/<label> inbox"
+      description: "open your mailbox"
+    compose:
+      usage: "/<label> compose [player]"
+      description: "write a mail with items and money"
+    send:
+      usage: "/<label> send <player> <message>"
+      description: "send a short text mail"
+    list:
+      usage: "/<label> list"
+      description: "list your mail in chat"
+    read:
+      usage: "/<label> read <id>"
+      description: "read a mail"
+    claim:
+      usage: "/<label> claim <id|all>"
+      description: "collect the money and items of a mail"
+    delete:
+      usage: "/<label> delete <id>"
+      description: "delete a mail"
+    clear:
+      usage: "/<label> clear"
+      description: "delete read mail with nothing left to collect"
+    block:
+      usage: "/<label> block <player>"
+      description: "stop a player from mailing you"
+    unblock:
+      usage: "/<label> unblock <player>"
+      description: "allow a player to mail you again"
+    blocks:
+      usage: "/<label> blocks"
+      description: "open your block list"
+    sendall:
+      usage: "/<label> sendall <message>"
+      description: "send an announcement to every player"
+    purge:
+      usage: "/<label> purge"
+      description: "remove expired mail now"
+    reload:
+      usage: "/<label> reload"
+      description: "reload NexusMail"
+
+# Menu texts. Items are keyed by their layout character (or their name in menus.yml).
+menus:
+  inbox:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>MAIL</bold></gradient> <dark_gray>› <gray>Mailbox"
+    items:
+      n:
+        name: "<#5CE1A0><bold>Write a mail"
+        lore:
+          - "<gray>Send a message, money or items."
+          - ""
+          - "<#5CE1A0>Click to start"
+      g:
+        name: "<#FFB84D><bold>Collect all gifts"
+        lore:
+          - "<gray>Mail with a gift: <white><unclaimed>"
+          - "<gray>Mails: <white><total></white><dark_gray>/</dark_gray><white><limit></white>, unread <white><unread>"
+          - ""
+          - "<#FFB84D>Click to collect"
+      e:
+        name: "<#4F8CFF><bold>Clean up"
+        lore:
+          - "<gray>Deletes mail that is read and"
+          - "<gray>has nothing left to collect."
+      k:
+        name: "<#FF5C7A><bold>Block list"
+        lore:
+          - "<gray>Players who can't mail you."
+          - ""
+          - "<#FF5C7A>Click to open"
+    mail-item:
+      name: "<gray>From <white><player> <dark_gray>#<id>"
+      lore:
+        - "<dark_gray><date>"
+        - "<gray>Gift: <white><money></white><gray>, items <white><items>"
+        - ""
+        - "<#4F8CFF>Click <gray>to read"
+    unread-item:
+      name: "<#4F8CFF><bold>NEW <white><player> <dark_gray>#<id>"
+      lore:
+        - "<dark_gray><date>"
+        - "<gray>Gift: <white><money></white><gray>, items <white><items>"
+        - ""
+        - "<#4F8CFF>Click <gray>to read"
+    gift-item:
+      name: "<#FFB84D><bold>GIFT <white><player> <dark_gray>#<id>"
+      lore:
+        - "<dark_gray><date>"
+        - "<gray>Money: <white><money></white><gray>, items: <white><items>"
+        - "<gray>Expires: <white><expires>"
+        - ""
+        - "<#4F8CFF>Left click <gray>to read"
+        - "<#FFB84D>Right click <gray>to collect"
+    empty-item:
+      name: "<gray>Your mailbox is empty"
+  view:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>MAIL</bold></gradient> <dark_gray>› <gray>Mail #<id>"
+    items:
+      I:
+        name: "<#4F8CFF><bold>From <player>"
+        lore:
+          - "<gray>Sent: <white><date>"
+          - "<gray>Expires: <white><expires>"
+      R:
+        name: "<#4F8CFF><bold>Reply"
+        lore:
+          - "<gray>Write a mail back to <white><player>."
+      C:
+        name: "<#5CE1A0><bold>Collect the gift"
+        lore:
+          - "<gray>Money: <white><money>"
+          - "<gray>Items: <white><items>"
+          - ""
+          - "<#5CE1A0>Click to collect"
+      D:
+        name: "<#FF5C7A><bold>Delete"
+        lore:
+          - "<gray>Removes this mail for good."
+    message-item:
+      name: "<#7F5AF0><bold>Message"
+      lore:
+        - ""
+    money-item:
+      name: "<#FFB84D><bold>Money: <white><money>"
+      lore:
+        - "<gray>State: <white><state>"
+  compose:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>MAIL</bold></gradient> <dark_gray>› <gray>Write a mail"
+    no-recipient: "nobody yet"
+    prompt-message: "<prefix><gray>Type your message in chat (or <white>cancel</white>)."
+    prompt-money: "<prefix><gray>Type the amount of money to attach, 0 for none (or <white>cancel</white>)."
+    detach-hint: "<#FF5C7A>Click to detach"
+    items:
+      i:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold>New mail</bold></gradient>"
+        lore:
+          - "<gray>To: <white><player>"
+          - "<gray>Money: <white><money>"
+          - "<gray>Items: <white><items></white><dark_gray>/</dark_gray><white><max-items>"
+          - "<gray>Postage: <white><postage>"
+          - ""
+          - "<gray>Attach items by clicking them in"
+          - "<gray>your own inventory (right click: +1)."
+      r:
+        name: "<#4F8CFF><bold>Recipient"
+        lore:
+          - "<gray>Now: <white><player>"
+          - ""
+          - "<#4F8CFF>Click to choose"
+      m:
+        name: "<#7F5AF0><bold>Message"
+        lore:
+          - "<gray>Characters: <white><length></white><dark_gray>/</dark_gray><white><max>"
+          - ""
+          - "<#7F5AF0>Click and type in chat"
+      "$":
+        name: "<#FFB84D><bold>Attach money"
+        lore:
+          - "<gray>Now: <white><money>"
+          - ""
+          - "<#FFB84D>Click and type an amount"
+      c:
+        name: "<#FF5C7A><bold>Start over"
+        lore:
+          - "<gray>Clears the text, money and items."
+      s:
+        name: "<#5CE1A0><bold>Send"
+        lore:
+          - "<gray>To: <white><player>"
+          - "<gray>Postage: <white><postage>"
+          - ""
+          - "<#5CE1A0>Click to send"
+  picker:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>MAIL</bold></gradient> <dark_gray>› <gray>Choose a player"
+    prompt-name: "<prefix><gray>Type the player's name in chat (or <white>cancel</white>)."
+    items:
+      T:
+        name: "<#4F8CFF><bold>Type a name"
+        lore:
+          - "<gray>For players who are offline."
+          - ""
+          - "<#4F8CFF>Click and type in chat"
+    player-item:
+      name: "<#4F8CFF><bold><player>"
+      lore:
+        - "<#5CE1A0>Click <gray>to choose"
+    empty-item:
+      name: "<gray>Nobody is online"
+  blocks:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>MAIL</bold></gradient> <dark_gray>› <gray>Block list"
+    prompt-name: "<prefix><gray>Type the name of the player to block (or <white>cancel</white>)."
+    items:
+      A:
+        name: "<#FF5C7A><bold>Block a player"
+        lore:
+          - "<gray>They can no longer mail you."
+          - ""
+          - "<#FF5C7A>Click and type a name"
+    player-item:
+      name: "<#FF5C7A><bold><player>"
+      lore:
+        - "<#5CE1A0>Click <gray>to unblock"
+    empty-item:
+      name: "<gray>You blocked nobody"

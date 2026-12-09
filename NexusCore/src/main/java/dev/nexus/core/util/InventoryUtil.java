@@ -154,4 +154,43 @@ public final class InventoryUtil {
         }
         return true;
     }
+
+    /**
+     * True when every entry of {@code slots} (inventory storage slot index to an expected stack) still holds a similar
+     * stack with at least that amount. Used by Trade and Mail to check that the items a player put on offer are still
+     * in their inventory just before they are taken. API 9.
+     */
+    public static boolean holdsSlots(Inventory inv, java.util.Map<Integer, ItemStack> slots) {
+        ItemStack[] items = contents(inv);
+        for (var entry : slots.entrySet()) {
+            int index = entry.getKey();
+            ItemStack expected = entry.getValue();
+            if (index < 0 || index >= items.length || expected == null) {
+                return false;
+            }
+            ItemStack have = items[index];
+            if (have == null || have.getType().isAir() || !have.isSimilar(expected) || have.getAmount() < expected.getAmount()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Takes the stacks of {@code slots} out of the inventory (see {@link #holdsSlots}). All or nothing: when anything
+     * changed, nothing is taken and false is returned. API 9.
+     */
+    public static boolean takeSlots(Inventory inv, java.util.Map<Integer, ItemStack> slots) {
+        if (!holdsSlots(inv, slots)) {
+            return false;
+        }
+        ItemStack[] items = contents(inv);
+        for (var entry : slots.entrySet()) {
+            ItemStack have = items[entry.getKey()];
+            int left = have.getAmount() - entry.getValue().getAmount();
+            items[entry.getKey()] = left <= 0 ? null : have.asQuantity(left);
+        }
+        setContents(inv, items);
+        return true;
+    }
 }
