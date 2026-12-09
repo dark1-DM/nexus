@@ -28,6 +28,10 @@ The full roadmap (21 plugins in six phases) is in the plan document. Phase 1 (Ne
 | NexusAdmin | ✅ Phase 5 – new: `/nexus admin` dashboard for players, every plugin, integrations, database, log and debug tools |
 | Shop admin editor, integration testing | ✅ Stage 10 – done |
 | Integrations, Bedrock, performance, security | ✅ Phase 6 – WorldEdit claim selections, BlueMap markers, DecentHolograms crate holograms; tested live with 17 external plugins, a Bedrock client, 40 players and a security pass |
+| NexusParty | ✅ Social plugins (2.0) – new: parties, party chat, friendly-fire control, teleports, open parties, GUI |
+| NexusGuilds | ✅ Social plugins (2.0) – new: guilds with ranks, bank, levels, home, chat, history, ranking, GUI |
+| NexusMail | ✅ Social plugins (2.0) – new: offline mail with item and money attachments, mailbox/compose menus, block list |
+| NexusTrade | ✅ Social plugins (2.0) – new: two-player trade window with confirmation countdown, money, tax/fee, trade log |
 
 ## Version compatibility
 

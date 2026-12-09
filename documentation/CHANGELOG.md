@@ -1,5 +1,35 @@
 # Changelog
 
+## Social plugins – NexusParty, NexusGuilds, NexusMail, NexusTrade (2026-12-09)
+
+Four new plugins (modules 24-27), all with a full GUI, a command system, permissions, `messages.yml`/`menus.yml`
+texts and database storage through NexusCore (SQLite or MySQL). 515 unit tests in the whole build (92 new), live tests
+on Paper 26.3 with MariaDB: 53/53 (`testing/ingame/s6.js`). See the per-plugin documents.
+
+### New
+- **NexusParty**: parties with invitations, party chat, friendly-fire control, party teleports, open parties.
+- **NexusGuilds**: guilds with ranks, bank, levels, home, chat, history and ranking, stored in the database.
+- **NexusMail**: offline mail with money and item attachments, mailbox/compose menus, block list, expiry that returns
+  gifts to the sender, server announcements.
+- **NexusTrade**: two-player trade window with a confirmation countdown, money, tax/fee, trade log; nothing is taken
+  until the final step and every failure undoes the steps already done.
+- **NexusCore API 9**: `InventoryUtil.holdsSlots` / `takeSlots` (check and take items by inventory slot, all or nothing).
+- **NexusMenus**: `Menu.onBottomClick(MenuClick)` hook, called for clicks in the player's own inventory while a menu is
+  open (menus still never let items move). Used by the mail compose menu and the trade window.
+
+### Fixes found by the live tests
+- The guild menu title showed the raw text `<guild>`.
+- Mail compose and trade window texts showed raw `<max-items>`, `<money-mine>`, `<items-mine>`: placeholder names are
+  stored with `_` instead of `-`, so templates must use `<max_items>`. Every menu test of the four plugins now fails
+  on any raw `<placeholder>` text.
+
+### Known limits
+- NexusGuilds keeps guilds in a per-server cache: run one server per database (bank balances stay correct either way).
+- Bedrock clients were not used in this run. The compose and trade menus stay chest menus on Bedrock (attaching items
+  needs clicks in the own inventory).
+- The NexusAdmin unit test `pluginsIntegrationsDatabaseAndLogMenus` failed once under heavy load in a full parallel
+  build and passed on every rerun (it waits for an asynchronous log load).
+
 ## Phase 6 – Integrations, Bedrock, performance, security, release (2026-12-02)
 
 Last phase of the 21-plugin roadmap: the external integrations that were only detected so far now work, and the whole

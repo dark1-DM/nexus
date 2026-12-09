@@ -360,6 +360,49 @@ Discord commands (`!status`, `!profile`...) are limited by Discord roles in conf
 
 Buttons that run another plugin's command also need that plugin's permission (for example `nexuseconomy.admin.give` to give money).
 
+## NexusParty
+
+| Permission | Default | Description |
+|---|---|---|
+| `nexusparty.player` | everyone | Everything a normal player needs. |
+| `nexusparty.use` | everyone | `/party`, the menus, accept, leave, leader actions in your own party. |
+| `nexusparty.command.create` / `invite` / `join` / `chat` / `tp` | everyone | The matching sub-commands. |
+| `nexusparty.size.<n>`, `nexusparty.size.unlimited` | nobody | Party size a leader may have (numeric limit, meta key `nexusparty-size`). |
+| `nexusparty.admin` | op | All of: `nexusparty.admin.list`, `.info`, `.spy`, `.disband`, `.reload`. |
+| `nexusparty.bypass.cooldown`, `.delay`, `.invites-off`, `.invite-range`, `.closed` | op | Skip teleport cooldown / warm-up, invite players with invitations off, ignore the invite range, join closed parties. |
+
+## NexusGuilds
+
+| Permission | Default | Description |
+|---|---|---|
+| `nexusguilds.player` | everyone | Everything a normal player needs. |
+| `nexusguilds.use` | everyone | `/guild`, the menus, invitations and the rank-based actions (ranks are set in `config.yml`). |
+| `nexusguilds.command.create` / `join` / `chat` / `home` | everyone | The matching sub-commands. |
+| `nexusguilds.admin` | op | All of: `nexusguilds.admin.spy`, `.disband`, `.reload`. |
+| `nexusguilds.bypass.cooldown`, `.delay`, `.cost`, `.closed` | op | Skip home cooldown / warm-up, skip creation/rename/tag fees (never bank deposits), join guilds that are not open. |
+
+## NexusMail
+
+| Permission | Default | Description |
+|---|---|---|
+| `nexusmail.player` | everyone | Everything a normal player needs. |
+| `nexusmail.use` | everyone | Mailbox, read, collect, delete. |
+| `nexusmail.command.send` / `block` | everyone | Write and send mail / block list. |
+| `nexusmail.attach.items`, `nexusmail.attach.money` | everyone | Attach items / money to mail. |
+| `nexusmail.limit.<n>` | nobody | Largest mailbox (numeric limit, meta key `nexusmail-limit`). |
+| `nexusmail.admin` | op | All of: `nexusmail.admin.sendall`, `.purge`, `.reload`. |
+| `nexusmail.bypass.postage`, `.cooldown` | op | Send without postage / without waiting. |
+
+## NexusTrade
+
+| Permission | Default | Description |
+|---|---|---|
+| `nexustrade.player` | everyone | Everything a normal player needs. |
+| `nexustrade.use` | everyone | Ask, answer and trade (both players need it). |
+| `nexustrade.money` | everyone | Offer money in a trade. |
+| `nexustrade.admin` | op | All of: `nexustrade.admin.history`, `.cancel`, `.reload`. |
+| `nexustrade.bypass.distance`, `.cooldown`, `.fee` | op | Trade from any distance, skip the request cooldown, skip `costs.fee`. |
+
 ## Numeric limits
 
 Limits such as "how many homes" are granted with numbered nodes, and the highest one wins:
@@ -371,4 +414,5 @@ nexushomes.limit.unlimited
 ```
 
 With LuckPerms, a meta key can be used instead (for example `/lp group vip meta set nexushomes-limit 10`).
+Other numbered nodes: `nexusparty.size.<n>` (party size) and `nexusmail.limit.<n>` (mailbox size).
 Each plugin's documentation lists its exact nodes and meta keys.

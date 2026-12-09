@@ -16,6 +16,18 @@ All Nexus plugins (and your own add-ons) build on NexusCore's API. Plugins with 
 Require a minimum API version with `nexus.versions().require(this, 2)` (disables your plugin with a clear message on
 an older NexusCore).
 
+## Social plugins additions (API version 9)
+
+- `InventoryUtil.holdsSlots(inventory, Map<Integer, ItemStack>)` is true when every inventory storage slot still holds
+  a similar stack with at least the expected amount; `InventoryUtil.takeSlots(inventory, map)` takes those stacks, all or
+  nothing. NexusMail and NexusTrade use them to take exactly what the player put on offer and to notice items that moved.
+- `Menu.onBottomClick(MenuClick)` (protected, empty by default) runs when the player clicks their own inventory while a
+  menu is open (`click.slot()` is the inventory slot). The click is still cancelled; use it to read the clicked stack,
+  never to move it.
+- Placeholder names are stored lower-case with `-` replaced by `_`: `Placeholders.add("max-items", 9)` is used as
+  `<max_items>` in templates.
+- `nexus.versions().require(this, 9)` for plugins that need these.
+
 ## Phase 6 additions (API version 5)
 
 API 5 only adds; nothing from API 4 changed. Require it with `nexus.versions().require(this, 5)` when you use them.
