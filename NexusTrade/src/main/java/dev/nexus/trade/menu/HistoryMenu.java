@@ -68,8 +68,8 @@ public final class HistoryMenu extends PaginatedMenu {
             double gotMoney = iAmA ? e.bMoney() : e.aMoney();
             Placeholders ph = Placeholders.create().add("player", partner).add("date", fmt.format(new Date(e.at())))
                     .add("id", e.id())
-                    .add("gave-money", eco.isAvailable() ? eco.format(gaveMoney) : String.valueOf(gaveMoney))
-                    .add("got-money", eco.isAvailable() ? eco.format(gotMoney) : String.valueOf(gotMoney));
+                    .add("gave_money", eco.isAvailable() ? eco.format(gaveMoney) : String.valueOf(gaveMoney))
+                    .add("got_money", eco.isAvailable() ? eco.format(gotMoney) : String.valueOf(gotMoney));
             ItemBuilder b = ItemBuilder.from(template.item("trade-item", ph));
             for (String line : wrapped("gave", gave)) {
                 b.addLore(List.of("<dark_gray>▏ <gray><line>"), Placeholders.of("line", line));

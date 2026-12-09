@@ -68,11 +68,11 @@ public final class TradeMenu extends Menu {
         }
         double tax = plugin.trade().settings().taxPercent();
         double fee = plugin.nexus().permissions().has(viewer, "nexustrade.bypass.fee") ? 0 : plugin.trade().settings().fee();
-        return Placeholders.create().add("player", theirs.name()).add("status", status).add("seconds", session.countdown())
-                .add("money-mine", eco.isAvailable() ? eco.format(mine.money()) : String.valueOf(mine.money()))
-                .add("money-theirs", eco.isAvailable() ? eco.format(theirs.money()) : String.valueOf(theirs.money()))
-                .add("items-mine", mine.items().size()).add("items-theirs", theirs.items().size())
-                .add("max-items", plugin.trade().settings().maxItems())
+        return Placeholders.create().add("player", theirs.name()).parsed("status", status).add("seconds", session.countdown())
+                .add("money_mine", eco.isAvailable() ? eco.format(mine.money()) : String.valueOf(mine.money()))
+                .add("money_theirs", eco.isAvailable() ? eco.format(theirs.money()) : String.valueOf(theirs.money()))
+                .add("items_mine", mine.items().size()).add("items_theirs", theirs.items().size())
+                .add("max_items", plugin.trade().settings().maxItems())
                 .add("tax", tax).add("fee", eco.isAvailable() ? eco.format(fee) : String.valueOf(fee));
     }
 

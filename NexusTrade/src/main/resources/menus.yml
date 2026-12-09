@@ -42,7 +42,7 @@ requests:
   empty-item:
     material: STRUCTURE_VOID
 
-# Finished trades. Placeholders: <player> <date> <id> <gave-money> <got-money>
+# Finished trades. Placeholders: <player> <date> <id> <gave_money> <got_money>
 history:
   layout-preset: list
   trade-item:
@@ -53,7 +53,7 @@ history:
 # The trade window. Your offer is the 'm' slots, theirs the 't' slots.
 # 'i' status and countdown, '$' your money (action money), 'y' their money, 'r' your accept (action is built in),
 # 'o' their accept, 'c' cancel the trade. Items are put on offer by clicking them in your own inventory.
-# Placeholders: <player> <status> <seconds> <money-mine> <money-theirs> <items-mine> <items-theirs> <max-items> <tax> <fee>
+# Placeholders: <player> <status> <seconds> <money_mine> <money_theirs> <items_mine> <items_theirs> <max_items> <tax> <fee>
 # Actions: money, cancel
 trade:
   layout:

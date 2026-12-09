@@ -150,7 +150,7 @@ public final class TradeCommands {
             for (TradeRepository.Entry e : list) {
                 plugin.messages().send(viewer, "info.history-entry", Placeholders.create().add("id", e.id())
                         .add("date", fmt.format(new Date(e.at()))).add("a", e.aName()).add("b", e.bName())
-                        .add("a-gave", e.aItems() + " + " + e.aMoney()).add("b-gave", e.bItems() + " + " + e.bMoney()));
+                        .add("a_gave", e.aItems() + " + " + e.aMoney()).add("b_gave", e.bItems() + " + " + e.bMoney()));
             }
         }));
     }

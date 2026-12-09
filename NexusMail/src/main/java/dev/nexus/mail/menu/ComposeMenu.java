@@ -57,7 +57,7 @@ public final class ComposeMenu extends Menu {
         Placeholders ph = Placeholders.create()
                 .add("player", draft.recipientName() == null ? plugin.messages().text("menus.compose.no-recipient", "nobody yet", viewer) : draft.recipientName())
                 .add("money", eco.isAvailable() ? eco.format(draft.money()) : String.valueOf(draft.money()))
-                .add("items", draft.items().size()).add("max-items", settings.maxItems())
+                .add("items", draft.items().size()).add("max_items", settings.maxItems())
                 .add("postage", eco.isAvailable() ? eco.format(postage) : String.valueOf(postage))
                 .add("length", draft.message().length()).add("max", settings.maxMessageLength());
         Map<String, Consumer<MenuClick>> actions = new HashMap<>();

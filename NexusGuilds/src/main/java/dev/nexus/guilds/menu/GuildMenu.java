@@ -22,16 +22,25 @@ public final class GuildMenu extends Menu {
 
     private final NexusGuilds plugin;
     private final MenuTemplate template;
+    private final Placeholders titlePlaceholders;
 
     public GuildMenu(NexusGuilds plugin) {
-        this(plugin, MenuTemplate.from(plugin.menus().getSection("guild")));
+        this(plugin, MenuTemplate.from(plugin.menus().getSection("guild")), Placeholders.create());
     }
 
-    private GuildMenu(NexusGuilds plugin, MenuTemplate template) {
-        super(plugin, template.title(Placeholders.create()), template.rows());
+    private GuildMenu(NexusGuilds plugin, MenuTemplate template, Placeholders titlePlaceholders) {
+        super(plugin, template.title(titlePlaceholders), template.rows());
         this.plugin = plugin;
         this.template = template;
+        this.titlePlaceholders = titlePlaceholders;
         template.configure(this);
+    }
+
+    /** The title shows the guild name, so it is filled in when the menu opens (the guild may have been renamed). */
+    @Override
+    public boolean open(Player player) {
+        plugin.guilds().guildOf(player.getUniqueId()).ifPresent(g -> titlePlaceholders.add("guild", g.name()).add("tag", g.tag()));
+        return super.open(player);
     }
 
     @Override

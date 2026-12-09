@@ -67,7 +67,7 @@ view:
 
 # Writing a mail. 'r' recipient, 'm' text, '$' money, '.' the attached items (click one to detach it).
 # Items are attached by clicking them in your own inventory while this menu is open.
-# Placeholders: <player> <money> <items> <max-items> <postage> <length> <max>
+# Placeholders: <player> <money> <items> <max_items> <postage> <length> <max>
 # Actions: recipient, message, money, clear, send
 compose:
   layout:

@@ -59,6 +59,32 @@ class NexusGuildsTest {
         server.getScheduler().performTicks(2);
     }
 
+
+    /** Fails when a menu shows text such as "<money_mine>": a placeholder nobody filled in. */
+    private void assertNoRawPlaceholders() {
+        for (PlayerMock p : server.getOnlinePlayers().stream().filter(o -> o instanceof PlayerMock).map(o -> (PlayerMock) o).toList()) {
+            Inventory inv = p.getOpenInventory().getTopInventory();
+            if (inv == null || inv.getHolder() == null || inv.getSize() < 9) {
+                continue;
+            }
+            StringBuilder text = new StringBuilder(TextFormatter.plain(p.getOpenInventory().title())).append('\n');
+            for (ItemStack item : inv.getContents()) {
+                if (item != null && item.getItemMeta() != null) {
+                    if (item.getItemMeta().displayName() != null) {
+                        text.append(TextFormatter.plain(item.getItemMeta().displayName())).append('\n');
+                    }
+                    if (item.getItemMeta().lore() != null) {
+                        item.getItemMeta().lore().forEach(l -> text.append(TextFormatter.plain(l)).append('\n'));
+                    }
+                }
+            }
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("<[a-z][a-z_]*>").matcher(text);
+            if (m.find()) {
+                org.junit.jupiter.api.Assertions.fail("unreplaced placeholder " + m.group() + " in the menu of " + p.getName() + ":\n" + text);
+            }
+        }
+    }
+
     private PlayerMock join(String name) {
         PlayerMock p = server.addPlayer(name);
         settle();
@@ -100,6 +126,7 @@ class NexusGuildsTest {
         assertTrue(slot >= 0, "item '" + itemName + "' exists");
         p.simulateInventoryClick(p.getOpenInventory(), ClickType.LEFT, slot);
         server.getScheduler().performTicks(1);
+        assertNoRawPlaceholders();
     }
 
     private void config(String path, Object value) {

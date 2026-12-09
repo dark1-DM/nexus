@@ -202,7 +202,7 @@ menus:
         lore:
           - "<gray>To: <white><player>"
           - "<gray>Money: <white><money>"
-          - "<gray>Items: <white><items></white><dark_gray>/</dark_gray><white><max-items>"
+          - "<gray>Items: <white><items></white><dark_gray>/</dark_gray><white><max_items>"
           - "<gray>Postage: <white><postage>"
           - ""
           - "<gray>Attach items by clicking them in"

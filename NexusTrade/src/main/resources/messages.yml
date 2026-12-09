@@ -64,7 +64,7 @@ error:
 
 info:
   history-header: "<prefix><gray>Last trades of <white><player></white> (<count>)"
-  history-entry: "<dark_gray>#<id> <gray><date> <white><a></white> gave <white><a-gave></white> <dark_gray>|</dark_gray> <white><b></white> gave <white><b-gave>"
+  history-entry: "<dark_gray>#<id> <gray><date> <white><a></white> gave <white><a_gave></white> <dark_gray>|</dark_gray> <white><b></white> gave <white><b_gave>"
 
 command:
   reloaded:
@@ -176,7 +176,7 @@ menus:
       name: "<#4F8CFF><bold><player> <dark_gray>#<id>"
       lore:
         - "<dark_gray><date>"
-        - "<gray>Money given: <white><gave-money></white><gray>, got: <white><got-money>"
+        - "<gray>Money given: <white><gave_money></white><gray>, got: <white><got_money>"
     empty-item:
       name: "<gray>No trades yet"
   trade:
@@ -199,13 +199,13 @@ menus:
           - "<gray>Click an offered item to take it back."
           - "<gray>Any change cancels the accepts."
       "$":
-        name: "<#FFB84D><bold>Your money: <white><money-mine>"
+        name: "<#FFB84D><bold>Your money: <white><money_mine>"
         lore:
           - "<gray>Fee: <white><fee></white><gray>, tax on received money: <white><tax>%"
           - ""
           - "<#FFB84D>Click and type an amount"
       y:
-        name: "<#FFB84D><bold><player>'s money: <white><money-theirs>"
+        name: "<#FFB84D><bold><player>'s money: <white><money_theirs>"
       c:
         name: "<#FF5C7A><bold>Cancel the trade"
         lore:
@@ -213,8 +213,8 @@ menus:
     ready-off-item:
       name: "<#5CE1A0><bold>Accept"
       lore:
-        - "<gray>You offer <white><items-mine></white> stacks and <white><money-mine>"
-        - "<gray>You get <white><items-theirs></white> stacks and <white><money-theirs>"
+        - "<gray>You offer <white><items_mine></white> stacks and <white><money_mine>"
+        - "<gray>You get <white><items_theirs></white> stacks and <white><money_theirs>"
         - ""
         - "<#5CE1A0>Click to accept"
     ready-on-item:

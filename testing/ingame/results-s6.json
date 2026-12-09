@@ -1,0 +1,247 @@
+[
+ {
+  "name": "party: create",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "party: invitation arrives",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "party: accept joins",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "party: menu lists both members",
+  "ok": true,
+  "detail": "PARTY › Your party :: Squad | ✕ Close | Alice | Bob | Invite a player | Friendly fire: Off | Access: Invite only | Party chat: Off | Rename | Leave party | Disband party"
+ },
+ {
+  "name": "party: shift-click does not take menu items",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "party: party chat reaches the other member",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "party: leave is announced",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "party: no party means no invites",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "guilds: create",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "guilds: invitation arrives",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "guilds: accept joins",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "guilds: bank deposit",
+  "ok": true,
+  "detail": "GUILD » Deposited $500.00. Guild bank: $500.00"
+ },
+ {
+  "name": "guilds: money left the wallet",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "guilds: a plain member can not withdraw",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "guilds: menu opens with the guild name",
+  "ok": false,
+  "detail": "GUILD › <guild>"
+ },
+ {
+  "name": "guilds: members menu lists Bob",
+  "ok": true,
+  "detail": "Alice | Bob | ← Back | Search | ✕ Close"
+ },
+ {
+  "name": "guilds: guild chat",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "guilds: leave announced",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "mail: short mail delivered with a notice",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "mail: mailbox menu shows the mail",
+  "ok": true,
+  "detail": "MAIL › Mailbox :: NEW Alice #1 | Write a mail | Search | Collect all gifts | Clean up | Block list | ✕ Close"
+ },
+ {
+  "name": "mail: opening a mail shows it",
+  "ok": true,
+  "detail": "MAIL › Mail #1 :: From Alice | Message | ← Back | Reply | Delete | ✕ Close"
+ },
+ {
+  "name": "mail: compose menu opens",
+  "ok": true,
+  "detail": "MAIL › Write a mail"
+ },
+ {
+  "name": "mail: attaching by clicking the own inventory keeps the items until sent",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "mail: attached items are shown in the menu",
+  "ok": true,
+  "detail": "New mail | Recipient | Message | Attach money | Start over | diamond | emerald | Send | ✕ Close"
+ },
+ {
+  "name": "mail: sending takes the items",
+  "ok": true,
+  "detail": "d=0 e=4"
+ },
+ {
+  "name": "mail: gift view has a collect button",
+  "ok": true,
+  "detail": "From Alice | Message | diamond | emerald | ← Back | Reply | Collect the gift | ✕ Close"
+ },
+ {
+  "name": "mail: collecting gives the items",
+  "ok": true,
+  "detail": "d=20 e=1"
+ },
+ {
+  "name": "mail: a gift can only be collected once",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "mail: mail to an offline player is accepted",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "mail: join notice mentions the unread mail",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "mail: blocked senders are refused",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "trade: request arrives",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "trade: both get the window",
+  "ok": true,
+  "detail": "TRADE › with Bob / TRADE › with Alice"
+ },
+ {
+  "name": "trade: offering keeps the items until the end",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "trade: the partner sees the offer",
+  "ok": true,
+  "detail": "Trade with Alice | gold_ingot | Your money: <money-mine> | Accept | Cancel the trade | Alice has not accepted | Alice's money: <money-theirs>"
+ },
+ {
+  "name": "trade: partner offer can not be taken",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "trade: one accept alone does nothing",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "trade: both accepted starts the countdown",
+  "ok": false,
+  "detail": "<#5CE1A0>Bob accepted//Click items in your inventory to offer/them (right click: one more)./Click an offered item to take it back./Any change cancels the accepts. | Click to take back | Fee: $0.00, tax on received money: 0.0%//Click and type an amount | You offer <items-mine> stacks and <money-mine>/You get <items-theirs> stacks and <money-theirs>//Click to accept | Nothing is taken."
+ },
+ {
+  "name": "trade: gold went to Bob",
+  "ok": false,
+  "detail": "bob=0 alice=12"
+ },
+ {
+  "name": "trade: iron went to Alice",
+  "ok": false,
+  "detail": "alice=0 bob=8"
+ },
+ {
+  "name": "trade: windows closed after the trade",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "name": "trade: money offer through chat",
+  "ok": false,
+  "detail": "Trade with Bob | gold_ingot | iron_ingot | Your money: <money-mine> | Accept | Cancel the trade | Bob has not accepted | Bob's money: <money-theirs>"
+ },
+ {
+  "name": "trade: money moved",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "trade: closing the window cancels the trade for both",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "trade: nothing lost when cancelled",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "trade: history shows the trades",
+  "ok": true,
+  "detail": "TRADE › Trades of Alice :: Bob #1 | ✕ Close"
+ },
+ {
+  "name": "permissions: players can not send server announcements",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "permissions: players can not force disband",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "server log: no errors from the social plugins",
+  "ok": true,
+  "detail": ""
+ }
+]
