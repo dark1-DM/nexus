@@ -1,0 +1,51 @@
+# ============================================================
+#  NexusParty configuration
+#  Messages are in messages.yml, menus in menus.yml.
+#  Reload with /party reload or /nexus reload party.
+# ============================================================
+
+party:
+  # Players a party may hold when its leader has no nexusparty.size.<n> permission (or "nexusparty-size" meta).
+  default-max-size: 5
+  # No leader can exceed this, whatever permissions they have (nexusparty.size.unlimited = this cap).
+  max-size-cap: 20
+  # Allowed party names (Java regular expression). /party create without a name uses "<player>'s party".
+  name-pattern: "[A-Za-z0-9_-]{1,16}"
+  # Seconds an invitation stays valid.
+  invite-expire-seconds: 60
+  # A member that stays offline longer than this is removed from the party.
+  offline-timeout-seconds: 300
+  # When the leader disconnects, leadership moves to the next online member.
+  pass-leader-when-offline: true
+  # A party with a single member left is disbanded.
+  disband-when-alone: true
+  # Friendly fire setting of new parties and whether leaders may change it.
+  default-friendly-fire: false
+  allow-friendly-fire-toggle: true
+  # Leaders may open their party so anyone can /party join <leader>.
+  allow-open-parties: true
+  # Maximum distance (blocks, same world) between inviter and invited player. 0 = no limit.
+  # nexusparty.bypass.invite-range ignores it.
+  invite-range: 0
+
+teleport:
+  # /party tp <member> (and the member menu button).
+  enabled: true
+  # Warm-up in seconds. -1 uses NexusCore's teleport.delay-seconds.
+  delay-seconds: -1
+  cooldown-seconds: 10
+
+chat:
+  # /pc and party chat mode.
+  enabled: true
+
+# Command names and aliases. Set enabled: false to turn a command off (restart or /party reload).
+commands:
+  party:
+    enabled: true
+    name: "party"
+    aliases: ["nparty"]
+  partychat:
+    enabled: true
+    name: "pc"
+    aliases: ["partychat", "pchat"]

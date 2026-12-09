@@ -1,0 +1,115 @@
+# ============================================================
+#  NexusParty menus. Same format as every Nexus menus.yml:
+#  - layout: one string per row (9 chars); each char is a slot, items below are keyed by that char.
+#  - '.' slots hold the list entries (pages are added automatically).
+#  - items can use `preset: <name>` from NexusMenus' menus.yml (filler, back, close, previous-page, ...).
+#  - Texts (titles, names, lore) are in messages.yml under `menus:`; the lang/ files can translate them.
+#  - Plugin actions are listed next to each menu.
+# ============================================================
+
+# Shown by /party when you are not in a party. Actions: create, invites, browse, toggle-invites
+start:
+  layout:
+    - "a###i###b"
+    - "#n#v#o#t#"
+    - "b###B#x#a"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'x': {preset: close}
+    'i': {material: LANTERN}
+    'n': {material: LIME_DYE, action: create}
+    'v': {material: WRITABLE_BOOK, action: invites}
+    'o': {material: SPYGLASS, action: browse}
+    't': {material: COMPARATOR, action: toggle-invites}
+
+# Shown by /party when you are in a party. '.' holds the members.
+# Actions: invite, friendly-fire, open, chat, rename, leave, disband, tp-all (not used by default)
+party:
+  layout:
+    - "a###I##xb"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<ifocrld>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'x': {preset: close}
+    'I': {material: LANTERN}
+    'i': {material: PLAYER_HEAD, action: invite}
+    'f': {material: IRON_SWORD, action: friendly-fire}
+    'o': {material: OAK_DOOR, action: open}
+    'c': {material: WRITABLE_BOOK, action: chat}
+    'r': {material: NAME_TAG, action: rename}
+    'l': {material: RED_BED, action: leave}
+    'd': {material: BARRIER, action: disband}
+  # One item per member. Placeholders: <player> <role> <status> <joined>
+  member-item:
+    material: PLAYER_HEAD
+  empty-item:
+    material: STRUCTURE_VOID
+
+# Opened by clicking a member. Actions: teleport, promote, kick
+member:
+  layout:
+    - "a###i###b"
+    - "#t#p#k###"
+    - "b###B#x#a"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'x': {preset: close}
+    't': {material: ENDER_PEARL, action: teleport}
+    'p': {material: GOLDEN_HELMET, action: promote}
+    'k': {material: BARRIER, action: kick}
+  info-item:
+    material: PLAYER_HEAD
+
+# Pending invitations. Click to accept, right-click or shift-click to decline (Bedrock: tap accepts).
+# Placeholders: <player> <party> <seconds>. Action: decline-all
+invites:
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<#B#D#x#>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'x': {preset: close}
+    'D': {material: RED_DYE, action: decline-all}
+  invite-item:
+    material: PAPER
+  empty-item:
+    material: STRUCTURE_VOID
+
+# Online players you can invite. Placeholders: <player>
+picker:
+  layout-preset: list
+  player-item:
+    material: PLAYER_HEAD
+  empty-item:
+    material: STRUCTURE_VOID
+
+# Open parties you can join. Placeholders: <party> <leader> <size> <max>
+browse:
+  layout-preset: list
+  party-item:
+    material: LANTERN
+  empty-item:
+    material: STRUCTURE_VOID

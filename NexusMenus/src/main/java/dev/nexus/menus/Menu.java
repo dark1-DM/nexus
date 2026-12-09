@@ -265,6 +265,18 @@ public abstract class Menu implements InventoryHolder {
         }
     }
 
+    /**
+     * A click on the player's own inventory (bottom half) while this menu is open. Item movement is always cancelled;
+     * menus that let players pick items from their inventory (Trade offers, Mail attachments) override this.
+     * Works with a single tap on Bedrock.
+     */
+    protected void onBottomClick(MenuClick click) {
+    }
+
+    void handleBottomClick(MenuClick click) {
+        onBottomClick(click);
+    }
+
     /** Called by the Bedrock form view when the player closes the form. */
     public void handleFormClose(Player player) {
         handleClose(player);

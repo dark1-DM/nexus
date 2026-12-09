@@ -1,0 +1,315 @@
+# ============================================================
+#  NexusParty messages. Same format as NexusCore's messages.yml:
+#  MiniMessage, hex (&#RRGGBB) and legacy colours, <prefix>, [actionbar]/[title]/[sound] lines.
+#  Set a message to "" to disable it.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>PARTY</bold></gradient> <dark_gray>»</dark_gray> "
+
+party:
+  created: "<prefix><#5CE1A0>Party <white><party></white> created. Invite players with <white>/party invite <player></white>."
+  invite-sent: "<prefix><gray>Invited <white><target></white> to your party. It expires in <white><seconds>s</white>."
+  invite-received:
+    - "<prefix><white><player></white> <gray>invited you to the party <#4F8CFF><party></#4F8CFF>."
+    - "<prefix><click:run_command:/party accept <player>><#5CE1A0>[Accept]</#5CE1A0></click> <click:run_command:/party deny <player>><#FF5C7A>[Decline]</#FF5C7A></click> <dark_gray>(<seconds>s)"
+  invite-denied-self: "<prefix><gray>You declined the invitation of <white><player></white>."
+  invite-denied: "<prefix><gray><white><player></white> declined your invitation."
+  joined: "<prefix><#5CE1A0><player></#5CE1A0> <gray>joined the party."
+  left: "<prefix><gray><white><player></white> left the party."
+  left-self: "<prefix><gray>You left <white><party></white>."
+  kicked: "<prefix><gray><white><player></white> was removed from the party."
+  kicked-self: "<prefix><#FF5C7A>You were removed from <white><party></white> by <white><player></white>."
+  promoted: "<prefix><gray><white><player></white> is now the party leader."
+  new-leader: "<prefix><gray><white><player></white> is the new party leader."
+  disbanded: "<prefix><#FF5C7A>The party <white><party></white> was disbanded."
+  disbanded-staff: "<prefix><#FF5C7A>The party <white><party></white> was disbanded by staff."
+  disbanded-empty: "<prefix><gray>The party <white><party></white> was disbanded because nobody is left."
+  disbanded-shutdown: "<prefix><gray>The party <white><party></white> ended because the server is restarting."
+  renamed: "<prefix><gray>The party is now called <#4F8CFF><party></#4F8CFF>."
+  now-open: "<prefix><gray>The party is now <#5CE1A0>open</#5CE1A0>: anyone can join with <white>/party join</white>."
+  now-closed: "<prefix><gray>The party is now <#FF5C7A>invite only</#FF5C7A>."
+  ff-on: "<prefix><gray>Friendly fire is now <#FF5C7A>on</#FF5C7A>."
+  ff-off: "<prefix><gray>Friendly fire is now <#5CE1A0>off</#5CE1A0>."
+  member-online: "<prefix><gray><white><player></white> is online again."
+  member-offline: "<prefix><gray><white><player></white> went offline."
+  timed-out: "<prefix><gray><white><player></white> was removed after staying offline too long."
+  teleported: "<prefix><gray>Teleported to <#4F8CFF><player></#4F8CFF>."
+  no-friendly-fire: "<prefix><#FF5C7A>You can't hurt <white><player></white>: friendly fire is off."
+  invites-disabled: "<prefix><gray>Party invitations are now <#FF5C7A>off</#FF5C7A>."
+  invites-enabled: "<prefix><gray>Party invitations are now <#5CE1A0>on</#5CE1A0>."
+  ok: ""
+
+error:
+  already-in-party: "<prefix><#FF5C7A>You are already in a party. Leave it first with /party leave."
+  target-in-party: "<prefix><#FF5C7A><player> is already in a party."
+  not-in-party: "<prefix><#FF5C7A>You are not in a party."
+  not-leader: "<prefix><#FF5C7A>Only the party leader can do that."
+  invalid-name: "<prefix><#FF5C7A>That party name isn't allowed. Use letters, numbers, - and _ (max 16)."
+  party-full: "<prefix><#FF5C7A>The party is full."
+  no-invite: "<prefix><#FF5C7A>You have no pending invitation."
+  already-invited: "<prefix><#FF5C7A>That player already has an invitation from your party."
+  self: "<prefix><#FF5C7A>You can't do that to yourself."
+  target-offline: "<prefix><#FF5C7A>That player isn't available."
+  invites-off: "<prefix><#FF5C7A>That player doesn't accept party invitations."
+  not-open: "<prefix><#FF5C7A>That party is invite only."
+  party-not-found: "<prefix><#FF5C7A>No such party."
+  not-member: "<prefix><#FF5C7A>That player is not in your party."
+  friendly-fire-locked: "<prefix><#FF5C7A>The server doesn't allow changing friendly fire."
+  cancelled: "<prefix><#FF5C7A>Cancelled."
+  disabled: "<prefix><#FF5C7A>That feature is disabled."
+
+chat:
+  format: "<dark_gray>[<#7F5AF0>Party</#7F5AF0>] <#4F8CFF><player></#4F8CFF><dark_gray>: <white><message>"
+  spy-format: "<dark_gray>[<#7F5AF0>PartySpy</#7F5AF0> <party>] <gray><player>: <white><message>"
+  mode-on: "<prefix><gray>Party chat <#5CE1A0>on</#5CE1A0>: everything you type goes to your party. Use <white>/pc</white> to switch back."
+  mode-off: "<prefix><gray>Party chat <#FF5C7A>off</#FF5C7A>."
+  spy-on: "<prefix><gray>Party chat spy <#5CE1A0>on</#5CE1A0>."
+  spy-off: "<prefix><gray>Party chat spy <#FF5C7A>off</#FF5C7A>."
+
+info:
+  header: "<prefix><gray>Party <#4F8CFF><party></#4F8CFF> led by <white><leader></white>"
+  settings: "<gray>  Members: <white><size>/<max></white> <dark_gray>| <gray>Open: <white><open></white> <dark_gray>| <gray>Friendly fire: <white><ff></white>"
+  member: "<gray>  <#4F8CFF>●</#4F8CFF> <white><player></white> <dark_gray>(<role>, <status>)"
+  list-header: "<prefix><gray>Parties (<white><count></white>):"
+  list-entry: "<gray>  <#4F8CFF>●</#4F8CFF> <white><party></white> <dark_gray>leader <leader>, <size>/<max> members"
+  force-disbanded: "<prefix><#5CE1A0>Disbanded <white><party></white>."
+
+command:
+  reloaded:
+    - "<prefix><#5CE1A0>NexusParty reloaded in <ms>ms."
+    - "[sound] success"
+
+prompt:
+  name: "<prefix><gray>Type a name for your party in chat (or <white>-</white> for the default):"
+  rename: "<prefix><gray>Type a new party name in chat:"
+
+confirm:
+  leave: "Leave <party>?"
+  disband: "Disband <party>?"
+  promote: "Make <player> the party leader?"
+  kick: "Remove <player> from the party?"
+
+commands:
+  party:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusParty</bold></gradient> <dark_gray>- commands"
+    menu:
+      usage: "/<label> menu"
+      description: "open the party menu"
+    create:
+      usage: "/<label> create [name]"
+      description: "create a party"
+    invite:
+      usage: "/<label> invite <player>"
+      description: "invite a player"
+    accept:
+      usage: "/<label> accept [player]"
+      description: "accept an invitation"
+    deny:
+      usage: "/<label> deny [player]"
+      description: "decline an invitation"
+    join:
+      usage: "/<label> join <leader>"
+      description: "join an open party"
+    leave:
+      usage: "/<label> leave"
+      description: "leave your party"
+    kick:
+      usage: "/<label> kick <player>"
+      description: "remove a member"
+    promote:
+      usage: "/<label> promote <player>"
+      description: "hand over leadership"
+    disband:
+      usage: "/<label> disband"
+      description: "disband your party"
+    rename:
+      usage: "/<label> rename <name>"
+      description: "rename your party"
+    open:
+      usage: "/<label> open"
+      description: "let anyone join"
+    close:
+      usage: "/<label> close"
+      description: "make the party invite only"
+    friendlyfire:
+      usage: "/<label> friendlyfire <on|off>"
+      description: "allow or stop damage between members"
+    invites:
+      usage: "/<label> invites [on|off]"
+      description: "see invitations or switch them off"
+    chat:
+      usage: "/<label> chat [message]"
+      description: "send a party message or toggle party chat"
+    tp:
+      usage: "/<label> tp <member>"
+      description: "teleport to a member"
+    info:
+      usage: "/<label> info [player]"
+      description: "show a party"
+    list:
+      usage: "/<label> list"
+      description: "list all parties (staff)"
+    spy:
+      usage: "/<label> spy"
+      description: "read other parties' chat (staff)"
+    forcedisband:
+      usage: "/<label> forcedisband <player>"
+      description: "disband a party (staff)"
+    reload:
+      usage: "/<label> reload"
+      description: "reload NexusParty"
+  partychat:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusParty</bold></gradient> <dark_gray>- party chat"
+
+# Menu texts (title, item names and lore). Translate them in lang/messages_<code>.yml.
+menus:
+  start:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>PARTY</bold></gradient> <dark_gray>› <gray>Start"
+    items:
+      i:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold>Parties</bold></gradient>"
+        lore:
+          - "<gray>You are not in a party."
+          - "<gray>Create one or join a friend."
+      n:
+        name: "<#5CE1A0><bold>Create a party"
+        lore:
+          - "<gray>You become the leader and"
+          - "<gray>can hold up to <white><max></white> players."
+          - ""
+          - "<#5CE1A0>Click and type a name in chat"
+      v:
+        name: "<#4F8CFF><bold>Invitations"
+        lore:
+          - "<gray>Waiting for you: <white><invites>"
+          - ""
+          - "<#4F8CFF>Click to open"
+      o:
+        name: "<#7F5AF0><bold>Open parties"
+        lore:
+          - "<gray>Parties anyone can join."
+          - ""
+          - "<#7F5AF0>Click to browse"
+      t:
+        name: "<#FFB84D><bold>Receive invitations: <state>"
+        lore:
+          - "<gray>Turn party invitations on or off."
+          - ""
+          - "<#FFB84D>Click to switch"
+  party:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>PARTY</bold></gradient> <dark_gray>› <gray>Your party"
+    items:
+      I:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold><party></bold></gradient>"
+        lore:
+          - "<gray>Leader: <white><leader>"
+          - "<gray>Members: <white><size></white><dark_gray>/</dark_gray><white><max></white> <dark_gray>(<online> online)"
+          - "<gray>Access: <white><open>"
+          - "<gray>Friendly fire: <white><ff>"
+      i:
+        name: "<#5CE1A0><bold>Invite a player"
+        lore:
+          - "<gray>Pick an online player."
+          - ""
+          - "<#5CE1A0>Click to choose"
+      f:
+        name: "<#FF5C7A><bold>Friendly fire: <ff>"
+        lore:
+          - "<gray>Whether members can hurt"
+          - "<gray>each other."
+          - ""
+          - "<#FF5C7A>Click to switch"
+      o:
+        name: "<#4F8CFF><bold>Access: <open>"
+        lore:
+          - "<gray>Open parties can be joined"
+          - "<gray>with /party join."
+          - ""
+          - "<#4F8CFF>Click to switch"
+      c:
+        name: "<#7F5AF0><bold>Party chat: <chat>"
+        lore:
+          - "<gray>When on, everything you type"
+          - "<gray>goes to the party."
+          - ""
+          - "<#7F5AF0>Click to switch"
+      r:
+        name: "<#FFB84D><bold>Rename"
+        lore:
+          - "<gray>Type a new name in chat."
+      l:
+        name: "<#FF5C7A><bold>Leave party"
+        lore:
+          - "<gray>You can be invited again."
+      d:
+        name: "<#FF5C7A><bold>Disband party"
+        lore:
+          - "<gray>Ends the party for everyone."
+    member-item:
+      name: "<#4F8CFF><bold><player>"
+      lore:
+        - "<gray>Role: <white><role>"
+        - "<gray>Status: <white><status>"
+        - "<gray>Joined: <white><joined>"
+        - ""
+        - "<#4F8CFF>Click <gray>for options"
+    empty-item:
+      name: "<gray>Nobody here"
+  member:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>PARTY</bold></gradient> <dark_gray>› <gray><player>"
+    items:
+      t:
+        name: "<#5CE1A0><bold>Teleport to <player>"
+        lore:
+          - "<gray>Uses the party teleport warm-up."
+          - ""
+          - "<#5CE1A0>Click to teleport"
+      p:
+        name: "<#FFB84D><bold>Make leader"
+        lore:
+          - "<gray>Hand the party to <white><player></white>."
+      k:
+        name: "<#FF5C7A><bold>Remove from party"
+        lore:
+          - "<gray>Kicks <white><player></white> out."
+    info-item:
+      name: "<#4F8CFF><bold><player>"
+      lore:
+        - "<gray>Role: <white><role>"
+        - "<gray>Status: <white><status>"
+  invites:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>PARTY</bold></gradient> <dark_gray>› <gray>Invitations"
+    items:
+      D:
+        name: "<#FF5C7A><bold>Decline all"
+        lore:
+          - "<gray>Declines every invitation."
+    invite-item:
+      name: "<#4F8CFF><bold><party>"
+      lore:
+        - "<gray>From: <white><player>"
+        - "<gray>Expires in: <white><seconds>s"
+        - ""
+        - "<#5CE1A0>Click <gray>to accept"
+        - "<#FF5C7A>Right-click <gray>to decline (Java)"
+    empty-item:
+      name: "<gray>No invitations"
+  picker:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>PARTY</bold></gradient> <dark_gray>› <gray>Invite a player"
+    player-item:
+      name: "<#4F8CFF><bold><player>"
+      lore:
+        - "<#5CE1A0>Click <gray>to invite"
+    empty-item:
+      name: "<gray>Nobody to invite"
+  browse:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>PARTY</bold></gradient> <dark_gray>› <gray>Open parties"
+    party-item:
+      name: "<#4F8CFF><bold><party>"
+      lore:
+        - "<gray>Leader: <white><leader>"
+        - "<gray>Members: <white><size></white><dark_gray>/</dark_gray><white><max>"
+        - ""
+        - "<#5CE1A0>Click <gray>to join"
+    empty-item:
+      name: "<gray>No open parties"

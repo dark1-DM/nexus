@@ -1,0 +1,88 @@
+name: NexusParty
+version: '${project.version}'
+main: dev.nexus.party.NexusParty
+api-version: '26.3'
+description: Temporary player parties with party chat, friendly-fire control and a full GUI, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+
+# Commands (/party, /pc) are registered at runtime so their names and aliases can be changed in config.yml.
+
+permissions:
+  nexusparty.player:
+    description: Everything a normal player needs.
+    default: true
+    children:
+      nexusparty.use: true
+      nexusparty.command.create: true
+      nexusparty.command.invite: true
+      nexusparty.command.join: true
+      nexusparty.command.chat: true
+      nexusparty.command.tp: true
+  nexusparty.use:
+    description: Use /party, open the party menus, accept and leave parties.
+    default: true
+  nexusparty.command.create:
+    description: Create a party (/party create).
+    default: true
+  nexusparty.command.invite:
+    description: Invite players to your party as its leader.
+    default: true
+  nexusparty.command.join:
+    description: Join open parties (/party join).
+    default: true
+  nexusparty.command.chat:
+    description: Party chat (/pc, /party chat).
+    default: true
+  nexusparty.command.tp:
+    description: Teleport to party members (/party tp).
+    default: true
+  nexusparty.size.unlimited:
+    description: Party size up to the cap in config.yml. Use nexusparty.size.<number> for a specific size.
+    default: false
+  nexusparty.admin:
+    description: Every NexusParty admin permission.
+    default: op
+    children:
+      nexusparty.player: true
+      nexusparty.admin.list: true
+      nexusparty.admin.info: true
+      nexusparty.admin.spy: true
+      nexusparty.admin.disband: true
+      nexusparty.admin.reload: true
+      nexusparty.bypass.cooldown: true
+      nexusparty.bypass.delay: true
+      nexusparty.bypass.invites-off: true
+      nexusparty.bypass.invite-range: true
+      nexusparty.bypass.closed: true
+      nexusparty.size.unlimited: true
+  nexusparty.admin.list:
+    description: List every party (/party list).
+    default: op
+  nexusparty.admin.info:
+    description: Show the details of any party (/party info <player>).
+    default: op
+  nexusparty.admin.spy:
+    description: Read party chat of parties you are not in (/party spy).
+    default: op
+  nexusparty.admin.disband:
+    description: Disband any party (/party forcedisband <player>).
+    default: op
+  nexusparty.admin.reload:
+    description: Reload NexusParty (/party reload).
+    default: op
+  nexusparty.bypass.cooldown:
+    description: No cooldown between party teleports.
+    default: op
+  nexusparty.bypass.delay:
+    description: Party teleports without the warm-up.
+    default: op
+  nexusparty.bypass.invites-off:
+    description: Invite players who turned party invitations off.
+    default: op
+  nexusparty.bypass.invite-range:
+    description: Ignore party.invite-range.
+    default: op
+  nexusparty.bypass.closed:
+    description: Join a party that is not open (/party join).
+    default: op

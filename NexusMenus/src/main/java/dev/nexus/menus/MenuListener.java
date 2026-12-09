@@ -52,10 +52,21 @@ public final class MenuListener implements Listener {
         if (!(event.getWhoClicked() instanceof Player player)) {
             return;
         }
-        if (event.getClickedInventory() == null || event.getClickedInventory() != top) {
+        if (event.getClickedInventory() == null) {
             return;
         }
         long now = System.currentTimeMillis();
+        if (event.getClickedInventory() != top) {
+            Long lastBottom = lastClick.put(player.getUniqueId(), now);
+            if (lastBottom == null || now - lastBottom >= clickCooldownMs) {
+                try {
+                    menu.handleBottomClick(new MenuClick(player, menu, event.getSlot(), event.getClick(), event));
+                } catch (RuntimeException e) {
+                    menu.owner().getLogger().log(Level.SEVERE, "Error handling inventory click in " + menu.getClass().getSimpleName(), e);
+                }
+            }
+            return;
+        }
         Long last = lastClick.put(player.getUniqueId(), now);
         if (last != null && now - last < clickCooldownMs) {
             return;

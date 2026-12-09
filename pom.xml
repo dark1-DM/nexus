@@ -35,6 +35,10 @@
         <module>NexusAdmin</module>
         <module>NexusPermissions</module>
         <module>NexusWorld</module>
+        <module>NexusParty</module>
+        <module>NexusGuilds</module>
+        <module>NexusMail</module>
+        <module>NexusTrade</module>
     </modules>
 
     <properties>
