@@ -91,6 +91,39 @@ public final class GuildService implements Listener {
         return repo;
     }
 
+    /** Replaces the cached guilds with fresh data (after another server changed something). Main thread. */
+    public void refreshFrom(List<Guild> fresh) {
+        byId.clear();
+        byKey.clear();
+        byPlayer.clear();
+        for (Guild g : fresh) {
+            index(g);
+        }
+    }
+
+    private volatile java.util.function.BiConsumer<Guild, String> chatRelay;
+
+    /** Receives every guild chat line sent on this server, to pass it to other servers. */
+    public void chatRelay(java.util.function.BiConsumer<Guild, String> relay) {
+        this.chatRelay = relay;
+    }
+
+    /** Shows a chat line that came from another server to the members online here. */
+    public void deliverRemoteChat(UUID guildId, String player, String rank, String text) {
+        Guild guild = byId.get(guildId);
+        if (guild == null) {
+            return;
+        }
+        Placeholders ph = Placeholders.create().add("guild", guild.name()).add("tag", guild.tag())
+                .add("player", player).add("rank", rank).add("message", text);
+        for (Guild.Member m : guild.members()) {
+            Player p = plugin.getServer().getPlayer(m.id());
+            if (p != null) {
+                messages.send(p, "chat.format", ph);
+            }
+        }
+    }
+
     /** Loads all guilds from the database (blocking). */
     public void load() throws java.sql.SQLException {
         for (Guild g : repo.loadAll()) {
@@ -777,6 +810,10 @@ public final class GuildService implements Listener {
             if (p != null) {
                 messages.send(p, "chat.format", ph);
             }
+        }
+        var relay = chatRelay;
+        if (relay != null) {
+            relay.accept(guild, sender.getName() + "\u0001" + me.rank().id() + "\u0001" + text);
         }
         for (UUID spyId : spies) {
             Player spy = plugin.getServer().getPlayer(spyId);

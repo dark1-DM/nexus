@@ -22,6 +22,19 @@ public final class GuildRepository {
     private final String guilds;
     private final String members;
     private final String log;
+    private volatile java.util.function.Consumer<UUID> changeListener = id -> { };
+
+    /** Called after every successful write with the guild id, or null when only a player is known. Used to tell other servers. */
+    public void onChange(java.util.function.Consumer<UUID> listener) {
+        this.changeListener = listener == null ? id -> { } : listener;
+    }
+
+    private <T> CompletableFuture<T> changed(CompletableFuture<T> f, UUID guild) {
+        return f.thenApply(r -> {
+            changeListener.accept(guild);
+            return r;
+        });
+    }
 
     public GuildRepository(DatabaseService db) throws SQLException {
         this.db = db;
@@ -90,6 +103,10 @@ public final class GuildRepository {
 
     /** Inserts a new guild and its leader in one transaction. Fails (exception) when the name is taken. */
     public CompletableFuture<Void> insert(Guild guild, Guild.Member leader) {
+        return changed(insert0(guild, leader), guild.id());
+    }
+
+    private CompletableFuture<Void> insert0(Guild guild, Guild.Member leader) {
         return db.transactionAsync(c -> {
             try (var ps = c.prepareStatement("INSERT INTO " + guilds + " (id, name, name_key, tag, description, motd, level, bank, open, "
                     + "friendly_fire, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)")) {
@@ -106,6 +123,10 @@ public final class GuildRepository {
     }
 
     public CompletableFuture<Void> deleteGuild(UUID id) {
+        return changed(deleteGuild0(id), id);
+    }
+
+    private CompletableFuture<Void> deleteGuild0(UUID id) {
         return db.transactionAsync(c -> {
             for (String sql : List.of("DELETE FROM " + members + " WHERE guild_id = ?", "DELETE FROM " + log + " WHERE guild_id = ?",
                     "DELETE FROM " + guilds + " WHERE id = ?")) {
@@ -119,27 +140,51 @@ public final class GuildRepository {
     }
 
     public CompletableFuture<Integer> addMember(UUID guild, Guild.Member m) {
+        return changed(addMember0(guild, m), guild);
+    }
+
+    private CompletableFuture<Integer> addMember0(UUID guild, Guild.Member m) {
         String sql = db.type().upsert(members, List.of("player"), List.of("player", "guild_id", "name", "member_rank", "joined_at", "contributed"));
         return db.updateAsync(sql, m.id(), guild, m.name(), m.rank().id(), m.joinedAt(), m.contributed());
     }
 
     public CompletableFuture<Integer> removeMember(UUID player) {
+        return changed(removeMember0(player), null);
+    }
+
+    private CompletableFuture<Integer> removeMember0(UUID player) {
         return db.updateAsync("DELETE FROM " + members + " WHERE player = ?", player);
     }
 
     public CompletableFuture<Integer> setRank(UUID player, GuildRank rank) {
+        return changed(setRank0(player, rank), null);
+    }
+
+    private CompletableFuture<Integer> setRank0(UUID player, GuildRank rank) {
         return db.updateAsync("UPDATE " + members + " SET member_rank = ? WHERE player = ?", rank.id(), player);
     }
 
     public CompletableFuture<Integer> setMemberName(UUID player, String name) {
+        return changed(setMemberName0(player, name), null);
+    }
+
+    private CompletableFuture<Integer> setMemberName0(UUID player, String name) {
         return db.updateAsync("UPDATE " + members + " SET name = ? WHERE player = ?", name, player);
     }
 
     public CompletableFuture<Integer> addContribution(UUID player, double amount) {
+        return changed(addContribution0(player, amount), null);
+    }
+
+    private CompletableFuture<Integer> addContribution0(UUID player, double amount) {
         return db.updateAsync("UPDATE " + members + " SET contributed = contributed + ? WHERE player = ?", amount, player);
     }
 
     public CompletableFuture<Integer> updateText(UUID guild, String column, String value) {
+        return changed(updateText0(guild, column, value), guild);
+    }
+
+    private CompletableFuture<Integer> updateText0(UUID guild, String column, String value) {
         if (!List.of("name", "tag", "description", "motd").contains(column)) {
             throw new IllegalArgumentException(column);
         }
@@ -150,14 +195,26 @@ public final class GuildRepository {
     }
 
     public CompletableFuture<Integer> setFlags(UUID guild, boolean open, boolean friendlyFire) {
+        return changed(setFlags0(guild, open, friendlyFire), guild);
+    }
+
+    private CompletableFuture<Integer> setFlags0(UUID guild, boolean open, boolean friendlyFire) {
         return db.updateAsync("UPDATE " + guilds + " SET open = ?, friendly_fire = ? WHERE id = ?", open ? 1 : 0, friendlyFire ? 1 : 0, guild);
     }
 
     public CompletableFuture<Integer> setLevel(UUID guild, int level) {
+        return changed(setLevel0(guild, level), guild);
+    }
+
+    private CompletableFuture<Integer> setLevel0(UUID guild, int level) {
         return db.updateAsync("UPDATE " + guilds + " SET level = ? WHERE id = ?", level, guild);
     }
 
     public CompletableFuture<Integer> setHome(UUID guild, StoredLocation l) {
+        return changed(setHome0(guild, l), guild);
+    }
+
+    private CompletableFuture<Integer> setHome0(UUID guild, StoredLocation l) {
         return db.updateAsync("UPDATE " + guilds + " SET home_world = ?, home_x = ?, home_y = ?, home_z = ?, home_yaw = ?, home_pitch = ? WHERE id = ?",
                 l.world(), l.x(), l.y(), l.z(), l.yaw(), l.pitch(), guild);
     }
@@ -168,6 +225,10 @@ public final class GuildRepository {
      * The result is the number of rows changed (0 = refused).
      */
     public CompletableFuture<Integer> bankDelta(UUID guild, double delta, double max) {
+        return changed(bankDelta0(guild, delta, max), guild);
+    }
+
+    private CompletableFuture<Integer> bankDelta0(UUID guild, double delta, double max) {
         if (delta >= 0) {
             return max > 0
                     ? db.updateAsync("UPDATE " + guilds + " SET bank = bank + ? WHERE id = ? AND bank + ? <= ?", delta, guild, delta, max)

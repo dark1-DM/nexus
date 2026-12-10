@@ -5,7 +5,7 @@ api-version: '26.3'
 description: Persistent guilds with ranks, bank, levels, home and chat, part of the Nexus plugin ecosystem.
 authors: [Nexus]
 depend: [NexusCore, NexusMenus]
-softdepend: [Vault, NexusEconomy]
+softdepend: [Vault, NexusEconomy, NexusNetwork]
 
 # Commands (/guild, /gc) are registered at runtime so their names and aliases can be changed in config.yml.
 

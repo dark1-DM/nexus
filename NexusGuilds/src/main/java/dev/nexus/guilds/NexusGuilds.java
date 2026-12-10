@@ -21,6 +21,7 @@ public class NexusGuilds extends JavaPlugin {
     private MessageBundle messages;
     private GuildService guilds;
     private BukkitTask upkeepTask;
+    private GuildSync sync;
 
     @Override
     public void onEnable() {
@@ -86,6 +87,14 @@ public class NexusGuilds extends JavaPlugin {
             out.put("guilds", String.valueOf(guilds.guilds().size()));
             out.put("guild_members", String.valueOf(guilds.guilds().stream().mapToInt(Guild::size).sum()));
         });
+        if (getServer().getPluginManager().isPluginEnabled("NexusNetwork")) {
+            var reg = getServer().getServicesManager().getRegistration(dev.nexus.network.NetworkService.class);
+            if (reg != null) {
+                sync = new GuildSync(this, guilds, reg.getProvider());
+                sync.start();
+                getLogger().info("Guilds are kept in sync with the other servers through NexusNetwork.");
+            }
+        }
         upkeepTask = getServer().getScheduler().runTaskTimer(this, guilds::tick, 200L, 200L);
     }
 
@@ -96,6 +105,9 @@ public class NexusGuilds extends JavaPlugin {
         }
         if (upkeepTask != null) {
             upkeepTask.cancel();
+        }
+        if (sync != null) {
+            sync.stop();
         }
         if (nexus != null) {
             nexus.placeholders().unregister("guild");
