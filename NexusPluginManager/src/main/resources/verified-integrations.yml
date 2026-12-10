@@ -1,0 +1,16 @@
+# ============================================================
+#  Records of executed integration test runs.
+#  This file is written by the live test run. It is not edited by hand and not changed by NexusPluginManager.
+#  An integration is shown as "Fully tested" only when a record here names exactly the installed plugin version,
+#  has no failed checks, and covers every check the adapter makes today.
+#
+#  Format:
+#    verified:
+#      <integration id>:
+#        - plugin-version: "<exact version string the server reports>"
+#          server: "<server build the test ran on>"
+#          date: "YYYY-MM-DD"
+#          checks-passed: <number>
+#          checks-failed: <number>
+# ============================================================
+verified: {}

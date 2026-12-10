@@ -4,7 +4,7 @@ main: dev.nexus.core.NexusCore
 api-version: '26.3'
 description: Shared API, storage, messaging, command and GUI framework for the Nexus plugin ecosystem.
 authors: [Nexus]
-softdepend: [Vault, PlaceholderAPI, LuckPerms, floodgate, Geyser-Spigot, BlueMap, Multiverse-Core]
+softdepend: [Vault, PlaceholderAPI, LuckPerms, floodgate, NexusFloodgate, Geyser-Spigot, NexusGeyser, BlueMap, Multiverse-Core]
 folia-supported: false
 
 # The /nexus command is registered at runtime so its name and aliases can be set in config.yml.

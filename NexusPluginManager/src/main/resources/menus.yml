@@ -1,0 +1,658 @@
+# NexusPluginManager menus (/pm gui). Layout characters, presets (filler, back, close, search, page buttons) and the
+# item format are NexusMenus'; see its menus.yml. Texts here use placeholders such as <name>; <...> in lore lines marked
+# "dynamic" are filled by the plugin. Change looks freely; actions (names after "action:") are fixed in code.
+#
+# Safety: no menu shows the contents of a configuration file, and no menu has a reload, enable or disable button for
+# any plugin other than NexusPluginManager itself. Each action checks its permission again when clicked.
+
+main:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>PLUGINS</bold></gradient> <dark_gray>› <gray>Manager"
+  permission: "pluginmanager.use"
+  layout:
+    - "a#######b"
+    - "#P#I#D#E#"
+    - "#F#C#B#U#"
+    - "b###R###a"
+    - "####X####"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    'X': { preset: close }
+    'P':
+      material: CHEST
+      name: "<#7F5AF0><bold>Plugins"
+      lore:
+        - "<gray>Installed: <white><total> <dark_gray>(<enabled> on, <disabled> off)"
+        - "<gray>Nexus: <white><nexus> <gray>Third-party: <white><third>"
+        - ""
+        - "<#4F8CFF>Click to browse and search"
+      permission: pluginmanager.plugins
+      locked: { preset: filler }
+      action: plugins
+    'I':
+      material: COMPARATOR
+      name: "<#7F5AF0><bold>Integrations"
+      lore:
+        - "<gray>Known plugins installed: <white><installed><dark_gray>/<white><known>"
+        - "<gray>Overlaps found: <white><findings>"
+        - ""
+        - "<#4F8CFF>Click to open"
+      permission: pluginmanager.integrations
+      locked: { preset: filler }
+      action: integrations
+    'D':
+      material: REDSTONE
+      name: "<#7F5AF0><bold>Dependencies"
+      lore:
+        - "<gray>Problems: <problems>"
+        - "<gray>Notes: <white><notes>"
+        - ""
+        - "<#4F8CFF>Click to open"
+      permission: pluginmanager.dependencies
+      locked: { preset: filler }
+      action: dependencies
+    'E':
+      material: BELL
+      name: "<#7F5AF0><bold>Errors"
+      lore:
+        - "<gray>Recorded kinds: <white><groups>"
+        - "<gray>Monitor: <monitor>"
+        - ""
+        - "<#4F8CFF>Click to open"
+      permission: pluginmanager.errors
+      locked: { preset: filler }
+      action: errors
+    'F':
+      material: CLOCK
+      name: "<#7F5AF0><bold>Performance"
+      lore:
+        - "<gray>TPS: <white><tps> <gray>MSPT: <white><mspt>"
+        - "<gray>Memory: <white><memory>"
+        - ""
+        - "<#4F8CFF>Click to open"
+      permission: pluginmanager.performance
+      locked: { preset: filler }
+      action: performance
+    'C':
+      material: WRITABLE_BOOK
+      name: "<#7F5AF0><bold>Configuration"
+      lore:
+        - "<gray>List and check config files"
+        - "<gray>File contents are never shown"
+        - ""
+        - "<#4F8CFF>Click to open"
+      permission: pluginmanager.config
+      locked: { preset: filler }
+      action: configs
+    'B':
+      material: ENDER_CHEST
+      name: "<#7F5AF0><bold>Backups"
+      lore:
+        - "<gray>Back up, verify and restore"
+        - "<gray>configuration files"
+        - ""
+        - "<#4F8CFF>Click to open"
+      permission: pluginmanager.backup
+      locked: { preset: filler }
+      action: backups
+    'U':
+      material: SPYGLASS
+      name: "<#7F5AF0><bold>Updates"
+      lore:
+        - "<gray>Update checks: <updates>"
+        - ""
+        - "<#4F8CFF>Click to open"
+      permission: pluginmanager.updates
+      locked: { preset: filler }
+      action: updates
+    'R':
+      material: REPEATER
+      name: "<#FFB454><bold>Reload this plugin"
+      lore:
+        - "<gray>Re-reads config.yml, messages.yml and menus.yml"
+        - "<gray>of NexusPluginManager only."
+        - "<dark_gray>No other plugin is ever reloaded here."
+        - ""
+        - "<#4F8CFF>Click to reload"
+      permission: pluginmanager.reload
+      locked: { preset: filler }
+      action: reload-self
+
+plugins:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>PLUGINS</bold></gradient> <dark_gray>› <gray>Installed <dark_gray>(<white><count></white>)"
+  permission: "pluginmanager.plugins"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b###F###a"
+    - "<#B#S#C#>"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    '<': { preset: previous-page, unavailable: { preset: filler } }
+    '>': { preset: next-page, unavailable: { preset: filler } }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'S': { preset: search, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'F':
+      material: HOPPER
+      name: "<#4F8CFF><bold>Filter: <white><filter>"
+      lore:
+        - "<gray>Click to cycle: all, Nexus, third-party,"
+        - "<gray>disabled, with problems."
+      action: cycle-filter
+  # dynamic lore lines after the fixed ones: dependency problems and compatibility warnings
+  plugin-item:
+    material: LIME_CONCRETE
+    name: "<white><bold><name> <dark_gray>v<version>"
+    lore:
+      - "<status>"
+      - "<gray>Kind: <white><kind>"
+      - "<gray>Integration: <level>"
+      - "<gray>Load order: <white>#<order>"
+      - ""
+      - "<#4F8CFF>Click for details"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No plugin matches"
+
+plugin:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>PLUGIN</bold></gradient> <dark_gray>› <white><name>"
+  permission: "pluginmanager.info"
+  layout:
+    - "a#######b"
+    - "#.I.D.W.#"
+    - "#.C.P.G.#"
+    - "#.N.K.U.#"
+    - "b#######a"
+    - "###B#X###"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'X': { preset: close }
+    'I':
+      material: PAPER
+      name: "<white><bold><name> <dark_gray>v<version>"
+      lore:
+        - "<status>"
+        - "<gray>Kind: <white><kind>"
+        - "<gray>Authors: <white><authors>"
+        - "<gray>API version: <white><api>"
+        - "<gray>Main class: <white><main>"
+        - "<gray>Website: <white><website>"
+        - "<gray>Load order: <white>#<order>"
+        - ""
+        - "<gray><description>"
+    'D':
+      material: REDSTONE
+      name: "<#7F5AF0><bold>Dependencies"
+      lore:
+        - "<gray>Requires: <white><requires>"
+        - "<gray>Optional: <white><optional>"
+        - "<gray>Needed by: <white><required-by>"
+        - "<gray>Problems: <problems>"
+        - ""
+        - "<#4F8CFF>Click for details"
+      permission: pluginmanager.dependencies
+      locked: { preset: filler }
+      action: dependencies
+    'W':
+      material: COMPARATOR
+      name: "<#7F5AF0><bold>Integration"
+      lore:
+        - "<gray>Support level: <level>"
+        - "<gray><level-note>"
+        - ""
+        - "<#4F8CFF>Click for the checks"
+      permission: pluginmanager.integrations
+      locked: { preset: filler }
+      action: integration
+    'C':
+      material: COMMAND_BLOCK
+      name: "<#7F5AF0><bold>Commands"
+      lore:
+        - "<gray>Registered: <white><commands>"
+        - ""
+        - "<#4F8CFF>Click to browse"
+      action: commands
+    'P':
+      material: NAME_TAG
+      name: "<#7F5AF0><bold>Permissions"
+      lore:
+        - "<gray>Declared: <white><permissions>"
+        - "<dark_gray>Declared by the plugin; LuckPerms decides"
+        - "<dark_gray>who has them."
+        - ""
+        - "<#4F8CFF>Click to browse"
+      action: permissions
+    'G':
+      material: BELL
+      name: "<#7F5AF0><bold>Errors"
+      lore:
+        - "<gray>Recorded kinds: <white><errors>"
+        - ""
+        - "<#4F8CFF>Click to open"
+      permission: pluginmanager.errors
+      locked: { preset: filler }
+      action: errors
+    'N':
+      material: WRITABLE_BOOK
+      name: "<#7F5AF0><bold>Configuration files"
+      lore:
+        - "<gray>List and check the files"
+        - "<gray>(contents are never shown)"
+        - ""
+        - "<#4F8CFF>Click to open"
+      permission: pluginmanager.config
+      locked: { preset: filler }
+      action: configs
+    'K':
+      material: ENDER_CHEST
+      name: "<#7F5AF0><bold>Backups"
+      lore:
+        - "<gray>Backups of this plugin's"
+        - "<gray>configuration files"
+        - ""
+        - "<#4F8CFF>Click to open"
+      permission: pluginmanager.backup
+      locked: { preset: filler }
+      action: backups
+    'U':
+      material: SPYGLASS
+      name: "<#7F5AF0><bold>Update information"
+      lore:
+        - "<gray>Last check: <update>"
+        - ""
+        - "<#4F8CFF>Click to open"
+      permission: pluginmanager.updates
+      locked: { preset: filler }
+      action: updates
+
+integrations:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>INTEGRATIONS</bold></gradient> <dark_gray>› <gray>Support levels"
+  permission: "pluginmanager.integrations"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b###O###a"
+    - "<#B#S#C#>"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    '<': { preset: previous-page, unavailable: { preset: filler } }
+    '>': { preset: next-page, unavailable: { preset: filler } }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'S': { preset: search, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'O':
+      material: TNT_MINECART
+      name: "<#FFB454><bold>Overlaps: <white><findings>"
+      lore:
+        - "<gray>Shadowed commands and competing"
+        - "<gray>permission or economy systems."
+        - ""
+        - "<#4F8CFF>Click to list"
+      action: overlaps
+  integration-item:
+    material: LIGHT_GRAY_CONCRETE
+    name: "<white><bold><name>"
+    lore:
+      - "<gray>Level: <level>"
+      - "<gray>Installed: <white><installed>"
+      - "<gray>Nexus hook: <white><hook>"
+      - "<gray>Adapter: <white><adapter>"
+      - "<gray><note>"
+      - ""
+      - "<#4F8CFF>Click for the checks"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Nothing matches"
+
+dependencies:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>DEPENDENCIES</bold></gradient> <dark_gray>› <gray><scope>"
+  permission: "pluginmanager.dependencies"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b###N###a"
+    - "<#B#S#C#>"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    '<': { preset: previous-page, unavailable: { preset: filler } }
+    '>': { preset: next-page, unavailable: { preset: filler } }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'S': { preset: search, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'N':
+      material: HOPPER
+      name: "<#4F8CFF><bold>Showing: <white><shown>"
+      lore:
+        - "<gray>Click to switch between problems only"
+        - "<gray>and problems with notes."
+      action: toggle-notes
+  problem-item:
+    material: RED_CONCRETE
+    name: "<#FF5C7A><bold>Problem: <white><plugin>"
+    lore:
+      - "<gray><detail>"
+  note-item:
+    material: YELLOW_CONCRETE
+    name: "<#FFB454>Note: <white><plugin>"
+    lore:
+      - "<gray><detail>"
+  empty-item:
+    material: LIME_CONCRETE
+    name: "<#5CE1A0>No dependency problems"
+
+errors:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>ERRORS</bold></gradient> <dark_gray>› <gray><scope>"
+  permission: "pluginmanager.errors"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b###X###a"
+    - "<#B#S#C#>"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    '<': { preset: previous-page, unavailable: { preset: filler } }
+    '>': { preset: next-page, unavailable: { preset: filler } }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'S': { preset: search, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'X':
+      material: LAVA_BUCKET
+      name: "<#FF5C7A><bold>Clear recorded errors"
+      lore:
+        - "<gray>Deletes <white><count></white> recorded kind(s) <scope-text>."
+        - "<gray>You are asked to confirm."
+      permission: pluginmanager.errors.clear
+      locked: { preset: filler }
+      action: clear-errors
+  error-item:
+    material: ORANGE_CONCRETE
+    name: "<white><bold><plugin> <dark_gray>[<level>]"
+    lore:
+      - "<gray>Id: <white><id> <gray>Seen: <white>x<count>"
+      - "<gray>Last: <white><last> ago"
+      - "<gray><text>"
+      - ""
+      - "<#4F8CFF>Click for details"
+  disabled-item:
+    material: BARRIER
+    name: "<#FF5C7A>The error monitor is off"
+    lore:
+      - "<gray>Set errors.enabled in config.yml."
+  empty-item:
+    material: LIME_CONCRETE
+    name: "<#5CE1A0>No errors recorded"
+
+performance:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>PERFORMANCE</bold></gradient> <dark_gray>› <gray>Server"
+  permission: "pluginmanager.performance"
+  layout:
+    - "a#######b"
+    - "#.T.M.R.#"
+    - "#.P.U.W.#"
+    - "b#######a"
+    - "B###F###X"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'X': { preset: close }
+    'T':
+      material: CLOCK
+      name: "<#7F5AF0><bold>TPS"
+      lore:
+        - "<gray>1 min: <white><tps1>"
+        - "<gray>5 min: <white><tps5>"
+        - "<gray>15 min: <white><tps15>"
+    'M':
+      material: REPEATER
+      name: "<#7F5AF0><bold>Tick time (MSPT)"
+      lore:
+        - "<gray>Average: <white><mspt>"
+        - "<dark_gray>50 ms is the limit for 20 TPS."
+    'R':
+      material: ENDER_EYE
+      name: "<#7F5AF0><bold>Memory"
+      lore:
+        - "<gray>Used: <white><used> MB"
+        - "<gray>Maximum: <white><max> MB"
+        - "<gray>Use: <white><percent>"
+    'P':
+      material: PLAYER_HEAD
+      name: "<#7F5AF0><bold>Players"
+      lore:
+        - "<gray>Online: <white><players>"
+    'U':
+      material: COMPASS
+      name: "<#7F5AF0><bold>Uptime"
+      lore:
+        - "<gray><white><uptime>"
+    'W':
+      material: GRASS_BLOCK
+      name: "<#7F5AF0><bold>Worlds"
+      lore:
+        - "<gray>Chunks, entities, tile entities, players:"
+        - "<worlds>"
+    'F':
+      material: SUNFLOWER
+      name: "<#4F8CFF><bold>Refresh"
+      lore:
+        - "<gray>Per-plugin cost is not measured here."
+        - "<gray><spark>"
+      action: refresh
+
+configs:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>CONFIG</bold></gradient> <dark_gray>› <gray>Choose a plugin"
+  permission: "pluginmanager.config"
+  layout-preset: list
+  config-plugin-item:
+    material: WRITABLE_BOOK
+    name: "<white><bold><name>"
+    lore:
+      - "<gray>Has a data folder"
+      - ""
+      - "<#4F8CFF>Click to list its files"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No plugin matches"
+
+config-files:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>CONFIG</bold></gradient> <dark_gray>› <white><name>"
+  permission: "pluginmanager.config"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b##V#K##a"
+    - "<#B#S#C#>"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    '<': { preset: previous-page, unavailable: { preset: filler } }
+    '>': { preset: next-page, unavailable: { preset: filler } }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'S': { preset: search, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'V':
+      material: LIME_DYE
+      name: "<#5CE1A0><bold>Check YAML files"
+      lore:
+        - "<gray>Reports files that do not parse."
+        - "<gray>Nothing is changed or shown."
+      permission: pluginmanager.config
+      locked: { preset: filler }
+      action: validate
+    'K':
+      material: ENDER_CHEST
+      name: "<#4F8CFF><bold>Create a backup"
+      lore:
+        - "<gray>Saves these <white><count></white> file(s) as a zip."
+        - "<gray>The zip may contain passwords: keep"
+        - "<gray>plugins/NexusPluginManager/backups private."
+      permission: pluginmanager.backup
+      locked: { preset: filler }
+      action: backup-now
+  file-item:
+    material: PAPER
+    name: "<white><path>"
+    lore:
+      - "<gray>Size: <white><kb> KB"
+      - "<gray>Changed: <white><ago> ago"
+      - "<dark_gray>Contents are not shown."
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No configuration files found"
+
+backups:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>BACKUPS</bold></gradient> <dark_gray>› <gray><scope>"
+  permission: "pluginmanager.backup"
+  layout-preset: list
+  backup-item:
+    material: ENDER_CHEST
+    name: "<white><bold><plugin> <dark_gray>v<version>"
+    lore:
+      - "<gray>Id: <white><id>"
+      - "<gray>Made: <white><ago> ago"
+      - "<gray>Files: <white><files> <gray>Size: <white><kb> KB"
+      - "<gray>Note: <white><note>"
+      - ""
+      - "<#4F8CFF>Click to open"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No backups yet"
+    lore:
+      - "<gray>Open Configuration and click"
+      - "<gray>'Create a backup'."
+
+backup:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>BACKUP</bold></gradient> <dark_gray>› <white><id>"
+  permission: "pluginmanager.backup"
+  layout:
+    - "a#######b"
+    - "#...I...#"
+    - "#.V.R.D.#"
+    - "b#######a"
+    - "###B#X###"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'X': { preset: close }
+    'I':
+      material: ENDER_CHEST
+      name: "<white><bold><plugin> <dark_gray>v<version>"
+      lore:
+        - "<gray>Id: <white><id>"
+        - "<gray>Made: <white><ago> ago"
+        - "<gray>Files: <white><files> <gray>Size: <white><kb> KB"
+        - "<gray>Note: <white><note>"
+    'V':
+      material: SPYGLASS
+      name: "<#4F8CFF><bold>Verify"
+      lore:
+        - "<gray>Checks every file against its checksum."
+      permission: pluginmanager.backup
+      locked: { preset: filler }
+      action: verify
+    'R':
+      material: ANVIL
+      name: "<#FFB454><bold>Restore"
+      lore:
+        - "<gray>Writes the saved files back. The current"
+        - "<gray>state is backed up first; files that are"
+        - "<gray>not in the backup are never deleted."
+        - ""
+        - "<#4F8CFF>Click to see what would change"
+      permission: pluginmanager.backup.restore
+      locked: { preset: filler }
+      action: restore
+    'D':
+      material: LAVA_BUCKET
+      name: "<#FF5C7A><bold>Delete"
+      lore:
+        - "<gray>Deletes this backup file for good."
+      permission: pluginmanager.backup.delete
+      locked: { preset: filler }
+      action: delete
+
+updates:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>UPDATES</bold></gradient> <dark_gray>› <gray>Newest versions"
+  permission: "pluginmanager.updates"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b###K###a"
+    - "<#B#S#C#>"
+  items:
+    '#': { preset: filler }
+    'a': { preset: accent-purple }
+    'b': { preset: accent-blue }
+    '<': { preset: previous-page, unavailable: { preset: filler } }
+    '>': { preset: next-page, unavailable: { preset: filler } }
+    'B': { preset: back, unavailable: { preset: filler } }
+    'S': { preset: search, unavailable: { preset: filler } }
+    'C': { preset: close }
+    'K':
+      material: SPYGLASS
+      name: "<#4F8CFF><bold>Check for updates"
+      lore:
+        - "<gray>Asks Modrinth/GitHub for the newest"
+        - "<gray>version of <white><sources></white> configured plugin(s)."
+        - "<gray>Nothing is downloaded or installed."
+      permission: pluginmanager.updates
+      locked: { preset: filler }
+      action: check
+  update-item:
+    material: LIME_CONCRETE
+    name: "<white><bold><plugin>"
+    lore:
+      - "<status>"
+      - "<gray>Installed: <white><installed> <gray>Newest: <white><latest>"
+      - "<gray>Source: <white><source>"
+      - "<gray>Checked: <white><ago> ago"
+      - "<gray><detail>"
+  disabled-item:
+    material: BARRIER
+    name: "<#FFB454>Update checks are off"
+    lore:
+      - "<gray>Set updates.enabled: true in config.yml"
+      - "<gray>to let this plugin ask Modrinth/GitHub."
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Nothing checked yet"
+    lore:
+      - "<gray>Click 'Check for updates'."
+
+# Generic read-only list (commands, permissions, integration checks, overlaps, YAML problems, error details).
+lines:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>PLUGINS</bold></gradient> <dark_gray>› <gray><heading>"
+  layout-preset: list
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Nothing to show"

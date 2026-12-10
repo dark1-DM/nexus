@@ -1,0 +1,75 @@
+name: NexusPluginManager
+version: '${project.version}'
+main: dev.nexus.pluginmanager.NexusPluginManager
+api-version: '26.3'
+description: Overview, dependency checks and management tools for every plugin on the server, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+# Third-party plugins are soft dependencies only so that they finish loading before this plugin reads them.
+# Nothing here is required; every name is a plugin that appears in the server owner's inventory.
+softdepend: [LuckPerms, Vault, PlaceholderAPI, Essentials, WorldGuard, WorldEdit, Geyser-Spigot, floodgate,
+  ViaVersion, ViaBackwards, ViaRewind, BlueMap, GrimAC, CoreProtect, ExcellentCrates, Quests, VoidGen,
+  Multiverse-Core, Multiverse-Inventories, Multiverse-NetherPortals, Multiverse-Portals, Multiverse-SignPortals]
+
+# /pm is registered at runtime so its name and aliases can be changed in config.yml.
+
+permissions:
+  pluginmanager.admin:
+    description: Every NexusPluginManager permission.
+    default: op
+    children:
+      pluginmanager.use: true
+      pluginmanager.plugins: true
+      pluginmanager.info: true
+      pluginmanager.dependencies: true
+      pluginmanager.integrations: true
+      pluginmanager.errors: true
+      pluginmanager.errors.clear: true
+      pluginmanager.performance: true
+      pluginmanager.config: true
+      pluginmanager.backup: true
+      pluginmanager.backup.restore: true
+      pluginmanager.backup.delete: true
+      pluginmanager.reload: true
+      pluginmanager.updates: true
+  pluginmanager.use:
+    description: Use /pm (the summary and the help).
+    default: op
+  pluginmanager.plugins:
+    description: List every plugin on the server (/pm plugins).
+    default: op
+  pluginmanager.info:
+    description: See the details of one plugin (/pm info).
+    default: op
+  pluginmanager.dependencies:
+    description: See dependency problems and what plugins need each other (/pm dependencies).
+    default: op
+  pluginmanager.integrations:
+    description: See how far Nexus support for each third-party plugin is proven, and overlaps between plugins (/pm integrations).
+    default: op
+  pluginmanager.errors:
+    description: See recorded warnings and errors (/pm errors).
+    default: op
+  pluginmanager.errors.clear:
+    description: Remove recorded warnings and errors (/pm errors clear; logged).
+    default: op
+  pluginmanager.performance:
+    description: See TPS, tick time, memory and chunk and entity counts (/pm performance).
+    default: op
+  pluginmanager.config:
+    description: List the configuration files of a plugin and check their YAML (/pm config).
+    default: op
+  pluginmanager.backup:
+    description: Create, list and verify configuration backups (/pm backup; creating is logged).
+    default: op
+  pluginmanager.backup.restore:
+    description: Restore configuration files from a backup (logged).
+    default: op
+  pluginmanager.backup.delete:
+    description: Delete a configuration backup (logged).
+    default: op
+  pluginmanager.updates:
+    description: Show and run update checks (/pm updates; off unless enabled in config).
+  pluginmanager.reload:
+    description: Reload NexusPluginManager or Nexus plugins (/pm reload; logged).
+    default: op

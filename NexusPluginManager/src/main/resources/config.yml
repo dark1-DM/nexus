@@ -1,0 +1,61 @@
+# ============================================================
+#  NexusPluginManager
+#  Read-only overview and checks for every plugin on the server.
+#  It never reloads, edits or disables another plugin.
+# ============================================================
+
+# Command name and aliases. Changes take effect after a restart.
+# Note: EssentialsX uses "pm" as an alias of /msg. With NexusCore's command take-over on (the default),
+# /pm belongs to this plugin; /msg, /w, /m and /tell keep working.
+commands:
+  pm:
+    enabled: true
+    name: pm
+    aliases:
+    - pluginmanager
+    - npm
+
+display:
+  # Lines per page in /pm plugins.
+  page-size: 12
+  # Commands and permissions listed in /pm info before "and N more".
+  max-listed: 15
+
+# Error monitor (/pm errors). Warnings and errors from the server log are counted by fingerprint, not stored one by one.
+errors:
+  enabled: true
+  # Most groups kept; the one seen longest ago is dropped first.
+  max-groups: 500
+  # Groups not seen for this many days are deleted from the database.
+  keep-days: 14
+  # Changed groups are written to the database this often (seconds). Nothing is written when nothing changed.
+  flush-seconds: 30
+  # Lines per page in /pm errors.
+  page-size: 8
+
+# Configuration backups (/pm backup). Backups are zip files in plugins/NexusPluginManager/backups/.
+# They may contain passwords and tokens from other plugins' config files: keep that folder private.
+# Backups are never deleted automatically.
+backups:
+  max-files: 300
+  max-file-kb: 2048
+  max-total-mb: 25
+
+# Update checks (/pm updates). OFF by default: when off, this plugin contacts nobody.
+# When on, /pm updates check asks Modrinth (api.modrinth.com) or GitHub (api.github.com) for the newest release version
+# of the plugins listed under sources. Only version numbers are read; nothing is downloaded or installed.
+# Sources: "modrinth:<project slug>" or "github:<owner>/<repo>". Key = plugin name as shown by /pm plugins.
+# Versions are compared by their leading number only (5.5.71 vs 5.6.0); a newer build of the same number is not detected.
+updates:
+  enabled: false
+  sources: {}
+  #  LuckPerms: "modrinth:luckperms"
+
+# Menus (/pm gui, and /pm for players). Menu looks are in menus.yml.
+gui:
+  # Players who run /pm get the dashboard instead of the text summary. The console always gets the text summary.
+  open-on-command: true
+  # How long the plugin list, dependency and integration data is reused between menus (seconds).
+  cache-seconds: 20
+  # Most files listed for one plugin in the config menu.
+  max-config-files: 500

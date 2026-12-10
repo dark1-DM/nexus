@@ -1,0 +1,96 @@
+# ============================================================
+#  The third-party plugins NexusPluginManager looks for.
+#
+#  names:          exact plugin names as the server reports them.
+#  name-prefixes:  other loaded plugins whose name starts with this belong to the entry (add-on modules).
+#  name-verified:  true  = the name was read from that plugin's own plugin.yml (release downloaded 2026-12-05);
+#                  false = an expectation that has not been confirmed from a real jar yet.
+#  nexus-name:     the name NexusCore's own integration list (/nexus integrations) uses for it.
+#
+#  Note: bStats is a metrics library bundled inside other plugins, not a standalone plugin, so it is not listed.
+# ============================================================
+plugins:
+  Vault:
+    names: [Vault, VaultUnlocked]
+    name-verified: false
+    nexus-name: Vault
+  LuckPerms:
+    names: [LuckPerms]
+    name-verified: true
+    nexus-name: LuckPerms
+  PlaceholderAPI:
+    names: [PlaceholderAPI]
+    name-verified: true
+    nexus-name: PlaceholderAPI
+  EssentialsX:
+    names: [Essentials]
+    name-prefixes: [Essentials]
+    name-verified: true       # the main plugin; the module names (EssentialsChat, EssentialsSpawn, ...) are matched by prefix
+    nexus-name: EssentialsX
+  CoreProtect:
+    names: [CoreProtect]      # the CoreProtect-CE jar reports this name
+    name-verified: true
+    nexus-name: CoreProtect
+  BlueMap:
+    names: [BlueMap]
+    name-verified: true
+    nexus-name: BlueMap
+  GrimAC:
+    names: [GrimAC]
+    name-verified: true
+  ExcellentCrates:
+    names: [ExcellentCrates]
+    name-verified: true
+    nexus-name: ExcellentCrates
+  Quests:
+    names: [Quests]
+    name-verified: true
+    nexus-name: Quests
+  Geyser-Spigot:
+    names: [Geyser-Spigot]
+    name-verified: true
+    nexus-name: Geyser-Spigot
+  floodgate:
+    names: [floodgate]
+    name-verified: true
+    nexus-name: floodgate
+  ViaVersion:
+    names: [ViaVersion]
+    name-verified: true
+  ViaBackwards:
+    names: [ViaBackwards]
+    name-verified: true
+  ViaRewind:
+    names: [ViaRewind]
+    name-verified: true
+  WorldEdit:
+    names: [WorldEdit]
+    name-verified: true
+    nexus-name: WorldEdit
+  WorldGuard:
+    names: [WorldGuard]
+    name-verified: true
+    nexus-name: WorldGuard
+  VoidGen:
+    names: [VoidGen]
+    name-verified: true
+  Multiverse-Core:
+    names: [Multiverse-Core]
+    name-verified: true
+    nexus-name: Multiverse-Core
+  Multiverse-Inventories:
+    names: [Multiverse-Inventories]
+    name-verified: true
+  Multiverse-NetherPortals:
+    names: [Multiverse-NetherPortals]
+    name-verified: true
+  Multiverse-Portals:
+    names: [Multiverse-Portals]
+    name-verified: true
+  Multiverse-SignPortals:
+    names: [Multiverse-SignPortals]
+    name-verified: true
+  spark:
+    names: [spark]
+    name-verified: false
+    nexus-name: spark

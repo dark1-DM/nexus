@@ -39,6 +39,7 @@
         <module>NexusGuilds</module>
         <module>NexusMail</module>
         <module>NexusTrade</module>
+        <module>NexusPluginManager</module>
     </modules>
 
     <properties>
