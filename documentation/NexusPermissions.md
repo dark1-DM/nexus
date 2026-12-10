@@ -7,7 +7,7 @@ and **NexusMenus**. Vault and PlaceholderAPI are optional.
 ## Installing
 
 Put `NexusPermissions-<version>.jar` in `plugins/` and restart. Data is stored in the shared Nexus database
-(tables `nexus_perm_groups`, `perm_nodes`, `perm_users`, `perm_tracks`, `perm_changes`, with the Core prefix).
+(tables perm_groups, perm_nodes, perm_users, perm_tracks and perm_changes, with the Core table prefix).
 
 ## Settings (`config.yml`)
 

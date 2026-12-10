@@ -23,7 +23,7 @@ On a network every server has its own regions (see the multi-server notes in the
 | `/region remove` | `nexusworld.command.remove` | Delete a region. |
 | `/region info`, `list` | `nexusworld.command.info`, `.list` | Show or list regions. |
 | `/region flag`, `flags`, `priority`, `parent`, `greeting`, `farewell`, `commands` | `nexusworld.command.flag` | Set flags, priority, parent, greeting and farewell texts, blocked commands. |
-| `/region members`, owners | `nexusworld.command.members` | Manage members and owners. |
+| `/region members` (and the owner and member subcommands) | `nexusworld.command.members` | Manage members and owners. |
 | `/region tp` | `nexusworld.command.tp` | Teleport into a region. |
 | `/region import` | `nexusworld.command.import` | Import WorldGuard regions. |
 | reload | `nexusworld.admin.reload` | Reload the module. |
@@ -34,8 +34,7 @@ On a network every server has its own regions (see the multi-server notes in the
 ## Flags
 
 `build`, `break`, `interact`, `containers`, `pvp`, `damage`, `hunger`, `mob-spawning`, `hostile-mobs`, `explosions`,
-`fire`, `entry`, `exit`, `fly`. Members and owners are exempt from the member-type flags. A higher `priority` wins over
-a lower one; a child region inherits from its `parent`.
+`fire`, `entry`, `exit`, `fly`. Each region has a `priority` and an optional `parent`; see `/region info` for the effective values.
 
 ## Settings (`config.yml`)
 
@@ -52,4 +51,4 @@ NexusCombat and NexusSpawn move their zones into regions on first start. NexusCl
 ## Status
 
 Unit tests: 5 (thin; more are planned). Real server: Stage 5 live suite 24/24. Not tested: Bedrock, more than one
-server, regions with polygons over 100 points.
+server.
