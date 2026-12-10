@@ -146,4 +146,41 @@ class MysqlIntegrationTest {
         assertEquals(0, mysql.selectOne("SELECT COUNT(*) FROM it_stats WHERE value = -1", rs -> rs.getInt(1)).orElseThrow());
         assertTrue(result.backup().isFile());
     }
+
+    /** Delete-then-insert on an indexed column from many threads is the pattern that deadlocked first joins. */
+    @Test
+    void concurrentDeleteThenInsertTransactionsAllSucceed() throws Exception {
+        mysql.run(c -> {
+            try (Statement st = c.createStatement()) {
+                st.execute("CREATE TABLE " + mysql.table("nodes") + " (id INT AUTO_INCREMENT PRIMARY KEY, holder CHAR(36) NOT NULL, k VARCHAR(64) NOT NULL)");
+                st.execute("CREATE INDEX it_nodes_holder ON " + mysql.table("nodes") + " (holder)");
+            }
+        });
+        int threads = 12;
+        java.util.concurrent.ExecutorService pool = java.util.concurrent.Executors.newFixedThreadPool(threads);
+        java.util.concurrent.CountDownLatch start = new java.util.concurrent.CountDownLatch(1);
+        List<java.util.concurrent.Future<Integer>> results = new java.util.ArrayList<>();
+        for (int i = 0; i < threads; i++) {
+            String holder = java.util.UUID.randomUUID().toString();
+            results.add(pool.submit(() -> {
+                start.await();
+                return mysql.transaction(c -> {
+                    try (var del = c.prepareStatement("DELETE FROM " + mysql.table("nodes") + " WHERE holder = ?")) {
+                        del.setString(1, holder);
+                        del.executeUpdate();
+                    }
+                    try (var ins = c.prepareStatement("INSERT INTO " + mysql.table("nodes") + " (holder, k) VALUES (?, ?)")) {
+                        ins.setString(1, holder);
+                        ins.setString(2, "group.default");
+                        return ins.executeUpdate();
+                    }
+                });
+            }));
+        }
+        start.countDown();
+        for (var f : results) {
+            assertEquals(1, f.get(30, java.util.concurrent.TimeUnit.SECONDS));
+        }
+        pool.shutdown();
+    }
 }

@@ -214,10 +214,46 @@ public final class DatabaseService implements AutoCloseable {
 
     /**
      * Runs {@code work} as one transaction: committed when it returns, rolled back when it throws, so either every
-     * statement takes effect or none does. Blocking; use {@link #transactionAsync(SqlFunction)} off the main thread.
+     * statement takes effect or none does. If the database picks the transaction as a deadlock victim it is rolled back and
+     * {@code work} runs again (up to 4 attempts), so {@code work} must not have effects outside the database. Blocking; use {@link #transactionAsync(SqlFunction)} off the main thread.
      * Inside {@code work} only use the given connection (asking the pool for another one can deadlock on SQLite).
      */
     public <T> T transaction(SqlFunction<Connection, T> work) throws SQLException {
+        SQLException last = null;
+        for (int attempt = 1; attempt <= DEADLOCK_ATTEMPTS; attempt++) {
+            try {
+                return transactionOnce(work);
+            } catch (SQLException e) {
+                if (!isDeadlock(e) || attempt == DEADLOCK_ATTEMPTS) {
+                    throw e;
+                }
+                last = e;
+                logger.debug("Database deadlock, retrying transaction (attempt " + attempt + ")");
+                try {
+                    Thread.sleep(10L * attempt + (long) (Math.random() * 20));
+                } catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    throw e;
+                }
+            }
+        }
+        throw last;
+    }
+
+    /** Number of times a transaction chosen as a deadlock victim is run again (MySQL and MariaDB roll one back). */
+    static final int DEADLOCK_ATTEMPTS = 4;
+
+    /** True for a deadlock or serialization failure, which the database asks the client to retry. */
+    static boolean isDeadlock(SQLException e) {
+        for (Throwable t = e; t != null; t = t.getCause()) {
+            if (t instanceof SQLException sql && ("40001".equals(sql.getSQLState()) || sql.getErrorCode() == 1213)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private <T> T transactionOnce(SqlFunction<Connection, T> work) throws SQLException {
         return query(connection -> {
             boolean auto = connection.getAutoCommit();
             connection.setAutoCommit(false);

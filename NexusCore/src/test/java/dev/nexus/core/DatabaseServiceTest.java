@@ -80,4 +80,33 @@ class DatabaseServiceTest {
     void rejectsUnsafeTableNames() {
         assertThrows(IllegalArgumentException.class, () -> db.table("x; DROP TABLE y"));
     }
+
+    @Test
+    void transactionRunsAgainWhenChosenAsDeadlockVictim() throws Exception {
+        int[] calls = {0};
+        String result = db.transaction(c -> {
+            if (++calls[0] < 3) {
+                throw new SQLException("Deadlock found when trying to get lock", "40001", 1213);
+            }
+            return "done";
+        });
+        assertEquals("done", result);
+        assertEquals(3, calls[0]);
+    }
+
+    @Test
+    void transactionGivesUpAfterFourDeadlocksAndNeverRetriesOtherErrors() {
+        int[] calls = {0};
+        assertThrows(SQLException.class, () -> db.transaction(c -> {
+            calls[0]++;
+            throw new SQLException("deadlock", "40001", 1213);
+        }));
+        assertEquals(4, calls[0]);
+        int[] other = {0};
+        assertThrows(SQLException.class, () -> db.transaction(c -> {
+            other[0]++;
+            throw new SQLException("syntax error", "42000", 1064);
+        }));
+        assertEquals(1, other[0]);
+    }
 }
