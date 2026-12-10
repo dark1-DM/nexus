@@ -27,4 +27,27 @@ public final class BukkitWorlds implements Worlds {
     public Collection<World> all() {
         return Bukkit.getWorlds();
     }
+
+    @Override
+    public java.nio.file.Path root(java.nio.file.Path container) {
+        try {
+            var worlds = Bukkit.getWorlds();
+            if (!worlds.isEmpty()) {
+                java.nio.file.Path folder = worlds.getFirst().getWorldFolder().toPath().toAbsolutePath().normalize();
+                // Paper 26: the overworld itself is <level>/dimensions/minecraft/overworld, and extra worlds sit next to it
+                java.nio.file.Path parent = folder.getParent();
+                if (parent != null && parent.getFileName() != null && parent.getFileName().toString().equals("minecraft")
+                        && parent.getParent() != null && parent.getParent().getFileName().toString().equals("dimensions")) {
+                    return parent;
+                }
+                java.nio.file.Path dims = folder.resolve("dimensions").resolve("minecraft");
+                if (java.nio.file.Files.isDirectory(dims)) {
+                    return dims;
+                }
+            }
+        } catch (RuntimeException e) {
+            // a server without world folders (the test server): use the container
+        }
+        return container;
+    }
 }

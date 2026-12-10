@@ -10,6 +10,10 @@ public final class Account {
     private long balance;
     private final long createdAt;
     private long updatedAt;
+    /** The balance as it was last known to match the database (shared mode): the unsaved change is {@code balance - synced}. */
+    private long synced;
+    /** True after an absolute set (admin set/reset): the next write replaces the stored balance instead of adding a change. */
+    private boolean absolute;
 
     public Account(UUID uuid, String name, long balance, long createdAt, long updatedAt) {
         this.uuid = uuid;
@@ -17,6 +21,7 @@ public final class Account {
         this.balance = balance;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
+        this.synced = balance;
     }
 
     public UUID uuid() {
@@ -48,7 +53,26 @@ public final class Account {
         this.updatedAt = now;
     }
 
+    long synced() {
+        return synced;
+    }
+
+    void synced(long value) {
+        this.synced = value;
+    }
+
+    boolean absolute() {
+        return absolute;
+    }
+
+    void absolute(boolean value) {
+        this.absolute = value;
+    }
+
     Account copy() {
-        return new Account(uuid, name, balance, createdAt, updatedAt);
+        Account c = new Account(uuid, name, balance, createdAt, updatedAt);
+        c.synced = synced;
+        c.absolute = absolute;
+        return c;
     }
 }

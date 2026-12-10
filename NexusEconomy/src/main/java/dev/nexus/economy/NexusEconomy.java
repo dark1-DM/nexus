@@ -49,6 +49,7 @@ public class NexusEconomy extends JavaPlugin implements Listener {
     private Object vaultHook;
     private boolean coreProviderSet;
     private BukkitTask topTask;
+    private BukkitTask sharedTask;
     private BukkitTask purgeTask;
 
     @Override
@@ -85,6 +86,13 @@ public class NexusEconomy extends JavaPlugin implements Listener {
         ledger = new Ledger(this, repository);
         ledger.configure(settings);
         ledger.lazy(lazy);
+        String sharedSetting = config.getString("storage.shared-balances", "auto").toLowerCase(Locale.ROOT);
+        boolean sharedMode = sharedSetting.equals("true") || (sharedSetting.equals("auto")
+                && nexus.database().type() == dev.nexus.core.database.DatabaseType.MYSQL && getServer().getPluginManager().getPlugin("NexusNetwork") != null);
+        ledger.shared(sharedMode);
+        if (sharedMode) {
+            getLogger().info("Shared balances: changes are written as additions and re-read from the database, so several servers can share this economy.");
+        }
         ledger.load(stored);
         if (lazy) {
             ledger.rebuildTop();
@@ -188,6 +196,9 @@ public class NexusEconomy extends JavaPlugin implements Listener {
         if (dependenciesMissing) {
             return;
         }
+        if (sharedTask != null) {
+            sharedTask.cancel();
+        }
         if (topTask != null) {
             topTask.cancel();
         }
@@ -252,6 +263,10 @@ public class NexusEconomy extends JavaPlugin implements Listener {
         }
         long period = settings.baltopRefreshSeconds() * 20L;
         topTask = getServer().getScheduler().runTaskTimerAsynchronously(this, ledger::rebuildTop, period, period);
+        if (sharedTask != null) {
+            sharedTask.cancel();
+        }
+        sharedTask = ledger.isShared() ? getServer().getScheduler().runTaskTimerAsynchronously(this, ledger::refreshShared, 20L, 20L) : null;
         if (purgeTask == null) {
             purgeTask = getServer().getScheduler().runTaskTimerAsynchronously(this, this::purgeHistory, 20L * 60, 20L * 60 * 60 * 24);
         }

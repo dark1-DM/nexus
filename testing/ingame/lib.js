@@ -1,6 +1,6 @@
 const mineflayer = require('mineflayer');
 const fs = require('fs');
-const FIFO = '/home/user/testserver/in.fifo';
+const FIFO = process.env.NEXUS_FIFO || '/home/user/testserver/in.fifo';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 function plain(x) {
   if (x == null) return '';
@@ -31,8 +31,8 @@ function itemLore(it) {
   return (it.customLore || []).map(plain);
 }
 function consoleCmd(c) { fs.writeFileSync(FIFO, c + '\n'); }
-function make(name) {
-  const bot = mineflayer.createBot({ host: '127.0.0.1', port: 25599, username: name, version: '26.1', auth: 'offline' });
+function make(name, port = 25599) {
+  const bot = mineflayer.createBot({ host: '127.0.0.1', port, username: name, version: '26.1', auth: 'offline' });
   const w = bot._client.write.bind(bot._client);
   bot._client.write = (n, p) => { const r = w(n, p); if (n === 'position' || n === 'position_look') w('tick_end', {}); return r; };
   bot.msgs = [];

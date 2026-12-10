@@ -1,0 +1,57 @@
+[
+ {
+  "name": "multi: alpha sees both servers online",
+  "ok": true,
+  "detail": "Welcome back, Alice! (1/20 online)\n[+] Alice\nWelcome! Use /kit to see other kits.\nKITS » Here is your Starter kit. Welcome!\nAB:The arrival » Gather food 5/5\nAB:Bread for the village » Bring 16 bread 16/16\nQUESTS » Quest completed: Bread for the village! Claim your reward in /quests.\nSUB:Bread for the village\nTITLE:Quest completed\nAB:Quest master » Complete 25 quests 1/25\nQUESTS » You have 1 quest "
+ },
+ {
+  "name": "multi: beta sees both servers online",
+  "ok": true,
+  "detail": "Welcome back, Bob! (1/20 online)\n[+] Bob\nWelcome! Use /kit to see other kits.\nKITS » Here is your Starter kit. Welcome!\nAB:The arrival » Gather food 5/5\nAB:Bread for the village » Bring 16 bread 16/16\nQUESTS » Quest completed: Bread for the village! Claim your reward in /quests.\nSUB:Bread for the village\nTITLE:Quest completed\nAB:Quest master » Complete 25 quests 1/25\nQUESTS » You have 1 quest rewa"
+ },
+ {
+  "name": "multi: alpha finds Bob on beta",
+  "ok": true,
+  "detail": "NETWORK » Bob is on beta."
+ },
+ {
+  "name": "multi: beta finds Alice on alpha",
+  "ok": true,
+  "detail": "NETWORK » Alice is on alpha."
+ },
+ {
+  "name": "multi: a broadcast sent on alpha is shown to the player on beta",
+  "ok": true,
+  "detail": "NETWORK » [alpha] hello-from-alpha"
+ },
+ {
+  "name": "multi: maintenance switched on beta from alpha refuses a login on beta",
+  "ok": true,
+  "detail": "\"{\\\"text\\\":\\\"This server is in maintenance. Please try again later.\\\",\\\"color\\\":\\\"red\\\"}\""
+ },
+ {
+  "name": "multi: both servers see the same starting balances",
+  "ok": true,
+  "detail": "1000 1000"
+ },
+ {
+  "name": "multi: no money created or lost across servers (sum stays 2000)",
+  "ok": true,
+  "detail": "970 + 1030"
+ },
+ {
+  "name": "multi: the balances are exactly what the payments add up to (970 / 1030)",
+  "ok": true,
+  "detail": "970 1030"
+ },
+ {
+  "name": "multi: a guild created on alpha shows up on beta",
+  "ok": true,
+  "detail": "GUILD » Guilds (1):\n  ● Knights [KN] level 1, 1/10 members, leader Alice"
+ },
+ {
+  "name": "multi: no errors from Nexus plugins in either server log",
+  "ok": true,
+  "detail": ""
+ }
+]

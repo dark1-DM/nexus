@@ -52,6 +52,8 @@ public final class Ledger {
     private final ReentrantLock flushLock = new ReentrantLock();
     private final Map<UUID, Deque<long[]>> recentIncome = new HashMap<>();
     private volatile boolean flushScheduled;
+    private volatile boolean shared;
+    private volatile long refreshedUpTo;
     private volatile List<Account> top = List.of();
     private volatile long totalMoney;
 
@@ -89,6 +91,69 @@ public final class Ledger {
         Set<String> ex = new java.util.HashSet<>();
         s.baltopExclude().forEach(n -> ex.add(n.toLowerCase(Locale.ROOT)));
         this.topExcluded = Set.copyOf(ex);
+    }
+
+    /**
+     * Shared mode is for several servers on one database: balance changes are written as additions and every server re-reads
+     * the balances others changed, so money is never lost or created by two servers writing at once.
+     */
+    public void shared(boolean value) {
+        synchronized (lock) {
+            // balances already saved are the baseline; only changes made from now on are added to the database
+            for (Account a : accounts.values()) {
+                if (!dirty.containsKey(a.uuid())) {
+                    a.synced(a.balance());
+                    a.absolute(false);
+                }
+            }
+        }
+        this.shared = value;
+        this.refreshedUpTo = System.currentTimeMillis();
+    }
+
+    public boolean isShared() {
+        return shared;
+    }
+
+    /** Shared mode: takes over balances other servers changed (accounts with unsaved local changes are merged on their next write). */
+    public int refreshShared() {
+        if (!shared) {
+            return 0;
+        }
+        // never while a write is running: the write and this read would see each other half done
+        flushLock.lock();
+        try {
+            long from = refreshedUpTo - 5_000; // overlap for clock differences
+            long upTo = System.currentTimeMillis();
+            List<Account> fresh;
+            try {
+                fresh = repository.changedSince(from);
+            } catch (SQLException e) {
+                plugin.getLogger().log(Level.WARNING, "Could not refresh shared balances: " + e.getMessage());
+                return 0;
+            }
+            int n = 0;
+            synchronized (lock) {
+                for (Account db : fresh) {
+                    Account live = accounts.get(db.uuid());
+                    if (live == null) {
+                        continue;
+                    }
+                    // unsaved local changes stay on top of what the database now holds
+                    long pending = live.absolute() ? 0 : live.balance() - live.synced();
+                    long merged = live.absolute() ? live.balance() : db.balance() + pending;
+                    if (live.balance() != merged) {
+                        live.balance(merged, db.updatedAt());
+                        n++;
+                    }
+                    live.synced(db.balance());
+                }
+            }
+            refreshedUpTo = upTo;
+            return n;
+        } finally {
+            flushLock.unlock();
+        }
     }
 
     public void alerts(Consumer<String> sink) {
@@ -415,6 +480,9 @@ public final class Ledger {
             long now = System.currentTimeMillis();
             long delta = units - a.balance();
             a.balance(units, now);
+            if (shared) {
+                a.absolute(true);
+            }
             markDirty(a);
             row(a, type, delta, null, null, cause, now);
             if (delta > 0) {
@@ -626,7 +694,27 @@ public final class Ledger {
                 pendingRows.clear();
             }
             try {
-                repository.write(changed, rows);
+                if (shared) {
+                    Map<UUID, Long> stored = repository.writeShared(changed, rows);
+                    synchronized (lock) {
+                        for (Account snap : changed) {
+                            Account live = accounts.get(snap.uuid());
+                            Long db = stored.get(snap.uuid());
+                            if (live == null || db == null) {
+                                continue;
+                            }
+                            // changes made while the write ran stay on top of what the database now holds
+                            long since = live.balance() - snap.balance();
+                            live.synced(db);
+                            live.balance(db + since, live.updatedAt());
+                            if (live.absolute() && since == 0) {
+                                live.absolute(false);
+                            }
+                        }
+                    }
+                } else {
+                    repository.write(changed, rows);
+                }
             } catch (SQLException | RuntimeException e) {
                 plugin.getLogger().log(Level.SEVERE, "Could not save " + changed.size() + " balances; retrying shortly.", e);
                 synchronized (lock) {

@@ -318,9 +318,16 @@ class NexusAdminTest {
         dash = menu(a);
         dash.performClick(a, slotOf(dash, "Admin log"));
         LogMenu log = (LogMenu) menu(a);
-        for (int i = 0; i < 5 && !log.loaded(); i++) {
+        long until = System.currentTimeMillis() + 10_000;
+        while (!log.loaded() && System.currentTimeMillis() < until) {
             settle();
+            try {
+                Thread.sleep(25);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
         }
+        assertTrue(log.loaded(), "the log finished loading");
         assertTrue(slotOf(log, "eco.give") >= 0);
         assertTrue(slotOf(log, "warp.delete") >= 0);
         LogMenu eco = new LogMenu(plugin, "eco", true);

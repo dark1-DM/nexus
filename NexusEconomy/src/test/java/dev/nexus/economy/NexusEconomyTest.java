@@ -447,4 +447,60 @@ class NexusEconomyTest {
         plugin.importer().apply(read, "EssentialsX", true);
         assertEquals(u(9999), plugin.ledger().balance(a.getUniqueId()));
     }
+
+    @Test
+    void sharedModeKeepsMoneyWhenTwoServersChangeTheSameAccountAtOnce() throws Exception {
+        PlayerMock a = join("Alice");
+        java.util.UUID id = a.getUniqueId();
+        plugin.ledger().set(id, "Alice", u(1000), TxType.ADMIN_SET, Ledger.Cause.NONE);
+        plugin.ledger().flush();
+        // "server two": its own ledger over the same database, both in shared mode
+        Ledger one = plugin.ledger();
+        Ledger two = new Ledger(plugin, plugin.repository());
+        one.shared(true);
+        two.shared(true);
+        two.load(java.util.List.of(plugin.repository().loadOne(id)));
+        one.deposit(id, "Alice", u(50), TxType.DEPOSIT, Ledger.Cause.NONE);
+        assertTrue(two.withdraw(id, u(30), TxType.WITHDRAW, Ledger.Cause.NONE).success());
+        one.flush();
+        two.flush();
+        assertEquals(u(1020), plugin.repository().loadOne(id).balance(), "both changes are in the database");
+        one.refreshShared();
+        two.refreshShared();
+        assertEquals(u(1020), one.balance(id));
+        assertEquals(u(1020), two.balance(id));
+        // many interleaved changes
+        for (int i = 0; i < 40; i++) {
+            one.deposit(id, "Alice", u(3), TxType.DEPOSIT, Ledger.Cause.NONE);
+            two.withdraw(id, u(2), TxType.WITHDRAW, Ledger.Cause.NONE);
+            if (i % 7 == 0) {
+                one.flush();
+            }
+            if (i % 5 == 0) {
+                two.flush();
+                one.refreshShared();
+            }
+        }
+        one.flush();
+        two.flush();
+        one.refreshShared();
+        two.refreshShared();
+        long expected = u(1020) + 40 * u(3) - 40 * u(2);
+        assertEquals(expected, plugin.repository().loadOne(id).balance());
+        assertEquals(expected, one.balance(id));
+        assertEquals(expected, two.balance(id));
+    }
+
+    @Test
+    void sharedModeAdminSetReplacesTheStoredBalance() throws Exception {
+        PlayerMock a = join("Alice");
+        java.util.UUID id = a.getUniqueId();
+        plugin.ledger().shared(true);
+        plugin.ledger().deposit(id, "Alice", u(10), TxType.DEPOSIT, Ledger.Cause.NONE);
+        plugin.ledger().flush();
+        plugin.ledger().set(id, "Alice", u(5), TxType.ADMIN_SET, Ledger.Cause.NONE);
+        plugin.ledger().flush();
+        assertEquals(u(5), plugin.repository().loadOne(id).balance());
+        assertEquals(u(5), plugin.ledger().balance(id));
+    }
 }

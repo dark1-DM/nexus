@@ -74,6 +74,10 @@ storage:
   # Lazy account loading keeps only online players' accounts in memory and reads others when needed; the ranking
   # and total are read from the database. auto = on when more than lazy-threshold accounts are stored.
   lazy-accounts: auto
+  # Several servers on one MySQL/MariaDB: balance changes are written as additions and re-read every second, so money is never
+  # lost or created. auto = on when the database is MySQL and NexusNetwork is installed. A balance can briefly dip below zero when two
+  # servers spend the same last coins within one second; the next payment is refused.
+  shared-balances: auto
   lazy-threshold: 5000
 
 # Balance changes are written to the database in batches this many ticks after they happen (20 = 1 second).

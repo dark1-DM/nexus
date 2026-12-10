@@ -47,7 +47,7 @@ public final class InstanceManager {
     private final InstanceStore store;
     private volatile InstanceSettings settings;
     private final Worlds worlds;
-    private final Path container;
+    private final Path fallbackContainer;
     private final Path templatesDir;
     private final Supplier<Map<String, InstanceTemplate>> templates;
     private final LongSupplier clock;
@@ -65,6 +65,7 @@ public final class InstanceManager {
     private int created;
     private int closed;
     private int closeRetries;
+    private boolean warnedLayout;
 
     private record Waiting(String template, UUID owner, Collection<UUID> allowed, CompletableFuture<CreateResult> future, long deadline) {
     }
@@ -75,7 +76,7 @@ public final class InstanceManager {
         this.store = store;
         this.settings = settings;
         this.worlds = worlds;
-        this.container = container.toAbsolutePath().normalize();
+        this.fallbackContainer = container.toAbsolutePath().normalize();
         this.templatesDir = templatesDir.toAbsolutePath().normalize();
         this.templates = templates;
         this.clock = clock;
@@ -84,6 +85,11 @@ public final class InstanceManager {
             t.setDaemon(true);
             return t;
         });
+    }
+
+    /** Where instance world folders live (see {@link Worlds#root}). */
+    private Path container() {
+        return worlds.root(fallbackContainer).toAbsolutePath().normalize();
     }
 
     public InstanceSettings settings() {
@@ -102,11 +108,11 @@ public final class InstanceManager {
      */
     public int recoverOrphans() {
         int removed = 0;
-        try (var dirs = Files.list(container)) {
+        try (var dirs = Files.list(container())) {
             for (Path p : (Iterable<Path>) dirs::iterator) {
                 String name = p.getFileName().toString();
                 if (Files.isDirectory(p) && DiskUtil.isInstanceName(settings.worldPrefix(), name)) {
-                    if (DiskUtil.deleteInstanceFolder(container, settings.worldPrefix(), name)) {
+                    if (DiskUtil.deleteInstanceFolder(container(), settings.worldPrefix(), name)) {
                         removed++;
                     } else {
                         plugin.getLogger().warning("Could not remove the leftover instance folder " + name + ".");
@@ -261,8 +267,8 @@ public final class InstanceManager {
                     if (!src.startsWith(templatesDir) || !Files.isDirectory(src)) {
                         throw new java.io.IOException("template folder '" + t.source() + "' is missing");
                     }
-                    Path dst = container.resolve(inst.worldName()).normalize();
-                    if (!dst.getParent().equals(container)) {
+                    Path dst = container().resolve(inst.worldName()).normalize();
+                    if (!dst.getParent().equals(container())) {
                         throw new java.io.IOException("bad target");
                     }
                     inst.bytes(DiskUtil.copyTemplate(src, dst));
@@ -288,7 +294,7 @@ public final class InstanceManager {
         reservedBytes.addAndGet(-Math.max(0, inst.bytes()));
         byId.remove(inst.id());
         inst.state(Instance.State.CLOSED);
-        DiskUtil.deleteInstanceFolder(container, settings.worldPrefix(), inst.worldName());
+        DiskUtil.deleteInstanceFolder(container(), settings.worldPrefix(), inst.worldName());
         var f = pending.remove(inst.id());
         if (f != null) {
             f.complete(CreateResult.of(CreateResult.Status.FAILED, why == null ? "unknown error" : why));
@@ -312,6 +318,16 @@ public final class InstanceManager {
                 return false;
             }
             inst.world(w);
+            try {
+                Path actual = w.getWorldFolder().toPath().toAbsolutePath().normalize();
+                if (!actual.equals(container().resolve(inst.worldName()).normalize()) && !warnedLayout) {
+                    warnedLayout = true;
+                    plugin.getLogger().warning("World folders are not where expected: " + actual + " instead of "
+                            + container().resolve(inst.worldName()) + ". Closing instances may leave files behind.");
+                }
+            } catch (RuntimeException ignored) {
+                // test servers have no world folders
+            }
             applyRules(w, inst.template());
             inst.activatedAt(clock.getAsLong());
             inst.emptySince(clock.getAsLong());
@@ -530,7 +546,7 @@ public final class InstanceManager {
         Bukkit.getPluginManager().callEvent(new InstanceClosedEvent(inst, reason));
         async(() -> store.close(inst.id(), clock.getAsLong(), reason));
         copier.execute(() -> {
-            if (!DiskUtil.deleteInstanceFolder(container, settings.worldPrefix(), inst.worldName())) {
+            if (!DiskUtil.deleteInstanceFolder(container(), settings.worldPrefix(), inst.worldName())) {
                 plugin.getLogger().warning("Could not delete the folder of closed instance " + inst.id() + "; it is removed at the next start.");
             }
         });
@@ -633,7 +649,7 @@ public final class InstanceManager {
     public void measureDisk() {
         for (Instance i : all()) {
             if (i.state() == Instance.State.ACTIVE || i.state() == Instance.State.POOLED) {
-                long real = DiskUtil.sizeOf(container.resolve(i.worldName()));
+                long real = DiskUtil.sizeOf(container().resolve(i.worldName()));
                 long old = i.bytes();
                 i.bytes(real);
                 reservedBytes.addAndGet(real - old);

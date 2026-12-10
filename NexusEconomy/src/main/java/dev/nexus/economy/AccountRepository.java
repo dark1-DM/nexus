@@ -125,6 +125,58 @@ public final class AccountRepository {
         });
     }
 
+    /**
+     * Shared mode: writes each account's unsaved change as an addition ({@code balance = balance + change}) so servers that share
+     * the database never overwrite each other, and returns the balance now stored for every account. Absolute sets replace the balance.
+     */
+    public java.util.Map<UUID, Long> writeShared(Collection<Account> changed, Collection<Transaction> rows) throws SQLException {
+        String upsert = db.type().upsert(accounts, List.of("uuid"), ACCOUNT_COLUMNS);
+        String add = "UPDATE " + accounts + " SET balance = balance + ?, name = ?, updated_at = ? WHERE uuid = ?";
+        String insert = "INSERT INTO " + transactions + " (created_at, account, account_name, type, amount, balance_after, "
+                + "other, other_name, actor, source, note) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        return db.transaction((Connection c) -> {
+            java.util.Map<UUID, Long> stored = new java.util.HashMap<>();
+            for (Account a : changed) {
+                int updated = 0;
+                if (!a.absolute()) {
+                    try (PreparedStatement ps = c.prepareStatement(add)) {
+                        DatabaseService.bind(ps, a.balance() - a.synced(), a.name(), a.updatedAt(), a.uuid().toString());
+                        updated = ps.executeUpdate();
+                    }
+                }
+                if (updated == 0) {
+                    try (PreparedStatement ps = c.prepareStatement(upsert)) {
+                        DatabaseService.bind(ps, a.uuid().toString(), a.name(), a.balance(), a.createdAt(), a.updatedAt());
+                        ps.executeUpdate();
+                    }
+                }
+                try (PreparedStatement ps = c.prepareStatement("SELECT balance FROM " + accounts + " WHERE uuid = ?")) {
+                    ps.setString(1, a.uuid().toString());
+                    try (var rs = ps.executeQuery()) {
+                        if (rs.next()) {
+                            stored.put(a.uuid(), rs.getLong(1));
+                        }
+                    }
+                }
+            }
+            try (PreparedStatement ps = c.prepareStatement(insert)) {
+                for (Transaction t : rows) {
+                    DatabaseService.bind(ps, t.time(), t.account().toString(), clip(t.accountName(), 16), t.type().name(),
+                            t.amount(), t.balanceAfter(), t.other() == null ? null : t.other().toString(),
+                            clip(t.otherName(), 16), clip(t.actor(), 32), clip(t.source(), 48), clip(t.note(), 128));
+                    ps.addBatch();
+                }
+                ps.executeBatch();
+            }
+            return stored;
+        });
+    }
+
+    /** Shared mode: accounts another server may have changed (written at or after {@code since}). */
+    public List<Account> changedSince(long since) throws SQLException {
+        return db.select("SELECT * FROM " + accounts + " WHERE updated_at >= ?", this::mapAccount, since);
+    }
+
     /** A page of one account's history, newest first. */
     public CompletableFuture<List<Transaction>> history(UUID account, int offset, int limit) {
         return db.selectAsync("SELECT * FROM " + transactions + " WHERE account = ? ORDER BY id DESC LIMIT ? OFFSET ?",
