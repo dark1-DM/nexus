@@ -2,7 +2,7 @@
  {
   "name": "network: this server is listed online",
   "ok": true,
-  "detail": "NETWORK » Servers: 1 (you are on server-25599)\n - server-25599 [default] 0/20 players, 20.0 TPS"
+  "detail": "NETWORK » Servers: 1 (you are on alpha)\n - alpha [default] 1/20 players, 19.2 TPS"
  },
  {
   "name": "network: broadcast is accepted",
@@ -22,7 +22,7 @@
  {
   "name": "seasons: info shows the season and day",
   "ok": true,
-  "detail": "SEASON » It is Spring in world: day 1/7, 7 days left.\nAB:+6 Defense XP (78/100)"
+  "detail": "SEASON » It is Spring in world: day 1/7, 7 days left."
  },
  {
   "name": "seasons: set winter is reflected",
@@ -37,7 +37,7 @@
  {
   "name": "loot: give puts the guaranteed bread in the inventory",
   "ok": true,
-  "detail": "bread,coal"
+  "detail": "bread,iron_ingot,gold_ingot"
  },
  {
   "name": "loot: simulate prints counts",
@@ -52,17 +52,17 @@
  {
   "name": "instances: create answers ready",
   "ok": true,
-  "detail": "AB:+6 Defense XP (50/125)\nAB:The arrival » Gather food 2/5\n[Server: Teleported Admin to 0.500000, 80.000000, 0.500000]\nAB:The arrival » Gather food 4/5\nINSTANCE » All instance slots are busy. You are in the queue...\nINSTANCE » Instance lhvwjf4y is ready."
+  "detail": "AB:The arrival » Gather food 2/5\nAB:Bread for the village » Bring 16 bread 2/16\n[Server: Teleported Admin to 0.500000, 80.000000, 0.500000]\nINSTANCE » All instance slots are busy. You are in the queue...\nINSTANCE » Instance 68ly06z8 is ready."
  },
  {
   "name": "instances: a world folder exists on disk",
   "ok": true,
-  "detail": "nxi_lhvwjf4y"
+  "detail": "nxi_68ly06z8"
  },
  {
   "name": "instances: list shows 1 player inside",
   "ok": true,
-  "detail": "INSTANCE » Instances: 1 running, 0 waiting, slots 1/20\n - lhvwjf4y [arena] 1/8 players"
+  "detail": "INSTANCE » Instances: 1 running, 0 waiting, slots 1/20\n - 68ly06z8 [arena] 1/8 players"
  },
  {
   "name": "instances: the player stands on the arena floor (flat world, y about -60)",
@@ -102,7 +102,7 @@
  {
   "name": "mobs: both example mobs are loaded",
   "ok": true,
-  "detail": "MOBS » Custom mobs: 2 defined, 0 alive (limit 300)\n - crypt_ghoul [ZOMBIE] alive 0\n - stone_golem [IRON_GOLEM] alive 0"
+  "detail": "MOBS » Custom mobs: 2 defined, 0 alive (limit 300)\n - stone_golem [IRON_GOLEM] alive 0\n - crypt_ghoul [ZOMBIE] alive 0"
  },
  {
   "name": "mobs: spawn answers",
@@ -127,7 +127,7 @@
  {
   "name": "mobs: killing the ghoul gave loot through NexusLoot (bread from the table)",
   "ok": true,
-  "detail": "bread 4 -> 6"
+  "detail": "bread 2 -> 4"
  },
  {
   "name": "mobs: nothing alive afterwards",
@@ -137,7 +137,7 @@
  {
   "name": "mobs: a chase mob reached the player and hurt them",
   "ok": true,
-  "detail": "health 6.324161529541016 -> lowest 0"
+  "detail": "health 54.899169921875 -> lowest 0"
  },
  {
   "name": "mobs: kill all removes them",
@@ -147,12 +147,12 @@
  {
   "name": "mobs: spawner added",
   "ok": true,
-  "detail": "MOBS » Spawner crypt_ghoul-1 placed here.\nAB:+8 Defense XP (88/125)"
+  "detail": "[Server: Teleported Admin to 0.500000, 80.000000, 0.500000]\nYour game mode has been updated to Creative Mode\n[Server: Set Admin's game mode to Creative Mode]\nMOBS » Spawner crypt_ghoul-1 placed here."
  },
  {
   "name": "mobs: the spawner keeps up to 2 mobs alive near the player",
   "ok": true,
-  "detail": "AB:+24 Defense XP (112/125)\nSKILLS » Defense reached level 3!\nSUB:Defense level 3\nTITLE:LEVEL UP\nAB:+24 Defense XP (11/171)\nAB:+24 Defense XP (35/171)\nAB:+6 Defense XP (41/171)\nAB:+24 Defense XP (65/171)\nAB:+24 Defense XP (89/171)\nAB:+24 Defense XP (113/171)\nAB:+24 Defense XP (137/171)\nAB:+24 Defense XP (161/171)\nSKILLS » Defense reached level 4!\nSUB:Defense level 4\nTITLE:LEVEL UP\nAB:+24 Defense X"
+  "detail": "MOBS » Spawners: 1\n - crypt_ghoul-1 [crypt_ghoul] at world 0 80 0, alive 2/2"
  },
  {
   "name": "server log: no errors from the Stage 1 plugins",

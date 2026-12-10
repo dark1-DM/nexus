@@ -63,6 +63,7 @@ async function main() {
   const before = worldDirs().length;
   await admin.cmd('instance create arena', 6000);
   const created = admin.take();
+  const firstId = (created.match(/Instance ([a-z0-9]{8}) is ready/) || [])[1];
   check('instances: create answers ready', /is ready/.test(created), created);
   await sleep(1500);
   check('instances: a world folder exists on disk', worldDirs().length === before + 1, worldDirs().join());
@@ -75,14 +76,18 @@ async function main() {
   await sleep(1000);
   check('instances: leave returns to the old place', Math.abs(admin.entity.position.y - 80) < 20 || admin.entity.position.y > 0, 'y=' + admin.entity.position.y);
 
+  if (firstId) { admin.chat('/instance close ' + firstId); await sleep(1500); }
   // concurrent: 20 at once through the queue/budget
   const ids = [];
   admin.take();
-  for (let i = 0; i < 20; i++) { admin.chat('/instance create arena'); await sleep(60); }
-  await sleep(25000);
-  await admin.cmd('instance list', 1500);
-  const l20 = admin.take();
-  const running = (l20.match(/\[arena\]/g) || []).length;
+  for (let i = 0; i < 20; i++) { admin.chat('/instance create arena'); await sleep(300); }
+  let l20 = '', running = 0;
+  for (let k = 0; k < 30 && running < 20; k++) {
+    await sleep(2000);
+    await admin.cmd('instance list', 1200);
+    l20 = admin.take();
+    running = (l20.match(/\[arena\]/g) || []).length;
+  }
   check('instances: 20 created at once all came up (limit is 20)', running >= 19, 'running=' + running + ' folders=' + worldDirs().length);
   check('instances: folders match running instances', worldDirs().length === running || worldDirs().length === running + 0, `${worldDirs().length} vs ${running}`);
   for (const m of l20.matchAll(/- ([a-z0-9]{8}) \[arena\]/g)) ids.push(m[1]);
@@ -106,6 +111,7 @@ async function main() {
   check('instances: no instance left running', /No instances/.test(admin.take()));
 
   // ============================================================ Mobs
+  consoleCmd('time set 18000'); // night: zombies would burn in daylight and spoil the counts
   tp('Admin', '0.5', '80', '0.5'); consoleCmd('gamemode creative Admin'); await sleep(1200);
   consoleCmd('execute in minecraft:overworld run minecraft:fill -5 79 -5 5 79 5 stone'); await sleep(800);
   tp('Admin', '0.5', '80', '0.5'); consoleCmd('gamemode survival Admin'); consoleCmd('give Admin netherite_sword'); consoleCmd('effect give Admin resistance 600 4 true'); await sleep(1500);
@@ -147,12 +153,12 @@ async function main() {
   check('mobs: a chase mob reached the player and hurt them', minHp < hp0 - 5, `health ${hp0} -> lowest ${minHp}`);
   await admin.cmd('mobs kill all', 1200);
   check('mobs: kill all removes them', /Removed 1/.test(admin.take()));
+  tp('Admin', '0.5', '80', '0.5'); consoleCmd('gamemode creative Admin'); await sleep(1500);
   await admin.cmd('mobs spawner add crypt_ghoul 3 2 2', 1500);
   const sp = admin.take();
   check('mobs: spawner added', /Spawner crypt_ghoul-1/.test(sp), sp);
-  await sleep(14000);
-  await admin.cmd('mobs spawner list', 1200);
-  const spl = admin.take();
+  let spl = '';
+  for (let k = 0; k < 15 && !/alive 2\/2/.test(spl); k++) { await sleep(2000); await admin.cmd('mobs spawner list', 1000); spl = admin.take(); }
   check('mobs: the spawner keeps up to 2 mobs alive near the player', /alive 2\/2/.test(spl), spl);
   await admin.cmd('mobs spawner remove crypt_ghoul-1', 1200);
   await admin.cmd('mobs kill all', 1200);
