@@ -1,0 +1,30 @@
+# NexusSeasons menu. 'S' shows the current season, '.' slots show this and the next seasons.
+season:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>SEASONS</bold></gradient> <dark_gray>› <gray>Calendar"
+  permission: "nexusseasons.use"
+  layout:
+    - "a#######b"
+    - "#...S...#"
+    - "#.......#"
+    - "b#######a"
+    - "####C####"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+    'S':
+      material: CLOCK
+      name: "<season>"
+      lore:
+        - "<gray>Day <white><day></white>/<white><length></white> in <white><world></white>"
+        - "<gray><white><left></white> days left"
+        - ""
+        - "<gray><description>"
+        - "<gray>Rain bias: <white>x<rain>"
+  upcoming-item:
+    material: PAPER
+    name: "<season>"
+    lore:
+      - "<gray>Starts <white><in>"
+      - "<gray>Changes: <white><modifiers>"

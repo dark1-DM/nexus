@@ -1,0 +1,37 @@
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>SEASON</bold></gradient> <dark_gray>»</dark_gray> "
+
+season:
+  changed:
+    - "<prefix><gray>It is now <season><gray>. <description>"
+
+info:
+  current: "<prefix><gray>It is <season> <gray>in <white><world></white>: day <white><day></white>/<white><length></white>, <white><left></white> days left."
+  set: "<prefix><#5CE1A0>Season of <white><world></white> is now <white><season></white>."
+  reloaded: "<prefix><#5CE1A0>NexusSeasons reloaded."
+
+error:
+  not-enabled: "<prefix><#FF5C7A>Seasons are not enabled in <white><world></white>."
+  unknown-season: "<prefix><#FF5C7A>There is no season called <white><season></white>."
+
+command:
+  reloaded:
+    - "<prefix><#5CE1A0>NexusSeasons reloaded in <ms>ms."
+
+commands:
+  season:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusSeasons</bold></gradient> <dark_gray>- commands"
+    info:
+      usage: "/<label> info [world]"
+      description: "show the current season"
+    calendar:
+      usage: "/<label> calendar"
+      description: "open the season menu"
+    set:
+      usage: "/<label> set <season> [world]"
+      description: "jump to a season (staff)"
+    skip:
+      usage: "/<label> skip [world]"
+      description: "skip to the next season (staff)"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the config"

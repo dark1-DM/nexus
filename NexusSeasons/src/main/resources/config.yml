@@ -1,0 +1,48 @@
+# ============================================================
+#  NexusSeasons configuration. Messages are in messages.yml, the menu in menus.yml.
+# ============================================================
+
+# Worlds that have seasons (world names).
+worlds: [world]
+
+calendar:
+  # real  = one calendar for all worlds and all servers sharing the database; a day lasts day-length-minutes of real time.
+  # world = each world counts its own Minecraft days (24000 ticks); servers can disagree because world time is not shared.
+  mode: real
+  # Real minutes per season day (1440 = a real day; 60 = a day passes every hour).
+  day-length-minutes: 1440
+  season-length-days: 7
+
+# Seconds between checks for a season change (and weather bias). Nothing runs per tick.
+check-seconds: 30
+announce-change: true
+
+# The cycle, in order. modifiers are multipliers other plugins read with SeasonService.modifier(world, key); 1.0 = no change.
+# rain-bias: 1.0 vanilla; below 1 some rain is cancelled; above 1 clear weather sometimes turns to rain.
+seasons:
+  spring:
+    display: "<#5CE1A0><bold>Spring"
+    description: "Crops grow faster and fish bite more."
+    rain-bias: 1.3
+    modifiers: {crop-growth: 1.2, fishing-luck: 1.1}
+  summer:
+    display: "<#FFB84D><bold>Summer"
+    description: "Long dry days."
+    rain-bias: 0.6
+    modifiers: {crop-growth: 1.0, mob-spawn: 0.9}
+  autumn:
+    display: "<#FF8C42><bold>Autumn"
+    description: "Harvest time."
+    rain-bias: 1.1
+    modifiers: {crop-yield: 1.2, mob-spawn: 1.0}
+  winter:
+    display: "<#8FD3FF><bold>Winter"
+    description: "Crops grow slowly and monsters roam."
+    rain-bias: 1.0
+    modifiers: {crop-growth: 0.5, mob-spawn: 1.2}
+
+commands:
+  season:
+    enabled: true
+    name: season
+    aliases: [seasons]

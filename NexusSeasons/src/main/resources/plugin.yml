@@ -1,0 +1,37 @@
+name: NexusSeasons
+version: '${project.version}'
+main: dev.nexus.seasons.NexusSeasons
+api-version: '26.3'
+description: A shared calendar with seasons, weather bias and modifiers other Nexus plugins read.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusNotifications]
+
+# The command (/season) is registered at runtime so its name and aliases can be changed in config.yml.
+
+permissions:
+  nexusseasons.player:
+    description: Everything a normal player needs.
+    default: true
+    children:
+      nexusseasons.use: true
+  nexusseasons.use:
+    description: See the current season and the calendar (/season).
+    default: true
+  nexusseasons.admin:
+    description: Every NexusSeasons admin permission.
+    default: op
+    children:
+      nexusseasons.player: true
+      nexusseasons.admin.set: true
+      nexusseasons.admin.skip: true
+      nexusseasons.admin.reload: true
+  nexusseasons.admin.set:
+    description: Jump to a season (/season set).
+    default: op
+  nexusseasons.admin.skip:
+    description: Skip to the next season (/season skip).
+    default: op
+  nexusseasons.admin.reload:
+    description: Reload NexusSeasons.
+    default: op
