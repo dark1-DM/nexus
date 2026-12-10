@@ -1,0 +1,37 @@
+name: NexusNotifications
+version: '${project.version}'
+main: dev.nexus.notifications.NexusNotifications
+api-version: '26.3'
+description: One notification bus for Nexus plugins - chat, action bar, title, boss bar, sound, inbox, preferences and an offline queue.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusMail]
+
+# The command (/notifications) is registered at runtime so its name and aliases can be changed in config.yml.
+
+permissions:
+  nexusnotifications.player:
+    description: Everything a normal player needs.
+    default: true
+    children:
+      nexusnotifications.use: true
+  nexusnotifications.use:
+    description: Open the inbox and settings, change your preferences (/notifications).
+    default: true
+  nexusnotifications.staff:
+    description: Receive staff-only categories.
+    default: op
+  nexusnotifications.admin:
+    description: Send notifications to players and reload.
+    default: op
+    children:
+      nexusnotifications.player: true
+      nexusnotifications.staff: true
+      nexusnotifications.admin.send: true
+      nexusnotifications.admin.reload: true
+  nexusnotifications.admin.send:
+    description: Send a notification to a player (/notifications send).
+    default: op
+  nexusnotifications.admin.reload:
+    description: Reload NexusNotifications.
+    default: op

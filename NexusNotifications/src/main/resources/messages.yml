@@ -1,0 +1,38 @@
+# NexusNotifications messages. Same format as NexusCore's messages.yml. Text written by players is never read as MiniMessage.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>NOTICE</bold></gradient> <dark_gray>»</dark_gray> "
+
+info:
+  dnd-on: "<prefix><#5CE1A0>Do not disturb is on. Only urgent notifications reach you; the rest wait in your inbox."
+  dnd-off: "<prefix><gray>Do not disturb is off."
+  cleared: "<prefix><gray>Your inbox was cleared."
+  sent: "<prefix><gray>Notification for <white><player></white>: <outcome>."
+  reloaded: "<prefix><#5CE1A0>NexusNotifications reloaded."
+
+error:
+  unknown-category: "<prefix><#FF5C7A>There is no category called <white><category></white>."
+
+command:
+  reloaded:
+    - "<prefix><#5CE1A0>NexusNotifications reloaded in <ms>ms."
+
+commands:
+  notifications:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusNotifications</bold></gradient> <dark_gray>- commands"
+    inbox:
+      usage: "/<label> inbox"
+      description: "open your notification inbox"
+    settings:
+      usage: "/<label> settings"
+      description: "choose which notifications you get"
+    dnd:
+      usage: "/<label> dnd"
+      description: "switch do not disturb on or off"
+    clear:
+      usage: "/<label> clear"
+      description: "delete the notifications you have seen"
+    send:
+      usage: "/<label> send <player> <category> <text>"
+      description: "send a notification (staff)"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the config"

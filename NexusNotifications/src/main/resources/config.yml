@@ -1,0 +1,67 @@
+# ============================================================
+#  NexusNotifications configuration
+#  Messages are in messages.yml, menus in menus.yml. Reload with /notifications reload or /nexus reload notifications.
+# ============================================================
+
+# Put in front of chat notifications.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>NOTICE</bold></gradient> <dark_gray>» <gray>"
+
+# More than this many live notifications per minute for one player: the rest only go to the inbox (HIGH priority ignores the limit).
+rate-limit:
+  max-per-minute: 8
+# The same text again within this many seconds is not shown again; the inbox counter goes up instead (0 = off).
+coalesce-seconds: 10
+# Notifications kept per player in the inbox, and the most that wait for an offline or do-not-disturb player (the lowest priority and oldest go first).
+inbox-size: 50
+pending-cap: 100
+# Delivered notifications older than this are deleted.
+inbox-days: 30
+# Ticks after joining until waiting notifications are shown, how many are listed one by one before a summary is shown instead.
+join-delay-ticks: 60
+join-list-max: 5
+join-summary: "<gray>You have <white><count></white> new notifications. <click:run_command:/notifications><#4F8CFF>[Open inbox]</#4F8CFF></click>"
+boss-bar-seconds: 5
+# Sound of the SOUND channel (a Bukkit Sound constant).
+sound: ENTITY_EXPERIENCE_ORB_PICKUP
+
+# Quiet hours for everyone, in the zone below (hours 0-23; from=-1 turns them off). Only HIGH priority gets through.
+quiet-hours:
+  from: -1
+  to: -1
+  zone: UTC
+
+# Categories. channels: chat, action_bar, title, boss_bar, sound. priority: low, normal, high.
+# permission: only players with it receive the category. forced: players cannot switch it off.
+categories:
+  system:
+    label: "Server news"
+    channels: [chat]
+    priority: normal
+  economy:
+    label: "Money and trade"
+    channels: [chat, action_bar]
+    priority: normal
+  social:
+    label: "Friends, party and guild"
+    channels: [chat, sound]
+    priority: normal
+  progress:
+    label: "Quests and rewards"
+    channels: [action_bar]
+    priority: low
+  security:
+    label: "Account and safety"
+    channels: [chat, title, sound]
+    priority: high
+    forced: true
+  staff:
+    label: "Staff alerts"
+    channels: [chat, sound]
+    priority: high
+    permission: nexusnotifications.staff
+
+commands:
+  notifications:
+    enabled: true
+    name: notifications
+    aliases: [notifs, inbox]

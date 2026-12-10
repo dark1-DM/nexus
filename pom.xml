@@ -38,6 +38,7 @@
         <module>NexusParty</module>
         <module>NexusGuilds</module>
         <module>NexusMail</module>
+        <module>NexusNotifications</module>
         <module>NexusTrade</module>
         <module>NexusPluginManager</module>
     </modules>

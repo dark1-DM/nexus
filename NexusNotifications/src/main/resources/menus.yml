@@ -1,0 +1,89 @@
+# NexusNotifications menus (same format as every Nexus menus.yml).
+
+# The inbox. Left click marks a notification read, right click deletes it.
+# Actions: read-all, clear, settings
+inbox:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>NOTICES</bold></gradient> <dark_gray>› <gray>Inbox <dark_gray>(<page>/<pages>)"
+  permission: "nexusnotifications.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<BrcsC#>#"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+    'r':
+      material: LIME_DYE
+      name: "<#5CE1A0><bold>Mark all read"
+      action: read-all
+    'c':
+      material: HOPPER
+      name: "<#4F8CFF><bold>Clear seen"
+      lore: ["<gray>Deletes everything already delivered."]
+      action: clear
+    's':
+      material: COMPARATOR
+      name: "<#FFB84D><bold>Settings"
+      lore: ["<gray>Choose what you get."]
+      action: settings
+  unread-item:
+    material: MAP
+    name: "<#4F8CFF><bold>NEW <white><category> <dark_gray><count>"
+    lore:
+      - "<dark_gray><date>"
+      - ""
+      - "<#4F8CFF>Click <gray>mark read, <#FF5C7A>right click <gray>delete"
+  read-item:
+    material: PAPER
+    name: "<gray><category> <dark_gray><count>"
+    lore:
+      - "<dark_gray><date>"
+      - ""
+      - "<#FF5C7A>Right click <gray>delete"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No notifications"
+
+# Which categories you receive. Action: dnd, inbox
+settings:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>NOTICES</bold></gradient> <dark_gray>› <gray>Settings <dark_gray>(<page>/<pages>)"
+  permission: "nexusnotifications.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<BdiC##>#"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+    'd':
+      material: RED_BED
+      name: "<#FFB84D><bold>Do not disturb: <white><dnd>"
+      lore: ["<gray>Only urgent notifications reach you.", "", "<#FFB84D>Click to switch"]
+      action: dnd
+    'i':
+      material: BOOK
+      name: "<#4F8CFF><bold>Inbox"
+      action: inbox
+  category-on:
+    material: LIME_CONCRETE
+    name: "<#5CE1A0><bold><category> <white><state>"
+    lore: ["<gray><forced>"]
+  category-off:
+    material: RED_CONCRETE
+    name: "<#FF5C7A><bold><category> <white><state>"
+    lore: ["<gray><forced>"]
