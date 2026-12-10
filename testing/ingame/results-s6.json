@@ -192,7 +192,7 @@
  {
   "name": "trade: both accepted starts the countdown",
   "ok": true,
-  "detail": "Trading in 3...//Click items in your inventory to offer/them (right click: one more)./Click an offered item to take it back./Any change cancels the accepts. | Click to take back | Fee: $0.00, tax on received money: 0.0%//Click and type an amount | Trading in 3...//Click to take it back | Nothing is taken."
+  "detail": "Trading in 2...//Click items in your inventory to offer/them (right click: one more)./Click an offered item to take it back./Any change cancels the accepts. | Click to take back | Fee: $0.00, tax on received money: 0.0%//Click and type an amount | Trading in 2...//Click to take it back | Nothing is taken."
  },
  {
   "name": "trade: gold went to Bob",
