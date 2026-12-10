@@ -43,6 +43,7 @@
         <module>NexusLoot</module>
         <module>NexusNetwork</module>
         <module>NexusInstances</module>
+        <module>NexusMobs</module>
         <module>NexusTrade</module>
         <module>NexusPluginManager</module>
     </modules>

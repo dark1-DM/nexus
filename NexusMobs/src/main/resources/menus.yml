@@ -1,0 +1,28 @@
+# NexusMobs menus. Click a mob to spawn one where you stand (needs nexusmobs.spawn).
+catalog:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>MOBS</bold></gradient> <dark_gray>› <gray>Catalog <dark_gray>(<page>/<pages>)"
+  permission: "nexusmobs.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<##B#C##>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+  mob-item:
+    material: ZOMBIE_HEAD
+    name: "<#4F8CFF><bold><display>"
+    lore:
+      - "<dark_gray><type>"
+      - "<gray>Health: <white><health>"
+      - "<gray>Damage: <white><damage>"
+      - "<gray>Alive: <white><alive>"
+      - ""
+      - "<#4F8CFF><action>"

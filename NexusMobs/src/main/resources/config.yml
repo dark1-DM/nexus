@@ -1,0 +1,39 @@
+# ============================================================
+#  NexusMobs configuration. Mob definitions are in mobs.yml, messages in messages.yml, menus in menus.yml.
+#  Drops come from NexusLoot tables (set loot-table on a mob).
+# ============================================================
+
+limits:
+  # Custom mobs alive on this server at once, and in one chunk.
+  max-alive: 300
+  max-per-chunk: 12
+
+rewards:
+  # Players share a kill when they dealt at least this fraction of the damage (0 = anyone who hit it) and are this close when it dies.
+  min-damage-share: 0.0
+  range: 64
+  # Fire a "mobs.kill.<id>" custom progress event so Quests, Skills, Jobs and others can count it.
+  award-progress: true
+
+natural:
+  enabled: true
+  # Every this many seconds each player gets one spawn attempt per mob that has a spawn rule.
+  interval-seconds: 20
+
+spawners:
+  tick-seconds: 2
+
+chase:
+  # Mobs with chase: true or an aggro-range are checked every this many ticks, at most max-active of them per check.
+  interval-ticks: 10
+  max-active: 60
+
+kills:
+  # The kill log is purged after this many days.
+  retention-days: 30
+
+commands:
+  mobs:
+    enabled: true
+    name: mobs
+    aliases: [nmobs, custommobs]

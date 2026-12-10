@@ -1,0 +1,42 @@
+# Custom mobs. Unset stats keep the vanilla value.
+#
+# type (any mob entity), display (MiniMessage), health, damage, speed, armor, follow-range, knockback-resistance, scale,
+# equipment (HEAD, CHEST, LEGS, FEET, HAND, OFF_HAND: material; never dropped), glowing, name-visible, silent, baby,
+# loot-table (a NexusLoot table id), xp, vanilla-drops (keep the normal drops too),
+# on-hit (list of "effect:seconds:level" applied to the player it hits), aggro-range (blocks, picks a player as target),
+# chase (walk to the nearest player and hit it, works for any mob type), max-alive (0 = no limit), despawn-minutes (0 = never),
+# spawn: enabled, worlds, biomes, time (day, night, any), chance (per attempt), min-y, max-y, max-light, max-nearby, min-distance, max-distance
+mobs:
+  crypt_ghoul:
+    type: ZOMBIE
+    display: "<#9B7BFF><bold>Crypt Ghoul</bold>"
+    health: 60
+    damage: 7
+    speed: 0.26
+    armor: 6
+    equipment:
+      HEAD: IRON_HELMET
+      HAND: IRON_SWORD
+    on-hit:
+      - "slowness:4:1"
+    aggro-range: 24
+    max-alive: 20
+    loot-table: ""
+    xp: 30
+    spawn:
+      enabled: false
+      worlds: [world]
+      time: night
+      chance: 0.15
+      max-light: 7
+  stone_golem:
+    type: IRON_GOLEM
+    display: "<#4F8CFF><bold>Stone Golem</bold>"
+    health: 120
+    damage: 12
+    scale: 1.2
+    chase: true
+    aggro-range: 20
+    knockback-resistance: 1.0
+    xp: 60
+    max-alive: 5

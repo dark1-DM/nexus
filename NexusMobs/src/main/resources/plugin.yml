@@ -1,0 +1,41 @@
+name: NexusMobs
+version: '${project.version}'
+main: dev.nexus.mobs.NexusMobs
+api-version: '26.3'
+description: Custom mobs - stats, equipment, hit effects, drops through NexusLoot, caps, natural spawn rules, spawners, damage ledger and a read-only MythicMobs bridge.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus, NexusLoot]
+softdepend: [MythicMobs]
+
+# The command (/mobs) is registered at runtime so its name and aliases can be changed in config.yml.
+
+permissions:
+  nexusmobs.player:
+    description: Everything a normal player needs.
+    default: true
+    children:
+      nexusmobs.use: true
+  nexusmobs.use:
+    description: Browse the custom mobs (/mobs).
+    default: true
+  nexusmobs.spawn:
+    description: Spawn custom mobs (/mobs spawn).
+    default: op
+  nexusmobs.kill:
+    description: Remove custom mobs (/mobs kill).
+    default: op
+  nexusmobs.spawners:
+    description: Place, list and remove spawners (/mobs spawner).
+    default: op
+  nexusmobs.admin:
+    description: Every NexusMobs admin permission.
+    default: op
+    children:
+      nexusmobs.player: true
+      nexusmobs.spawn: true
+      nexusmobs.kill: true
+      nexusmobs.spawners: true
+      nexusmobs.reload: true
+  nexusmobs.reload:
+    description: Reload NexusMobs.
+    default: op

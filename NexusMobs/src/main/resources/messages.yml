@@ -1,0 +1,51 @@
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>MOBS</bold></gradient> <dark_gray>»</dark_gray> "
+
+info:
+  list-header: "<prefix><gray>Custom mobs: <white><count></white> defined, <white><alive></white> alive (limit <white><max></white>)"
+  list-line: "<gray> - <white><id></white> <dark_gray>[<type>]</dark_gray> alive <white><alive></white>"
+  detail: "<prefix><white><id></white> <dark_gray>[<type>]</dark_gray> <gray>health <white><health></white>, damage <white><damage></white>, loot <white><loot></white>, alive <white><alive></white>"
+  spawned: "<prefix><#5CE1A0>Spawned <white><count></white> x <white><id></white>."
+  killed: "<prefix><#5CE1A0>Removed <white><count></white> mob(s)."
+  spawner-added: "<prefix><#5CE1A0>Spawner <white><id></white> placed here."
+  spawner-removed: "<prefix><#5CE1A0>Spawner <white><id></white> removed."
+  spawner-header: "<prefix><gray>Spawners: <white><count>"
+  spawner-line: "<gray> - <white><id></white> <dark_gray>[<def>]</dark_gray> at <white><world> <x> <y> <z></white>, alive <white><alive>/<max></white>"
+  reloaded: "<prefix><#5CE1A0>NexusMobs reloaded: <white><count></white> mobs."
+  reload-problem: "<prefix><#FFB84D><problem>"
+
+error:
+  unknown-mob: "<prefix><#FF5C7A>There is no custom mob called <white><id></white>."
+  cap-global: "<prefix><#FF5C7A>The server limit of custom mobs is reached."
+  cap-definition: "<prefix><#FF5C7A>That mob is at its own limit."
+  cap-chunk: "<prefix><#FF5C7A>Too many custom mobs in this chunk."
+  refused: "<prefix><#FF5C7A>The mob could not be spawned here."
+  unknown: "<prefix><#FF5C7A>There is no custom mob called <white><id></white>."
+  need-player: "<prefix><#FF5C7A>Only players can do that."
+  no-spawner: "<prefix><#FF5C7A>There is no spawner called <white><id></white>."
+  db: "<prefix><#FF5C7A>Could not reach the database. See the console."
+
+command:
+  reloaded:
+    - "<prefix><#5CE1A0>NexusMobs reloaded in <ms>ms."
+
+commands:
+  mobs:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusMobs</bold></gradient> <dark_gray>- commands"
+    list:
+      usage: "/<label> list"
+      description: "defined custom mobs"
+    info:
+      usage: "/<label> info <mob>"
+      description: "stats of a mob"
+    spawn:
+      usage: "/<label> spawn <mob> [count]"
+      description: "spawn custom mobs where you look"
+    kill:
+      usage: "/<label> kill <mob|all>"
+      description: "remove living custom mobs"
+    spawner:
+      usage: "/<label> spawner <add|remove|list> ..."
+      description: "manage spawners"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the config"
