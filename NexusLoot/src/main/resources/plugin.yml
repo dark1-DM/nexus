@@ -1,0 +1,41 @@
+name: NexusLoot
+version: '${project.version}'
+main: dev.nexus.loot.NexusLoot
+api-version: '26.3'
+description: Weighted loot tables with conditions, luck, pity and shared distribution, producing Nexus reward bundles.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusSeasons, NexusItems, NexusParty]
+
+# The command (/loot) is registered at runtime so its name and aliases can be changed in config.yml.
+
+permissions:
+  nexusloot.player:
+    description: Everything a normal player needs.
+    default: true
+    children:
+      nexusloot.use: true
+      nexusloot.pool: true
+  nexusloot.use:
+    description: Preview loot tables (/loot preview).
+    default: true
+  nexusloot.pool:
+    description: Take from shared loot pools and vote on need/greed loot.
+    default: true
+  nexusloot.admin:
+    description: Every NexusLoot admin permission.
+    default: op
+    children:
+      nexusloot.player: true
+      nexusloot.give: true
+      nexusloot.simulate: true
+      nexusloot.reload: true
+  nexusloot.give:
+    description: Roll a table into a player's hands (/loot give).
+    default: op
+  nexusloot.simulate:
+    description: Roll a table many times and print the observed rates (/loot simulate).
+    default: op
+  nexusloot.reload:
+    description: Reload tables and config (/loot reload).
+    default: op

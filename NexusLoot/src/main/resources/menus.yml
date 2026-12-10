@@ -1,0 +1,103 @@
+# NexusLoot menus.
+
+# All tables. Click one to see its drop rates.
+tables:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>LOOT</bold></gradient> <dark_gray>› <gray>Tables <dark_gray>(<page>/<pages>)"
+  permission: "nexusloot.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<##B#C##>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+  table-item:
+    material: CHEST
+    name: "<#7F5AF0><bold><table>"
+    lore:
+      - "<gray>Entries: <white><entries>"
+      - "<gray>Picks per roll: <white><rolls>"
+      - "<gray>Shared by: <white><mode>"
+      - ""
+      - "<#4F8CFF>Click to see the rates"
+
+# The entries of one table with their chance per pick.
+preview:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>LOOT</bold></gradient> <dark_gray>› <gray><table> <dark_gray>(<page>/<pages>)"
+  permission: "nexusloot.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<##t#C##>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'C': {preset: close}
+    't':
+      material: BOOK
+      name: "<#4F8CFF><bold>All tables"
+      action: tables
+
+# A shared pool: click an item to take it.
+pool:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>LOOT</bold></gradient> <dark_gray>› <gray>Shared pool <dark_gray>(<page>/<pages>)"
+  permission: "nexusloot.pool"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<###C###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'C': {preset: close}
+  taken-item:
+    material: GRAY_STAINED_GLASS_PANE
+    name: "<dark_gray>Taken"
+
+# Need or greed on the item in the middle.
+needgreed:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>LOOT</bold></gradient> <dark_gray>› <gray>Need or greed?"
+  permission: "nexusloot.pool"
+  layout:
+    - "a#######b"
+    - "####I####"
+    - "#N#G#P###"
+    - "b#######a"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'N':
+      material: LIME_CONCRETE
+      name: "<#5CE1A0><bold>Need"
+      lore: ["<gray>You will use it. Wins over greed."]
+      action: need
+    'G':
+      material: YELLOW_CONCRETE
+      name: "<#FFB84D><bold>Greed"
+      lore: ["<gray>You would like it."]
+      action: greed
+    'P':
+      material: RED_CONCRETE
+      name: "<#FF5C7A><bold>Pass"
+      lore: ["<gray>Not interested."]
+      action: pass

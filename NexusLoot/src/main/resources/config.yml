@@ -1,0 +1,26 @@
+# ============================================================
+#  NexusLoot configuration. Tables are in tables.yml, messages in messages.yml, menus in menus.yml.
+# ============================================================
+
+limits:
+  # How deep tables may roll other tables, picks one table makes per roll, and entries one whole roll may produce.
+  max-nesting: 4
+  max-picks-per-table: 20
+  max-entries-per-roll: 200
+  # Most rolls /loot simulate runs.
+  simulate-max: 100000
+
+distribution:
+  # Seconds a shared pool stays open; what is left is handed out in turn.
+  pool-seconds: 120
+  # Seconds a need/greed vote runs per item; players who did not vote pass.
+  need-greed-seconds: 30
+
+# Share of rolls (0 to 1) recorded in the loot_rolls table for investigation; rolls with a key are always recorded when this is above 0. 0 = off.
+audit-sample: 0.0
+
+commands:
+  loot:
+    enabled: true
+    name: loot
+    aliases: [nloot]

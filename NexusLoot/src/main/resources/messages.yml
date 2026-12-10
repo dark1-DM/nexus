@@ -1,0 +1,39 @@
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>LOOT</bold></gradient> <dark_gray>»</dark_gray> "
+
+info:
+  list: "<prefix><gray>Tables: <white><tables>"
+  given: "<prefix><#5CE1A0>Gave <white><player></white> loot from <white><table></white>: <gray><entries>"
+  simulate-header: "<prefix><gray>Rolled <white><table></white> <white><n></white> times (luck <luck>). Entries per roll:"
+  simulate-line: "<gray> - <white><entry></white>: <count> times (<percent>% of rolls)"
+  reloaded: "<prefix><#5CE1A0>Loaded <white><count></white> loot tables."
+
+error:
+  unknown-table: "<prefix><#FF5C7A>There is no loot table called <white><table></white>."
+  offline: "<prefix><#FF5C7A><player> is not online."
+
+needgreed:
+  won: "<prefix><white><player></white> <gray>won <white><item></white> with <choice> (<roll>)."
+  all-passed: "<prefix><gray>Everyone passed on <white><item></white>; it went to you."
+
+command:
+  reloaded:
+    - "<prefix><#5CE1A0>NexusLoot reloaded in <ms>ms."
+
+commands:
+  loot:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusLoot</bold></gradient> <dark_gray>- commands"
+    list:
+      usage: "/<label> list"
+      description: "list the loot tables"
+    preview:
+      usage: "/<label> preview <table>"
+      description: "see the drop rates of a table"
+    give:
+      usage: "/<label> give <player> <table>"
+      description: "roll a table for a player (staff)"
+    simulate:
+      usage: "/<label> simulate <table> [rolls] [luck]"
+      description: "roll many times and print the observed rates (staff)"
+    reload:
+      usage: "/<label> reload"
+      description: "reload tables and config"

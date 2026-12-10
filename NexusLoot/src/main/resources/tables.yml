@@ -1,0 +1,61 @@
+# ============================================================
+#  Loot tables.
+#
+#  tables:
+#    <id>:                         lower-case letters, digits, - and _
+#      rolls: 2                    picks per roll, or a range "1-3"
+#      bonus-rolls-per-luck: 0.5   extra picks per point of luck (the fraction is a chance for one more)
+#      distribution: personal      personal | shared_pool | round_robin | need_greed | damage_ranked (only used for groups)
+#      guaranteed:                 entries always given
+#        <id>: { reward: {...} }
+#      entries:
+#        <id>:
+#          weight: 10              relative chance; 0 = never
+#          luck-weight: 0.5        added to the weight per point of luck (may be negative)
+#          count: 2-5              item amounts and money are multiplied by a number in this range
+#          reward:                 same as every Nexus reward: items, money, xp-levels, xp, commands, player-commands, messages, broadcast, permissions
+#          table: other-table      roll another table instead of giving a reward (count = how many times)
+#          conditions:             all must hold: worlds, biomes, seasons, regions (lists), permission, min-level, time (day|night), min-party
+#      pity:
+#        <entry-id>: 25            after this many picks without the entry, the next pick is that entry
+#
+#  Items are YAML maps: { material: IRON_SWORD, amount: 1 }, { item: "nexus:ruby_sword" } or { serialized: "..." }.
+# ============================================================
+tables:
+  example-chest:
+    rolls: 2-3
+    bonus-rolls-per-luck: 0.5
+    distribution: personal
+    guaranteed:
+      bread:
+        reward:
+          items: [ { material: BREAD, amount: 2 } ]
+    entries:
+      coal:
+        weight: 50
+        count: 2-5
+        reward:
+          items: [ { material: COAL } ]
+      iron:
+        weight: 30
+        count: 1-3
+        reward:
+          items: [ { material: IRON_INGOT } ]
+      gold:
+        weight: 12
+        luck-weight: 1
+        reward:
+          items: [ { material: GOLD_INGOT, amount: 2 } ]
+      diamond:
+        weight: 4
+        luck-weight: 1
+        conditions: { min-level: 5 }
+        reward:
+          items: [ { material: DIAMOND } ]
+      coins:
+        weight: 8
+        count: 5-15
+        reward:
+          money: 10
+    pity:
+      diamond: 30
