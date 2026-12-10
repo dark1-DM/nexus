@@ -41,6 +41,7 @@
         <module>NexusNotifications</module>
         <module>NexusSeasons</module>
         <module>NexusLoot</module>
+        <module>NexusNetwork</module>
         <module>NexusTrade</module>
         <module>NexusPluginManager</module>
     </modules>

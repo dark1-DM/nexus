@@ -1,0 +1,57 @@
+name: NexusNetwork
+version: '${project.version}'
+main: dev.nexus.network.NexusNetwork
+api-version: '26.3'
+description: Multi-server layer for Nexus - server registry, signed message bus, presence, locks and player transfer over the shared database.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusPermissions]
+
+# The command (/network) is registered at runtime so its name and aliases can be changed in config.yml.
+
+permissions:
+  nexusnetwork.player:
+    description: Everything a normal player needs.
+    default: true
+    children:
+      nexusnetwork.use: true
+  nexusnetwork.use:
+    description: See which servers are online (/network).
+    default: true
+  nexusnetwork.transfer:
+    description: Move yourself to another server (/network transfer).
+    default: op
+  nexusnetwork.admin:
+    description: Every NexusNetwork admin permission.
+    default: op
+    children:
+      nexusnetwork.player: true
+      nexusnetwork.transfer: true
+      nexusnetwork.transfer.others: true
+      nexusnetwork.broadcast: true
+      nexusnetwork.maintenance: true
+      nexusnetwork.locks: true
+      nexusnetwork.find: true
+      nexusnetwork.reload: true
+      nexusnetwork.maintenance.bypass: true
+  nexusnetwork.transfer.others:
+    description: Move other players to another server.
+    default: op
+  nexusnetwork.broadcast:
+    description: Send a message to every server (/network broadcast).
+    default: op
+  nexusnetwork.maintenance:
+    description: Switch maintenance mode of a server (/network maintenance).
+    default: op
+  nexusnetwork.maintenance.bypass:
+    description: Join a server that is in maintenance mode.
+    default: op
+  nexusnetwork.locks:
+    description: See and release global locks (/network locks).
+    default: op
+  nexusnetwork.find:
+    description: Find which server a player is on (/network find).
+    default: op
+  nexusnetwork.reload:
+    description: Reload NexusNetwork.
+    default: op

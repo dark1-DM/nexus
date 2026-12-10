@@ -1,0 +1,70 @@
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>NETWORK</bold></gradient> <dark_gray>»</dark_gray> "
+
+info:
+  list-header: "<prefix><gray>Servers: <white><count></white> (you are on <white><me></white>)"
+  server-online: "<gray> - <#5CE1A0><id></#5CE1A0> <dark_gray>[<group>]</dark_gray> <white><players>/<max></white> players, <tps> TPS"
+  server-maintenance: "<gray> - <#FFB84D><id></#FFB84D> <dark_gray>[<group>]</dark_gray> <white><players>/<max></white> players <#FFB84D>maintenance"
+  server-offline: "<gray> - <#FF5C7A><id></#FF5C7A> <dark_gray>[<group>]</dark_gray> offline"
+  detail: "<prefix><white><id></white> <dark_gray>[<group>]</dark_gray> <gray>state <white><state></white>, <white><players>/<max></white> players, <white><version></white>, address <white><address></white>, tags <white><tags></white>"
+  found: "<prefix><white><player></white> <gray>is on <white><server></white>."
+  broadcast-sent: "<prefix><#5CE1A0>Message sent to the other servers."
+  maintenance-on: "<prefix><#FFB84D>Maintenance on for <white><server></white>."
+  maintenance-off: "<prefix><#5CE1A0>Maintenance off for <white><server></white>."
+  locks-header: "<prefix><gray>Locks: <white><count>"
+  lock-line: "<gray> - <white><name></white> held by <white><owner></white> (<state>)"
+  unlocked: "<prefix><#5CE1A0>Lock <white><name></white> released."
+  reloaded: "<prefix><#5CE1A0>NexusNetwork reloaded."
+  broadcast: "<prefix><gray>[<server>] <message>"
+
+transfer:
+  started: "<prefix><#5CE1A0>Sending <white><player></white> to <white><server></white>..."
+  unknown-server: "<prefix><#FF5C7A>There is no server called <white><server></white>."
+  server-offline: "<prefix><#FF5C7A><white><server></white> is offline."
+  maintenance: "<prefix><#FF5C7A><white><server></white> is in maintenance."
+  no-address: "<prefix><#FF5C7A><white><server></white> has no connect-host set, so players cannot be sent there."
+  same-server: "<prefix><#FF5C7A>That is this server."
+  error: "<prefix><#FF5C7A>The transfer could not be started. See the console."
+
+error:
+  unknown-server: "<prefix><#FF5C7A>There is no server called <white><server></white>."
+  not-found: "<prefix><#FF5C7A><player> is not online on any server."
+  need-player: "<prefix><#FF5C7A>Say which player to send."
+  no-permission-others: "<prefix><#FF5C7A>You may only send yourself."
+  send-failed: "<prefix><#FF5C7A>Could not reach the database. See the console."
+  on-off: "<prefix><#FF5C7A>Use on or off."
+  no-such-lock: "<prefix><#FF5C7A>There is no lock called <white><name></white>."
+
+command:
+  reloaded:
+    - "<prefix><#5CE1A0>NexusNetwork reloaded in <ms>ms."
+
+commands:
+  network:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusNetwork</bold></gradient> <dark_gray>- commands"
+    list:
+      usage: "/<label> list"
+      description: "list the servers"
+    info:
+      usage: "/<label> info <server>"
+      description: "details of one server"
+    find:
+      usage: "/<label> find <player>"
+      description: "which server a player is on (staff)"
+    transfer:
+      usage: "/<label> transfer <server> [player]"
+      description: "send yourself or a player to another server"
+    broadcast:
+      usage: "/<label> broadcast <message>"
+      description: "message every server (staff)"
+    maintenance:
+      usage: "/<label> maintenance <on|off> [server]"
+      description: "switch maintenance mode (staff)"
+    locks:
+      usage: "/<label> locks"
+      description: "list global locks (staff)"
+    unlock:
+      usage: "/<label> unlock <name>"
+      description: "release a global lock (staff)"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the config"

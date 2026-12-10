@@ -1,0 +1,41 @@
+# ============================================================
+#  NexusNetwork configuration. Messages are in messages.yml, menus in menus.yml.
+#  Needs NexusCore on MySQL/MariaDB (database.type: mysql) to see other servers; SQLite is private to one server.
+# ============================================================
+
+server:
+  # Unique id of THIS server on the network (letters, digits, - and _). Change it only with the server stopped.
+  id: ""
+  group: default
+  tags: []
+  # Address players are sent to when someone transfers them here (the server needs accepts-transfers=true in server.properties).
+  connect-host: ""
+  connect-port: 25565
+
+security:
+  # Shared secret of all servers. Messages are signed with it; unsigned or forged messages are dropped. Use a long random text and the
+  # same value everywhere. Empty = no signing (single server only).
+  secret: ""
+  max-clock-skew-seconds: 60
+
+registry:
+  heartbeat-seconds: 5
+  # A server with no heartbeat for this long is shown offline.
+  stale-seconds: 20
+
+bus:
+  poll-min-millis: 250
+  poll-max-millis: 2000
+  message-ttl-seconds: 120
+  max-payload-bytes: 16384
+
+maintenance:
+  # When maintenance is switched on, also kick players without nexusnetwork.maintenance.bypass.
+  kick-on-enable: false
+  message: "<red>This server is in maintenance. Please try again later."
+
+commands:
+  network:
+    enabled: true
+    name: network
+    aliases: [net, servers]

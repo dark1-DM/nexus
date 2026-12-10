@@ -1,0 +1,42 @@
+# NexusNetwork menus. Left click a server to go there, right click (staff) to switch its maintenance mode.
+servers:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>NETWORK</bold></gradient> <dark_gray>› <gray>Servers <dark_gray>(<page>/<pages>)"
+  permission: "nexusnetwork.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<##B#C##>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+  online-item:
+    material: LIME_CONCRETE
+    name: "<#5CE1A0><bold><id>"
+    lore:
+      - "<dark_gray>Group <group>"
+      - "<gray>Players: <white><players>/<max>"
+      - "<gray>TPS: <white><tps>"
+      - "<gray>Version: <white><version>"
+      - ""
+      - "<#4F8CFF><here>"
+  maintenance-item:
+    material: YELLOW_CONCRETE
+    name: "<#FFB84D><bold><id> <dark_gray>(maintenance)"
+    lore:
+      - "<dark_gray>Group <group>"
+      - "<gray>Players: <white><players>/<max>"
+      - ""
+      - "<#4F8CFF><here>"
+  offline-item:
+    material: RED_CONCRETE
+    name: "<#FF5C7A><bold><id> <dark_gray>(offline)"
+    lore:
+      - "<dark_gray>Group <group>"
+      - "<gray>No heartbeat recently."
