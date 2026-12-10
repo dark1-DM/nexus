@@ -1,5 +1,12 @@
 # Changelog
 
+## Stage 1 (Platform)
+
+- NexusCore API 10: `once()` (exactly-once claims), `ledger()` (atomic multi-account transfer, provided by NexusEconomy), `capabilities()`, `flags()`, `adminSections()` and `ProgressType.CUSTOM`.
+- New plugins: NexusNotifications, NexusSeasons, NexusLoot, NexusNetwork, NexusInstances, NexusMobs.
+- NexusGuilds keeps its cache and guild chat in sync across servers when NexusNetwork is present.
+- NexusAdmin has an Extensions menu for sections other plugins add.
+
 ## Social plugins – NexusParty, NexusGuilds, NexusMail, NexusTrade (2026-12-09)
 
 Four new plugins (modules 24-27), all with a full GUI, a command system, permissions, `messages.yml`/`menus.yml`
