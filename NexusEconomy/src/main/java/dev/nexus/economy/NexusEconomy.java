@@ -40,6 +40,7 @@ public class NexusEconomy extends JavaPlugin implements Listener {
     private volatile EconomySettings settings;
     private AccountRepository repository;
     private Ledger ledger;
+    private AtomicLedger atomicLedger;
     private ExtraCurrencies extra;
     private Bank bank;
     private Payments payments;
@@ -156,6 +157,12 @@ public class NexusEconomy extends JavaPlugin implements Listener {
     }
 
     private void reportProvider() {
+        boolean ledgerIsTruth = coreProviderSet || (vaultHook instanceof VaultHook h && h.isActive());
+        if (ledgerIsTruth && nexus.ledger() instanceof dev.nexus.core.ledger.Ledgers l) {
+            atomicLedger = new AtomicLedger(this);
+            l.setProvider(atomicLedger);
+            nexus.capabilities().provide("ledger.atomic", getName());
+        }
         if (vaultHook != null) {
             VaultHook hook = (VaultHook) vaultHook;
             if (hook.isActive()) {
@@ -189,6 +196,12 @@ public class NexusEconomy extends JavaPlugin implements Listener {
         }
         if (vaultHook != null) {
             ((VaultHook) vaultHook).unregister();
+        }
+        if (nexus != null) {
+            nexus.capabilities().withdrawAll(getName());
+            if (atomicLedger != null && nexus.ledger() instanceof dev.nexus.core.ledger.Ledgers l) {
+                l.clearProvider(atomicLedger);
+            }
         }
         if (coreProviderSet && nexus != null) {
             nexus.economy().setProvider(null);

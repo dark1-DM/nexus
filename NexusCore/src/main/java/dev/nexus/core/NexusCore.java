@@ -82,6 +82,11 @@ public class NexusCore extends JavaPlugin implements NexusAPI, Listener {
     private AuditLog audit;
     private final dev.nexus.core.region.RegionService regions = new dev.nexus.core.region.RegionService(java.util.logging.Logger.getLogger("NexusCore"));
     private PlacedBlockTracker placedBlocks;
+    private dev.nexus.core.ledger.Ledgers ledger;
+    private dev.nexus.core.once.OnceGuard once;
+    private final dev.nexus.core.flag.FlagRegistry flags = new dev.nexus.core.flag.FlagRegistry();
+    private final dev.nexus.core.admin.AdminSectionRegistry adminSections = new dev.nexus.core.admin.AdminSectionRegistry();
+    private final dev.nexus.core.capability.CapabilityService capabilities = new dev.nexus.core.capability.CapabilityService();
     private dev.nexus.core.item.CustomItemService customItems;
     private ProgressListener progress;
     private final java.util.Set<String> debugModules = java.util.concurrent.ConcurrentHashMap.newKeySet();
@@ -126,6 +131,8 @@ public class NexusCore extends JavaPlugin implements NexusAPI, Listener {
             cooldowns.attachStore(database);
             audit = new AuditLog(database, logger);
             audit.setEventPlugin(this);
+            once = new dev.nexus.core.once.OnceGuard(database);
+            ledger = new dev.nexus.core.ledger.Ledgers(economy, once);
             placedBlocks = new PlacedBlockTracker(this);
             customItems = new dev.nexus.core.item.CustomItemService(getLogger());
             dev.nexus.core.item.ExternalItemProviders.all(integrations).forEach(customItems::register);
@@ -570,6 +577,36 @@ public class NexusCore extends JavaPlugin implements NexusAPI, Listener {
     @Override
     public dev.nexus.core.item.CustomItemService customItems() {
         return customItems;
+    }
+
+    @Override
+    public dev.nexus.core.ledger.LedgerService ledger() {
+        return ledger;
+    }
+
+    /** The registry that lets NexusEconomy plug in an atomic implementation. */
+    public dev.nexus.core.ledger.Ledgers ledgers() {
+        return ledger;
+    }
+
+    @Override
+    public dev.nexus.core.once.OnceGuard once() {
+        return once;
+    }
+
+    @Override
+    public dev.nexus.core.flag.FlagRegistry flags() {
+        return flags;
+    }
+
+    @Override
+    public dev.nexus.core.admin.AdminSectionRegistry adminSections() {
+        return adminSections;
+    }
+
+    @Override
+    public dev.nexus.core.capability.CapabilityService capabilities() {
+        return capabilities;
     }
 
     @Override

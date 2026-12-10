@@ -100,6 +100,21 @@ public interface NexusAPI {
     /** Admin regions (NexusWorld) when installed; safe to call without it. API 8. */
     dev.nexus.core.region.RegionService regions();
 
+    /** All-or-nothing money movement between several accounts. API 10. */
+    dev.nexus.core.ledger.LedgerService ledger();
+
+    /** Exactly-once claims shared through the database. API 10. */
+    dev.nexus.core.once.OnceGuard once();
+
+    /** Region/area flags plugins define. API 10. */
+    dev.nexus.core.flag.FlagRegistry flags();
+
+    /** Tiles plugins add to the NexusAdmin hub. API 10. */
+    dev.nexus.core.admin.AdminSectionRegistry adminSections();
+
+    /** What each plugin can do, queried instead of checking plugin names. API 10. */
+    dev.nexus.core.capability.CapabilityService capabilities();
+
     /** Reloads NexusCore and every registered module; returns the names of modules that failed. */
     java.util.List<String> reloadAll();
 }

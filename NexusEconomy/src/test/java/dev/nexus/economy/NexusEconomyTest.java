@@ -170,6 +170,34 @@ class NexusEconomyTest {
     }
 
     @Test
+    void coreLedgerMovesSeveralAccountsAllOrNothing() throws Exception {
+        PlayerMock a = join("Alice");
+        PlayerMock b = join("Bob");
+        PlayerMock c = join("Carol");
+        var ledger = core.ledger();
+        assertTrue(ledger.atomic());
+        assertTrue(core.capabilities().has("ledger.atomic"));
+        var A = new dev.nexus.core.ledger.LedgerService.Leg(a.getUniqueId(), -60);
+        var B = new dev.nexus.core.ledger.LedgerService.Leg(b.getUniqueId(), 40);
+        var C = new dev.nexus.core.ledger.LedgerService.Leg(c.getUniqueId(), 20);
+        assertTrue(ledger.apply("split-1", "test split", List.of(A, B, C)).ok());
+        assertEquals(u(40), plugin.ledger().balance(a.getUniqueId()));
+        assertEquals(u(140), plugin.ledger().balance(b.getUniqueId()));
+        assertEquals(u(120), plugin.ledger().balance(c.getUniqueId()));
+        // same key again: nothing moves
+        var again = ledger.apply("split-1", "test split", List.of(A, B, C));
+        assertTrue(again.ok() && again.replayed());
+        assertEquals(u(40), plugin.ledger().balance(a.getUniqueId()));
+        // a shortage on one leg: nobody is changed, and the key can be used again
+        var tooMuch = new dev.nexus.core.ledger.LedgerService.Leg(a.getUniqueId(), -500);
+        var r = ledger.apply("split-2", "too much", List.of(tooMuch, B));
+        assertFalse(r.ok());
+        assertEquals(u(40), plugin.ledger().balance(a.getUniqueId()));
+        assertEquals(u(140), plugin.ledger().balance(b.getUniqueId()), "the deposit leg was not applied");
+        assertFalse(ledger.apply("split-2", "retry", List.of(tooMuch, B)).replayed());
+    }
+
+    @Test
     void balanceLimitIsEnforced() throws Exception {
         plugin.settingsFile().set("max-balance", 500);
         plugin.settingsFile().save();

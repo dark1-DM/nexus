@@ -26,8 +26,8 @@ import java.util.concurrent.CompletableFuture;
  */
 public final class VersionService {
 
-    /** Raised whenever NexusCore's public API gains methods. Nexus plugins built for this API call require(..., 6). 6 = Nexus 2.0 (PlayerDatabase, backups, StaggeredTask); 7 = meta source for NexusPermissions; 8 = NexusWorld regions and module statistics; 9 = InventoryUtil slot helpers for Trade and Mail. */
-    public static final int API_VERSION = 9;
+    /** Raised whenever NexusCore's public API gains methods. Nexus plugins built for this API call require(..., 6). 6 = Nexus 2.0 (PlayerDatabase, backups, StaggeredTask); 7 = meta source for NexusPermissions; 8 = NexusWorld regions and module statistics; 9 = InventoryUtil slot helpers for Trade and Mail; 10 = ledger, once guard, flag registry, admin sections, capabilities, CUSTOM progress. */
+    public static final int API_VERSION = 10;
 
     /** Java feature version the plugins are compiled for. */
     public static final int REQUIRED_JAVA = 25;

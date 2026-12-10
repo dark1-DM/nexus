@@ -333,6 +333,26 @@ class NexusAdminTest {
     }
 
     @Test
+    void sectionsAddedByOtherPluginsAppearAndOpen() throws Exception {
+        PlayerMock a = admin("Admin");
+        java.util.concurrent.atomic.AtomicInteger opened = new java.util.concurrent.atomic.AtomicInteger();
+        core.adminSections().register(new dev.nexus.core.admin.AdminSection("test-extra", "TestPlugin", "Test extra",
+                "A test section", Material.DIAMOND, null, p -> opened.incrementAndGet()));
+        core.adminSections().register(new dev.nexus.core.admin.AdminSection("test-hidden", "TestPlugin", "Hidden one",
+                "needs a permission", Material.EMERALD, "test.never", p -> opened.addAndGet(100)));
+        a.addAttachment(plugin, "test.never", false);
+        a.performCommand("nexus admin");
+        Menu dash = menu(a);
+        dash.performClick(a, slotOf(dash, "Extensions"));
+        Menu sections = menu(a);
+        assertInstanceOf(dev.nexus.admin.menu.SectionsMenu.class, sections);
+        assertTrue(slotOf(sections, "Test extra") >= 0);
+        assertTrue(slotOf(sections, "Hidden one") < 0, "sections the admin has no permission for are hidden");
+        sections.performClick(a, slotOf(sections, "Test extra"));
+        assertEquals(1, opened.get());
+    }
+
+    @Test
     void playerListAndDebugTools() throws Exception {
         PlayerMock a = admin("Admin");
         server.addPlayer("Zed");

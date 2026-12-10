@@ -471,6 +471,73 @@ public final class Ledger {
         }
     }
 
+    /** One leg of {@link #applyAll}: positive deposits, negative withdraws. */
+    public record Leg(UUID account, String name, long units) {
+    }
+
+    /**
+     * Applies several legs as one step: every leg is checked first (accounts, funds, balance limit) and only then
+     * applied, all under the ledger lock, so either every leg happens or none does. Legs on the same account are
+     * combined before checking.
+     */
+    public LedgerResult applyAll(List<Leg> legs, Cause cause) {
+        Map<UUID, Long> net = new LinkedHashMap<>();
+        Map<UUID, String> names = new HashMap<>();
+        for (Leg leg : legs) {
+            long u = Money.round(leg.units(), decimals);
+            if (u == 0) {
+                return LedgerResult.fail(LedgerResult.Reason.INVALID_AMOUNT, 0, 0);
+            }
+            net.merge(leg.account(), u, Long::sum);
+            if (leg.name() != null) {
+                names.put(leg.account(), leg.name());
+            }
+        }
+        for (UUID id : net.keySet()) {
+            preload(id);
+        }
+        synchronized (lock) {
+            // check phase: nothing is changed until every leg is known to work
+            for (Map.Entry<UUID, Long> e : net.entrySet()) {
+                Account a = accounts.get(e.getKey());
+                long delta = e.getValue();
+                if (a == null) {
+                    if (delta < 0) {
+                        return LedgerResult.fail(LedgerResult.Reason.NO_ACCOUNT, -delta, 0);
+                    }
+                    continue; // will be created on deposit
+                }
+                if (delta < 0 && a.balance() < -delta) {
+                    return LedgerResult.fail(LedgerResult.Reason.INSUFFICIENT_FUNDS, -delta, a.balance());
+                }
+                if (delta > 0 && exceedsMax(a.balance(), delta)) {
+                    return LedgerResult.fail(LedgerResult.Reason.MAX_BALANCE, delta, a.balance());
+                }
+            }
+            long now = System.currentTimeMillis();
+            long last = 0;
+            for (Map.Entry<UUID, Long> e : net.entrySet()) {
+                long delta = e.getValue();
+                if (delta == 0) {
+                    continue;
+                }
+                Account a = accounts.get(e.getKey());
+                if (a == null) {
+                    a = accounts.get(ensure(e.getKey(), names.getOrDefault(e.getKey(),
+                            "acct-" + e.getKey().toString().substring(0, 8))).uuid());
+                }
+                a.balance(a.balance() + delta, now);
+                markDirty(a);
+                row(a, delta > 0 ? TxType.DEPOSIT : TxType.WITHDRAW, delta, null, null, cause, now);
+                if (delta > 0) {
+                    checkAlerts(a, delta, TxType.DEPOSIT, now);
+                }
+                last = a.balance();
+            }
+            return LedgerResult.ok(0, last);
+        }
+    }
+
     /**
      * History row for a change made in another economy plugin (NexusEconomy not active): /pay and admin actions are
      * still logged here, the balance itself lives in the other plugin.

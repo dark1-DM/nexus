@@ -32,5 +32,8 @@ public enum ProgressType {
     PROJECTILE_HIT,
     /** Took damage from a mob or another player (directly or by their projectile); key = attacker's entity type,
      *  amount = final damage rounded. Never fired for self-inflicted damage. */
-    DAMAGE_TAKEN
+    DAMAGE_TAKEN,
+    /** Anything another plugin reports through {@link CustomProgress}; key = a namespaced id such as
+     *  {@code nexusdungeons:floor_cleared} (lower case allowed). Since API 10. */
+    CUSTOM
 }

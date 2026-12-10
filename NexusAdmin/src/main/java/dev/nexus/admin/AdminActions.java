@@ -3,6 +3,7 @@ package dev.nexus.admin;
 import dev.nexus.admin.menu.AdminPanel;
 import dev.nexus.admin.menu.DatabaseMenu;
 import dev.nexus.admin.menu.IntegrationsMenu;
+import dev.nexus.admin.menu.SectionsMenu;
 import dev.nexus.admin.menu.InventoryView;
 import dev.nexus.admin.menu.LogMenu;
 import dev.nexus.admin.menu.PlayersMenu;
@@ -64,6 +65,7 @@ public final class AdminActions {
             case "plugins" -> click -> open(plugin, click.player(), "nexusadmin.plugins", new PluginsMenu(plugin), panel);
             case "integrations" -> click -> open(plugin, click.player(), "nexusadmin.integrations",
                     new IntegrationsMenu(plugin), panel);
+            case "sections" -> click -> open(plugin, click.player(), "nexusadmin.use", new SectionsMenu(plugin), panel);
             case "database" -> click -> open(plugin, click.player(), "nexusadmin.database", new DatabaseMenu(plugin), panel);
             case "log" -> click -> {
                 if (click.isRight()) {

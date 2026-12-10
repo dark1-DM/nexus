@@ -36,12 +36,20 @@ menus:
       - "#Q#O#J#L#"
       - "#R#M#I#D#"
       - "##G#X#T##"
-      - "b###Z###a"
+      - "b##N#Z###a"
     items:
       '#': { preset: filler }
       'a': { preset: accent-purple }
       'b': { preset: accent-blue }
       'Z': { preset: close }
+      'N':
+        material: NETHER_STAR
+        name: "<#7F5AF0><bold>Extensions"
+        lore:
+          - "<gray>Sections added by other Nexus plugins"
+          - ""
+          - "<#4F8CFF>Click to browse"
+        action: sections
       'P':
         material: PLAYER_HEAD
         name: "<#7F5AF0><bold>Players"
@@ -843,6 +851,36 @@ menus:
       DISABLED: "<gray>"
       OUTDATED: "<#FFB86B>"
       MISSING: "<dark_gray>"
+
+  sections:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>ADMIN</bold></gradient> <dark_gray>› <gray>Extensions <dark_gray>(<page>/<pages>)"
+    permission: "nexusadmin.use"
+    layout:
+      - "a#######b"
+      - "#.......#"
+      - "#.......#"
+      - "#.......#"
+      - "b#######a"
+      - "<##B#Z##>"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      '<': { preset: previous-page, unavailable: { preset: filler } }
+      '>': { preset: next-page, unavailable: { preset: filler } }
+      'B': { preset: back, unavailable: { preset: filler } }
+      'Z': { preset: close }
+    section:
+      material: PAPER
+      name: "<#7F5AF0><bold><title>"
+      lore:
+        - "<gray><description>"
+        - "<dark_gray>Added by <owner>"
+        - ""
+        - "<#4F8CFF>Click to open"
+    empty:
+      material: GRAY_STAINED_GLASS_PANE
+      name: "<gray>No extensions installed"
 
   database:
     title: "<gradient:#7F5AF0:#4F8CFF><bold>ADMIN</bold></gradient> <dark_gray>› <gray>Database"
