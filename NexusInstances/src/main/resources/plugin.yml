@@ -1,0 +1,44 @@
+name: NexusInstances
+version: '${project.version}'
+main: dev.nexus.instances.NexusInstances
+api-version: '26.3'
+description: Temporary worlds from templates - pre-warmed pool, capacity queue, safe returns and crash cleanup. API for dungeons, trials and minigames.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+
+# The command (/instance) is registered at runtime so its name and aliases can be changed in config.yml.
+
+permissions:
+  nexusinstances.player:
+    description: Everything a normal player needs.
+    default: true
+    children:
+      nexusinstances.use: true
+  nexusinstances.use:
+    description: See running instances and leave one (/instance).
+    default: true
+  nexusinstances.create:
+    description: Create an instance (/instance create).
+    default: op
+  nexusinstances.join:
+    description: Join an instance you are allowed into (/instance join).
+    default: op
+  nexusinstances.admin:
+    description: Every NexusInstances admin permission.
+    default: op
+    children:
+      nexusinstances.player: true
+      nexusinstances.create: true
+      nexusinstances.join: true
+      nexusinstances.join.any: true
+      nexusinstances.close: true
+      nexusinstances.reload: true
+  nexusinstances.join.any:
+    description: Join any instance, even one you were not invited to.
+    default: op
+  nexusinstances.close:
+    description: Close an instance (/instance close).
+    default: op
+  nexusinstances.reload:
+    description: Reload NexusInstances.
+    default: op

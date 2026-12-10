@@ -1,0 +1,60 @@
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>INSTANCE</bold></gradient> <dark_gray>»</dark_gray> "
+
+info:
+  list-header: "<prefix><gray>Instances: <white><count></white> running, <white><queued></white> waiting, slots <white><used>/<max></white>"
+  line: "<gray> - <white><id></white> <dark_gray>[<template>]</dark_gray> <white><players>/<max></white> players"
+  none: "<prefix><gray>No instances are running."
+  templates-header: "<prefix><gray>Templates:"
+  template-line: "<gray> - <white><name></white> <dark_gray>(<display>)</dark_gray> up to <white><max></white> players"
+  detail: "<prefix><white><id></white> <dark_gray>[<template>]</dark_gray> <gray>state <white><state></white>, <white><players>/<max></white> players, world <white><world></white>, owner <white><owner></white>"
+  created: "<prefix><#5CE1A0>Instance <white><id></white> is ready."
+  waiting: "<prefix><gray>All instance slots are busy. You are in the queue..."
+  entered: "<prefix><#5CE1A0>You entered instance <white><id></white>."
+  left: "<prefix><#5CE1A0>You left the instance."
+  closed: "<prefix><#5CE1A0>Instance <white><id></white> closed."
+  reloaded: "<prefix><#5CE1A0>NexusInstances reloaded."
+
+error:
+  unknown-template: "<prefix><#FF5C7A>There is no template called <white><name></white>."
+  unknown-instance: "<prefix><#FF5C7A>There is no instance called <white><id></white>."
+  queue-full: "<prefix><#FF5C7A>Every instance slot is busy and the queue is full. Try again in a moment."
+  disk-full: "<prefix><#FF5C7A>The instance disk quota is used up."
+  failed: "<prefix><#FF5C7A>The instance could not be created: <detail>"
+  timed-out: "<prefix><#FF5C7A>No slot became free in time."
+  not-active: "<prefix><#FF5C7A>That instance is not ready."
+  not-allowed: "<prefix><#FF5C7A>You are not allowed into that instance."
+  full: "<prefix><#FF5C7A>That instance is full."
+  not-in-instance: "<prefix><#FF5C7A>You are not in an instance."
+  need-player: "<prefix><#FF5C7A>Only players can do that."
+
+command:
+  reloaded:
+    - "<prefix><#5CE1A0>NexusInstances reloaded in <ms>ms."
+
+commands:
+  instance:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusInstances</bold></gradient> <dark_gray>- commands"
+    list:
+      usage: "/<label> list"
+      description: "running instances"
+    templates:
+      usage: "/<label> templates"
+      description: "available templates"
+    create:
+      usage: "/<label> create <template> [player...]"
+      description: "create an instance and go in"
+    join:
+      usage: "/<label> join <id>"
+      description: "enter an instance"
+    leave:
+      usage: "/<label> leave"
+      description: "go back to where you came from"
+    info:
+      usage: "/<label> info <id>"
+      description: "details of an instance"
+    close:
+      usage: "/<label> close <id>"
+      description: "close an instance and delete its world"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the config"

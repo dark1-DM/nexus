@@ -1,0 +1,26 @@
+# NexusInstances menus. Left click an instance to enter it.
+instances:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>INSTANCES</bold></gradient> <dark_gray>› <gray>Running <dark_gray>(<page>/<pages>)"
+  permission: "nexusinstances.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<##B#C##>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+  instance-item:
+    material: ENDER_EYE
+    name: "<#4F8CFF><bold><template> <dark_gray>#<id>"
+    lore:
+      - "<gray>Players: <white><players>/<max>"
+      - "<gray>Owner: <white><owner>"
+      - ""
+      - "<#4F8CFF><action>"

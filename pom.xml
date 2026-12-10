@@ -42,6 +42,7 @@
         <module>NexusSeasons</module>
         <module>NexusLoot</module>
         <module>NexusNetwork</module>
+        <module>NexusInstances</module>
         <module>NexusTrade</module>
         <module>NexusPluginManager</module>
     </modules>

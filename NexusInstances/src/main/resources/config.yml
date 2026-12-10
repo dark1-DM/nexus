@@ -1,0 +1,40 @@
+# ============================================================
+#  NexusInstances configuration. Templates are in templates.yml, messages in messages.yml, menus in menus.yml.
+#  Instance worlds live in the server's world folder under "<world-prefix><id>" and are deleted when the instance closes.
+#  Anything with that prefix left in the world folder at start-up is treated as an orphan and removed, so do not name your own worlds that way.
+# ============================================================
+
+# Id of this server in the instances table. Empty = server-<port>.
+server-id: ""
+world-prefix: "nxi_"
+
+limits:
+  # Instances alive at once on this server (spare worlds in the pool do not count).
+  max-active: 20
+  # Requests that wait for a free slot. 0 = refuse straight away.
+  queue-size: 20
+  join-wait-seconds: 60
+  # Total disk the instance worlds may use together.
+  disk-quota-mb: 2048
+
+budget:
+  # Creating a world stalls the main thread for a while (about 0.5 to 1 second on Paper 26.3, measured). At most one world is created
+  # per this many ticks, so many requests are spread out instead of freezing the server.
+  create-interval-ticks: 40
+  # Background threads that copy template folders.
+  copy-threads: 2
+
+defaults:
+  ttl-minutes: 120
+  idle-seconds: 120
+  close-when-empty: true
+
+return:
+  # World used when a player's saved return place no longer exists. Empty = the first normal world.
+  fallback-world: ""
+
+commands:
+  instance:
+    enabled: true
+    name: instance
+    aliases: [inst, instances]

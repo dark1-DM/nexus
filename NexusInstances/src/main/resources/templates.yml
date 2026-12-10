@@ -1,0 +1,29 @@
+# Instance templates. A template is either generated (generator: void, flat or normal) or copied from a folder in
+# plugins/NexusInstances/templates/<source> (a world folder with level.dat and region/).
+#
+# Per template: display, source, generator, environment (NORMAL, NETHER, THE_END), max-players, pool-size (spare worlds kept ready),
+# ttl-minutes (0 = no limit), idle-seconds (0 = never close when empty), spawn.{x,y,z,yaw}, pvp, mobs, time (fixed time of day),
+# storm, difficulty, gamerules (name: value).
+templates:
+  arena:
+    display: "Arena"
+    generator: flat
+    max-players: 8
+    pool-size: 0
+    ttl-minutes: 60
+    idle-seconds: 120
+    spawn: {x: 0.5, y: -60, z: 0.5, yaw: 0}
+    pvp: true
+    mobs: false
+    time: 6000
+    storm: false
+    difficulty: NORMAL
+  void:
+    display: "Void island"
+    generator: void
+    max-players: 4
+    spawn: {x: 0.5, y: 65, z: 0.5, yaw: 0}
+    pvp: false
+    mobs: false
+    gamerules:
+      keepInventory: true
