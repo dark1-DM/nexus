@@ -1,0 +1,34 @@
+# NexusAnalytics messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>STATS</bold></gradient> <dark_gray>»</dark_gray> "
+
+report:
+  header: "<prefix><white>Last <days> day(s)"
+  players: "<prefix><gray>Players: <white><unique> <gray>(<white><new> <gray>new), peak online <white><peak>"
+  sessions: "<prefix><gray>Sessions: <white><sessions> <gray>average <white><avg><gray>, total <white><total>"
+  retention: "<prefix><gray>Came back next day <white><d1><gray>, after a week <white><d7><gray>; average TPS <white><tps>"
+  counter: "<prefix><dark_gray>- <gray><name>: <white><count>"
+
+player:
+  summary: "<prefix><white><player><gray>: <white><sessions> <gray>sessions, <white><total> <gray>played, last seen <white><last>"
+
+info:
+  exported: "<prefix><#5CE1A0>Saved <white><file>"
+  forgotten: "<prefix><gray>Removed <white><count> <gray>sessions of <white><player>."
+  reloaded: "<prefix><#5CE1A0>NexusAnalytics reloaded."
+
+error:
+  export-failed: "<prefix><#FF5C7A>Could not write the file. See the console."
+
+command:
+  reloaded:
+    - "<prefix><#5CE1A0>NexusAnalytics reloaded in <ms>ms."
+
+commands:
+  analytics:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusAnalytics</bold></gradient> <dark_gray>- commands"
+    menu: {usage: "/<label> menu [days]", description: "open the dashboard"}
+    report: {usage: "/<label> report [days]", description: "numbers in chat"}
+    player: {usage: "/<label> player <name>", description: "sessions of one player"}
+    export: {usage: "/<label> export [days]", description: "write a CSV file"}
+    forget: {usage: "/<label> forget <name>", description: "delete a player's sessions"}
+    reload: {usage: "/<label> reload", description: "reload the config"}

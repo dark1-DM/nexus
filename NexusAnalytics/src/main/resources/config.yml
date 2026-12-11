@@ -1,0 +1,25 @@
+# NexusAnalytics config. Only player ids, times and counts are stored. No IP addresses, no chat text, no command arguments.
+
+# days are cut at midnight in this zone, e.g. Europe/Amsterdam
+zone: UTC
+# Give every server of a network its own id. Empty = server name and port.
+server-id: ""
+# TPS / memory / entity samples
+sample-seconds: 60
+# older rows are deleted
+keep-days: 90
+# a plugin that invents endless counter names cannot grow the table without limit
+max-counter-names: 200
+
+track:
+  # counts per command name, e.g. command.spawn
+  commands: true
+  # number of chat messages
+  chat: true
+  deaths: true
+
+commands:
+  analytics:
+    enabled: true
+    name: analytics
+    aliases: [stats]

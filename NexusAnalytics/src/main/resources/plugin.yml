@@ -1,0 +1,29 @@
+name: NexusAnalytics
+version: '${project.version}'
+main: dev.nexus.analytics.NexusAnalytics
+api-version: '26.3'
+description: Sessions, peak players, new players and retention, TPS and memory samples and plugin counters, with a dashboard and CSV export.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+
+permissions:
+  nexusanalytics.use:
+    description: Open the dashboard and read reports (/analytics).
+    default: op
+  nexusanalytics.export:
+    description: Write a CSV export.
+    default: op
+  nexusanalytics.admin.forget:
+    description: Delete the sessions of one player (privacy request).
+    default: op
+  nexusanalytics.admin.reload:
+    description: Reload NexusAnalytics.
+    default: op
+  nexusanalytics.admin:
+    description: Everything staff can do.
+    default: op
+    children:
+      nexusanalytics.use: true
+      nexusanalytics.export: true
+      nexusanalytics.admin.forget: true
+      nexusanalytics.admin.reload: true

@@ -1,0 +1,42 @@
+# NexusAnalytics dashboard. Actions: day, week, month
+dashboard:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>STATS</bold></gradient> <dark_gray>› <gray>last <days> day(s)"
+  permission: "nexusanalytics.use"
+  layout:
+    - "a#######b"
+    - "#p#s#r###"
+    - "#t#c#d###"
+    - "b#######a"
+    - "#1#7#3#B#"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: close}
+    'p':
+      material: PLAYER_HEAD
+      name: "<#4F8CFF><bold>Players"
+      lore: ["<gray>Unique: <white><unique>", "<gray>New: <white><new>", "<gray>Peak online: <white><peak>"]
+    's':
+      material: CLOCK
+      name: "<#7F5AF0><bold>Sessions"
+      lore: ["<gray>Count: <white><sessions>", "<gray>Average: <white><avg>", "<gray>Total played: <white><total>"]
+    'r':
+      material: ENDER_PEARL
+      name: "<#5CE1A0><bold>Retention"
+      lore: ["<gray>Back next day: <white><d1>", "<gray>Back after a week: <white><d7>"]
+    't':
+      material: REDSTONE
+      name: "<#FFB84D><bold>Server"
+      lore: ["<gray>Average TPS: <white><tps>"]
+    'c':
+      material: COMPARATOR
+      name: "<#4F8CFF><bold>Counters"
+      lore: ["<counters>"]
+    'd':
+      material: BOOK
+      name: "<#7F5AF0><bold>Active players per day"
+      lore: ["<daily>"]
+    '1': {material: LIME_DYE, name: "<#5CE1A0>Today", action: day}
+    '7': {material: YELLOW_DYE, name: "<#FFB84D>7 days", action: week}
+    '3': {material: ORANGE_DYE, name: "<#FF8C42>30 days", action: month}
