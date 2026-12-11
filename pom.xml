@@ -50,6 +50,7 @@
         <module>NexusAnalytics</module>
         <module>NexusFriends</module>
         <module>NexusChat</module>
+        <module>NexusAchievements</module>
         <module>NexusPluginManager</module>
     </modules>
 

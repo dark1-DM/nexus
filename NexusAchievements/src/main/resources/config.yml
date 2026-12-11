@@ -1,0 +1,8 @@
+# NexusAchievements config. The achievements themselves are in achievements.yml.
+broadcast: true              # tell other players when somebody unlocks an achievement that has announce: true
+
+commands:
+  achievements:
+    enabled: true
+    name: achievements
+    aliases: [ach, advancements]

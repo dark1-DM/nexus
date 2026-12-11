@@ -1,0 +1,58 @@
+# NexusAchievements menus. Actions: all, titles
+achievements:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>ACHIEVEMENTS</bold></gradient> <dark_gray>› <gray>All <dark_gray>(<page>/<pages>)"
+  permission: "nexusachievements.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<#A#T#C>#"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'C': {preset: close}
+    'A': {material: BOOK, name: "<#5CE1A0><bold>Achievements", action: all}
+    'T': {material: NAME_TAG, name: "<#FFB84D><bold>Titles", action: titles}
+  done-item:
+    name: "<#5CE1A0><bold><achievement>"
+    lore: ["<description>", "", "<#5CE1A0>Unlocked"]
+  open-item:
+    name: "<#9d8cff><bold><achievement>"
+    lore: ["<description>", "", "<bar> <white><progress>/<amount>"]
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Nothing here yet"
+
+titles:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>ACHIEVEMENTS</bold></gradient> <dark_gray>› <gray>Titles <dark_gray>(<page>/<pages>)"
+  permission: "nexusachievements.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<#A#T#C>#"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'C': {preset: close}
+    'A': {material: BOOK, name: "<#5CE1A0><bold>Achievements", action: all}
+    'T': {material: NAME_TAG, name: "<#FFB84D><bold>Titles", action: titles}
+  title-item:
+    name: "<#9d8cff><bold><achievement>"
+    lore: ["Title: <title>", "", "<#5CE1A0>Click <gray>to wear"]
+  worn-item:
+    name: "<#5CE1A0><bold><achievement>"
+    lore: ["Title: <title>", "", "<#FF5C7A>Click <gray>to take off"]
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No titles earned yet"

@@ -1,0 +1,15 @@
+name: NexusAchievements
+version: '${project.version}'
+main: dev.nexus.achievements.NexusAchievements
+api-version: '26.3'
+description: Achievements, titles and badges driven by the shared progress events.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+
+permissions:
+  nexusachievements.use:
+    description: Use /achievements.
+    default: true
+  nexusachievements.admin:
+    description: Grant, revoke, add progress, reload.
+    default: op

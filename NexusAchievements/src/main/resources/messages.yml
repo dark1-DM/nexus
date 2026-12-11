@@ -1,0 +1,47 @@
+# NexusAchievements messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>ACHIEVEMENTS</bold></gradient> <dark_gray>»</dark_gray> "
+
+unlocked: "<prefix><#5CE1A0>Achievement unlocked: <white><achievement>"
+unlocked-title: "<prefix><gray>You can wear the title <title> <gray>now: <#5CE1A0>/achievements titles"
+broadcast: "<prefix><white><player> <gray>unlocked <#5CE1A0><achievement>"
+info-reloaded: "<prefix><#5CE1A0>NexusAchievements reloaded."
+
+info:
+  header: "<prefix><#9d8cff><achievement> <dark_gray>(<category>)"
+  progress: "<prefix><gray>Progress: <white><progress>/<amount> <dark_gray>(<state>)"
+
+title:
+  set: "<prefix><gray>Your title is set."
+  cleared: "<prefix><gray>Your title is removed."
+  not-available: "<prefix><#FF5C7A>You have not earned a title from <achievement>."
+
+badge:
+  set: "<prefix><gray>Your badge is set."
+  cleared: "<prefix><gray>Your badge is removed."
+  not-available: "<prefix><#FF5C7A>You have not earned a badge from <achievement>."
+
+error:
+  unknown: "<prefix><#FF5C7A>There is no achievement <achievement>."
+  offline: "<prefix><#FFB84D>Player <player> is not online."
+
+admin:
+  granted: "<prefix><#5CE1A0>Granted <achievement> to <player>."
+  revoked: "<prefix><#5CE1A0>Revoked <achievement> from <player>."
+  progress: "<prefix><#5CE1A0>Added progress on <achievement> for <player>."
+  cannot: "<prefix><#FFB84D>Could not change <achievement> for <player> (unknown, done already, or not loaded)."
+
+command:
+  reloaded:
+    - "<prefix><#5CE1A0>NexusAchievements reloaded in <ms>ms."
+
+commands:
+  achievements:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusAchievements</bold></gradient> <dark_gray>- commands"
+    titles: {usage: "/<label> titles", description: "choose your title"}
+    info: {usage: "/<label> info <id>", description: "details of an achievement"}
+    title: {usage: "/<label> title <id|none>", description: "wear a title"}
+    badge: {usage: "/<label> badge <id|none>", description: "wear a badge"}
+    grant: {usage: "/<label> grant <player> <id>", description: "unlock for a player"}
+    revoke: {usage: "/<label> revoke <player> <id>", description: "take one away"}
+    progress: {usage: "/<label> progress <player> <id> <n>", description: "add progress"}
+    reload: {usage: "/<label> reload", description: "reload the config"}

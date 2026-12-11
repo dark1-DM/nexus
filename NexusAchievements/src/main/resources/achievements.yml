@@ -1,0 +1,57 @@
+# Achievements. type is a progress type: BLOCK_BREAK BLOCK_PLACE HARVEST MOB_KILL PLAYER_KILL CRAFT FISH SMELT ENCHANT BREED TAME
+# CONSUME DAMAGE_DEALT PROJECTILE_HIT DAMAGE_TAKEN CUSTOM (CUSTOM keys are ids other plugins report).
+# keys: material/entity names, * wildcards, @groups (empty = anything). amount: how many times. title: MiniMessage text the player may
+# wear in their profile. badge: a short symbol. rewards: money, xp-levels, items, commands... like quests.
+achievements:
+  first-blood:
+    name: "First Blood"
+    description: ["Kill your first zombie."]
+    category: combat
+    icon: IRON_SWORD
+    type: MOB_KILL
+    keys: [ZOMBIE]
+    amount: 1
+    title: "<red>Slayer"
+    badge: "⚔"
+    rewards: {money: 50, xp-levels: 1}
+  zombie-hunter:
+    name: "Zombie Hunter"
+    description: ["Kill 50 zombies."]
+    category: combat
+    icon: DIAMOND_SWORD
+    type: MOB_KILL
+    keys: [ZOMBIE]
+    amount: 50
+    requires: [first-blood]
+    title: "<dark_red>Zombie Hunter"
+    rewards: {money: 500}
+  deep-digger:
+    name: "Deep Digger"
+    description: ["Mine 100 ores."]
+    category: mining
+    icon: DIAMOND_PICKAXE
+    type: BLOCK_BREAK
+    keys: ["*_ORE", ANCIENT_DEBRIS]
+    amount: 100
+    title: "<aqua>Deep Digger"
+    badge: "⛏"
+    rewards: {money: 300}
+  angler:
+    name: "Angler"
+    description: ["Catch 10 things while fishing."]
+    category: farming
+    icon: FISHING_ROD
+    type: FISH
+    amount: 10
+    title: "<blue>Angler"
+    rewards: {money: 100}
+  secret-garden:
+    name: "Secret Garden"
+    description: ["Harvest 200 crops."]
+    category: farming
+    icon: WHEAT
+    hidden: true
+    type: HARVEST
+    amount: 200
+    title: "<green>Gardener"
+    rewards: {money: 250}
