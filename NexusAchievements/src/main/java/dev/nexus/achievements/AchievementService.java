@@ -293,7 +293,7 @@ public final class AchievementService {
         }
         d.dirty.remove(a.id());
         store.save(p.getUniqueId(), Map.of(a.id(), new long[]{d.progress.getOrDefault(a.id(), a.amount()), now}));
-        Placeholders ph = Placeholders.create().add("achievement", a.name()).add("player", p.getName()).add("title", a.title());
+        Placeholders ph = Placeholders.create().add("achievement", a.name()).add("player", p.getName()).parsed("title", a.title());
         messages.send(p, "unlocked", ph);
         if (!a.title().isBlank()) {
             messages.send(p, "unlocked-title", ph);

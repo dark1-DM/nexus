@@ -1,0 +1,32 @@
+# NexusProfiles menus. Actions: friend
+profile:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>PROFILE</bold></gradient> <dark_gray>› <white><player>"
+  permission: "nexusprofiles.use"
+  layout:
+    - "a#######b"
+    - "#h#n#b#F#"
+    - "###S#S#S#"
+    - "b###C###a"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+    'h': {preset: filler}
+    'n': {preset: filler}
+    'F': {material: LIME_DYE, name: "<#5CE1A0><bold>Add friend", lore: ["<gray>Send <white><player> <gray>a friend request"], action: friend}
+    'S': {preset: filler}
+  head-item:
+    name: "<white><bold><player> <gray><badge>"
+    lore: ["<title>", "<gray>Platform: <white><platform>", "<gray>Privacy: <white><privacy>"]
+  stats-item:
+    material: CLOCK
+    name: "<#9d8cff><bold>Stats"
+    lore: ["<gray>Playtime: <white><playtime>", "<gray>First joined: <white><first-join>", "<gray>Last seen: <white><last-seen>", "<gray>Friends: <white><friends>", "<gray>Achievements: <white><achievements>"]
+  bio-item:
+    material: WRITABLE_BOOK
+    name: "<#FFB84D><bold>About"
+    lore: ["<white><bio>"]
+  empty-slot-item:
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "<dark_gray>Showcase slot"

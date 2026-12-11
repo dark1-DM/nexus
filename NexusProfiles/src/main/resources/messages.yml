@@ -1,0 +1,34 @@
+# NexusProfiles messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>PROFILE</bold></gradient> <dark_gray>»</dark_gray> "
+
+bio:
+  set: "<prefix><gray>Your bio is: <white><bio>"
+  cleared: "<prefix><gray>Your bio is cleared."
+privacy:
+  usage: "<prefix><gray>Use <#5CE1A0>/profile privacy <public|friends|private>"
+  set: "<prefix><gray>Your profile is <white><privacy><gray> now."
+showcase:
+  usage: "<prefix><gray>Use <#5CE1A0>/profile showcase add <gray>(item in hand), <#5CE1A0>remove <number> <gray>or <#5CE1A0>clear"
+  added: "<prefix><gray>Added the item in your hand to your showcase."
+  cannot-add: "<prefix><#FFB84D>Hold an item and keep a free showcase slot."
+  removed: "<prefix><gray>Removed from your showcase."
+  no-slot: "<prefix><#FFB84D>There is no such slot."
+  cleared: "<prefix><gray>Your showcase is empty now."
+denied:
+  private: "<prefix><#FFB84D><player> keeps their profile private."
+  friends-only: "<prefix><#FFB84D><player> only shows their profile to friends."
+  blocked: "<prefix><#FF5C7A>You cannot open this profile."
+info:
+  reloaded: "<prefix><#5CE1A0>NexusProfiles reloaded."
+
+command:
+  reloaded:
+    - "<prefix><#5CE1A0>NexusProfiles reloaded in <ms>ms."
+
+commands:
+  profile:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusProfiles</bold></gradient> <dark_gray>- commands"
+    bio: {usage: "/<label> bio <text|clear>", description: "set your bio"}
+    privacy: {usage: "/<label> privacy <public|friends|private>", description: "who may open your profile"}
+    showcase: {usage: "/<label> showcase <add|remove n|clear>", description: "show items in your profile"}
+    reload: {usage: "/<label> reload", description: "reload the config"}

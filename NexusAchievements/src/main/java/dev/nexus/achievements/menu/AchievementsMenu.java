@@ -65,7 +65,7 @@ public final class AchievementsMenu extends PaginatedMenu {
             }
             long have = Math.min(a.amount(), service.progress(id, a.id()));
             int percent = (int) (have * 100 / a.amount());
-            Placeholders ph = Placeholders.create().add("achievement", a.name()).add("category", a.category()).add("title", a.title())
+            Placeholders ph = Placeholders.create().add("achievement", a.name()).add("category", a.category()).parsed("title", a.title())
                     .add("progress", String.valueOf(have)).add("amount", String.valueOf(a.amount()))
                     .add("bar", ProgressBar.render(10, "<#5CE1A0>|", "<dark_gray>|", percent)).add("percent", String.valueOf(percent));
             String base = mode == Mode.TITLES ? (a.id().equals(service.chosenTitleId(id)) ? "worn-item" : "title-item") : done ? "done-item" : "open-item";

@@ -1,0 +1,19 @@
+name: NexusProfiles
+version: '${project.version}'
+main: dev.nexus.profiles.NexusProfiles
+api-version: '26.3'
+description: Player profiles with bio, privacy and a showcase. Shows data that Friends, Achievements and Core own.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusFriends, NexusAchievements]
+
+permissions:
+  nexusprofiles.use:
+    description: Use /profile.
+    default: true
+  nexusprofiles.bypass:
+    description: Open private profiles.
+    default: op
+  nexusprofiles.admin.reload:
+    description: Reload NexusProfiles.
+    default: op

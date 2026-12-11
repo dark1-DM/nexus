@@ -51,6 +51,7 @@
         <module>NexusFriends</module>
         <module>NexusChat</module>
         <module>NexusAchievements</module>
+        <module>NexusProfiles</module>
         <module>NexusPluginManager</module>
     </modules>
 

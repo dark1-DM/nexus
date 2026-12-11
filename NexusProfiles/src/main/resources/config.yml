@@ -1,0 +1,10 @@
+# NexusProfiles config.
+bio-max-length: 100          # plain text only; tags and colour codes are removed
+default-privacy: public      # public, friends or private
+showcase-slots: 3            # items a player can show (0-5)
+
+commands:
+  profile:
+    enabled: true
+    name: profile
+    aliases: [pf, whois]
