@@ -1,0 +1,34 @@
+name: NexusChat
+version: '${project.version}'
+main: dev.nexus.chat.NexusChat
+api-version: '26.3'
+description: Chat channels, whispers, a chat filter and a Bedrock-safe format; respects the block list.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusFriends, NexusNetwork, NexusModeration]
+
+permissions:
+  nexuschat.use:
+    description: Use channels.
+    default: true
+  nexuschat.whisper:
+    description: Send private messages.
+    default: true
+  nexuschat.color:
+    description: Use & colour codes in chat.
+    default: op
+  nexuschat.links:
+    description: Post links.
+    default: op
+  nexuschat.bypass:
+    description: Skip the chat filter.
+    default: op
+  nexuschat.spy:
+    description: See private messages.
+    default: op
+  nexuschat.staff:
+    description: Staff channel.
+    default: op
+  nexuschat.admin.reload:
+    description: Reload NexusChat.
+    default: op

@@ -1,0 +1,43 @@
+# NexusChat config.
+default-channel: global
+allow-color-codes: true      # & codes, only for players with nexuschat.color
+
+channels:
+  global:
+    label: Global
+    format: "<gray><player><dark_gray>: <white><message>"
+    network: true            # shared with other servers when NexusNetwork is installed
+  local:
+    label: Local
+    radius: 100
+    format: "<dark_gray>[<#9d8cff>local<dark_gray>] <gray><player><dark_gray>: <white><message>"
+  staff:
+    label: Staff
+    permission: nexuschat.staff
+    format: "<dark_gray>[<red>staff<dark_gray>] <gray><player><dark_gray>: <#FFB84D><message>"
+    network: true
+
+whisper:
+  to: "<dark_gray>[<gray>me <dark_gray>→ <white><target><dark_gray>] <white><message>"
+  from: "<dark_gray>[<white><player> <dark_gray>→ <gray>me<dark_gray>] <white><message>"
+  spy: "<dark_gray>[<red>spy<dark_gray>] <gray><player> → <target>: <message>"
+
+mentions:
+  enabled: true              # @name highlights and pings the player
+
+filter:
+  enabled: true
+  banned-words: []
+  censor: "*"
+  block-message: false       # true: drop the whole message instead of censoring
+  caps-percent: 70
+  caps-min-length: 8
+  repeat-seconds: 10
+  block-links: true
+
+commands:
+  channel: {enabled: true, name: channel, aliases: [ch]}
+  msg: {enabled: true, name: msg, aliases: [tell, w, whisper]}
+  reply: {enabled: true, name: reply, aliases: [r]}
+  socialspy: {enabled: true, name: socialspy, aliases: [spy]}
+  ignore: {enabled: true, name: ignore, aliases: []}

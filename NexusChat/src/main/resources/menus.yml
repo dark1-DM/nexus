@@ -1,0 +1,26 @@
+# NexusChat menus.
+channels:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>CHAT</bold></gradient> <dark_gray>› <gray>Channels <dark_gray>(<page>/<pages>)"
+  permission: "nexuschat.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<#######>"
+    - "####C####"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'C': {preset: close}
+  entry-item:
+    material: PAPER
+    name: "<#9d8cff><bold><channel>"
+    lore: ["<gray>Range: <white><range>", "<gray>Status: <white><state>", "", "<#5CE1A0>Click <gray>to talk here", "<#FF5C7A>Right click <gray>to hide or show"]
+  active-item:
+    material: WRITABLE_BOOK
+    name: "<#5CE1A0><bold><channel>"
+    lore: ["<gray>Range: <white><range>", "<gray>Status: <white><state>", "", "<#FF5C7A>Right click <gray>to hide or show"]

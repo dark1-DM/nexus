@@ -1,0 +1,46 @@
+# NexusChat messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>CHAT</bold></gradient> <dark_gray>»</dark_gray> "
+
+channel:
+  entry: "<prefix><gray><channel> <dark_gray>- <white><label>"
+  unknown: "<prefix><#FF5C7A>There is no channel <channel> you can use."
+  switched: "<prefix><gray>You talk in <white><channel><gray> now."
+  hidden: "<prefix><gray>You no longer hear <white><channel><gray>."
+  shown: "<prefix><gray>You hear <white><channel><gray> again."
+
+whisper:
+  usage: "<prefix><gray>Use <#5CE1A0>/msg <player> <message>"
+  usage-reply: "<prefix><gray>Use <#5CE1A0>/r <message>"
+  offline: "<prefix><#FFB84D><player> is not online."
+  self: "<prefix><#FFB84D>You cannot message yourself."
+  blocked: "<prefix><#FF5C7A><player> cannot receive your message."
+  nobody: "<prefix><#FFB84D>Nobody to reply to."
+
+spy:
+  on: "<prefix><gray>You see private messages now."
+  off: "<prefix><gray>You no longer see private messages."
+
+ignore:
+  usage: "<prefix><gray>Use <#5CE1A0>/ignore <player>"
+  done: "<prefix><gray>You ignore <white><player><gray>: no chat, mail, trades or requests."
+  unavailable: "<prefix><#FFB84D>The block list is not installed (NexusFriends)."
+
+filter:
+  word: "<prefix><#FF5C7A>Please keep the chat friendly."
+  repeat: "<prefix><#FFB84D>Do not repeat yourself."
+  link: "<prefix><#FF5C7A>Links are not allowed in chat."
+  changed: "<prefix><#FFB84D>Your message was changed by the chat filter."
+
+info:
+  reloaded: "<prefix><#5CE1A0>NexusChat reloaded."
+
+command:
+  reloaded:
+    - "<prefix><#5CE1A0>NexusChat reloaded in <ms>ms."
+
+commands:
+  channel:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusChat</bold></gradient> <dark_gray>- commands"
+    list: {usage: "/<label> list", description: "list channels"}
+    mute: {usage: "/<label> mute <channel>", description: "hide or show a channel"}
+    reload: {usage: "/<label> reload", description: "reload the config"}
