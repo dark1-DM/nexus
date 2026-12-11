@@ -1,0 +1,96 @@
+# NexusFriends menus. Actions: friends, requests, blocks
+friends:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>FRIENDS</bold></gradient> <dark_gray>› <gray>Friends <dark_gray>(<page>/<pages>)"
+  permission: "nexusfriends.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<fqk#C#>#"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'C': {preset: close}
+    'f': {material: PLAYER_HEAD, name: "<#5CE1A0><bold>Friends", action: friends}
+    'q': {material: WRITABLE_BOOK, name: "<#FFB84D><bold>Requests", action: requests}
+    'k': {material: BARRIER, name: "<#FF5C7A><bold>Blocked", action: blocks}
+  online-item:
+    material: LIME_DYE
+    name: "<#5CE1A0><bold><player> <dark_gray>online"
+    lore: ["<gray>Friends since <white><date>", "", "<#FF5C7A>Right click <gray>to remove"]
+  entry-item:
+    material: GRAY_DYE
+    name: "<#9d8cff><bold><player> <dark_gray><status>"
+    lore: ["<gray>Friends since <white><date>", "", "<#FF5C7A>Right click <gray>to remove"]
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No friends yet"
+
+requests:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>FRIENDS</bold></gradient> <dark_gray>› <gray>Requests <dark_gray>(<page>/<pages>)"
+  permission: "nexusfriends.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<fqk#C#>#"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'C': {preset: close}
+    'f': {material: PLAYER_HEAD, name: "<#5CE1A0><bold>Friends", action: friends}
+    'q': {material: WRITABLE_BOOK, name: "<#FFB84D><bold>Requests", action: requests}
+    'k': {material: BARRIER, name: "<#FF5C7A><bold>Blocked", action: blocks}
+  online-item:
+    material: LIME_DYE
+    name: "<#5CE1A0><bold><player> <dark_gray>online"
+    lore: ["<gray>Friends since <white><date>", "", "<#FF5C7A>Right click <gray>to remove"]
+  entry-item:
+    material: PAPER
+    name: "<#9d8cff><bold><player> <dark_gray><status>"
+    lore: ["<gray>Sent <white><date>", "", "<#5CE1A0>Click <gray>accept, <#FF5C7A>right click <gray>deny"]
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No open requests"
+
+blocks:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>FRIENDS</bold></gradient> <dark_gray>› <gray>Blocked <dark_gray>(<page>/<pages>)"
+  permission: "nexusfriends.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<fqk#C#>#"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'C': {preset: close}
+    'f': {material: PLAYER_HEAD, name: "<#5CE1A0><bold>Friends", action: friends}
+    'q': {material: WRITABLE_BOOK, name: "<#FFB84D><bold>Requests", action: requests}
+    'k': {material: BARRIER, name: "<#FF5C7A><bold>Blocked", action: blocks}
+  online-item:
+    material: LIME_DYE
+    name: "<#5CE1A0><bold><player> <dark_gray>online"
+    lore: ["<gray>Friends since <white><date>", "", "<#FF5C7A>Right click <gray>to remove"]
+  entry-item:
+    material: BARRIER
+    name: "<#9d8cff><bold><player> <dark_gray><status>"
+    lore: ["<gray>Blocked <white><date>", "", "<#5CE1A0>Click <gray>to unblock"]
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Nobody is blocked"

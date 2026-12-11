@@ -1,0 +1,49 @@
+# NexusFriends messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>FRIENDS</bold></gradient> <dark_gray>»</dark_gray> "
+
+result:
+  ok: "<prefix><#5CE1A0>Friend request sent to <white><player><#5CE1A0>."
+  accepted: "<prefix><#5CE1A0>You and <white><player> <#5CE1A0>are friends now."
+  self: "<prefix><#FF5C7A>That is you."
+  already-friends: "<prefix><#FFB84D><player> is already your friend."
+  already-requested: "<prefix><#FFB84D>You already asked <player>."
+  you-blocked: "<prefix><#FFB84D>You blocked <player>. Use /friends unblock first."
+  blocked: "<prefix><#FF5C7A><player> cannot receive your request."
+  limit-you: "<prefix><#FF5C7A>Your friend list is full."
+  limit-them: "<prefix><#FF5C7A><player>'s friend list is full."
+  too-many-pending: "<prefix><#FFB84D><player> has too many open requests."
+  not-found: "<prefix><#FFB84D>There is no request from <player>."
+  requests-off: "<prefix><#FFB84D><player> is not taking requests right now."
+
+info:
+  request-received: "<prefix><white><player> <gray>wants to be your friend. <#5CE1A0>/friends accept <player>"
+  now-friends: "<prefix><#5CE1A0><player> accepted your request."
+  pending-requests: "<prefix><gray>You have <white><count> <gray>friend request(s). <#5CE1A0>/friends requests"
+  friend-joined: "<prefix><#5CE1A0><player> <gray>joined."
+  friend-left: "<prefix><gray><player> left."
+  denied: "<prefix><gray>Request of <player> denied."
+  removed: "<prefix><gray><player> is no longer your friend."
+  blocked: "<prefix><gray>You blocked <white><player><gray>: no chat, mail, trades or friend requests from them."
+  unblocked: "<prefix><gray>You unblocked <white><player><gray>."
+  requests-off: "<prefix><gray>Friend requests are off."
+  requests-on: "<prefix><gray>Friend requests are on."
+  reloaded: "<prefix><#5CE1A0>NexusFriends reloaded."
+
+command:
+  reloaded:
+    - "<prefix><#5CE1A0>NexusFriends reloaded in <ms>ms."
+
+commands:
+  friends:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusFriends</bold></gradient> <dark_gray>- commands"
+    add: {usage: "/<label> add <player>", description: "send a friend request"}
+    accept: {usage: "/<label> accept <player>", description: "accept a request"}
+    deny: {usage: "/<label> deny <player>", description: "deny a request"}
+    remove: {usage: "/<label> remove <player>", description: "remove a friend"}
+    block: {usage: "/<label> block <player>", description: "block a player everywhere"}
+    unblock: {usage: "/<label> unblock <player>", description: "unblock a player"}
+    list: {usage: "/<label> list", description: "open your friend list"}
+    requests: {usage: "/<label> requests", description: "open your requests"}
+    blocks: {usage: "/<label> blocks", description: "open your block list"}
+    toggle: {usage: "/<label> toggle", description: "turn requests on or off"}
+    reload: {usage: "/<label> reload", description: "reload the config"}

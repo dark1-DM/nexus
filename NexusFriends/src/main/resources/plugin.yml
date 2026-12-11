@@ -1,0 +1,16 @@
+name: NexusFriends
+version: '${project.version}'
+main: dev.nexus.friends.NexusFriends
+api-version: '26.3'
+description: Friend list, requests and the network's block list, which Chat, Mail and Trade respect.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusMail]
+
+permissions:
+  nexusfriends.use:
+    description: Use /friends.
+    default: true
+  nexusfriends.admin.reload:
+    description: Reload NexusFriends.
+    default: op

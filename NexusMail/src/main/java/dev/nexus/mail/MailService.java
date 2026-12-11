@@ -198,7 +198,13 @@ public final class MailService implements Listener {
         Mail mail = new Mail(0, recipient, sender.getUniqueId(), sender.getName(), text, money, stacks, now, expires, 0, false, false);
         final double paidTotal = total;
         final double attached = money;
-        return onMain(repo.insert(mail, true, inboxLimit(recipient))).handle((inserted, error) -> {
+        dev.nexus.core.social.BlockList network = plugin.getServer().getServicesManager().load(dev.nexus.core.social.BlockList.class);
+        CompletableFuture<MailRepository.Inserted> inserting = network == null
+                ? repo.insert(mail, true, inboxLimit(recipient))
+                : network.blockedAsync(recipient, sender.getUniqueId()).thenCompose(blocked -> blocked
+                ? CompletableFuture.completedFuture(new MailRepository.Inserted(MailRepository.InsertResult.BLOCKED, null))
+                : repo.insert(mail, true, inboxLimit(recipient)));
+        return onMain(inserting).handle((inserted, error) -> {
             if (error != null || inserted == null || inserted.result() != MailRepository.InsertResult.OK) {
                 refund(sender, paidTotal);
                 giveBack(sender, stacks);
@@ -375,12 +381,17 @@ public final class MailService implements Listener {
 
     // ------------------------------------------------------------------ block list
 
+    /** With NexusFriends the block applies to chat and trades too; the mail table keeps its own copy. */
     public CompletableFuture<Void> block(UUID owner, UUID blocked, String blockedName) {
-        return onMain(repo.block(owner, blocked, blockedName)).thenApply(n -> null);
+        dev.nexus.core.social.BlockList network = plugin.getServer().getServicesManager().load(dev.nexus.core.social.BlockList.class);
+        CompletableFuture<Void> shared = network == null ? CompletableFuture.completedFuture(null) : network.block(owner, blocked, blockedName);
+        return onMain(shared.thenCompose(v -> repo.block(owner, blocked, blockedName))).thenApply(n -> null);
     }
 
     public CompletableFuture<Void> unblock(UUID owner, UUID blocked) {
-        return onMain(repo.unblock(owner, blocked)).thenApply(n -> null);
+        dev.nexus.core.social.BlockList network = plugin.getServer().getServicesManager().load(dev.nexus.core.social.BlockList.class);
+        CompletableFuture<Void> shared = network == null ? CompletableFuture.completedFuture(null) : network.unblock(owner, blocked);
+        return onMain(shared.thenCompose(v -> repo.unblock(owner, blocked))).thenApply(n -> null);
     }
 
     // ------------------------------------------------------------------ upkeep

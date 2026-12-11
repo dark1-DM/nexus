@@ -161,6 +161,10 @@ public final class TradeService implements Listener {
         if (requestsOff.contains(to.getUniqueId())) {
             return TradeResult.TARGET_OFF;
         }
+        dev.nexus.core.social.BlockList network = plugin.getServer().getServicesManager().load(dev.nexus.core.social.BlockList.class);
+        if (network != null && (network.blocked(to.getUniqueId(), from.getUniqueId()) || network.blocked(from.getUniqueId(), to.getUniqueId()))) {
+            return TradeResult.TARGET_OFF;
+        }
         if (sessions.containsKey(from.getUniqueId())) {
             return TradeResult.ALREADY_TRADING;
         }

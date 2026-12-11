@@ -1,0 +1,12 @@
+# NexusFriends config.
+max-friends: 100
+max-pending-requests: 20     # open requests one player can have waiting
+request-expire-days: 7
+notify-join: true            # friends are told when you join or leave
+allow-requests: true
+
+commands:
+  friends:
+    enabled: true
+    name: friends
+    aliases: [friend, fl]

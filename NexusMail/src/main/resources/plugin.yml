@@ -5,7 +5,7 @@ api-version: '26.3'
 description: Offline mail with money and item attachments, a mailbox menu and a block list, part of the Nexus plugin ecosystem.
 authors: [Nexus]
 depend: [NexusCore, NexusMenus]
-softdepend: [Vault, NexusEconomy]
+softdepend: [Vault, NexusEconomy, NexusFriends]
 
 # The command (/mail) is registered at runtime so its name and aliases can be changed in config.yml.
 

@@ -5,7 +5,7 @@ api-version: '26.3'
 description: Safe player-to-player trading with a confirmation countdown, money and a trade log, part of the Nexus plugin ecosystem.
 authors: [Nexus]
 depend: [NexusCore, NexusMenus]
-softdepend: [Vault, NexusEconomy]
+softdepend: [Vault, NexusEconomy, NexusFriends]
 
 # The command (/trade) is registered at runtime so its name and aliases can be changed in config.yml.
 

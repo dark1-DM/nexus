@@ -48,6 +48,7 @@
         <module>NexusModeration</module>
         <module>NexusAntiExploit</module>
         <module>NexusAnalytics</module>
+        <module>NexusFriends</module>
         <module>NexusPluginManager</module>
     </modules>
 
