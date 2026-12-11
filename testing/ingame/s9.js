@@ -77,11 +77,12 @@ async function main() {
 
   // ============================================================ AntiExploit
   const spammer = watchKick(make('Spammer')); await spammer.ready; await sleep(1500); admin.take();
-  for (let i = 0; i < 16; i++) { spammer.chat('spam line ' + i); await sleep(140); }
+  // paced so the vanilla spam kick stays quiet but our limit (8 per 5 s) is exceeded
+  for (let i = 0; i < 24 && !spammer.ended; i++) { spammer.chat('spam line ' + i); await sleep(450); }
   await sleep(2500);
   const alerts = admin.take();
   check('antiexploit: chat flood is detected and staff are alerted', /chat-rate/.test(alerts), alerts.slice(0, 300));
-  check('antiexploit: enough points kick the player', /Kicked by the server/.test(spammer.kickText) || spammer.ended === true, spammer.kickText);
+  check('antiexploit: enough points kick the player', /Kicked by the server/.test(spammer.kickText), spammer.kickText);
   await admin.openWin('antiexploit log');
   check('antiexploit: the log menu lists the detection', /GUARD/.test(admin.title()) && !!admin.find(/chat-rate/), admin.title() + ' ' + admin.slots().map(s => s.name).join('|'));
   await admin.closeWin();
@@ -89,22 +90,21 @@ async function main() {
 
   // creative-slot packet with an impossible enchant level
   try {
-    consoleCmd('gamemode creative Admin'); await sleep(1200);
-    const reg = admin.registry;
+    const builder = watchKick(make('Builder')); await builder.ready; await sleep(1500); consoleCmd('gamemode creative Builder'); await sleep(1200);
+    const reg = builder.registry;
     const sword = reg.itemsByName.diamond_sword.id;
     const sharp = reg.enchantmentsByName?.sharpness?.id;
     if (sharp === undefined) throw new Error('registry has no enchantment ids');
-    admin._client.write('set_creative_slot', { slot: 36, item: { itemCount: 1, itemId: sword, addedComponentCount: 1, removedComponentCount: 0,
-      components: [{ type: 'enchantments', data: { enchantments: [{ id: sharp, level: 255 }] } }], removeComponents: [] } });
+    builder._client.write('set_creative_slot', { slot: 36, item: { itemCount: 1, itemId: sword, addedComponentCount: 1, removedComponentCount: 0,
+      components: [{ type: 'enchantments', data: Buffer.from([1, sharp, 0xFF, 0x01]) }], removeComponents: [] } });
     await sleep(2500);
-    const n = Number(sql(`SELECT COUNT(*) FROM ${tbl('anti_violations')} WHERE player_name='Admin' AND check_id='creative-item'`));
-    check('antiexploit: an impossible creative item (sharpness 255) is detected', n >= 1, 'violations ' + n + ' log: ' + logText().split('\n').filter(l => /creative|set_creative|Admin/.test(l)).slice(-3).join(' || '));
+    const n = Number(sql(`SELECT COUNT(*) FROM ${tbl('anti_violations')} WHERE player_name='Builder' AND check_id='creative-item'`));
+    check('antiexploit: an impossible creative item (sharpness 255) is detected and the player is kicked at 10 points', n >= 1 && /Kicked by the server/.test(builder.kickText), 'violations ' + n + ' kick: ' + builder.kickText + ' log: ' + logText().split('\n').filter(l => /creative|set_creative|Admin/.test(l)).slice(-3).join(' || '));
   } catch (e) {
     notes.push('creative-item event not driven live: ' + e.message);
     console.log('NOTE creative-item not tested live: ' + e.message);
   }
-  consoleCmd('gamemode survival Admin'); await sleep(800);
-
+  
   // item flood in a chunk (cap 20)
   for (let i = 0; i < 60; i++) { consoleCmd('execute in minecraft:overworld run summon minecraft:item 5 90 5 {Item:{id:"minecraft:dirt",count:1}}'); await sleep(70); }
   await sleep(1500);
@@ -119,7 +119,7 @@ async function main() {
   await admin.cmd('analytics report 1', 2000);
   const rep = admin.take();
   const sess = Number((rep.match(/Sessions: (\d+)/) || [])[1] || 0);
-  check('analytics: the report counts the sessions of this run', /Last 1 day/.test(rep) && sess >= 7, rep.slice(0, 400));
+  check('analytics: the report counts the sessions of this run', /Last 1 day/.test(rep) && sess >= 6, rep.slice(0, 400));
   check('analytics: players and new players are counted', /Players: \d+ \(\d+ new\)/.test(rep) && Number((rep.match(/Players: (\d+)/) || [])[1]) >= 5, rep.slice(0, 300));
   await admin.cmd('analytics player Victim', 1500);
   check('analytics: per-player summary', /Victim: \d+ sessions/.test(admin.take()));

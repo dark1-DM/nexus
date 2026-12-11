@@ -1,0 +1,17 @@
+[
+ {
+  "name": "analytics: no session is left open after a clean stop and restart",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "moderation: a permanent ban survives a server restart",
+  "ok": true,
+  "detail": "You are banned\n\nReason: permanent test ban\nBy: Admin\nLength: permanent\nBan id 8"
+ },
+ {
+  "name": "moderation: unban after the restart lets them in",
+  "ok": true,
+  "detail": ""
+ }
+]

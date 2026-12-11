@@ -1,0 +1,117 @@
+[
+ {
+  "name": "moderation: warn is stored and the player is told",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "moderation: history menu opens for that player with the warning",
+  "ok": true,
+  "detail": "MOD › Victim (<page>/<pages>)  | | | | | | | | | |Warning #1 | | | | | | | | | | | | | | | | | | | |✕ Close| | | "
+ },
+ {
+  "name": "moderation: a muted player is told and nobody hears them",
+  "ok": true,
+  "detail": "MOD » You are muted (permanent). Reason: spamming // "
+ },
+ {
+  "name": "moderation: blocked commands are refused while muted",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "moderation: after the unmute chat works again",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "moderation: the third warning mutes automatically",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "moderation: a report is filed and staff are alerted",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "moderation: the report list opens with the report",
+  "ok": true,
+  "detail": "MOD › Reports (<page>/<pages>)"
+ },
+ {
+  "name": "moderation: clicking a report resolves it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "moderation: tempban kicks with the reason",
+  "ok": true,
+  "detail": "You are banned\n\nReason: cheating the test\nBy: Admin\nLength: 59m 59s\nBan id 7"
+ },
+ {
+  "name": "moderation: the banned player cannot rejoin",
+  "ok": true,
+  "detail": "You are banned\n\nReason: cheating the test\nBy: Admin\nLength: 59m 56s\nBan id 7"
+ },
+ {
+  "name": "moderation: after the unban they can join again",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "moderation: an offline player can be banned by name",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "antiexploit: chat flood is detected and staff are alerted",
+  "ok": true,
+  "detail": "<Spammer> spam line 0\n<Spammer> spam line 1\n<Spammer> spam line 2\n<Spammer> spam line 3\n<Spammer> spam line 4\n<Spammer> spam line 5\n<Spammer> spam line 6\n<Spammer> spam line 7\nGUARD » Spammer tripped chat-rate: more than 8 messages in 5s\n[-] Spammer"
+ },
+ {
+  "name": "antiexploit: enough points kick the player",
+  "ok": true,
+  "detail": "Kicked by the server\n\nSomething your client sent was not allowed (chat-rate)."
+ },
+ {
+  "name": "antiexploit: the log menu lists the detection",
+  "ok": true,
+  "detail": "GUARD › everyone (<page>/<pages>)  | | | | | | | | | |chat-rate +2|chat-rate +2|chat-rate +2|chat-rate +2|chat-rate +2| | | | | | | | | | | | | | | | | | | |✕ Close| | | "
+ },
+ {
+  "name": "antiexploit: detections are stored",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "antiexploit: an impossible creative item (sharpness 255) is detected",
+  "ok": true,
+  "detail": "violations 1 log: [12:50:39 INFO]: Admin lost connection: Kicked by the server || Something your client sent was not allowed (creative-item). || [12:50:39 INFO]: System chat: [-] Admin"
+ },
+ {
+  "name": "antiexploit: item flood in one chunk is capped (limit 20)",
+  "ok": true,
+  "detail": "[12:50:43 WARN]: [NexusAntiExploit] Too many items in chunk 0,0 of world (20); new ones are cancelled."
+ },
+ {
+  "name": "analytics: samples are written with a plausible TPS",
+  "ok": true,
+  "detail": "1796993457746\t0\t20\t415\t0\n1796993447746\t0\t20\t574\t13"
+ },
+ {
+  "name": "analytics: the report counts the sessions of this run",
+  "ok": false,
+  "detail": "Your game mode has been updated to Creative Mode\n[Server: Set Admin's game mode to Creative Mode]\nGUARD » Admin tripped creative-item: sharpness 255 (max 5)"
+ },
+ {
+  "name": "analytics: players and new players are counted",
+  "ok": false,
+  "detail": "Your game mode has been updated to Creative Mode\n[Server: Set Admin's game mode to Creative Mode]\nGUARD » Admin tripped creative-item: sharpness 255 (max 5)"
+ },
+ {
+  "name": "analytics: per-player summary",
+  "ok": false,
+  "detail": ""
+ }
+]
