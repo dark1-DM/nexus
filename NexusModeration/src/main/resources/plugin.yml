@@ -1,0 +1,58 @@
+name: NexusModeration
+version: '${project.version}'
+main: dev.nexus.moderation.NexusModeration
+api-version: '26.3'
+description: Bans, mutes, warnings with escalation, kicks, reports and punishment history. Works across servers with NexusNetwork.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusNetwork]
+
+# Commands are registered at runtime so their names and aliases can be changed in config.yml.
+
+permissions:
+  nexusmoderation.use:
+    description: Use /mod.
+    default: op
+  nexusmoderation.ban:
+    description: Ban, tempban and unban.
+    default: op
+  nexusmoderation.mute:
+    description: Mute, tempmute and unmute.
+    default: op
+  nexusmoderation.warn:
+    description: Warn players and clear warnings.
+    default: op
+  nexusmoderation.kick:
+    description: Kick players.
+    default: op
+  nexusmoderation.history:
+    description: Open the punishment history of a player.
+    default: op
+  nexusmoderation.reports:
+    description: Open the report list and resolve reports.
+    default: op
+  nexusmoderation.report:
+    description: Report a player (/report).
+    default: true
+  nexusmoderation.alerts:
+    description: See punishment and report alerts.
+    default: op
+  nexusmoderation.exempt:
+    description: Cannot be punished with commands.
+    default: false
+  nexusmoderation.admin.reload:
+    description: Reload NexusModeration.
+    default: op
+  nexusmoderation.admin:
+    description: Everything staff can do.
+    default: op
+    children:
+      nexusmoderation.use: true
+      nexusmoderation.ban: true
+      nexusmoderation.mute: true
+      nexusmoderation.warn: true
+      nexusmoderation.kick: true
+      nexusmoderation.history: true
+      nexusmoderation.reports: true
+      nexusmoderation.alerts: true
+      nexusmoderation.admin.reload: true

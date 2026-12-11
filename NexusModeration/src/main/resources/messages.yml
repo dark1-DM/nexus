@@ -1,0 +1,79 @@
+# NexusModeration messages. Text typed by players or staff (reasons) is never read as MiniMessage.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>MOD</bold></gradient> <dark_gray>»</dark_gray> "
+
+screen:
+  ban:
+    - "<#FF5C7A><bold>You are banned"
+    - ""
+    - "<gray>Reason: <white><reason>"
+    - "<gray>By: <white><staff>"
+    - "<gray>Length: <white><duration>"
+    - "<dark_gray>Ban id <id>"
+  kick:
+    - "<#FFB84D><bold>You were kicked"
+    - ""
+    - "<gray>Reason: <white><reason>"
+
+notice:
+  muted: "<prefix><#FF5C7A>You were muted (<duration>). <gray>Reason: <white><reason>"
+  unmuted: "<prefix><#5CE1A0>You can talk again."
+  warned: "<prefix><#FFB84D>You were warned by <white><staff><#FFB84D>. <gray>Reason: <white><reason>"
+  you-are-muted: "<prefix><#FF5C7A>You are muted (<duration>). <gray>Reason: <white><reason>"
+
+alert:
+  ban: "<prefix><white><staff> <gray>banned <white><player> <gray>(<duration>): <white><reason>"
+  mute: "<prefix><white><staff> <gray>muted <white><player> <gray>(<duration>): <white><reason>"
+  warn: "<prefix><white><staff> <gray>warned <white><player><gray>: <white><reason>"
+  kick: "<prefix><white><staff> <gray>kicked <white><player><gray>: <white><reason>"
+  report: "<prefix><#FFB84D>Report #<id> <gray>from <white><reporter> <gray>about <white><target><gray>: <white><reason> <dark_gray>(/reports)"
+
+info:
+  done: "<prefix><gray><type> for <white><player><gray> saved (#<id>)."
+  lifted: "<prefix><#5CE1A0>The <type> of <white><player> <#5CE1A0>was lifted."
+  warns-cleared: "<prefix><gray>Cleared <white><count> <gray>warnings of <white><player>."
+  reported: "<prefix><#5CE1A0>Thanks, your report about <white><player> <#5CE1A0>was sent to the staff."
+  reloaded: "<prefix><#5CE1A0>NexusModeration reloaded."
+
+error:
+  players-only: "<prefix><#FF5C7A>Only players can open this."
+  exempt: "<prefix><#FF5C7A>You cannot punish <white><player><#FF5C7A>."
+  failed: "<prefix><#FF5C7A>That did not work; the database did not answer. See the console."
+  bad-duration: "<prefix><#FF5C7A>'<text>' is not a length. Try 30m, 2h, 7d or 1d12h."
+  nothing-to-lift: "<prefix><#FFB84D><player> has nothing to lift."
+  report-cooldown: "<prefix><#FFB84D>Please wait a moment before the next report."
+  report-limit: "<prefix><#FFB84D>You have too many open reports; the staff will get to them."
+  report-self: "<prefix><#FF5C7A>You cannot report yourself."
+
+usage:
+  ban: "<prefix><gray>/<label> <white><player> [reason]"
+  tempban: "<prefix><gray>/<label> <white><player> <length> [reason]"
+  unban: "<prefix><gray>/<label> <white><player>"
+  mute: "<prefix><gray>/<label> <white><player> [reason]"
+  tempmute: "<prefix><gray>/<label> <white><player> <length> [reason]"
+  unmute: "<prefix><gray>/<label> <white><player>"
+  warn: "<prefix><gray>/<label> <white><player> [reason]"
+  clearwarns: "<prefix><gray>/<label> <white><player>"
+  kick: "<prefix><gray>/<label> <white><player> [reason]"
+  history: "<prefix><gray>/<label> <white><player>"
+  report: "<prefix><gray>/<label> <white><player> <reason>"
+
+command:
+  reloaded:
+    - "<prefix><#5CE1A0>NexusModeration reloaded in <ms>ms."
+
+commands:
+  mod:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusModeration</bold></gradient> <dark_gray>- commands"
+    ban: {usage: "/<label> ban <player> [reason]", description: "ban for good"}
+    tempban: {usage: "/<label> tempban <player> <length> [reason]", description: "ban for a while"}
+    unban: {usage: "/<label> unban <player>", description: "lift a ban"}
+    mute: {usage: "/<label> mute <player> [reason]", description: "mute for good"}
+    tempmute: {usage: "/<label> tempmute <player> <length> [reason]", description: "mute for a while"}
+    unmute: {usage: "/<label> unmute <player>", description: "lift a mute"}
+    warn: {usage: "/<label> warn <player> [reason]", description: "warn a player"}
+    clearwarns: {usage: "/<label> clearwarns <player>", description: "clear active warnings"}
+    kick: {usage: "/<label> kick <player> [reason]", description: "kick a player"}
+    history: {usage: "/<label> history <player>", description: "open their punishment history"}
+    reports: {usage: "/<label> reports", description: "open the report list"}
+    report: {usage: "/<label> report <player> <reason>", description: "report a player"}
+    reload: {usage: "/<label> reload", description: "reload the config"}

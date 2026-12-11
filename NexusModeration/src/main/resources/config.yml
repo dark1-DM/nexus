@@ -1,0 +1,43 @@
+# NexusModeration config.
+
+default-reason: "No reason given"
+broadcast: true          # tell staff (nexusmoderation.alerts) about every punishment
+alert-staff: true
+history-size: 100        # rows shown in the history menu
+
+reports:
+  cooldown-seconds: 60
+  max-open-per-player: 5
+
+mute:
+  # commands a muted player cannot use (they could be used to talk around the mute)
+  blocked-commands: [msg, tell, w, whisper, r, reply, me, say, mail, g, guild, party, p]
+
+warns:
+  window-days: 30        # only warnings from this many days count toward escalation
+  # when a player reaches this many active warnings, this happens once (action: mute or ban)
+  escalation:
+    3:
+      action: mute
+      duration: 1h
+    5:
+      action: ban
+      duration: 1d
+
+commands:
+  mod:
+    enabled: true
+    name: mod
+    aliases: [moderation]
+  ban: {enabled: true, name: ban, aliases: []}
+  tempban: {enabled: true, name: tempban, aliases: [tban]}
+  unban: {enabled: true, name: unban, aliases: [pardon]}
+  mute: {enabled: true, name: mute, aliases: []}
+  tempmute: {enabled: true, name: tempmute, aliases: [tmute]}
+  unmute: {enabled: true, name: unmute, aliases: []}
+  warn: {enabled: true, name: warn, aliases: []}
+  clearwarns: {enabled: true, name: clearwarns, aliases: []}
+  kick: {enabled: true, name: kick, aliases: []}
+  history: {enabled: true, name: history, aliases: [punishments]}
+  report: {enabled: true, name: report, aliases: []}
+  reports: {enabled: true, name: reports, aliases: []}

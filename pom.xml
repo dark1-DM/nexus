@@ -45,6 +45,7 @@
         <module>NexusInstances</module>
         <module>NexusMobs</module>
         <module>NexusTrade</module>
+        <module>NexusModeration</module>
         <module>NexusPluginManager</module>
     </modules>
 

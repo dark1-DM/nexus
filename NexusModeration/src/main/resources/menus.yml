@@ -1,0 +1,73 @@
+# NexusModeration menus (same format as every Nexus menus.yml).
+
+# The punishments of one player. Click an ACTIVE ban or mute to lift it.
+history:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>MOD</bold></gradient> <dark_gray>› <gray><player> <dark_gray>(<page>/<pages>)"
+  permission: "nexusmoderation.history"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<B###C#>#"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+  ban-item:
+    material: BARRIER
+    name: "<#FF5C7A><bold>Ban #<id> <dark_gray><state>"
+    lore: ["<gray>Reason: <white><reason>", "<gray>By: <white><staff>", "<gray>Length: <white><duration>", "<dark_gray><date>"]
+  mute-item:
+    material: NAME_TAG
+    name: "<#FFB84D><bold>Mute #<id> <dark_gray><state>"
+    lore: ["<gray>Reason: <white><reason>", "<gray>By: <white><staff>", "<gray>Length: <white><duration>", "<dark_gray><date>"]
+  warn-item:
+    material: PAPER
+    name: "<#FFD166><bold>Warning #<id> <dark_gray><state>"
+    lore: ["<gray>Reason: <white><reason>", "<gray>By: <white><staff>", "<dark_gray><date>"]
+  kick-item:
+    material: LEATHER_BOOTS
+    name: "<#4F8CFF><bold>Kick #<id>"
+    lore: ["<gray>Reason: <white><reason>", "<gray>By: <white><staff>", "<dark_gray><date>"]
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<#5CE1A0>Clean record"
+    lore: ["<white><player> <gray>has no punishments."]
+
+# Open reports. Click resolves, right click opens the reported player's history.
+reports:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>MOD</bold></gradient> <dark_gray>› <gray>Reports <dark_gray>(<page>/<pages>)"
+  permission: "nexusmoderation.reports"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<B###C#>#"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+  report-item:
+    material: WRITABLE_BOOK
+    name: "<#FFB84D><bold>Report #<id> <white><target>"
+    lore:
+      - "<gray>From: <white><reporter>"
+      - "<gray>Reason: <white><reason>"
+      - "<dark_gray><date>"
+      - ""
+      - "<#5CE1A0>Click <gray>resolve, <#4F8CFF>right click <gray>history"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<#5CE1A0>No open reports"
