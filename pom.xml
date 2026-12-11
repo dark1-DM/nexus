@@ -46,6 +46,7 @@
         <module>NexusMobs</module>
         <module>NexusTrade</module>
         <module>NexusModeration</module>
+        <module>NexusAntiExploit</module>
         <module>NexusPluginManager</module>
     </modules>
 
