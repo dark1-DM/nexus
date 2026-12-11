@@ -51,8 +51,8 @@ public final class ProfileMenu extends Menu {
         Placeholders ph = Placeholders.create().add("player", view.name()).add("badge", view.badge()).parsed("title", view.title())
                 .add("bio", view.bio().isEmpty() ? "No bio yet." : view.bio())
                 .add("playtime", duration(view.playtimeSeconds()))
-                .add("first-join", view.firstJoin() > 0 ? fmt.format(new java.util.Date(view.firstJoin())) : "?")
-                .add("last-seen", view.online() ? "online now" : view.lastSeen() > 0 ? fmt.format(new java.util.Date(view.lastSeen())) : "?")
+                .add("firstjoin", view.firstJoin() > 0 ? fmt.format(new java.util.Date(view.firstJoin())) : "?")
+                .add("lastseen", view.online() ? "online now" : view.lastSeen() > 0 ? fmt.format(new java.util.Date(view.lastSeen())) : "?")
                 .add("friends", view.friends() < 0 ? "n/a" : String.valueOf(view.friends()))
                 .add("achievements", view.achievementsTotal() < 0 ? "n/a" : view.achievementsDone() + "/" + view.achievementsTotal())
                 .add("privacy", view.privacy().name().toLowerCase(Locale.ROOT)).add("platform", view.bedrock() ? "Bedrock" : "Java");

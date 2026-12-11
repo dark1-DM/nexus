@@ -39,6 +39,8 @@ function make(name, port = 25599) {
   bot.on('messagestr', (m, pos) => { bot.msgs.push(m); if (process.env.V) console.log(`  [${name}] ${m}`); });
   bot.on('actionBar', j => { const m = plain(j?.json ?? j); bot.msgs.push('AB:' + m); });
   bot._client.on('action_bar', p => bot.msgs.push('AB:' + plain(p.text)));
+  // Servers with a custom chat renderer put the finished line in unsignedChatContent; mineflayer only shows plainMessage.
+  bot._client.on('player_chat', p => { if (p.unsignedChatContent) bot.msgs.push(plain(p.unsignedChatContent)); });
   bot._client.on('set_title_text', p => bot.msgs.push('TITLE:' + plain(p.text)));
   bot._client.on('set_title_subtitle', p => bot.msgs.push('SUB:' + plain(p.text)));
   bot.on('kicked', r => console.log(`KICKED ${name}: ${plain(r)}`));

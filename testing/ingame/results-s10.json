@@ -1,0 +1,272 @@
+[
+ {
+  "name": "friends: the old mail block list moved into the shared block list on first start",
+  "ok": true,
+  "detail": "10920508-d5d8-3eed-93d2-92f193afe7d7\t4dca2802-6411-3946-8684-5bbfa38f452b\tEve\t1796997121246"
+ },
+ {
+  "name": "friends: the old mail table is untouched",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "friends: request is sent and the target is told",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "friends: accepting makes both friends (two rows in the database)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "friends: the sender is told it was accepted",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "friends: the list menu shows Bob as a friend",
+  "ok": true,
+  "detail": "FRIENDS › Friends (<page>/<pages>)  | | | | | | | | | |Bob online| | | | | | | | | | | | | | | |Friends|Requests|Blocked| |✕ Close| | | "
+ },
+ {
+  "name": "friends: open requests are listed in the requests menu",
+  "ok": true,
+  "detail": " | | | | | | | | | |Carol online| | | | | | | | | | | | | | | |Friends|Requests|Blocked| |✕ Close| | | "
+ },
+ {
+  "name": "friends: right click in the request list denies it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "chat: a global message reaches everybody with the channel format",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "chat: links are refused and the sender is told",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "chat: shouting is lowered",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "chat: repeating yourself is refused",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "chat: MiniMessage typed by a player is shown as text",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "chat: a mention keeps the name in the line",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "chat: local channel reaches players in range",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "chat: local channel does not reach players far away",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "chat: a channel with a permission is refused without it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "chat: the staff channel only reaches people with the permission",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "chat: /msg shows both sides and nobody else",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "chat: /r answers the last whisper",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "chat: social spy shows whispers to staff",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "chat: the channel menu lists the usable channels only",
+  "ok": true,
+  "detail": "CHAT › Channels (<page>/<pages>)  | | | | | | | | | |Global|Local| | | | | | | | | | | | | | | | | | | | | | | | | |✕ Close| | | | "
+ },
+ {
+  "name": "block: blocking is stored",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "block: chat of a blocked player is not delivered to the blocker",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "block: but everybody else still hears them",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "block: whispers from a blocked player are refused",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "block: mail from a blocked player is refused and not stored",
+  "ok": true,
+  "detail": "MAIL » That player doesn't accept mail from you."
+ },
+ {
+  "name": "block: a trade request to someone who blocked you is refused",
+  "ok": true,
+  "detail": "TRADE » That player does not accept trade requests."
+ },
+ {
+  "name": "block: friend requests from a blocked player are refused",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "block: after the unblock chat works again",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "block: /ignore uses the same block list",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "block: the migrated mail block hides Eve from Alice in chat",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "chat: a Moderation mute still silences the player",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "achievements: killing a zombie unlocks First Blood through the shared progress event",
+  "ok": true,
+  "detail": "AB:Zombie hunter » Kill 15 zombie, zombie villager, husk, drowned 1/15\nAB:Monster slayer » Kill 150 zombie, skeleton, creeper, spider, enderman 1/150\nACHIEVEMENTS » Achievement unlocked: First Blood\nACHIEVEMENTS » You can wear the title Slayer now: /achievements titles\nAB:+10 Combat XP (10/100)\nAB:Y zombie seen: true"
+ },
+ {
+  "name": "achievements: the unlock is stored",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "achievements: the reward was paid (1 level of experience)",
+  "ok": true,
+  "detail": "level 3"
+ },
+ {
+  "name": "achievements: other players are told",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "achievements: the menu lists achievements and hides the secret one",
+  "ok": true,
+  "detail": "ACHIEVEMENTS › All (<page>/<pages>)  | | | | | | | | | |First Blood|Zombie Hunter|Deep Digger|Angler| | | | | | | | | | | | | | | | |Achievements| |Titles| |✕ Close| | "
+ },
+ {
+  "name": "achievements: an earned title can be worn",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "achievements: a title that is not earned is refused",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "achievements: admins can grant, the player is told",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "achievements: and revoke again",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "profiles: the bio is saved as plain text",
+  "ok": true,
+  "detail": "I build big towers"
+ },
+ {
+  "name": "profiles: an item can be added to the showcase",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "profiles: a friend opens the profile with title, stats, bio and showcase",
+  "ok": true,
+  "detail": "PROFILE › Alice [\" :\",\" :\",\" :\",\" :\",\" :\",\" :\",\" :\",\" :\",\"About:I build big towers\",\" :\",\"Alice :Slayer/Platform: Java/Privacy: public\",\" :\",\"Stats:Playtime: 0m/First joined: 2026-12-11/Last seen: online now/Friends: 1/Achievements: 1/5\",\" :\",\" :\",\" :\",\" :\",\" :\",\" :\",\" :\",\"diamond_sword:\",\" :\",\"Showcase slot:\",\" :\",\"Showcase slot:\",\" :\",\" :\",\" :\",\" :\",\" :\",\"✕ Close:Close this menu\",\" :\",\" :\",\" :\","
+ },
+ {
+  "name": "profiles: the stats line shows friends and achievements",
+  "ok": true,
+  "detail": "{\"slot\":12,\"type\":\"clock\",\"count\":1,\"name\":\"Stats\",\"lore\":[\"Playtime: 0m\",\"First joined: 2026-12-11\",\"Last seen: online now\",\"Friends: 1\",\"Achievements: 1/5\"]}"
+ },
+ {
+  "name": "profiles: the bio is shown without the colour tags",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "profiles: friends-only keeps a stranger out",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "profiles: friends-only lets a friend in",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "profiles: private keeps even friends out",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "profiles: someone you blocked cannot open your profile",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "profiles: staff can look at any profile",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "network: Stage 3 tables exist",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "server log: no errors from the four new plugins",
+  "ok": true,
+  "detail": ""
+ }
+]

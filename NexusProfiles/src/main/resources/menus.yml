@@ -22,7 +22,7 @@ profile:
   stats-item:
     material: CLOCK
     name: "<#9d8cff><bold>Stats"
-    lore: ["<gray>Playtime: <white><playtime>", "<gray>First joined: <white><first-join>", "<gray>Last seen: <white><last-seen>", "<gray>Friends: <white><friends>", "<gray>Achievements: <white><achievements>"]
+    lore: ["<gray>Playtime: <white><playtime>", "<gray>First joined: <white><firstjoin>", "<gray>Last seen: <white><lastseen>", "<gray>Friends: <white><friends>", "<gray>Achievements: <white><achievements>"]
   bio-item:
     material: WRITABLE_BOOK
     name: "<#FFB84D><bold>About"

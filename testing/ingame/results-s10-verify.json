@@ -1,0 +1,22 @@
+[
+ {
+  "name": "verify: friendship survived the restart",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "verify: the friend list still shows Bob",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "verify: the earned title is still there",
+  "ok": true,
+  "detail": " | | | | | | | | | |First Blood| | | | | | | | | | | | | | | | |Achievements| |Titles| |✕ Close| | "
+ },
+ {
+  "name": "verify: the profile still shows title, bio and showcase",
+  "ok": true,
+  "detail": "[\" \",\" \",\" \",\" \",\" \",\" \",\" \",\" \",\"About\",\" \",\"Alice \",\" \",\"Stats\",\" \",\" \",\" \",\" \",\" \",\" \",\" \",\"diamond_sword\",\" \",\"Showcase slot\",\" \",\"Showcase slot\",\" \",\" \",\" \",\" \",\" \",\"✕ Close\",\" \",\" \",\" \",\" \"]"
+ }
+]
