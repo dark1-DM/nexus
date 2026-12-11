@@ -349,12 +349,14 @@ class NexusNetworkTest {
         op.setOp(true);
         PlayerMock p = server.addPlayer("Steve");
         op.performCommand("network list");
-        server.getScheduler().waitAsyncTasksFinished();
-        server.getScheduler().performTicks(2);
         StringBuilder out = new StringBuilder();
-        Component c;
-        while ((c = op.nextComponentMessage()) != null) {
-            out.append(TextFormatter.plain(c)).append('\n');
+        for (int i = 0; i < 100 && !out.toString().contains("Servers:"); i++) {
+            server.getScheduler().performTicks(2);
+            Component c;
+            while ((c = op.nextComponentMessage()) != null) {
+                out.append(TextFormatter.plain(c)).append('\n');
+            }
+            Thread.sleep(50);
         }
         assertTrue(out.toString().contains("Servers:"), out.toString());
         p.performCommand("network maintenance on");

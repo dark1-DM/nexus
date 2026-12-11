@@ -1,5 +1,9 @@
 # Changelog
 
+## Stage 2 - Moderation, AntiExploit, Analytics (2026-12-11)
+
+New modules: NexusModeration, NexusAntiExploit, NexusAnalytics. See their pages. Test levels and results are in the Stage 2 report.
+
 ## Stage 1 (Platform)
 
 - NexusCore API 10: `once()` (exactly-once claims), `ledger()` (atomic multi-account transfer, provided by NexusEconomy), `capabilities()`, `flags()`, `adminSections()` and `ProgressType.CUSTOM`.
