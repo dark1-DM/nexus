@@ -1,5 +1,12 @@
 # Changelog
 
+## Stage 3 - Social core: Friends, Chat, Achievements, Profiles (2026-12-11)
+
+New modules: NexusFriends, NexusChat, NexusAchievements, NexusProfiles. See their pages.
+- NexusCore gets the additive interface `dev.nexus.core.social.BlockList` (Core API stays 10). NexusFriends provides it.
+- NexusMail refuses mail from players the recipient blocked (also offline) and writes blocks to the shared list; the old `mail_blocks` rows move into Friends once.
+- NexusTrade refuses a request when either side blocked the other.
+
 ## Stage 2 - Moderation, AntiExploit, Analytics (2026-12-11)
 
 New modules: NexusModeration, NexusAntiExploit, NexusAnalytics. See their pages. Test levels and results are in the Stage 2 report.
