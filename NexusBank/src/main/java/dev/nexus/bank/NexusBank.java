@@ -60,13 +60,13 @@ public class NexusBank extends JavaPlugin implements Listener {
         BankCommands.registerAll(this);
         nexus.capabilities().provide("economy.bank", getName());
         nexus.modules().register(this, "bank", this::reload);
-        if (!nexus.journal().durable()) {
-            getLogger().warning("NexusEconomy is not the server's economy: bank moves cannot be made crash-safe. "
-                    + (service.settings().requireAtomic() ? "Deposits and withdrawals are refused until it is (config: require-atomic-economy)." : "They go ahead anyway."));
-        }
         // settle what a crash left open, once the economy has registered its ledger
         getServer().getScheduler().runTaskLaterAsynchronously(this, () -> {
             int n = service.recover();
+            if (!nexus.journal().durable()) {
+            getLogger().warning("NexusEconomy is not the server's economy: bank moves cannot be made crash-safe. "
+                        + (service.settings().requireAtomic() ? "Deposits and withdrawals are refused until it is (config: require-atomic-economy)." : "They go ahead anyway."));
+            }
             if (n > 0) {
                 getLogger().info("Settled " + n + " bank move(s) left open by the last shutdown.");
             }

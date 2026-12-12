@@ -64,11 +64,11 @@ public class NexusContracts extends JavaPlugin implements Listener {
         ContractCommands.registerAll(this);
         nexus.capabilities().provide("economy.contracts", getName());
         nexus.modules().register(this, "contracts", this::reload);
-        if (!nexus.journal().durable()) {
-            getLogger().warning("NexusEconomy is not the server's economy: contracts cannot be made crash-safe, so they are refused.");
-        }
         getServer().getScheduler().runTaskLaterAsynchronously(this, () -> {
             int n = service.recover();
+            if (!nexus.journal().durable()) {
+            getLogger().warning("NexusEconomy is not the server's economy: contracts cannot be made crash-safe, so they are refused.");
+            }
             if (n > 0) {
                 getLogger().info("Settled " + n + " contract move(s) left open by the last shutdown.");
             }

@@ -55,6 +55,20 @@ public final class MoneyJournal {
     public record Outcome(boolean ok, String error, long id) {
     }
 
+    /** Fault injection for crash tests only: -Dnexus.journal.delay-before-move-ms / -Dnexus.journal.delay-after-move-ms widen the two crash windows. Both default to 0. */
+    private static final long DELAY_BEFORE = Long.getLong("nexus.journal.delay-before-move-ms", 0L);
+    private static final long DELAY_AFTER = Long.getLong("nexus.journal.delay-after-move-ms", 0L);
+
+    private static void pause(long ms) {
+        if (ms > 0) {
+            try {
+                Thread.sleep(ms);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
+    }
+
     private final DatabaseService db;
     private final LedgerService ledger;
     private final Logger log;
@@ -161,6 +175,7 @@ public final class MoneyJournal {
             return new Outcome(false, "refused", 0);
         }
         Entry entry = new Entry(id, scope, key, kind, data == null ? "" : data, System.currentTimeMillis());
+        pause(DELAY_BEFORE);
         LedgerService.Result r = ledger.apply(key, reason, legs);
         if (!r.ok()) {
             finish(id, "FAILED", r.error());
@@ -173,6 +188,7 @@ public final class MoneyJournal {
             log.log(Level.SEVERE, "Money journal: could not make the move durable for " + key + "; recovery will settle it", e);
             return new Outcome(false, "storage error", id);
         }
+        pause(DELAY_AFTER);
         return commit(handler, entry) ? new Outcome(true, null, id) : new Outcome(false, "storage error", id);
     }
 

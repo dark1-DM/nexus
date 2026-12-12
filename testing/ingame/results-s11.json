@@ -1,0 +1,227 @@
+[
+ {
+  "name": "bank: a deposit moves the money from the wallet to the bank",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "bank: the wallet went down by exactly the deposit",
+  "ok": true,
+  "detail": "101000000 -> 96000000"
+ },
+ {
+  "name": "bank: a withdrawal pays out",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "bank: depositing more than the wallet is refused",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "bank: sending to another player moves bank money",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "bank: the menu opens",
+  "ok": true,
+  "detail": "BANK › Savings"
+ },
+ {
+  "name": "bank: a menu click deposits",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "bank: the history menu lists the moves",
+  "ok": true,
+  "detail": " | | | | | | | | | |deposit 100|send 100|withdraw 200|deposit 500| | | | | | | | | | | | | | | | | | |✕ Close| | | | "
+ },
+ {
+  "name": "shops: selling puts items on sale",
+  "ok": true,
+  "detail": "SHOPS » Done. stock=10"
+ },
+ {
+  "name": "shops: the shop list shows Alice",
+  "ok": true,
+  "detail": "PLAYER SHOPS (<page>/<pages>)  | | | | | | | | | |Alice| | | | | | | | | | | | | | | | | | |✕ Close| | | | "
+ },
+ {
+  "name": "shops: opening a shop lists the diamonds",
+  "ok": true,
+  "detail": "SHOP › Alice (<page>/<pages>) purple_stained_glass_pane|black_stained_glass_pane|black_stained_glass_pane|black_stained_glass_pane|black_stained_glass_pane|black_stained_glass_pane|black_stained_glass_pane|black_stained_glass_pane|blue_stained_glass_pane|black_stained_glass_pane|diamond|black_stained_glass_pane|black_stained_glass_pane|black_stained_glass_pane|black_stained_glass_pane|black_staine"
+ },
+ {
+  "name": "shops: a click buys one piece (wallet -100.00, seller +95.00 after 5 % tax)",
+  "ok": true,
+  "detail": "1000000 / 950000"
+ },
+ {
+  "name": "shops: the diamond arrived in the buyer inventory",
+  "ok": false,
+  "detail": "SHOPS » Done."
+ },
+ {
+  "name": "shops: stock went down by one",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "shops: seven simultaneous buyers never oversell (sold 1 + 8 at most from 10)",
+  "ok": true,
+  "detail": "stock 0 sold 10"
+ },
+ {
+  "name": "shops: no money was lost in the race (balances + tax = before)",
+  "ok": true,
+  "detail": "506500000 + 450000 vs 506950000"
+ },
+ {
+  "name": "shops: taking back stock gives a delivery that arrives with /pshop collect",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "reputation: a new player cannot rate yet",
+  "ok": true,
+  "detail": "[+] S2\n[+] S3\n[+] S1\n[+] S4\nS3 has made the advancement [Getting an Upgrade]\nS1 has made the advancement [Getting an Upgrade]\nSHOPS » Not enough stock left.\nS1 has made the advancement [Diamonds!]\nREP » You need more playtime before you can rate others."
+ },
+ {
+  "name": "reputation: /rep shows score and level",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "reputation: the top menu opens",
+  "ok": true,
+  "detail": "REPUTATION › Top (<page>/<pages>)"
+ },
+ {
+  "name": "contracts: a bounty escrows the reward",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "contracts: a commission escrows the reward",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "contracts: the escrow account holds the open rewards",
+  "ok": true,
+  "detail": "1500000"
+ },
+ {
+  "name": "contracts: the board lists the contracts",
+  "ok": true,
+  "detail": "CONTRACTS (<page>/<pages>)"
+ },
+ {
+  "name": "contracts: handing in the items pays the reward minus 5 % tax",
+  "ok": true,
+  "detail": "CONTRACTS » Done. 475000"
+ },
+ {
+  "name": "contracts: the same contract cannot be paid twice",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "contracts: the creator receives the items",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "contracts: killing the target pays the bounty (needs a real player kill)",
+  "ok": false,
+  "detail": "AB:You have new-player protection for 29m. Use /pvp on to end it."
+ },
+ {
+  "name": "after the functional part: no money move is left open in the journal",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "name": "after the functional part: bank accounts add up to the vault",
+  "ok": true,
+  "detail": "40000 vs 4000000"
+ },
+ {
+  "name": "after the functional part: the escrow holds exactly the open contract rewards",
+  "ok": true,
+  "detail": "10000 vs 1000000"
+ },
+ {
+  "name": "after the functional part: no half-made contract exists",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "name": "after the functional part: every finished purchase has its sale row (and the other way round)",
+  "ok": true,
+  "detail": "2 vs 2"
+ },
+ {
+  "name": "after the functional part: /bank reconcile says clean",
+  "ok": true,
+  "detail": "[21:02:29 INFO]: BANK ? Books are clean: accounts 400, vault 400, open moves 0. / [21:02:30 INFO]: CONTRACTS ? Books are clean: escrow holds 100."
+ },
+ {
+  "name": "after the functional part: /contract reconcile says clean",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "load: the storm completed many journaled money moves",
+  "ok": false,
+  "detail": "103"
+ },
+ {
+  "name": "after the load run: no money move is left open in the journal",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "name": "after the load run: bank accounts add up to the vault",
+  "ok": true,
+  "detail": "104800 vs 10480000"
+ },
+ {
+  "name": "after the load run: the escrow holds exactly the open contract rewards",
+  "ok": true,
+  "detail": "19900 vs 1990000"
+ },
+ {
+  "name": "after the load run: no half-made contract exists",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "name": "after the load run: every finished purchase has its sale row (and the other way round)",
+  "ok": true,
+  "detail": "2 vs 2"
+ },
+ {
+  "name": "after the load run: no money was created or lost (balances + taxes = start)",
+  "ok": true,
+  "detail": "558475000 vs 558475000"
+ },
+ {
+  "name": "after the load run: listing 0 never went negative",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "name": "after the load run: /bank reconcile says clean",
+  "ok": true,
+  "detail": "[21:03:12 INFO]: BANK ? Books are clean: accounts 1,048, vault 1,048, open moves 0. / [21:03:13 INFO]: CONTRACTS ? Books are clean: escrow holds 199."
+ },
+ {
+  "name": "after the load run: /contract reconcile says clean",
+  "ok": true,
+  "detail": ""
+ }
+]

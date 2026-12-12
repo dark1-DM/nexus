@@ -1,0 +1,47 @@
+[
+ {
+  "name": "restart: no money move is left open in the journal",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "name": "restart: bank accounts add up to the vault",
+  "ok": true,
+  "detail": "216600 vs 21660000"
+ },
+ {
+  "name": "restart: the escrow holds exactly the open contract rewards",
+  "ok": true,
+  "detail": "23400 vs 2340000"
+ },
+ {
+  "name": "restart: no half-made contract exists",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "name": "restart: every finished purchase has its sale row (and the other way round)",
+  "ok": true,
+  "detail": "2 vs 2"
+ },
+ {
+  "name": "restart: no money was created or lost (balances + taxes = start)",
+  "ok": true,
+  "detail": "558475000 vs 558475000"
+ },
+ {
+  "name": "restart: listing 0 never went negative",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "name": "restart: /bank reconcile says clean",
+  "ok": true,
+  "detail": "[21:05:49 INFO]: BANK ? Books are clean: accounts 2,166, vault 2,166, open moves 0. / [21:05:51 INFO]: CONTRACTS ? Books are clean: escrow holds 234."
+ },
+ {
+  "name": "restart: /contract reconcile says clean",
+  "ok": true,
+  "detail": ""
+ }
+]

@@ -59,11 +59,11 @@ public class NexusPlayerShops extends JavaPlugin implements Listener {
         ShopCommands.registerAll(this);
         nexus.capabilities().provide("economy.playershops", getName());
         nexus.modules().register(this, "playershops", this::reload);
-        if (!nexus.journal().durable()) {
-            getLogger().warning("NexusEconomy is not the server's economy: shop purchases cannot be made crash-safe, so buying is refused.");
-        }
         getServer().getScheduler().runTaskLaterAsynchronously(this, () -> {
             int n = service.recover();
+            if (!nexus.journal().durable()) {
+            getLogger().warning("NexusEconomy is not the server's economy: shop purchases cannot be made crash-safe, so buying is refused.");
+            }
             if (n > 0) {
                 getLogger().info("Settled " + n + " shop purchase(s) left open by the last shutdown.");
             }
