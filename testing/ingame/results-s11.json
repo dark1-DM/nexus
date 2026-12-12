@@ -61,8 +61,8 @@
  },
  {
   "name": "shops: the diamond arrived in the buyer inventory",
-  "ok": false,
-  "detail": "SHOPS » Done."
+  "ok": true,
+  "detail": "SHOPS » Done. count=10"
  },
  {
   "name": "shops: stock went down by one",
@@ -87,7 +87,7 @@
  {
   "name": "reputation: a new player cannot rate yet",
   "ok": true,
-  "detail": "[+] S2\n[+] S3\n[+] S1\n[+] S4\nS3 has made the advancement [Getting an Upgrade]\nS1 has made the advancement [Getting an Upgrade]\nSHOPS » Not enough stock left.\nS1 has made the advancement [Diamonds!]\nREP » You need more playtime before you can rate others."
+  "detail": "[+] S3\n[+] S1\n[+] S2\n[+] S4\nSHOPS » Done.\nCarol was slain by Zombie\nREP » You need more playtime before you can rate others."
  },
  {
   "name": "reputation: /rep shows score and level",
@@ -122,7 +122,7 @@
  {
   "name": "contracts: handing in the items pays the reward minus 5 % tax",
   "ok": true,
-  "detail": "CONTRACTS » Done. 475000"
+  "detail": "S3 was blown up by Creeper\nS1 was blown up by Creeper\nCarol was blown up by Creeper\nS2 was blown up by Creeper\nS4 was blown up by Creeper\nCarol was slain by Zombie\nCONTRACTS » Done.\nCarol was slain by Zombie 475000"
  },
  {
   "name": "contracts: the same contract cannot be paid twice",
@@ -136,8 +136,8 @@
  },
  {
   "name": "contracts: killing the target pays the bounty (needs a real player kill)",
-  "ok": false,
-  "detail": "AB:You have new-player protection for 29m. Use /pvp on to end it."
+  "ok": true,
+  "detail": "COMBAT » You are in combat with Carol! Don't log out for 15s.\nAB:+25 Combat XP (25/100)\nCarol was slain by Bob\nCONTRACTS » You collected 1 bounty(ies) on Carol.\nAB:⚔ In combat » 15s\nAB:⚔ In combat » 1"
  },
  {
   "name": "after the functional part: no money move is left open in the journal",
@@ -152,7 +152,7 @@
  {
   "name": "after the functional part: the escrow holds exactly the open contract rewards",
   "ok": true,
-  "detail": "10000 vs 1000000"
+  "detail": "0 vs 0"
  },
  {
   "name": "after the functional part: no half-made contract exists",
@@ -167,7 +167,7 @@
  {
   "name": "after the functional part: /bank reconcile says clean",
   "ok": true,
-  "detail": "[21:02:29 INFO]: BANK ? Books are clean: accounts 400, vault 400, open moves 0. / [21:02:30 INFO]: CONTRACTS ? Books are clean: escrow holds 100."
+  "detail": "[21:20:35 INFO]: BANK ? Books are clean: accounts 400, vault 400, open moves 0. / [21:20:36 INFO]: CONTRACTS ? Books are clean: escrow holds 0."
  },
  {
   "name": "after the functional part: /contract reconcile says clean",
@@ -175,9 +175,19 @@
   "detail": ""
  },
  {
-  "name": "load: the storm completed many journaled money moves",
+  "name": "load: ten stacks of stone are on sale for the storm",
   "ok": false,
-  "detail": "103"
+  "detail": "340"
+ },
+ {
+  "name": "load: shop purchases went through the journal during the storm",
+  "ok": true,
+  "detail": "37"
+ },
+ {
+  "name": "load: the storm completed at least 60 journaled money moves",
+  "ok": true,
+  "detail": "171 journaled moves finished"
  },
  {
   "name": "after the load run: no money move is left open in the journal",
@@ -187,12 +197,12 @@
  {
   "name": "after the load run: bank accounts add up to the vault",
   "ok": true,
-  "detail": "104800 vs 10480000"
+  "detail": "143500 vs 14350000"
  },
  {
   "name": "after the load run: the escrow holds exactly the open contract rewards",
   "ok": true,
-  "detail": "19900 vs 1990000"
+  "detail": "15000 vs 1500000"
  },
  {
   "name": "after the load run: no half-made contract exists",
@@ -202,22 +212,22 @@
  {
   "name": "after the load run: every finished purchase has its sale row (and the other way round)",
   "ok": true,
-  "detail": "2 vs 2"
+  "detail": "37 vs 37"
  },
  {
   "name": "after the load run: no money was created or lost (balances + taxes = start)",
   "ok": true,
-  "detail": "558475000 vs 558475000"
+  "detail": "610425000 vs 610425000"
  },
  {
-  "name": "after the load run: listing 0 never went negative",
+  "name": "after the load run: listing 11 never went negative",
   "ok": true,
-  "detail": "0"
+  "detail": "64"
  },
  {
   "name": "after the load run: /bank reconcile says clean",
   "ok": true,
-  "detail": "[21:03:12 INFO]: BANK ? Books are clean: accounts 1,048, vault 1,048, open moves 0. / [21:03:13 INFO]: CONTRACTS ? Books are clean: escrow holds 199."
+  "detail": "[21:21:54 INFO]: BANK ? Books are clean: accounts 1,435, vault 1,435, open moves 0. / [21:21:56 INFO]: CONTRACTS ? Books are clean: escrow holds 150."
  },
  {
   "name": "after the load run: /contract reconcile says clean",

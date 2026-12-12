@@ -110,12 +110,12 @@ async function main() {
   check('shops: the shop list shows Alice', /PLAYER SHOPS/.test(bob.title() || '') && !!bob.find(/Alice/), bob.title() + ' ' + bob.slots().map(s => s.name).join('|'));
   await bob.clickName(/Alice/, 0, 1200);
   check('shops: opening a shop lists the diamonds', /Alice/.test(bob.title() || '') && !!bob.find(/diamond/i), bob.title() + ' ' + bob.slots().map(s => s.type).join('|'));
-  const b0 = bal('Bob'); const al0 = bal('Alice');
+  const b0 = bal('Bob'); const al0 = bal('Alice'); const dia0 = bob.inventory.count(bob.registry.itemsByName.diamond.id);
   await bob.clickName(/diamond/i, 0, 2000);
   await bob.closeWin(); await sleep(1500);
   check('shops: a click buys one piece (wallet -100.00, seller +95.00 after 5 % tax)', b0 - bal('Bob') === 10000 * U && bal('Alice') - al0 === 9500 * U, `${b0 - bal('Bob')} / ${bal('Alice') - al0}`);
-  for (let i = 0; i < 12 && bob.inventory.count(bob.registry.itemsByName.diamond.id) < 1; i++) await sleep(250);
-  check('shops: the diamond arrived in the buyer inventory', bob.inventory.count(bob.registry.itemsByName.diamond.id) === 1, bob.take() + ' count=' + bob.inventory.count(bob.registry.itemsByName.diamond.id));
+  for (let i = 0; i < 12 && bob.inventory.count(bob.registry.itemsByName.diamond.id) < dia0 + 1; i++) await sleep(250);
+  check('shops: the diamond arrived in the buyer inventory', bob.inventory.count(bob.registry.itemsByName.diamond.id) === dia0 + 1, bob.take() + ' count=' + bob.inventory.count(bob.registry.itemsByName.diamond.id));
   check('shops: stock went down by one', num(`SELECT stock FROM ${tbl('psh_listings')} WHERE id=${lid}`) === 9);
   // seven players buy at the same time
   const buyers = [bob, carol, ...BOTS.slice(0, 4).map(n => make(n))];
@@ -178,9 +178,13 @@ async function main() {
   for (const n of BOTS.slice(4)) consoleCmd(`eco give ${n} 5000`);
   const extra = BOTS.slice(4).map(n => make(n));
   await Promise.all(extra.map(b => b.ready)); await sleep(2000);
-  consoleCmd('give Alice stone 600'); await sleep(1200); await hold(alice, 'stone');
-  await alice.cmd('pshop sell 2 500', 2500);
+  for (let i = 0; i < 10; i++) {
+    consoleCmd('clear Alice stone'); consoleCmd('give Alice stone 64'); await sleep(900); await hold(alice, 'stone');
+    await alice.cmd('pshop sell 2', 900);
+  }
+  await sleep(1500);
   const big = num(`SELECT id FROM ${tbl('psh_listings')} ORDER BY id DESC LIMIT 1`);
+  check('load: ten stacks of stone are on sale for the storm', num(`SELECT COALESCE(SUM(stock),0) FROM ${tbl('psh_listings')} WHERE stock > 0`) >= 640, num(`SELECT COALESCE(SUM(stock),0) FROM ${tbl('psh_listings')}`));
   await sleep(2500);
   fs.writeFileSync(STATE, JSON.stringify(snapshot({ [big]: 500 })));
   const base = JSON.parse(fs.readFileSync(STATE));
@@ -191,6 +195,7 @@ async function main() {
   await runStorm(all, 45, big, true);
   console.log(`load run: ${Date.now() - t0} ms, ${base.salesId} sales before`);
   const ops = num(`SELECT COUNT(*) FROM ${tbl('money_journal')} WHERE state='DONE'`);
+  check('load: shop purchases went through the journal during the storm', num(`SELECT COUNT(*) FROM ${tbl('money_journal')} WHERE scope='playershops' AND state='DONE'`) >= 5, num(`SELECT COUNT(*) FROM ${tbl('money_journal')} WHERE scope='playershops' AND state='DONE'`));
   check('load: the storm completed at least 60 journaled money moves', ops >= 60, ops + ' journaled moves finished');
   await invariants('after the load run', base);
   for (const b of [alice, ...all]) b.quit?.();
@@ -209,7 +214,7 @@ async function runStorm(bots, secs, listing, quiet) {
         else if (r < 5) await b.cmd(`bank withdraw ${1 + rnd(20)}`, 450);
         else if (r < 7) {
           await b.openWin('pshop open Alice', 3000).catch(() => null);
-          if (b.currentWindow) { await b.clickName(/stone/i, rnd(2), 450).catch(() => 0); await b.closeWin(); }
+          if (b.currentWindow) { await b.clickName(/stone/i, 0, 450).catch(() => 0); await b.closeWin(); }
         } else if (r < 8) { await hold(b, 'stone'); await b.cmd(`contract commission 1 ${10 + rnd(40)}`, 500); }
         else if (r < 9) {
           const ids = sql(`SELECT id FROM ${tbl('ct_contracts')} WHERE state='OPEN' ORDER BY RAND() LIMIT 1`);

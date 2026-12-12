@@ -7,12 +7,12 @@
  {
   "name": "kill2: bank accounts add up to the vault",
   "ok": true,
-  "detail": "177200 vs 17720000"
+  "detail": "182600 vs 18260000"
  },
  {
   "name": "kill2: the escrow holds exactly the open contract rewards",
   "ok": true,
-  "detail": "22900 vs 2290000"
+  "detail": "42600 vs 4260000"
  },
  {
   "name": "kill2: no half-made contract exists",
@@ -22,22 +22,22 @@
  {
   "name": "kill2: every finished purchase has its sale row (and the other way round)",
   "ok": true,
-  "detail": "2 vs 2"
+  "detail": "55 vs 55"
  },
  {
   "name": "kill2: no money was created or lost (balances + taxes = start)",
   "ok": true,
-  "detail": "558475000 vs 558475000"
+  "detail": "610425000 vs 610425000"
  },
  {
-  "name": "kill2: listing 0 never went negative",
+  "name": "kill2: listing 11 never went negative",
   "ok": true,
-  "detail": "0"
+  "detail": "64"
  },
  {
   "name": "kill2: /bank reconcile says clean",
   "ok": true,
-  "detail": "[21:04:31 INFO]: BANK ? Books are clean: accounts 1,772, vault 1,772, open moves 0. / [21:04:33 INFO]: CONTRACTS ? Books are clean: escrow holds 229."
+  "detail": "[21:23:47 INFO]: BANK ? Books are clean: accounts 1,826, vault 1,826, open moves 0. / [21:23:48 INFO]: CONTRACTS ? Books are clean: escrow holds 426."
  },
  {
   "name": "kill2: /contract reconcile says clean",

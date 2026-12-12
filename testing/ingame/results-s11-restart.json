@@ -7,12 +7,12 @@
  {
   "name": "restart: bank accounts add up to the vault",
   "ok": true,
-  "detail": "216600 vs 21660000"
+  "detail": "231000 vs 23100000"
  },
  {
   "name": "restart: the escrow holds exactly the open contract rewards",
   "ok": true,
-  "detail": "23400 vs 2340000"
+  "detail": "37900 vs 3790000"
  },
  {
   "name": "restart: no half-made contract exists",
@@ -22,22 +22,22 @@
  {
   "name": "restart: every finished purchase has its sale row (and the other way round)",
   "ok": true,
-  "detail": "2 vs 2"
+  "detail": "78 vs 78"
  },
  {
   "name": "restart: no money was created or lost (balances + taxes = start)",
   "ok": true,
-  "detail": "558475000 vs 558475000"
+  "detail": "610425000 vs 610425000"
  },
  {
-  "name": "restart: listing 0 never went negative",
+  "name": "restart: listing 11 never went negative",
   "ok": true,
-  "detail": "0"
+  "detail": "64"
  },
  {
   "name": "restart: /bank reconcile says clean",
   "ok": true,
-  "detail": "[21:05:49 INFO]: BANK ? Books are clean: accounts 2,166, vault 2,166, open moves 0. / [21:05:51 INFO]: CONTRACTS ? Books are clean: escrow holds 234."
+  "detail": "[21:25:22 INFO]: BANK ? Books are clean: accounts 2,310, vault 2,310, open moves 0. / [21:25:24 INFO]: CONTRACTS ? Books are clean: escrow holds 379."
  },
  {
   "name": "restart: /contract reconcile says clean",
