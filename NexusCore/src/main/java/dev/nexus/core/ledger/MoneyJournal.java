@@ -60,6 +60,8 @@ public final class MoneyJournal {
     private final Logger log;
     private final String table;
     private final Map<String, Handler> handlers = new ConcurrentHashMap<>();
+    /** Keys of moves this JVM is working on right now: recovery must never touch them. */
+    private final java.util.Set<String> inflight = ConcurrentHashMap.newKeySet();
     private final ExecutorService pool = Executors.newFixedThreadPool(4, r -> {
         Thread t = new Thread(r, "nexus-money-journal");
         t.setDaemon(true);
@@ -122,6 +124,15 @@ public final class MoneyJournal {
             return new Outcome(false, "no handler for " + scope + ":" + kind, 0);
         }
         String key = scope + ":" + UUID.randomUUID().toString().replace("-", "").substring(0, 24);
+        inflight.add(key);
+        try {
+            return runKeyed(handler, key, scope, kind, data, reason, legs, prepare);
+        } finally {
+            inflight.remove(key);
+        }
+    }
+
+    private Outcome runKeyed(Handler handler, String key, String scope, String kind, String data, String reason, List<LedgerService.Leg> legs, Prepare prepare) {
         long id;
         try {
             id = db.transaction(c -> {
@@ -204,6 +215,14 @@ public final class MoneyJournal {
         }
     }
 
+    private boolean stillOpen(long id) {
+        try {
+            return db.selectOne("SELECT 1 FROM " + table + " WHERE id = ? AND state = 'OPEN'", rs -> 1, id).isPresent();
+        } catch (SQLException e) {
+            return false;
+        }
+    }
+
     /** The intents of {@code scope} that are still open. */
     public List<Entry> open(String scope) throws SQLException {
         return db.select("SELECT id, scope, jkey, kind, data, created_at FROM " + table + " WHERE scope = ? AND state = 'OPEN' ORDER BY id",
@@ -222,6 +241,9 @@ public final class MoneyJournal {
         int settled = 0;
         List<Entry> unknown = new ArrayList<>();
         for (Entry e : open) {
+            if (inflight.contains(e.key()) || !stillOpen(e.id())) {
+                continue;
+            }
             Handler h = handlers.get(scope + ":" + e.kind());
             if (h == null) {
                 unknown.add(e);

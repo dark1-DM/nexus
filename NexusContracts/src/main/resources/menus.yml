@@ -1,0 +1,27 @@
+# NexusContracts menus. Never use '.' as an item key.
+board:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>CONTRACTS</bold></gradient> <dark_gray>(<page>/<pages>)"
+  permission: "nexuscontracts.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<###C###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'C': {preset: close}
+  request-item:
+    name: "<#5CE1A0><bold><what>"
+    lore: ["<gray>Reward: <#FFB84D><reward>", "<gray>From: <white><creator>", "<dark_gray>#<id>", "", "<#5CE1A0>Click to hand in the items", "<gray>Right click: cancel (yours)"]
+  bounty-item:
+    name: "<#FF5C7A><bold><what>"
+    lore: ["<gray>Reward: <#FFB84D><reward>", "<gray>From: <white><creator>", "<dark_gray>#<id>", "", "<gray>Kill the target to collect", "<gray>Right click: cancel (yours)"]
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No open contracts"

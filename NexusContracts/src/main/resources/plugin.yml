@@ -1,0 +1,16 @@
+name: NexusContracts
+version: '${project.version}'
+main: dev.nexus.contracts.NexusContracts
+api-version: '26.3'
+description: Item commissions, deliveries and bounties paid from crash-safe escrow.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusEconomy, NexusReputation]
+
+permissions:
+  nexuscontracts.use:
+    description: Use /contract.
+    default: true
+  nexuscontracts.admin:
+    description: Reconcile, cancel any contract, reload.
+    default: op

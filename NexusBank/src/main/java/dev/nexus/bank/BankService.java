@@ -345,6 +345,7 @@ public final class BankService {
     // ---- reconciliation ----
 
     public Reconciliation reconcile() throws SQLException {
+        nexus.ledger().sync(); // balances of accounts that are not cached are read from storage
         long sum = store.sumBlocking();
         long vault = Math.round(nexus.economy().getBalance(plugin.getServer().getOfflinePlayer(VAULT)) * 100);
         int open = nexus.journal().open(SCOPE).size();

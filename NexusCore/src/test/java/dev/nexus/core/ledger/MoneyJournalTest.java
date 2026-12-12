@@ -33,6 +33,7 @@ class MoneyJournalTest {
         Set<String> storedKeys = new HashSet<>();
         boolean canAnswer = true;
         boolean failSync;
+        volatile Runnable beforeSync;
 
         @Override
         public synchronized Result apply(String key, String reason, List<Leg> legs) {
@@ -50,6 +51,9 @@ class MoneyJournalTest {
 
         @Override
         public synchronized void sync() {
+            if (beforeSync != null) {
+                beforeSync.run();
+            }
             if (failSync) {
                 throw new IllegalStateException("disk gone");
             }
@@ -133,6 +137,17 @@ class MoneyJournalTest {
         assertEquals(40.0, ledger.live.get(vault), 1e-9);
         assertEquals(List.of("alice:40"), committed);
         assertEquals(60.0, ledger.stored.get(alice), 1e-9, "made durable before the commit");
+    }
+
+    @Test
+    void recoveryNeverTouchesAMoveThatIsStillRunning() {
+        int[] settledDuring = {-1};
+        ledger.beforeSync = () -> settledDuring[0] = journal.recover("bank");
+        var out = journal.runNow("bank", "deposit", "alice:20", "test", deposit(20));
+        assertTrue(out.ok(), "the move finished normally");
+        assertEquals(0, settledDuring[0], "recover() skipped the in-flight intent");
+        assertEquals(List.of("alice:20"), committed);
+        assertTrue(rolledBack.isEmpty());
     }
 
     @Test

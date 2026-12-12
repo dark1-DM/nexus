@@ -1,5 +1,12 @@
 # Changelog
 
+## Stage 4 - Economy group: Bank, PlayerShops, Reputation, Contracts (2026-12-12)
+
+New modules: NexusBank, NexusPlayerShops, NexusReputation, NexusContracts. See their pages and `MoneyJournal.md`.
+- NexusCore gets the crash-safe money journal (`NexusAPI.journal()`), `LedgerService.sync()` / `applied(key)` (additive, API stays 10) and the Bukkit event `DealCompletedEvent`.
+- NexusEconomy: the transaction note of an atomic move now starts with the idempotency key (`[key] reason`) so recovery can ask whether a move happened.
+- Reconciliation, kill -9 and load results are in the Stage 4 report.
+
 ## Stage 3 - Social core: Friends, Chat, Achievements, Profiles (2026-12-11)
 
 New modules: NexusFriends, NexusChat, NexusAchievements, NexusProfiles. See their pages.

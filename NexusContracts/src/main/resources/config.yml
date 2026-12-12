@@ -1,0 +1,23 @@
+# NexusContracts config. Rewards are in currency units.
+max-active-per-player: 10
+min-reward: 10
+max-reward: 1000000
+tax-percent: 5             # taken from payouts to takers (removed from the economy); refunds are never taxed
+default-days: 7
+max-days: 30
+max-item-amount: 576
+require-atomic-economy: true   # refuse contracts unless NexusEconomy holds the money (crash-safe)
+banned-items:
+  - BEDROCK
+  - BARRIER
+  - COMMAND_BLOCK
+  - SPAWNER
+
+bounty:
+  same-victim-cooldown-minutes: 60   # the same killer cannot collect on the same victim again within this time
+
+commands:
+  contract:
+    enabled: true
+    name: contract
+    aliases: [contracts, ct]

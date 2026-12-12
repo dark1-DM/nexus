@@ -1,0 +1,33 @@
+# NexusContracts messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>CONTRACTS</bold></gradient> <dark_gray>»</dark_gray> "
+
+done:
+  ok: "<prefix><gray>Done."
+  bounty: "<prefix><gray>You collected <white><count> <gray>bounty(ies) on <white><player><gray>."
+  collected: "<prefix><gray>You received <white><count> <gray>items."
+info:
+  line: "<prefix><dark_gray>#<id> <white><type> <gray><what> <dark_gray>- <#FFB84D><reward>"
+  none: "<prefix><gray>You have no active contracts."
+  nothing: "<prefix><gray>Nothing to collect."
+  pending: "<prefix><gray>You have <white><count> <gray>items waiting: <white>/contract collect"
+  reloaded: "<prefix><gray>Reloaded."
+error:
+  amount: "<prefix><#FF5C7A>Use: /contract commission <amount> <reward> [days] (item in hand)."
+  hand: "<prefix><#FF5C7A>Hold the item you want."
+  id: "<prefix><#FF5C7A>Use the contract number."
+  invalid: "<prefix><#FF5C7A>That is not possible."
+  banned-item: "<prefix><#FF5C7A>That item is not allowed."
+  reward: "<prefix><#FFB84D>The reward is outside the allowed range."
+  limit: "<prefix><#FFB84D>You have too many active contracts."
+  self: "<prefix><#FFB84D>That is not possible with yourself."
+  not-found: "<prefix><#FF5C7A>That contract does not exist."
+  not-open: "<prefix><#FFB84D>That contract is no longer open."
+  not-yours: "<prefix><#FF5C7A>That is not your contract."
+  missing-items: "<prefix><#FF5C7A>You do not have the requested items."
+  no-funds: "<prefix><#FF5C7A>You do not have enough money."
+  not-safe: "<prefix><#FF5C7A>Contracts are closed: they need NexusEconomy to keep your money safe."
+  busy: "<prefix><#FFB84D>Wait for your last action to finish."
+  failed: "<prefix><#FF5C7A>That did not work. No money was taken."
+admin:
+  clean: "<prefix><#5CE1A0>Books are clean: escrow holds <held>."
+  mismatch: "<prefix><#FF5C7A>MISMATCH: escrow holds <held>, contracts need <expected>, open intents <open>."
