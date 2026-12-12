@@ -54,6 +54,7 @@
         <module>NexusProfiles</module>
         <module>NexusBank</module>
         <module>NexusPlayerShops</module>
+        <module>NexusReputation</module>
         <module>NexusPluginManager</module>
     </modules>
 

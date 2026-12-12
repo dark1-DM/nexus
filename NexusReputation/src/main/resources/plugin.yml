@@ -1,0 +1,16 @@
+name: NexusReputation
+version: '${project.version}'
+main: dev.nexus.reputation.NexusReputation
+api-version: '26.3'
+description: Player reputation from ratings and finished deals, with levels and anti-farming caps.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusFriends, NexusPlayerShops, NexusContracts]
+
+permissions:
+  nexusreputation.use:
+    description: Look up and give reputation.
+    default: true
+  nexusreputation.admin:
+    description: Reload.
+    default: op

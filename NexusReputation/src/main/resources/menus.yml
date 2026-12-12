@@ -1,0 +1,24 @@
+# NexusReputation menus. Never use '.' as an item key.
+top:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>REPUTATION</bold></gradient> <dark_gray>› <gray>Top <dark_gray>(<page>/<pages>)"
+  permission: "nexusreputation.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<###C###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'C': {preset: close}
+  entry-item:
+    name: "<#FFB84D><bold>#<rank> <white><player>"
+    lore: ["<gray>Score: <white><score>", "<gray>Level: <level>"]
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Nobody has a reputation yet"

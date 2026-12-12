@@ -1,0 +1,25 @@
+# NexusReputation config.
+pair-cooldown-hours: 24      # how long before you may change your rating of the same player
+min-playtime-minutes: 60     # playtime needed before you can rate others
+require-deal: false          # true: you can only rate players you have traded with
+max-comment-length: 80
+
+deal:
+  points: 1                          # earned by BOTH sides of a finished deal (max 5)
+  min-amount: 10                     # deals under this amount (currency units) earn nothing
+  max-points-per-pair-per-day: 1     # farming guard: same two players
+  max-points-per-player-per-day: 10
+
+levels:                              # minimum score: name
+  -1000: "<#FF5C7A>Distrusted"
+  -3: "<#FFB84D>Doubtful"
+  0: "<gray>Newcomer"
+  5: "<#5CE1A0>Trusted"
+  25: "<#4F8CFF>Respected"
+  100: "<#9d8cff>Legendary"
+
+commands:
+  rep:
+    enabled: true
+    name: rep
+    aliases: [reputation]

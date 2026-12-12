@@ -1,0 +1,18 @@
+# NexusReputation messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>REP</bold></gradient> <dark_gray>»</dark_gray> "
+
+show: "<prefix><white><player><gray>: score <#FFB84D><score> <gray>(<level><gray>) <dark_gray>| <#5CE1A0><likes> likes <#FF5C7A><dislikes> dislikes <gray><deals> deals"
+done:
+  liked: "<prefix><gray>You gave <white><player> <#5CE1A0>+1<gray>."
+  disliked: "<prefix><gray>You gave <white><player> <#FF5C7A>-1<gray>."
+  removed: "<prefix><gray>Rating removed."
+info:
+  reloaded: "<prefix><gray>Reloaded."
+error:
+  self: "<prefix><#FFB84D>You cannot rate yourself."
+  too-new: "<prefix><#FFB84D>You need more playtime before you can rate others."
+  no-deal: "<prefix><#FFB84D>You can only rate players you have traded with."
+  cooldown: "<prefix><#FFB84D>You can change your rating of <white><player> <#FFB84D>in about <hours> hour(s)."
+  blocked: "<prefix><#FF5C7A>You cannot rate this player."
+  failed: "<prefix><#FF5C7A>That did not work."
+  no-rating: "<prefix><#FFB84D>You have not rated that player."
