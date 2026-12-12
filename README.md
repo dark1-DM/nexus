@@ -109,3 +109,9 @@ none).
 - [Permissions](documentation/PERMISSIONS.md)
 - [Developer guide](documentation/DEVELOPER.md) – using the Nexus API in a plugin
 - [Changelog / test report](documentation/CHANGELOG.md)
+
+## Repository status and documentation
+
+This repository holds the Nexus 2.0 source through Stage 4 (Bank, PlayerShops, Reputation, Contracts and the Core MoneyJournal). Stage 5 work lands in later commits. Build outputs (JARs) and server data are not committed; build each module with Maven (`mvn -q package`).
+
+Start with these files in `documentation/`: `DEVELOPER.md` (API and build notes), `DESIGN.md`, `INTEGRATIONS.md`, `CHANGELOG.md` and one `<PluginName>.md` per plugin. The `testing/` folder holds the live test scripts and results.
