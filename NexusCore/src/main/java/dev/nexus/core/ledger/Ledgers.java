@@ -101,6 +101,20 @@ public final class Ledgers implements LedgerService {
     }
 
     @Override
+    public void sync() {
+        LedgerService p = provider;
+        if (p != null) {
+            p.sync();
+        }
+    }
+
+    @Override
+    public Boolean applied(String key) {
+        LedgerService p = provider;
+        return p == null ? null : p.applied(key);
+    }
+
+    @Override
     public boolean atomic() {
         LedgerService p = provider;
         return p != null && p.atomic();

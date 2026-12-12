@@ -24,7 +24,7 @@ final class AtomicLedger implements LedgerService {
             OfflinePlayer p = Bukkit.getOfflinePlayer(leg.account());
             mapped.add(new Ledger.Leg(leg.account(), p.getName(), Money.fromDouble(leg.amount(), ledger.decimals())));
         }
-        String note = reason == null ? null : (key == null ? reason : reason + " [" + key + "]");
+        String note = key == null ? reason : "[" + key + "] " + (reason == null ? "" : reason);
         LedgerResult r = ledger.applyAll(mapped, new Ledger.Cause(null, Ledger.callerPlugin(plugin), note));
         if (r.success()) {
             return Result.success();
@@ -35,6 +35,24 @@ final class AtomicLedger implements LedgerService {
             case NO_ACCOUNT -> "No account";
             default -> "Invalid amount";
         });
+    }
+
+    @Override
+    public void sync() {
+        plugin.ledger().flush();
+    }
+
+    @Override
+    public Boolean applied(String key) {
+        if (key == null || !key.matches("[A-Za-z0-9:_.-]{1,100}")) {
+            return null;
+        }
+        plugin.ledger().flush();
+        try {
+            return plugin.repository().noteExists("[" + key + "]");
+        } catch (java.sql.SQLException e) {
+            return null;
+        }
     }
 
     @Override

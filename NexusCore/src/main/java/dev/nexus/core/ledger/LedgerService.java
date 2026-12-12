@@ -40,6 +40,21 @@ public interface LedgerService {
     /** Moves money. {@code reason} is stored with the transaction rows. Blocking: call off the main thread when possible. */
     Result apply(String key, String reason, List<Leg> legs);
 
+    /**
+     * Blocks until every move this provider accepted so far is stored for good (a crash after this call returns cannot lose
+     * them). Providers that save at once may leave it empty. Call it off the main thread. @since API 10
+     */
+    default void sync() {
+    }
+
+    /**
+     * Whether a move with this idempotency key has been stored: TRUE yes, FALSE no, null when this provider cannot tell.
+     * Used to finish or cancel a journal entry after a crash. @since API 10
+     */
+    default Boolean applied(String key) {
+        return null;
+    }
+
     /** True when a failure or crash can never leave only some legs applied. */
     boolean atomic();
 

@@ -83,6 +83,7 @@ public class NexusCore extends JavaPlugin implements NexusAPI, Listener {
     private final dev.nexus.core.region.RegionService regions = new dev.nexus.core.region.RegionService(java.util.logging.Logger.getLogger("NexusCore"));
     private PlacedBlockTracker placedBlocks;
     private dev.nexus.core.ledger.Ledgers ledger;
+    private dev.nexus.core.ledger.MoneyJournal journal;
     private dev.nexus.core.once.OnceGuard once;
     private final dev.nexus.core.flag.FlagRegistry flags = new dev.nexus.core.flag.FlagRegistry();
     private final dev.nexus.core.admin.AdminSectionRegistry adminSections = new dev.nexus.core.admin.AdminSectionRegistry();
@@ -133,6 +134,7 @@ public class NexusCore extends JavaPlugin implements NexusAPI, Listener {
             audit.setEventPlugin(this);
             once = new dev.nexus.core.once.OnceGuard(database);
             ledger = new dev.nexus.core.ledger.Ledgers(economy, once);
+            journal = new dev.nexus.core.ledger.MoneyJournal(database, ledger, getLogger());
             placedBlocks = new PlacedBlockTracker(this);
             customItems = new dev.nexus.core.item.CustomItemService(getLogger());
             dev.nexus.core.item.ExternalItemProviders.all(integrations).forEach(customItems::register);
@@ -587,6 +589,11 @@ public class NexusCore extends JavaPlugin implements NexusAPI, Listener {
     /** The registry that lets NexusEconomy plug in an atomic implementation. */
     public dev.nexus.core.ledger.Ledgers ledgers() {
         return ledger;
+    }
+
+    @Override
+    public dev.nexus.core.ledger.MoneyJournal journal() {
+        return journal;
     }
 
     @Override

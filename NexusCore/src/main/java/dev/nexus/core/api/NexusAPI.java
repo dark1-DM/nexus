@@ -103,6 +103,9 @@ public interface NexusAPI {
     /** All-or-nothing money movement between several accounts. API 10. */
     dev.nexus.core.ledger.LedgerService ledger();
 
+    /** Crash-safe pairing of a ledger move with plugin rows (bank, shops, contracts). Additive in API 10. */
+    dev.nexus.core.ledger.MoneyJournal journal();
+
     /** Exactly-once claims shared through the database. API 10. */
     dev.nexus.core.once.OnceGuard once();
 

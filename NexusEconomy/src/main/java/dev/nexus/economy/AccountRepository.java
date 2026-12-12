@@ -183,6 +183,11 @@ public final class AccountRepository {
                 AccountRepository::mapTx, account.toString(), limit, offset);
     }
 
+    /** True when a history row starts with {@code prefix} (the idempotency key marker written by the atomic ledger). */
+    public boolean noteExists(String prefix) throws SQLException {
+        return db.selectOne("SELECT 1 FROM " + transactions + " WHERE note LIKE ? LIMIT 1", rs -> 1, prefix + "%").isPresent();
+    }
+
     public CompletableFuture<Integer> purgeOlderThan(long cutoffMillis) {
         return db.updateAsync("DELETE FROM " + transactions + " WHERE created_at < ?", cutoffMillis);
     }
