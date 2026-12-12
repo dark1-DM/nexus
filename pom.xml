@@ -52,6 +52,8 @@
         <module>NexusChat</module>
         <module>NexusAchievements</module>
         <module>NexusProfiles</module>
+        <module>NexusBank</module>
+        <module>NexusPlayerShops</module>
         <module>NexusPluginManager</module>
     </modules>
 

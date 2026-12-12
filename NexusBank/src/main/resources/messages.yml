@@ -1,0 +1,47 @@
+# NexusBank messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>BANK</bold></gradient> <dark_gray>»</dark_gray> "
+
+balance: "<prefix><gray>Your bank balance is <#5CE1A0><amount>"
+received: "<prefix><white><player> <gray>sent you <#5CE1A0><amount> <gray>in your bank."
+
+done:
+  deposited: "<prefix><gray>Deposited <#5CE1A0><amount><gray>."
+  withdrawn: "<prefix><gray>Withdrew <#5CE1A0><amount><gray>."
+  sent: "<prefix><gray>Sent <#5CE1A0><amount><gray>."
+
+error:
+  amount: "<prefix><#FF5C7A>Use an amount like 500, 12.50, 2k or all."
+  invalid: "<prefix><#FF5C7A>That is not possible."
+  too-small: "<prefix><#FFB84D>That amount is too small."
+  no-wallet-funds: "<prefix><#FF5C7A>You do not have that much money on you."
+  no-bank-funds: "<prefix><#FF5C7A>You do not have that much in the bank."
+  cap: "<prefix><#FFB84D>That would go over the bank limit."
+  busy: "<prefix><#FFB84D>Wait for your last bank action to finish."
+  self: "<prefix><#FFB84D>You cannot send money to yourself."
+  not-safe: "<prefix><#FF5C7A>The bank is closed: it needs NexusEconomy to keep your money safe."
+  failed: "<prefix><#FF5C7A>The bank could not do that. Nothing was taken."
+  no-economy: "<prefix><#FF5C7A>There is no economy plugin."
+
+admin:
+  clean: "<prefix><#5CE1A0>Books are clean: accounts <accounts>, vault <vault>, open moves <open>."
+  mismatch: "<prefix><#FF5C7A>Books differ: accounts <accounts>, vault <vault>, open moves <open>."
+  interest: "<prefix><gray>Paid <#5CE1A0><amount> <gray>interest."
+
+info:
+  reloaded: "<prefix><#5CE1A0>NexusBank reloaded."
+
+command:
+  reloaded:
+    - "<prefix><#5CE1A0>NexusBank reloaded in <ms>ms."
+
+commands:
+  bank:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusBank</bold></gradient> <dark_gray>- commands"
+    balance: {usage: "/<label> balance", description: "your bank balance"}
+    deposit: {usage: "/<label> deposit <amount|all>", description: "move money into the bank"}
+    withdraw: {usage: "/<label> withdraw <amount|all>", description: "take money out"}
+    send: {usage: "/<label> send <player> <amount>", description: "send bank money"}
+    history: {usage: "/<label> history", description: "your bank history"}
+    reconcile: {usage: "/<label> reconcile", description: "compare accounts with the vault"}
+    interest: {usage: "/<label> interest", description: "pay today's interest now"}
+    reload: {usage: "/<label> reload", description: "reload the config"}

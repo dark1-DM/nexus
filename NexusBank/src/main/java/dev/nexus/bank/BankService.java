@@ -1,0 +1,365 @@
+package dev.nexus.bank;
+
+import dev.nexus.core.api.NexusAPI;
+import dev.nexus.core.ledger.LedgerService.Leg;
+import dev.nexus.core.ledger.MoneyJournal;
+import org.bukkit.OfflinePlayer;
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.Plugin;
+
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.Semaphore;
+import java.util.logging.Level;
+
+/**
+ * Bank accounts. The money of all accounts is held by one system account in the economy (the vault); each player's share is a row
+ * in {@code bank_accounts}. Every move between a wallet and the vault goes through the {@link MoneyJournal}, so a crash can never
+ * leave the vault and the rows disagreeing. Moves between two bank accounts are one database transaction.
+ */
+public final class BankService {
+
+    public enum Result { OK, INVALID, TOO_SMALL, NO_WALLET_FUNDS, NO_BANK_FUNDS, CAP, BUSY, SELF, NOT_SAFE, FAILED, NO_ECONOMY }
+
+    public record Reconciliation(long accountsCents, long vaultCents, long openIntents) {
+        public boolean clean() {
+            return accountsCents == vaultCents && openIntents == 0;
+        }
+
+        public long difference() {
+            return vaultCents - accountsCents;
+        }
+    }
+
+    /** The system account in the economy that holds the money of all bank accounts. */
+    public static final UUID VAULT = UUID.nameUUIDFromBytes("nexus-bank-vault".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    static final String SCOPE = "bank";
+
+    private final Plugin plugin;
+    private final NexusAPI nexus;
+    private final BankStore store;
+    private volatile BankSettings settings;
+    private final Map<UUID, Long> cache = new ConcurrentHashMap<>();
+    private final Map<UUID, Semaphore> busy = new ConcurrentHashMap<>();
+    private volatile boolean ready;
+
+    public BankService(Plugin plugin, NexusAPI nexus, BankStore store, BankSettings settings) {
+        this.plugin = plugin;
+        this.nexus = nexus;
+        this.store = store;
+        this.settings = settings;
+        register(nexus.journal());
+    }
+
+    public BankStore store() {
+        return store;
+    }
+
+    public BankSettings settings() {
+        return settings;
+    }
+
+    public void update(BankSettings s) {
+        this.settings = s;
+    }
+
+    // ---- journal handlers ----
+
+    private static String[] parts(MoneyJournal.Entry e) {
+        return e.data().split("\\|", -1);
+    }
+
+    private void register(MoneyJournal journal) {
+        journal.register(SCOPE, "deposit", new MoneyJournal.Handler() {
+            @Override
+            public void commit(Connection c, MoneyJournal.Entry e) throws SQLException {
+                String[] p = parts(e);
+                UUID id = UUID.fromString(p[0]);
+                long cents = Long.parseLong(p[1]);
+                long now = System.currentTimeMillis();
+                store.add(c, id, cents, now);
+                store.entry(c, id, "DEPOSIT", cents, "", "", now);
+            }
+        });
+        journal.register(SCOPE, "withdraw", new MoneyJournal.Handler() {
+            @Override
+            public void commit(Connection c, MoneyJournal.Entry e) throws SQLException {
+                String[] p = parts(e);
+                store.entry(c, UUID.fromString(p[0]), "WITHDRAW", -Long.parseLong(p[1]), "", "", System.currentTimeMillis());
+            }
+
+            @Override
+            public void rollback(MoneyJournal.Entry e) {
+                String[] p = parts(e);
+                refund(UUID.fromString(p[0]), Long.parseLong(p[1]));
+            }
+        });
+        journal.register(SCOPE, "interest", new MoneyJournal.Handler() {
+            @Override
+            public void commit(Connection c, MoneyJournal.Entry e) throws SQLException {
+                String[] p = parts(e);
+                UUID id = UUID.fromString(p[0]);
+                long cents = Long.parseLong(p[1]);
+                long now = System.currentTimeMillis();
+                store.add(c, id, cents, now);
+                store.entry(c, id, "INTEREST", cents, "", "daily interest", now);
+            }
+
+            @Override
+            public void rollback(MoneyJournal.Entry e) {
+                String[] p = parts(e);
+                try {
+                    nexus.database().transaction(c -> {
+                        store.resetInterestDay(c, UUID.fromString(p[0]), Long.parseLong(p[2]));
+                        return null;
+                    });
+                } catch (SQLException ex) {
+                    plugin.getLogger().log(Level.WARNING, "Could not reset the interest day of " + p[0], ex);
+                }
+            }
+        });
+    }
+
+    /** Gives back a withdrawal the economy refused (the bank row was debited before the money moved). */
+    private void refund(UUID id, long cents) {
+        try {
+            nexus.database().transaction(c -> {
+                long now = System.currentTimeMillis();
+                store.add(c, id, cents, now);
+                store.entry(c, id, "REFUND", cents, "", "withdrawal failed", now);
+                return null;
+            });
+            cache.remove(id);
+        } catch (SQLException e) {
+            plugin.getLogger().log(Level.SEVERE, "Could not refund a failed withdrawal of " + cents + " cents to " + id, e);
+        }
+    }
+
+    /**
+     * Start-up work, blocking: makes sure the vault account exists with nothing in it (a new economy account would otherwise get the
+     * starting balance), then settles intents left open by a crash. Returns how many were settled. The bank accepts money moves
+     * once this has run.
+     */
+    public int recover() {
+        provisionVault();
+        int n = nexus.journal().recover(SCOPE);
+        cache.clear();
+        ready = nexus.economy().isAvailable();
+        return n;
+    }
+
+    private void provisionVault() {
+        if (!nexus.economy().isAvailable()) {
+            return;
+        }
+        OfflinePlayer vault = plugin.getServer().getOfflinePlayer(VAULT);
+        if (nexus.economy().getBalance(vault) != 0) {
+            return;
+        }
+        // creating the account may add the starting balance: put a cent in, then take everything out again
+        if (!nexus.ledger().apply(null, "bank vault", List.of(new Leg(VAULT, 0.01))).ok()) {
+            return;
+        }
+        double now = nexus.economy().getBalance(vault);
+        if (now > 0) {
+            nexus.ledger().apply(null, "bank vault", List.of(new Leg(VAULT, -now)));
+            nexus.ledger().sync();
+        }
+    }
+
+    public boolean ready() {
+        return ready;
+    }
+
+    // ---- reading ----
+
+    public long cached(UUID id) {
+        return cache.getOrDefault(id, 0L);
+    }
+
+    public CompletableFuture<Long> balance(UUID id) {
+        return store.balance(id).thenApply(v -> {
+            cache.put(id, v);
+            return v;
+        });
+    }
+
+    public void forget(UUID id) {
+        cache.remove(id);
+        busy.remove(id);
+    }
+
+    // ---- writing ----
+
+    private boolean safe() {
+        return ready && (nexus.journal().durable() || !settings.requireAtomic());
+    }
+
+    private Semaphore gate(UUID id) {
+        return busy.computeIfAbsent(id, k -> new Semaphore(1));
+    }
+
+    private static List<Leg> legs(UUID a, double amountFromA, UUID b) {
+        return List.of(new Leg(a, -amountFromA), new Leg(b, amountFromA));
+    }
+
+    public CompletableFuture<Result> deposit(OfflinePlayer who, long cents) {
+        UUID id = who.getUniqueId();
+        if (cents < settings.minTransactionCents()) {
+            return CompletableFuture.completedFuture(Result.TOO_SMALL);
+        }
+        if (!nexus.economy().isAvailable()) {
+            return CompletableFuture.completedFuture(Result.NO_ECONOMY);
+        }
+        if (!safe()) {
+            return CompletableFuture.completedFuture(Result.NOT_SAFE);
+        }
+        Semaphore g = gate(id);
+        if (!g.tryAcquire()) {
+            return CompletableFuture.completedFuture(Result.BUSY);
+        }
+        return store.balance(id).thenCompose(bal -> {
+            if (settings.maxBalanceCents() > 0 && bal + cents > settings.maxBalanceCents()) {
+                return CompletableFuture.completedFuture(Result.CAP);
+            }
+            return nexus.journal().run(SCOPE, "deposit", id + "|" + cents, "bank deposit", legs(id, cents / 100.0, VAULT)).thenApply(o -> {
+                if (o.ok()) {
+                    return Result.OK;
+                }
+                return o.error() != null && o.error().toLowerCase().contains("insufficient") ? Result.NO_WALLET_FUNDS : Result.FAILED;
+            });
+        }).whenComplete((r, t) -> {
+            cache.remove(id);
+            g.release();
+        });
+    }
+
+    public CompletableFuture<Result> withdraw(OfflinePlayer who, long cents) {
+        UUID id = who.getUniqueId();
+        if (cents < settings.minTransactionCents()) {
+            return CompletableFuture.completedFuture(Result.TOO_SMALL);
+        }
+        if (!nexus.economy().isAvailable()) {
+            return CompletableFuture.completedFuture(Result.NO_ECONOMY);
+        }
+        if (!safe()) {
+            return CompletableFuture.completedFuture(Result.NOT_SAFE);
+        }
+        Semaphore g = gate(id);
+        if (!g.tryAcquire()) {
+            return CompletableFuture.completedFuture(Result.BUSY);
+        }
+        return nexus.journal().run(SCOPE, "withdraw", id + "|" + cents, "bank withdrawal", legs(VAULT, cents / 100.0, id),
+                c -> store.debit(c, id, cents, System.currentTimeMillis())).thenApply(o -> {
+            if (o.ok()) {
+                return Result.OK;
+            }
+            return "refused".equals(o.error()) ? Result.NO_BANK_FUNDS : Result.FAILED;
+        }).whenComplete((r, t) -> {
+            cache.remove(id);
+            g.release();
+        });
+    }
+
+    /** Moves money between two bank accounts (no wallet involved). */
+    public CompletableFuture<Result> send(OfflinePlayer from, OfflinePlayer to, long cents) {
+        UUID a = from.getUniqueId();
+        UUID b = to.getUniqueId();
+        if (a.equals(b)) {
+            return CompletableFuture.completedFuture(Result.SELF);
+        }
+        if (cents < settings.minTransactionCents()) {
+            return CompletableFuture.completedFuture(Result.TOO_SMALL);
+        }
+        Semaphore g = gate(a);
+        if (!g.tryAcquire()) {
+            return CompletableFuture.completedFuture(Result.BUSY);
+        }
+        return store.balance(b).thenCompose(target -> {
+            if (settings.maxBalanceCents() > 0 && target + cents > settings.maxBalanceCents()) {
+                return CompletableFuture.completedFuture(Result.CAP);
+            }
+            return store.transfer(a, b, cents, from.getName() == null ? a.toString() : from.getName(),
+                    to.getName() == null ? b.toString() : to.getName(), System.currentTimeMillis()).thenApply(ok -> ok ? Result.OK : Result.NO_BANK_FUNDS);
+        }).whenComplete((r, t) -> {
+            cache.remove(a);
+            cache.remove(b);
+            g.release();
+        });
+    }
+
+    // ---- interest ----
+
+    static long today(long now) {
+        return now / 86_400_000L;
+    }
+
+    /** Pays today's interest to every account that has not got it yet. Blocking; returns the cents paid. */
+    public long payInterest(long now) {
+        BankSettings s = settings;
+        if (!s.interestEnabled() || s.dailyRate() <= 0 || !safe() || !nexus.economy().isAvailable()) {
+            return 0;
+        }
+        long day = today(now);
+        long dayStart = day * 86_400_000L;
+        long paidToday;
+        List<UUID> candidates;
+        try {
+            paidToday = store.interestPaidOn(dayStart, dayStart + 86_400_000L);
+            candidates = store.interestCandidates(s.interestMinBalanceCents(), day).join();
+        } catch (SQLException | RuntimeException e) {
+            plugin.getLogger().log(Level.WARNING, "Interest: could not read the accounts", e);
+            return 0;
+        }
+        long total = 0;
+        for (UUID id : candidates) {
+            if (s.maxInterestTotalPerDayCents() > 0 && paidToday + total >= s.maxInterestTotalPerDayCents()) {
+                break;
+            }
+            long bal = store.balance(id).join();
+            long interest = Math.min(Math.round(bal * s.dailyRate()), s.maxInterestPerAccountCents() > 0 ? s.maxInterestPerAccountCents() : Long.MAX_VALUE);
+            if (s.maxInterestTotalPerDayCents() > 0) {
+                interest = Math.min(interest, s.maxInterestTotalPerDayCents() - paidToday - total);
+            }
+            if (interest <= 0) {
+                continue;
+            }
+            long previous = day - 1;
+            final long amount = interest;
+            var out = nexus.journal().runNow(SCOPE, "interest", id + "|" + amount + "|" + previous, "bank interest", List.of(new Leg(VAULT, amount / 100.0)),
+                    c -> store.claimInterestDay(c, id, day));
+            if (out.ok()) {
+                total += amount;
+                cache.remove(id);
+            }
+        }
+        return total;
+    }
+
+    // ---- reconciliation ----
+
+    public Reconciliation reconcile() throws SQLException {
+        long sum = store.sumBlocking();
+        long vault = Math.round(nexus.economy().getBalance(plugin.getServer().getOfflinePlayer(VAULT)) * 100);
+        int open = nexus.journal().open(SCOPE).size();
+        return new Reconciliation(sum, vault, open);
+    }
+
+    public List<UUID> openIntentOwners() throws SQLException {
+        List<UUID> out = new ArrayList<>();
+        for (var e : nexus.journal().open(SCOPE)) {
+            out.add(UUID.fromString(e.data().split("\\|", -1)[0]));
+        }
+        return out;
+    }
+
+    public Player online(UUID id) {
+        return plugin.getServer().getPlayer(id);
+    }
+}

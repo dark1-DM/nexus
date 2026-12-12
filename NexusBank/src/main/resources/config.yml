@@ -1,0 +1,19 @@
+# NexusBank config. Amounts are in currency units.
+max-balance: 100000000           # per account (0 = no limit)
+min-transaction: 1
+require-atomic-economy: true     # refuse deposits and withdrawals unless NexusEconomy holds the money (crash-safe)
+keep-history-days: 90
+menu-amounts: ["100", "1000", "10000"]
+
+interest:
+  enabled: true
+  daily-rate: 0.0005             # 0.05 % per day; the plugin never allows more than 5 %
+  max-per-account-per-day: 500
+  max-total-per-day: 50000       # the whole server, per day
+  min-balance: 100
+
+commands:
+  bank:
+    enabled: true
+    name: bank
+    aliases: [savings]

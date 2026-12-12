@@ -1,0 +1,16 @@
+name: NexusBank
+version: '${project.version}'
+main: dev.nexus.bank.NexusBank
+api-version: '26.3'
+description: Savings accounts apart from wallets, capped daily interest, crash-safe money moves.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusEconomy]
+
+permissions:
+  nexusbank.use:
+    description: Use /bank.
+    default: true
+  nexusbank.admin:
+    description: Reconcile, force interest, reload.
+    default: op

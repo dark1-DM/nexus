@@ -1,0 +1,54 @@
+# NexusBank menus. Actions: dep1 dep2 dep3 depall wd1 wd2 wd3 wdall history
+bank:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>BANK</bold></gradient> <dark_gray>› <gray>Savings"
+  permission: "nexusbank.use"
+  layout:
+    - "a#######b"
+    - "#1#2#3#A#"
+    - "#4#5#6#B#"
+    - "#######H#"
+    - "b###C###a"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+    '1': {material: LIME_DYE, name: "<#5CE1A0><bold>Deposit <a1>", lore: ["<gray>Wallet: <white><wallet>"], action: dep1}
+    '2': {material: LIME_DYE, name: "<#5CE1A0><bold>Deposit <a2>", lore: ["<gray>Wallet: <white><wallet>"], action: dep2}
+    '3': {material: LIME_DYE, name: "<#5CE1A0><bold>Deposit <a3>", lore: ["<gray>Wallet: <white><wallet>"], action: dep3}
+    '4': {material: RED_DYE, name: "<#FFB84D><bold>Withdraw <a1>", lore: ["<gray>Bank: <white><bank>"], action: wd1}
+    '5': {material: RED_DYE, name: "<#FFB84D><bold>Withdraw <a2>", lore: ["<gray>Bank: <white><bank>"], action: wd2}
+    '6': {material: RED_DYE, name: "<#FFB84D><bold>Withdraw <a3>", lore: ["<gray>Bank: <white><bank>"], action: wd3}
+    'A': {material: EMERALD_BLOCK, name: "<#5CE1A0><bold>Deposit everything", lore: ["<gray>Wallet: <white><wallet>"], action: depall}
+    'B': {material: REDSTONE_BLOCK, name: "<#FFB84D><bold>Withdraw everything", lore: ["<gray>Bank: <white><bank>"], action: wdall}
+    'H': {material: BOOK, name: "<#9d8cff><bold>History", action: history}
+  balance-item:
+    material: GOLD_INGOT
+    name: "<#FFB84D><bold>Bank: <bank>"
+
+history:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>BANK</bold></gradient> <dark_gray>› <gray>History <dark_gray>(<page>/<pages>)"
+  permission: "nexusbank.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<###C###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'C': {preset: close}
+  plus-item:
+    name: "<#5CE1A0><bold><kind> <amount>"
+  minus-item:
+    name: "<#FFB84D><bold><kind> <amount>"
+  entry-item:
+    lore: ["<gray>Balance after: <white><balance>", "<gray><date>", "<gray><other>"]
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No history yet"
