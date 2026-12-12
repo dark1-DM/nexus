@@ -1,0 +1,58 @@
+# NexusPlayerShops menus. Never use '.' as an item key: it is the content-slot symbol.
+shops:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>PLAYER SHOPS</bold></gradient> <dark_gray>(<page>/<pages>)"
+  permission: "nexusplayershops.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<###C###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'C': {preset: close}
+  shop-item:
+    name: "<#9d8cff><bold><owner>"
+    lore: ["<white><name>", "<gray>Listings: <white><count>", "", "<#5CE1A0>Click to browse"]
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No shops are open yet"
+
+shop:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>SHOP</bold></gradient> <dark_gray>› <white><owner> <dark_gray>(<page>/<pages>)"
+  permission: "nexusplayershops.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<###C###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'C': {preset: close}
+  listing-item:
+    lore:
+      - ""
+      - "<gray>Price: <#FFB84D><price> <gray>each"
+      - "<gray>In stock: <white><stock>"
+      - "<dark_gray>Listing <id>"
+      - ""
+      - "<#5CE1A0>Left click: buy 1  <gray>Right: a stack  Shift: 8"
+    lore-own:
+      - ""
+      - "<gray>Price: <#FFB84D><price> <gray>each"
+      - "<gray>In stock: <white><stock>"
+      - "<dark_gray>Listing <id> - /pshop price, restock, take"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Nothing for sale"

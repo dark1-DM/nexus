@@ -1,0 +1,31 @@
+# NexusPlayerShops messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>SHOPS</bold></gradient> <dark_gray>»</dark_gray> "
+
+done:
+  ok: "<prefix><gray>Done."
+  taken: "<prefix><gray>Took back <white><count> <gray>items. They are waiting for you: <white>/pshop collect"
+  collected: "<prefix><gray>You received <white><count> <gray>items."
+  renamed: "<prefix><gray>Your shop is now called <white><name><gray>."
+  closed: "<prefix><gray>Your shop is closed."
+  opened: "<prefix><gray>Your shop is open."
+info:
+  pending: "<prefix><gray>You have <white><count> <gray>deliveries waiting: <white>/pshop collect"
+  nothing: "<prefix><gray>Nothing to collect."
+  reloaded: "<prefix><gray>Reloaded."
+error:
+  amount: "<prefix><#FF5C7A>Use a price like 500, 12.50 or 2k."
+  hand: "<prefix><#FF5C7A>Hold the items you want to sell."
+  invalid-item: "<prefix><#FF5C7A>That item cannot be sold (empty containers only, no oversized items)."
+  banned-item: "<prefix><#FF5C7A>That item is not allowed in shops."
+  price: "<prefix><#FF5C7A>That price is outside the allowed range."
+  full: "<prefix><#FFB84D>You have too many listings."
+  not-found: "<prefix><#FF5C7A>That listing does not exist."
+  not-yours: "<prefix><#FF5C7A>That is not your listing."
+  no-stock: "<prefix><#FFB84D>Not enough stock left."
+  own-shop: "<prefix><#FFB84D>You cannot buy from yourself."
+  closed: "<prefix><#FFB84D>That shop is closed."
+  blocked: "<prefix><#FF5C7A>You cannot trade with this player."
+  no-funds: "<prefix><#FF5C7A>You do not have enough money."
+  not-safe: "<prefix><#FF5C7A>Shops are closed: they need NexusEconomy to keep your money safe."
+  busy: "<prefix><#FFB84D>Wait for your last purchase to finish."
+  failed: "<prefix><#FF5C7A>The shop could not do that. No money was taken."

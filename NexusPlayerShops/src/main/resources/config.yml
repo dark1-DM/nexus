@@ -1,0 +1,19 @@
+# NexusPlayerShops config. Prices are in currency units. Shops are virtual: stock is held by the plugin, not by chests.
+max-listings: 27          # per player
+min-price: 0.01           # per piece
+max-price: 1000000000
+tax-percent: 5            # taken from the seller's part of each sale (removed from the economy)
+max-item-bytes: 8192      # larger items (huge books, custom data) are refused
+banned-items:
+  - BEDROCK
+  - BARRIER
+  - COMMAND_BLOCK
+  - STRUCTURE_BLOCK
+  - SPAWNER
+  - DEBUG_STICK
+
+commands:
+  pshop:
+    enabled: true
+    name: pshop
+    aliases: [playershop, ps]

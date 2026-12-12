@@ -1,0 +1,16 @@
+name: NexusPlayerShops
+version: '${project.version}'
+main: dev.nexus.playershops.NexusPlayerShops
+api-version: '26.3'
+description: Virtual player shops with crash-safe purchases and item deliveries.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusEconomy, NexusFriends]
+
+permissions:
+  nexusplayershops.use:
+    description: Browse, buy and sell in player shops.
+    default: true
+  nexusplayershops.admin:
+    description: Reload.
+    default: op
