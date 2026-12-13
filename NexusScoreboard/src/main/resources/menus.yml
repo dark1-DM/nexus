@@ -1,0 +1,25 @@
+# NexusScoreboard menus. Never use '.' as an item key.
+settings:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>SCOREBOARD</bold></gradient>"
+  layout:
+    - "a#######b"
+    - "#...S.T.#"
+    - "b#######a"
+    - "####C####"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+    'S':
+      material: OAK_SIGN
+      action: sidebar
+      name: "<#4F8CFF>Sidebar: <sidebar>"
+      lore: ["<gray>The list of lines on the right of your screen", "", "<#4F8CFF>Click to switch"]
+    'T':
+      material: NAME_TAG
+      action: tab
+      name: "<#4F8CFF>Tab list text: <tab>"
+      lore: ["<gray>The header and footer above and below the player list", "", "<#4F8CFF>Click to switch"]
+  state-on: "<#5CE1A0>on"
+  state-off: "<#FF5C7A>off"

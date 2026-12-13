@@ -1,0 +1,35 @@
+# NexusScoreboard messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>BOARD</bold></gradient> <dark_gray>» </dark_gray>"
+
+toggle:
+  sidebar-on: "<prefix><gray>Sidebar is <#5CE1A0>on<gray>."
+  sidebar-off: "<prefix><gray>Sidebar is <#FF5C7A>off<gray>."
+  tab-on: "<prefix><gray>Tab list text is <#5CE1A0>on<gray>."
+  tab-off: "<prefix><gray>Tab list text is <#FF5C7A>off<gray>."
+  other: "<prefix><gray>Changed the setting for <white><player><gray>."
+layouts:
+  head: "<prefix><gray>Layouts (highest priority first):"
+  entry: "<dark_gray>  <white><id> <gray>priority <priority>, worlds <worlds>, permission <permission>"
+  for: "<prefix><white><player> <gray>gets the layout <white><id><gray>."
+  none: "<prefix><#FFB84D>No layout fits <white><player><#FFB84D>."
+error:
+  unknown-player: "<prefix><#FFB84D>That player is not online."
+  disabled: "<prefix><#FFB84D>The sidebar is turned off in config.yml."
+reloaded: "<prefix><gray>Reloaded <white><layouts><gray> layouts."
+reload-failed: "<prefix><#FF5C7A>Could not read layouts.yml, kept the old layouts. See the console."
+
+commands:
+  scoreboard:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>SCOREBOARD</bold></gradient> <gray>commands"
+    toggle:
+      usage: "/<label> toggle [sidebar|tab] [player]"
+      description: "Turn your sidebar or tab list text on or off"
+    layouts:
+      usage: "/<label> layouts"
+      description: "List the layouts"
+    which:
+      usage: "/<label> which <player>"
+      description: "Show which layout a player gets"
+    reload:
+      usage: "/<label> reload"
+      description: "Reload config.yml, layouts.yml and the messages"

@@ -86,6 +86,7 @@
         <module>NexusLeaderboards</module>
         <module>NexusPortals</module>
         <module>NexusNPC</module>
+        <module>NexusScoreboard</module>
     </modules>
 
     <properties>

@@ -1,0 +1,23 @@
+# NexusScoreboard settings. The layouts themselves are in layouts.yml.
+update-ticks: 10              # how often every board is checked (5-100). Animations move at this granularity.
+default-layout: default       # used when no layout matches the player's world and permissions
+max-lines: 15                 # sidebar lines drawn (1-15)
+disabled-worlds: []           # players in these worlds get no sidebar and no tab text from this plugin
+
+sidebar:
+  enabled: true
+  show-numbers: false         # the red score numbers on the right of each line
+
+tab:
+  enabled: true
+
+# Text for the token <rank>
+tokens:
+  default-rank: "Member"      # shown when LuckPerms is missing or the player has no group
+  rank-format: "%s"           # %s is the LuckPerms group name; use e.g. "<gold>%s" for a colour
+
+commands:
+  scoreboard:
+    enabled: true
+    name: sb
+    aliases: [board, nexusboard]
