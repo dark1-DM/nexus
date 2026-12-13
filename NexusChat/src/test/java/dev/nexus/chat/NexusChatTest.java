@@ -399,11 +399,20 @@ class NexusChatTest {
         assertFalse(chat(b, "free").event().isCancelled(), "others can still talk");
     }
 
+    /** The network plugin refuses to start without a strong secret, so the test server's config carries one. */
+    private NexusNetwork loadNetwork() throws Exception {
+        java.io.File dir = new java.io.File(core.getDataFolder().getParentFile(), core.getDataFolder().getName().replace("NexusCore", "NexusNetwork"));
+        dir.mkdirs();
+        java.nio.file.Files.writeString(new java.io.File(dir, "config.yml").toPath(),
+                "security:\n  secret: \"q7Vn2xLk9Pw4Zd8Rf3Ty6Hb1Jm5Cs0Ua\"\n");
+        return MockBukkit.load(NexusNetwork.class);
+    }
+
     // ------------------------------------------------------------------ network relay
 
     @Test
     void networkChannelsReachOtherServersAndRespectBlocks() throws Exception {
-        NexusNetwork netPlugin = MockBukkit.load(NexusNetwork.class);
+        NexusNetwork netPlugin = loadNetwork();
         PlayerMock a = join("Alice");
         PlayerMock b = join("Bob");
         NetworkStore store = new NetworkStore(core.database());
@@ -426,7 +435,7 @@ class NexusChatTest {
 
     @Test
     void relaySendsAndTheOtherNodeShowsIt() throws Exception {
-        MockBukkit.load(NexusNetwork.class);
+        loadNetwork();
         PlayerMock a = join("Alice");
         PlayerMock b = join("Bob");
         NetworkStore store = new NetworkStore(core.database());
