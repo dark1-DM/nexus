@@ -8,30 +8,30 @@ The full roadmap (21 plugins in six phases) is in the plan document. Phase 1 (Ne
 
 | Plugin | Status |
 |---|---|
-| NexusCore | ✅ Stage 1 – done; Phase 1 rework (languages, admin log, progress events, 31 integrations) |
-| NexusMenus | ✅ Phase 1 – split from NexusCore, Bedrock forms |
-| NexusEconomy | ✅ Phase 2 – new: balances, payments, history, menu, Vault/VaultUnlocked, EssentialsX import |
-| NexusWarps, NexusHomes | ✅ Stage 2 – done; Phase 2: warp categories and prices, per-world home rules, EssentialsX import |
-| NexusShop, NexusAuction | ✅ Stage 3 – done; Phase 3: shop stock, limits, confirmations and log; auction DB transactions, categories, history, moderation |
-| NexusClaims | ✅ Stage 4 – done; Phase 3: claim blocks, transfers, staff list, WorldGuard/GriefPrevention compatibility and GP import |
-| NexusKits, NexusRewards | ✅ Stage 5 – done; Phase 2: in-game kit editor, timed kits, EssentialsX import; Phase 3: weekly/monthly rewards, streak bonus, history, anti-exploit |
-| NexusQuests | ✅ Stage 6 – done; Phase 4: story and repeatable quests, Citizens NPCs, 16 objective types, quest levels, chains, editor |
-| NexusCombat | ✅ Stage 7 – done; Phase 4: safe zones (config and WorldGuard), logout bodies, combat events, item rules |
-| NexusCrates | ✅ Stage 8 – done; Phase 3: crate editor, statistics, crash-safe exactly-once prizes |
-| NexusSpawn | ✅ Stage 9 – done; Phase 2: world-specific spawns, onboarding, EssentialsSpawn import |
-| NexusOrigins | ✅ Phase 4 – new: origins with attributes, effects, passives, abilities, levels, origin recipes, editor |
-| NexusSkills | ✅ Phase 4 – new: nine skills, bonuses, rewards, leaderboards, AuraSkills hand-over |
-| NexusJobs | ✅ Phase 4 – new: eight jobs, salaries, perks, daily limits, editor, Jobs Reborn hand-over and import |
-| NexusItems | ✅ Phase 4 – new: custom items with abilities, effects, restrictions, recipes; ItemsAdder/MMOItems/MythicMobs ids |
-| NexusCosmetics | ✅ Phase 5 – new: particles, trails, join/kill/victory effects, pets, previews, buying |
-| NexusDiscord | ✅ Phase 5 – new: Discord through DiscordSRV or webhooks, announcements, staff log, status message, Discord commands |
-| NexusAdmin | ✅ Phase 5 – new: `/nexus admin` dashboard for players, every plugin, integrations, database, log and debug tools |
-| Shop admin editor, integration testing | ✅ Stage 10 – done |
-| Integrations, Bedrock, performance, security | ✅ Phase 6 – WorldEdit claim selections, BlueMap markers, DecentHolograms crate holograms; tested live with 17 external plugins, a Bedrock client, 40 players and a security pass |
-| NexusParty | ✅ Social plugins (2.0) – new: parties, party chat, friendly-fire control, teleports, open parties, GUI |
-| NexusGuilds | ✅ Social plugins (2.0) – new: guilds with ranks, bank, levels, home, chat, history, ranking, GUI |
-| NexusMail | ✅ Social plugins (2.0) – new: offline mail with item and money attachments, mailbox/compose menus, block list |
-| NexusTrade | ✅ Social plugins (2.0) – new: two-player trade window with confirmation countdown, money, tax/fee, trade log |
+| NexusCore | Stage 1 – done; Phase 1 rework (languages, admin log, progress events, 31 integrations) |
+| NexusMenus | Phase 1 – split from NexusCore, Bedrock forms |
+| NexusEconomy | Phase 2 – new: balances, payments, history, menu, Vault/VaultUnlocked, EssentialsX import |
+| NexusWarps, NexusHomes | Stage 2 – done; Phase 2: warp categories and prices, per-world home rules, EssentialsX import |
+| NexusShop, NexusAuction | Stage 3 – done; Phase 3: shop stock, limits, confirmations and log; auction DB transactions, categories, history, moderation |
+| NexusClaims | Stage 4 – done; Phase 3: claim blocks, transfers, staff list, WorldGuard/GriefPrevention compatibility and GP import |
+| NexusKits, NexusRewards | Stage 5 – done; Phase 2: in-game kit editor, timed kits, EssentialsX import; Phase 3: weekly/monthly rewards, streak bonus, history, anti-exploit |
+| NexusQuests | Stage 6 – done; Phase 4: story and repeatable quests, Citizens NPCs, 16 objective types, quest levels, chains, editor |
+| NexusCombat | Stage 7 – done; Phase 4: safe zones (config and WorldGuard), logout bodies, combat events, item rules |
+| NexusCrates | Stage 8 – done; Phase 3: crate editor, statistics, crash-safe exactly-once prizes |
+| NexusSpawn | Stage 9 – done; Phase 2: world-specific spawns, onboarding, EssentialsSpawn import |
+| NexusOrigins | Phase 4 – new: origins with attributes, effects, passives, abilities, levels, origin recipes, editor |
+| NexusSkills | Phase 4 – new: nine skills, bonuses, rewards, leaderboards, AuraSkills hand-over |
+| NexusJobs | Phase 4 – new: eight jobs, salaries, perks, daily limits, editor, Jobs Reborn hand-over and import |
+| NexusItems | Phase 4 – new: custom items with abilities, effects, restrictions, recipes; ItemsAdder/MMOItems/MythicMobs ids |
+| NexusCosmetics | Phase 5 – new: particles, trails, join/kill/victory effects, pets, previews, buying |
+| NexusDiscord | Phase 5 – new: Discord through DiscordSRV or webhooks, announcements, staff log, status message, Discord commands |
+| NexusAdmin | Phase 5 – new: `/nexus admin` dashboard for players, every plugin, integrations, database, log and debug tools |
+| Shop admin editor, integration testing | Stage 10 – done |
+| Integrations, Bedrock, performance, security | Phase 6 – WorldEdit claim selections, BlueMap markers, DecentHolograms crate holograms; tested live with 17 external plugins, a Bedrock client, 40 players and a security pass |
+| NexusParty | Social plugins (2.0) – new: parties, party chat, friendly-fire control, teleports, open parties, GUI |
+| NexusGuilds | Social plugins (2.0) – new: guilds with ranks, bank, levels, home, chat, history, ranking, GUI |
+| NexusMail | Social plugins (2.0) – new: offline mail with item and money attachments, mailbox/compose menus, block list |
+| NexusTrade | Social plugins (2.0) – new: two-player trade window with confirmation countdown, money, tax/fee, trade log |
 
 ## Version compatibility
 
@@ -109,9 +109,3 @@ none).
 - [Permissions](documentation/PERMISSIONS.md)
 - [Developer guide](documentation/DEVELOPER.md) – using the Nexus API in a plugin
 - [Changelog / test report](documentation/CHANGELOG.md)
-
-## Repository status and documentation
-
-This repository holds the Nexus 2.0 source through Stage 4 (Bank, PlayerShops, Reputation, Contracts and the Core MoneyJournal). Stage 5 work lands in later commits. Build outputs (JARs) and server data are not committed; build each module with Maven (`mvn -q package`).
-
-Start with these files in `documentation/`: `DEVELOPER.md` (API and build notes), `DESIGN.md`, `INTEGRATIONS.md`, `CHANGELOG.md` and one `<PluginName>.md` per plugin. The `testing/` folder holds the live test scripts and results.

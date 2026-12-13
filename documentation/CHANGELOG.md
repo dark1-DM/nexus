@@ -1,5 +1,13 @@
 # Changelog
 
+## Stage 5 - Governance and events: Events, Alliances, Towns, Businesses (2026-12-13)
+
+New modules: NexusEvents, NexusAlliances, NexusTowns, NexusBusinesses. See their pages.
+- NexusClaims: `ClaimService.AccessProvider`, so another plugin can say who may do what on a claim (Towns uses it). Also claim, unclaim and delete for an owner id that is not a player.
+- NexusBank: `transfer` can write extra rows in the same transaction (payroll uses it).
+- NexusMenus: menu items accept `requires-handler: true` (the button only shows when the plugin handles its action), titles can use per-viewer placeholders (`titleWith`), and page tokens `(<page>/<pages>)` in titles are dropped because an inventory title cannot change after opening.
+- NexusFriends: one flaky test fixed.
+
 ## Stage 4 - Economy group: Bank, PlayerShops, Reputation, Contracts (2026-12-12)
 
 New modules: NexusBank, NexusPlayerShops, NexusReputation, NexusContracts. See their pages and `MoneyJournal.md`.

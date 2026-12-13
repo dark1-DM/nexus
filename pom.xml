@@ -56,6 +56,10 @@
         <module>NexusPlayerShops</module>
         <module>NexusReputation</module>
         <module>NexusContracts</module>
+        <module>NexusEvents</module>
+        <module>NexusAlliances</module>
+        <module>NexusTowns</module>
+        <module>NexusBusinesses</module>
         <module>NexusPluginManager</module>
     </modules>
 

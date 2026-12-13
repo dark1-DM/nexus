@@ -1,0 +1,187 @@
+[
+ {
+  "name": "towns: a founder pays the creation fee and the town exists",
+  "ok": true,
+  "detail": "25000000"
+ },
+ {
+  "name": "towns: the menu title names the town",
+  "ok": true,
+  "detail": "TOWN › Aldoria"
+ },
+ {
+  "name": "towns: the mayor sees claim, unclaim, who-may-join and disband",
+  "ok": true,
+  "detail": "  |   |   |   |   |   |   |   |   | Residents |   | Treasury |   | Plots |   | All towns |   |   | Claim this chunk |   | Unclaim this chunk |   | Who may join |   |   |   |   |   |   |   | Disband the town |   | ✕ Close |   |  "
+ },
+ {
+  "name": "towns: Residents opens",
+  "ok": true,
+  "detail": "RESIDENTS"
+ },
+ {
+  "name": "towns: Back returns to the town menu",
+  "ok": true,
+  "detail": "TOWN › Aldoria"
+ },
+ {
+  "name": "towns: Treasury opens",
+  "ok": true,
+  "detail": "TREASURY"
+ },
+ {
+  "name": "towns: a menu click deposits into the treasury",
+  "ok": true,
+  "detail": "TOWNS » Done."
+ },
+ {
+  "name": "towns: a menu click withdraws again",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "towns: Plots opens",
+  "ok": true,
+  "detail": "PLOT › Aldoria 62,62"
+ },
+ {
+  "name": "towns: All towns lists the town",
+  "ok": true,
+  "detail": "TOWNS   |   |   |   |   |   |   |   |   |   | Aldoria |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   | ← Back |   | ✕ Close |   |   |  "
+ },
+ {
+  "name": "towns: Close closes the menu",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "towns: /town deposit fills the treasury",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "towns: an invited player joins",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "towns: a resident does not get the mayor buttons",
+  "ok": true,
+  "detail": "  |   |   |   |   |   |   |   |   | Residents |   | Treasury |   | Plots |   | All towns |   |   |   |   |   |   |   |   | Leave the town |   |   |   |   |   |   |   | ✕ Close |   |  "
+ },
+ {
+  "name": "towns: the residents menu lists Bob",
+  "ok": true,
+  "detail": "  |   |   |   |   |   |   |   |   |   | Alice | Bob |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   | ← Back |   | ✕ Close |   |   |  "
+ },
+ {
+  "name": "towns: clicking a resident opens his menu with the name in the title",
+  "ok": true,
+  "detail": "RESIDENT › Bob"
+ },
+ {
+  "name": "towns: the mayor can promote him",
+  "ok": true,
+  "detail": "  |   |   |   |   |   |   |   |   | Make assistant |   |   |   | Remove from town |   | Make mayor |   |   |   |   |   | ← Back |   | ✕ Close |   |  "
+ },
+ {
+  "name": "towns: Back from the resident menu returns to the list",
+  "ok": true,
+  "detail": "RESIDENTS"
+ },
+ {
+  "name": "towns: Claim this chunk (menu) claims the chunk next to the town and the treasury pays",
+  "ok": true,
+  "detail": "TOWNS » Done."
+ },
+ {
+  "name": "grief bot: an outsider cannot break a block in the town",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "grief bot: an outsider cannot place a block in the town",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "grief bot: an outsider cannot open a chest in the town",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "grief bot: a resident can open the chest",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "grief bot: a resident can break a block",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "grief bot: a resident can place a block",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "grief bot: after leaving, the same player is locked out",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "towns: the mayor puts a plot on sale",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "towns: a resident buys the plot and the treasury gets the money",
+  "ok": true,
+  "detail": "500000"
+ },
+ {
+  "name": "towns: the plot menu names the plot in the title",
+  "ok": true,
+  "detail": "PLOT › Aldoria 62,62"
+ },
+ {
+  "name": "towns: disband asks for confirmation",
+  "ok": true,
+  "detail": "Confirm › Are you sure?"
+ },
+ {
+  "name": "towns: cancel returns to the town menu and the town still exists",
+  "ok": true,
+  "detail": "TOWN › Duskhold"
+ },
+ {
+  "name": "alliances: a leader asks another town for an alliance",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "alliances: the other leader accepts and they are allies",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "alliances: allies cannot hurt each other",
+  "ok": true,
+  "detail": "health lost 0"
+ },
+ {
+  "name": "alliances: the menu lists the ally",
+  "ok": true,
+  "detail": "DIPLOMACY › Aldoria   |   |   |   |   |   |   |   |   |   | Duskhold |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   | New relation |   | ✕ Close |   |   |  "
+ },
+ {
+  "name": "alliances: clicking a relation opens its menu",
+  "ok": true,
+  "detail": "RELATION › Duskhold"
+ },
+ {
+  "name": "alliances: allies are offered \"End the alliance\" and \"Declare war\" only",
+  "ok": false,
+  "detail": "  |   |   |   | Duskhold |   |   |   |   |   |   |   |   |   |   |   |   |   |   | End the alliance |   |   |   |   |   |   |   |   |   |   |   | ← Back |   | ✕ Close |   |  "
+ }
+]

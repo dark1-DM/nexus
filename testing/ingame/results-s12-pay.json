@@ -1,0 +1,47 @@
+[
+ {
+  "name": "tax: the first run collects from every resident who owes",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "name": "tax: a second run in the same period collects nothing",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "tax: no player was charged twice for a period",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "name": "payroll: the first run pays the salary",
+  "ok": true,
+  "detail": "1 rows, bank 10000"
+ },
+ {
+  "name": "payroll: a second run in the same period pays nothing",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "after tax and payroll: no money move is left open in the journal",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "name": "after tax and payroll: town treasuries add up to the treasury account",
+  "ok": true,
+  "detail": "82000 vs 8200000"
+ },
+ {
+  "name": "after tax and payroll: bank accounts (incl. businesses) add up to the vault",
+  "ok": true,
+  "detail": "500000 vs 50000000"
+ },
+ {
+  "name": "after tax and payroll: /town admin reconcile says clean",
+  "ok": true,
+  "detail": "[01:51:39 INFO]: TOWNS ? Books are clean. Treasuries 820 = account 820 / [01:51:41 INFO]: BANK ? Books are clean: accounts 5,000, vault 5,000, open moves 0."
+ }
+]

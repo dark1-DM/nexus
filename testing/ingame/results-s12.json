@@ -1,0 +1,367 @@
+[
+ {
+  "name": "towns: a founder pays the creation fee and the town exists",
+  "ok": true,
+  "detail": "25000000"
+ },
+ {
+  "name": "towns: the menu title names the town",
+  "ok": true,
+  "detail": "TOWN › Aldoria"
+ },
+ {
+  "name": "towns: the mayor sees claim, unclaim, who-may-join and disband",
+  "ok": true,
+  "detail": "  |   |   |   |   |   |   |   |   | Residents |   | Treasury |   | Plots |   | All towns |   |   | Claim this chunk |   | Unclaim this chunk |   | Who may join |   |   |   |   |   |   |   | Disband the town |   | ✕ Close |   |  "
+ },
+ {
+  "name": "towns: Residents opens",
+  "ok": true,
+  "detail": "RESIDENTS"
+ },
+ {
+  "name": "towns: Back returns to the town menu",
+  "ok": true,
+  "detail": "TOWN › Aldoria"
+ },
+ {
+  "name": "towns: Treasury opens",
+  "ok": true,
+  "detail": "TREASURY"
+ },
+ {
+  "name": "towns: a menu click deposits into the treasury",
+  "ok": true,
+  "detail": "TOWNS » Done."
+ },
+ {
+  "name": "towns: a menu click withdraws again",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "towns: Plots opens",
+  "ok": true,
+  "detail": "PLOT › Aldoria 62,62"
+ },
+ {
+  "name": "towns: All towns lists the town",
+  "ok": true,
+  "detail": "TOWNS   |   |   |   |   |   |   |   |   |   | Aldoria |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   | ← Back |   | ✕ Close |   |   |  "
+ },
+ {
+  "name": "towns: Close closes the menu",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "towns: /town deposit fills the treasury",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "towns: an invited player joins",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "towns: a resident does not get the mayor buttons",
+  "ok": true,
+  "detail": "  |   |   |   |   |   |   |   |   | Residents |   | Treasury |   | Plots |   | All towns |   |   |   |   |   |   |   |   | Leave the town |   |   |   |   |   |   |   | ✕ Close |   |  "
+ },
+ {
+  "name": "towns: the residents menu lists Bob",
+  "ok": true,
+  "detail": "  |   |   |   |   |   |   |   |   |   | Alice | Bob |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   | ← Back |   | ✕ Close |   |   |  "
+ },
+ {
+  "name": "towns: clicking a resident opens his menu with the name in the title",
+  "ok": true,
+  "detail": "RESIDENT › Bob"
+ },
+ {
+  "name": "towns: the mayor can promote him",
+  "ok": true,
+  "detail": "  |   |   |   |   |   |   |   |   | Make assistant |   |   |   | Remove from town |   | Make mayor |   |   |   |   |   | ← Back |   | ✕ Close |   |  "
+ },
+ {
+  "name": "towns: Back from the resident menu returns to the list",
+  "ok": true,
+  "detail": "RESIDENTS"
+ },
+ {
+  "name": "towns: Claim this chunk (menu) claims the chunk next to the town and the treasury pays",
+  "ok": true,
+  "detail": "TOWNS » Done."
+ },
+ {
+  "name": "grief bot: an outsider cannot break a block in the town",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "grief bot: an outsider cannot place a block in the town",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "grief bot: an outsider cannot open a chest in the town",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "grief bot: a resident can open the chest",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "grief bot: a resident can break a block",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "grief bot: a resident can place a block",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "grief bot: after leaving, the same player is locked out",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "towns: the mayor puts a plot on sale",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "towns: a resident buys the plot and the treasury gets the money",
+  "ok": true,
+  "detail": "500000"
+ },
+ {
+  "name": "towns: the plot menu names the plot in the title",
+  "ok": true,
+  "detail": "PLOT › Aldoria 62,62"
+ },
+ {
+  "name": "towns: disband asks for confirmation",
+  "ok": true,
+  "detail": "Confirm › Are you sure?"
+ },
+ {
+  "name": "towns: cancel returns to the town menu and the town still exists",
+  "ok": true,
+  "detail": "TOWN › Duskhold"
+ },
+ {
+  "name": "alliances: a leader asks another town for an alliance",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "alliances: the other leader accepts and they are allies",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "alliances: control, two neutral players can hurt each other on open ground (so the hit test works)",
+  "ok": false,
+  "detail": "health lost 0 20->20 MBAT » You are in combat with Bob! Don't log out for 15s. AB:⚔ In combat » 15s AB:⚔ In combat » 15s AB:⚔ In combat » 15s"
+ },
+ {
+  "name": "alliances: allies cannot hurt each other",
+  "ok": true,
+  "detail": "health lost 0"
+ },
+ {
+  "name": "alliances: the menu lists the ally",
+  "ok": true,
+  "detail": "DIPLOMACY › Aldoria   |   |   |   |   |   |   |   |   |   | Duskhold |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   | New relation |   | ✕ Close |   |   |  "
+ },
+ {
+  "name": "alliances: clicking a relation opens its menu",
+  "ok": true,
+  "detail": "RELATION › Duskhold"
+ },
+ {
+  "name": "alliances: allies are offered \"End the alliance\" only",
+  "ok": true,
+  "detail": "  |   |   |   | Duskhold |   |   |   |   |   |   |   |   |   |   |   |   |   |   | End the alliance |   |   |   |   |   |   |   |   |   |   |   | ← Back |   | ✕ Close |   |  "
+ },
+ {
+  "name": "alliances: ending the alliance goes through a confirmation and leaves them neutral",
+  "ok": true,
+  "detail": "ALLIANCES » The alliance is over."
+ },
+ {
+  "name": "alliances: New relation lists the other town",
+  "ok": true,
+  "detail": "PICK A GUILD OR TOWN   |   |   |   |   |   |   |   |   |   | Duskhold |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   | ← Back |   | ✕ Close |   |   |  "
+ },
+ {
+  "name": "alliances: a neutral relation offers an alliance or war",
+  "ok": true,
+  "detail": "  |   |   |   | Duskhold |   |   |   |   |   | Ask for an alliance |   |   |   |   |   |   |   |   |   |   | Declare war |   |   |   |   |   |   |   |   |   | ← Back |   | ✕ Close |   |  "
+ },
+ {
+  "name": "alliances: war needs a confirmation",
+  "ok": true,
+  "detail": "Confirm › Are you sure?"
+ },
+ {
+  "name": "alliances: confirming declares war",
+  "ok": true,
+  "detail": "ALLIANCES » You declared war."
+ },
+ {
+  "name": "alliances: at war the damage goes through",
+  "ok": true,
+  "detail": "health lost 10.037313 20->9.962687 COMBAT » You are in combat with Dave! Don't log out for 15s. AB:⚔ In combat » 15s AB:⚔ In combat » 15s"
+ },
+ {
+  "name": "alliances: a truce cannot be offered right away",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "businesses: a founder pays the fee from the bank and the business exists",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "businesses: the menu title names the business",
+  "ok": true,
+  "detail": "BUSINESS › Acme"
+ },
+ {
+  "name": "businesses: the owner sees the owner buttons",
+  "ok": true,
+  "detail": "  |   |   |   |   |   |   |   |   | Employees |   | Business account |   | Hiring |   | All businesses |   |   | Close the business |   |   |   |   |   |   |   |   |   |   |   | ✕ Close |   |   |   |  "
+ },
+ {
+  "name": "businesses: the account menu names the business",
+  "ok": true,
+  "detail": "ACCOUNT › Acme"
+ },
+ {
+  "name": "businesses: a menu click moves bank money into the account",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "businesses: Back returns to the business menu",
+  "ok": true,
+  "detail": "BUSINESS › Acme"
+ },
+ {
+  "name": "businesses: a player joins a hiring business",
+  "ok": true,
+  "detail": "ALLIANCES » You are now allied with Duskhold.\nCOMBAT » Your new-player protection has ended. You can now fight and be attacked.\nAB:+2 Defense XP (2/100)\nCOMBAT » You are in combat with Carol! Don't log out for 15s.\nAB:⚔ In combat » 15s\nAB:+2 Defense XP (4/100)\nAB:⚔ In combat » 15s\nAB:+2 Defense XP (6/100)\nAB:⚔ In combat » 15s\nAB:⚔ In combat » 14s\nAB:⚔ In combat » 13s\nAB:⚔ In combat » 12s\nAB:⚔ In c"
+ },
+ {
+  "name": "businesses: the employees menu lists Bob",
+  "ok": true,
+  "detail": "  |   |   |   |   |   |   |   |   |   | Eve | Bob |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   | ← Back |   | ✕ Close |   |   |  "
+ },
+ {
+  "name": "businesses: an employee menu names the employee",
+  "ok": true,
+  "detail": "EMPLOYEE › Bob"
+ },
+ {
+  "name": "businesses: the owner can set a salary and fire",
+  "ok": true,
+  "detail": "  |   |   |   |   |   |   |   |   | Set the salary |   |   |   |   |   | Fire |   |   |   |   |   | ← Back |   | ✕ Close |   |  "
+ },
+ {
+  "name": "businesses: an employee sees no owner buttons",
+  "ok": true,
+  "detail": "  |   |   |   |   |   |   |   |   | Employees |   | Business account |   |   |   | All businesses |   |   |   |   | Leave the business |   |   |   |   |   |   |   |   |   | ✕ Close |   |   |   |  "
+ },
+ {
+  "name": "events: an admin starts an event",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "events: kills by a player are scored",
+  "ok": true,
+  "detail": "score 8"
+ },
+ {
+  "name": "events: the menu lists both events",
+  "ok": true,
+  "detail": "  |   |   |   |   |   |   |   |   |   | Mob Hunt | Lumberjack Cup |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   | ✕ Close |   |   |   |  "
+ },
+ {
+  "name": "events: the leaderboard shows the scorer",
+  "ok": true,
+  "detail": "LEADERBOARD › Mob Hunt    |   |   |   |   |   |   |   |   |   | #1 Alice |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   | ← Back |   | ✕ Close |   |   |  "
+ },
+ {
+  "name": "events: Back returns to the event list",
+  "ok": true,
+  "detail": "EVENTS "
+ },
+ {
+  "name": "events: ending pays the winner once",
+  "ok": true,
+  "detail": "5000000"
+ },
+ {
+  "name": "events: a second stop pays nothing more",
+  "ok": true,
+  "detail": "5000000"
+ },
+ {
+  "name": "events: a finished event shows its last results",
+  "ok": true,
+  "detail": "LEADERBOARD › Lumberjack Cup    |   |   |   |   |   |   |   |   |   | #1 Seed1 | #2 Seed2 | #3 Seed3 | #4 Seed4 | #5 Seed5 | #6 Seed6 | #7 Seed7 |   |   | #8 Seed8 | #9 Seed9 | #10 Seed10 | #11 Seed11 | #12 Seed12 | #13 Seed13 | #14 Seed14 |   |   | #15 Seed15 | #16 Seed16 | #17 Seed17 | #18 Seed18 | #19 Seed19 | #20 Seed20 | #21 Seed21 |   |   |   |   |   |   |   |   |   |   |   |   |   | ← Back "
+ },
+ {
+  "name": "events: the first page holds a full page of 21 entries",
+  "ok": true,
+  "detail": "21"
+ },
+ {
+  "name": "events: the next page holds the other 9",
+  "ok": true,
+  "detail": "9 (Next page →)"
+ },
+ {
+  "name": "exploits: shift, number key, drop, double and middle clicks in the town menu take or move nothing",
+  "ok": true,
+  "detail": "bread64,bread64,diamond64,diamond_sword1,diamond_sword1,diamond_sword1,diamond_sword1,diamond_sword1,diamond_sword1,diamond_sword1,diamond_sword1,iron_ingot2,stone_axe1,stone_axe1,stone_axe1,stone_axe1,stone_axe1,stone_axe1,stone_axe1,stone_pickaxe1,stone_pickaxe1,stone_pickaxe1,stone_pickaxe1,stone_pickaxe1,stone_pickaxe1,stone_pickaxe1,stone_sword1,stone_sword1,stone_sword1,stone_sword1,stone_sw"
+ },
+ {
+  "name": "exploits: an employee cannot trigger owner buttons with odd clicks",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "server log: no errors from the four new plugins",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "after the functional part: no money move is left open in the journal",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "name": "after the functional part: town treasuries add up to the treasury account",
+  "ok": true,
+  "detail": "80000 vs 8000000"
+ },
+ {
+  "name": "after the functional part: bank accounts (incl. businesses) add up to the vault",
+  "ok": true,
+  "detail": "500000 vs 50000000"
+ },
+ {
+  "name": "after the functional part: /town admin reconcile says clean",
+  "ok": true,
+  "detail": "[01:50:57 INFO]: TOWNS ? Books are clean. Treasuries 800 = account 800 / [01:50:59 INFO]: BANK ? Books are clean: accounts 5,000, vault 5,000, open moves 0."
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "name": "restart: no double tax rows",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "name": "restart: no double payroll rows",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "name": "restart: no money move is left open in the journal",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "name": "restart: town treasuries add up to the treasury account",
+  "ok": true,
+  "detail": "2800000 vs 280000000"
+ },
+ {
+  "name": "restart: bank accounts (incl. businesses) add up to the vault",
+  "ok": true,
+  "detail": "500000 vs 50000000"
+ },
+ {
+  "name": "restart: /town admin reconcile says clean",
+  "ok": true,
+  "detail": "[02:23:53 INFO]: TOWNS ? Books are clean. Treasuries 28,000 = account 28,000 / [02:23:55 INFO]: BANK ? Books are clean: accounts 5,000, vault 5,000, open moves 0."
+ }
+]
