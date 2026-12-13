@@ -4,7 +4,7 @@ A modular, from-scratch plugin ecosystem for Paper Survival Multiplayer servers.
 separate JAR built on one shared library, **NexusCore**, plus the shared menu plugin **NexusMenus**, so storage,
 messages, menus, teleports and integrations behave the same everywhere.
 
-Release candidate 2.0.0 (the JARs are still named 2.0.0-SNAPSHOT): 70 modules (NexusCore, NexusMenus and 68 plugins) built from one source tree. The plugins are independent
+Release candidate 2.0.0 (the JARs are still named 2.0.0-SNAPSHOT): 75 modules (NexusCore, NexusMenus and 73 plugins) built from one source tree. The plugins are independent
 JARs; install the ones you want. Each has a guide in [documentation](documentation/).
 
 | Group | Plugins |
@@ -16,6 +16,7 @@ JARs; install the ones you want. Each has a guide in [documentation](documentati
 | Progression | NexusOrigins, NexusSkills, NexusJobs, NexusClasses, NexusTalents, NexusEnchants, NexusForge, NexusMagic, NexusItems, NexusQuests |
 | World and professions | NexusStructures, NexusExploration, NexusPets, NexusMounts, NexusFarming, NexusFishing, NexusMines, NexusAlchemy, NexusCooking |
 | Combat and endgame | NexusCombat, NexusBosses, NexusDungeons, NexusDuels, NexusGraves |
+| Servers and display | NexusNPC, NexusHolograms, NexusPortals, NexusLeaderboards, NexusScoreboard |
 | Community | NexusVotes, NexusRelationships, NexusMentors |
 | Operations | NexusModeration, NexusAntiExploit, NexusAnalytics, NexusDiscord |
 
@@ -94,6 +95,7 @@ none).
 - [NexusJobs guide](documentation/NexusJobs.md) – jobs, payments, salaries, limits, Jobs Reborn import
 - [NexusItems guide](documentation/NexusItems.md) – custom items, abilities, recipes, other plugins' items
 - [NexusCosmetics guide](documentation/NexusCosmetics.md), [NexusDiscord guide](documentation/NexusDiscord.md), [NexusAdmin guide](documentation/NexusAdmin.md)
+- [NexusNPC guide](documentation/NexusNPC.md), [NexusHolograms guide](documentation/NexusHolograms.md), [NexusPortals guide](documentation/NexusPortals.md), [NexusLeaderboards guide](documentation/NexusLeaderboards.md), [NexusScoreboard guide](documentation/NexusScoreboard.md)
 - [Permissions](documentation/PERMISSIONS.md)
 - [Developer guide](documentation/DEVELOPER.md) – using the Nexus API in a plugin
 - [Release notes and test status](documentation/RELEASE.md)

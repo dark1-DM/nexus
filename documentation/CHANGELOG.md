@@ -1,5 +1,11 @@
 # Changelog
 
+## CookieSMP expansion: NPC, Holograms, Portals, Leaderboards, Scoreboard
+
+New modules: NexusNPC, NexusHolograms, NexusPortals, NexusLeaderboards, NexusScoreboard. See their pages.
+- NexusCore: `TextPlaceholders.apply` expands `%nexus_...%` without PlaceholderAPI plus PlaceholderAPI text, for plugins that draw text outside the chat.
+- Merged into the 2.0.0 release candidate on top of Stage 11; built on Core API 10.
+
 ## Stage 11 - Hardening and release candidate (2026-12-14)
 
 No new plugins. All 70 modules built from one tree, the hardening branch merged in, and the whole set run together on Paper 26.3 with MariaDB. Details and test status: `RELEASE.md`.
