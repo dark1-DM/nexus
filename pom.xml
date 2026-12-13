@@ -63,6 +63,7 @@
         <module>NexusPluginManager</module>
         <module>NexusHolograms</module>
         <module>NexusLeaderboards</module>
+        <module>NexusPortals</module>
     </modules>
 
     <properties>

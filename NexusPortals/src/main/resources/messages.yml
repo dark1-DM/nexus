@@ -1,0 +1,69 @@
+# NexusPortals messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>PORTAL</bold></gradient> <dark_gray>» </dark_gray>"
+
+portal:
+  no-permission: "<prefix><#FF5C7A>You are not allowed to use this portal."
+  cooldown: "<prefix><#FFB84D>This portal is cooling down for another <white><time><#FFB84D>."
+  no-destination: "<prefix><#FFB84D>This portal leads nowhere right now. Tell a staff member."
+  unsafe: "<prefix><#FFB84D>The other side is not safe at the moment, so you stayed here."
+wand:
+  name: "<#4F8CFF>Portal wand"
+  lore: ["<gray>Left-click: first corner", "<gray>Right-click: second corner"]
+  first: "<prefix><gray>First corner set at <white><x> <y> <z><gray>."
+  second: "<prefix><gray>Second corner set at <white><x> <y> <z><gray>."
+  given: "<prefix><gray>You got the portal wand."
+done:
+  created: "<prefix><gray>Created portal <white><name><gray>. Set where it leads with <white>/portal setdest <name> here<gray>."
+  deleted: "<prefix><gray>Deleted portal <white><name><gray>."
+  edited: "<prefix><gray>Saved <white><name><gray>."
+error:
+  unknown: "<prefix><#FFB84D>There is no portal called <white><name><#FFB84D>."
+  exists: "<prefix><#FFB84D>A portal called <white><name> <#FFB84D>already exists."
+  bad-name: "<prefix><#FFB84D>Names use letters, digits, - and _ and are at most 32 characters."
+  bad-value: "<prefix><#FFB84D>That value is not allowed."
+  too-many: "<prefix><#FFB84D>A limit was reached (500 portals, 10 commands per portal)."
+  too-big: "<prefix><#FFB84D>That area is too large (at most <max> blocks)."
+  no-selection: "<prefix><#FFB84D>Select two corners in one world with the wand first (/portal wand)."
+  no-region: "<prefix><#FFB84D>NexusWorld has no box region called <white><region> <#FFB84D>in this world."
+  no-world: "<prefix><#FFB84D>There is no loaded world called <white><world><#FFB84D>."
+  no-spawn: "<prefix><#FFB84D>NexusSpawn has no spawn called <white><spawn><#FFB84D>."
+list:
+  entry: "<prefix><white><name> <gray>in <world> (<min> to <max>) to <destination>, enabled <enabled>"
+info:
+  head: "<prefix><white><name> <gray>in <world>, <min> to <max>, to <white><destination><gray>, permission <white><permission><gray>, cooldown <white><cooldown>s<gray>, warm-up <white><warmup>s<gray>, safe check <white><safe><gray>, enabled <white><enabled>"
+  command: "<dark_gray>  <n>. <white><line>"
+reloaded: "<prefix><gray>Reloaded."
+editor:
+  saved: "<prefix><gray>Saved."
+  bad-value: "<prefix><#FFB84D>That did not work."
+  prompt-world: "<prefix><gray>Type the name of the world, or <white>cancel<gray>."
+  prompt-spawn: "<prefix><gray>Type the name of the NexusSpawn spawn, or <white>cancel<gray>."
+  prompt-permission: "<prefix><gray>Type the permission, <white>none<gray> to remove it, or <white>cancel<gray>."
+  prompt-command: "<prefix><gray>Type the command (without the slash), or <white>cancel<gray>."
+  confirm-delete: "Delete <name>?"
+
+commands:
+  portal:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusPortals</bold></gradient> <dark_gray>- commands"
+    wand: {usage: "/<label> wand", description: "get the selection wand"}
+    create: {usage: "/<label> create <name> [region <id>]", description: "make a portal from your selection or a NexusWorld region"}
+    redefine: {usage: "/<label> redefine <name>", description: "move a portal to your current selection"}
+    delete: {usage: "/<label> delete <name>", description: "delete a portal"}
+    list: {usage: "/<label> list", description: "open the portal list"}
+    edit: {usage: "/<label> edit <name>", description: "open the editor"}
+    info: {usage: "/<label> info <name>", description: "show a portal's settings"}
+    tp: {usage: "/<label> tp <name>", description: "go to a portal"}
+    setdest: {usage: "/<label> setdest <name> <here|world <w>|spawn <s>|none>", description: "where it leads"}
+    permission: {usage: "/<label> permission <name> <permission|none>", description: "who may use it"}
+    cooldown: {usage: "/<label> cooldown <name> <seconds>", description: "time between uses per player"}
+    warmup: {usage: "/<label> warmup <name> <seconds>", description: "standing time before the teleport"}
+    safe: {usage: "/<label> safe <name> <true|false>", description: "check the other side is safe"}
+    enable: {usage: "/<label> enable <name>", description: "turn a portal on"}
+    disable: {usage: "/<label> disable <name>", description: "turn a portal off"}
+    particle: {usage: "/<label> particle <name> <particle|none>", description: "outline particles"}
+    sound: {usage: "/<label> sound <name> <sound|none>", description: "sound when used"}
+    message: {usage: "/<label> message <name> <text|none>", description: "message when used"}
+    addcommand: {usage: "/<label> addcommand <name> <command>", description: "run a command when used"}
+    delcommand: {usage: "/<label> delcommand <name> <number>", description: "remove a command"}
+    clearcommands: {usage: "/<label> clearcommands <name>", description: "remove all commands"}
+    reload: {usage: "/<label> reload", description: "reload the plugin"}

@@ -1,0 +1,110 @@
+# NexusPortals menus. Never use '.' as an item key.
+list:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>PORTALS</bold></gradient> <dark_gray>› <gray>(<page>/<pages>)"
+  permission: "nexusportals.admin"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<###C###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'C': {preset: close}
+  entry-item:
+    name: "<white><name>"
+    lore:
+      - "<gray><world> <min> to <max>"
+      - "<gray>To: <white><destination>"
+      - "<gray>Cooldown: <white><cooldown>s <dark_gray>| <gray>Commands: <white><commands>"
+      - ""
+      - "<#4F8CFF>Click to edit"
+      - "<#4F8CFF>Shift-click to go there"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No portals yet"
+    lore: ["<gray>Select two corners with /portal wand,", "<gray>then /portal create <name>"]
+
+editor:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>PORTAL</bold></gradient> <dark_gray>› <gray><name>"
+  permission: "nexusportals.admin.edit"
+  layout:
+    - "a#######b"
+    - "#H#W#S#I#"
+    - "#C#M#E#P#"
+    - "#A#X#R#T#"
+    - "#########"
+    - "B###D###Z"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C':
+      material: CLOCK
+      action: cooldown
+      name: "<#4F8CFF>Cooldown: <white><cooldown>s"
+      lore: ["<gray>Time before the same player can use it again", "", "<#4F8CFF>Click to change"]
+    'H':
+      material: ENDER_PEARL
+      action: dest-here
+      name: "<#4F8CFF>Destination: where you stand"
+      lore: ["<gray>Now: <white><destination>", "", "<#4F8CFF>Click to use your position"]
+    'W':
+      material: GRASS_BLOCK
+      action: dest-world
+      name: "<#4F8CFF>Destination: a world's spawn"
+      lore: ["<gray>Now: <white><destination>", "", "<#4F8CFF>Click and type a world name"]
+    'S':
+      material: RED_BED
+      action: dest-spawn
+      name: "<#4F8CFF>Destination: a NexusSpawn spawn"
+      lore: ["<gray>Now: <white><destination>", "", "<#4F8CFF>Click and type a spawn name"]
+    'I':
+      material: COMPASS
+      action: teleport
+      name: "<#4F8CFF>Go to the portal"
+    'M':
+      material: SPYGLASS
+      action: warmup
+      name: "<#4F8CFF>Warm-up: <white><warmup>s"
+      lore: ["<gray>Standing time before teleporting", "", "<#4F8CFF>Click to change"]
+    'E':
+      material: LEVER
+      action: enabled
+      name: "<#4F8CFF>Enabled: <white><enabled>"
+      lore: ["<#4F8CFF>Click to switch"]
+    'P':
+      material: IRON_BARS
+      action: permission
+      name: "<#4F8CFF>Permission: <white><permission>"
+      lore: ["<#4F8CFF>Click and type a permission, or none"]
+    'A':
+      material: FEATHER
+      action: safe
+      name: "<#4F8CFF>Safe destination check: <white><safe>"
+      lore: ["<gray>Refuses destinations where a player would", "<gray>suffocate or fall into lava or the void", "", "<#4F8CFF>Click to switch"]
+    'X':
+      material: FIREWORK_STAR
+      action: particle
+      name: "<#4F8CFF>Particles: <white><particle>"
+      lore: ["<#4F8CFF>Click to change"]
+    'R':
+      material: COMMAND_BLOCK
+      action: add-command
+      name: "<#4F8CFF>Add a command (<commands>)"
+      lore: ["<gray>Start with [player] to run it as the player,", "<gray>otherwise it runs as the console.", "<gray><player> is replaced by the name.", "", "<#4F8CFF>Click and type a command"]
+    'T':
+      material: BARRIER
+      action: clear-commands
+      name: "<#4F8CFF>Remove all commands"
+    'Z': {preset: close}
+    'D':
+      material: LAVA_BUCKET
+      action: delete
+      name: "<#FF5C7A>Delete this portal"
