@@ -4,7 +4,8 @@ Multi-server layer over the shared Nexus database: server registry, signed messa
 
 ## Needs
 - NexusCore on **MySQL/MariaDB** (`database.type: mysql`). On SQLite a server only sees itself (a warning is logged).
-- The same `security.secret` on every server. Messages carry an HMAC-SHA256 signature; unsigned, forged, replayed or out-of-date messages are dropped and counted. An empty secret works for one server only and logs a warning.
+- The same `security.secret` on every server, at least 32 characters. Messages carry an HMAC-SHA256 signature; unsigned, forged, replayed or out-of-date messages are dropped and counted.
+- `security.authentication` (default `true`): with it on, NexusNetwork does not start unless the secret is set and strong enough (32 or more characters, not a placeholder, at least 10 different characters). The error in the console never prints the configured secret; it prints a freshly generated one you can copy. On MySQL/MariaDB signing is required whatever this key says. Only a single server on SQLite can set it to `false`. A `/network reload` with a weak secret is ignored and the old settings stay.
 - Transfers need `accepts-transfers=true` in `server.properties` of the target and `server.connect-host` set in config.yml.
 
 ## Commands
