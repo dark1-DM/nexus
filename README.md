@@ -26,6 +26,11 @@ The full roadmap (21 plugins in six phases) is in the plan document. Phase 1 (Ne
 | NexusCosmetics | Phase 5 – new: particles, trails, join/kill/victory effects, pets, previews, buying |
 | NexusDiscord | Phase 5 – new: Discord through DiscordSRV or webhooks, announcements, staff log, status message, Discord commands |
 | NexusAdmin | Phase 5 – new: `/nexus admin` dashboard for players, every plugin, integrations, database, log and debug tools |
+| NexusNPC | CookieSMP expansion: player and mob NPCs, click actions, dialogs, Citizens import |
+| NexusHolograms | CookieSMP expansion: text and item holograms, per-player visibility, DecentHolograms import |
+| NexusPortals | CookieSMP expansion: box portals between worlds and spawns |
+| NexusLeaderboards | CookieSMP expansion: kill/death/streak tracking and rankings with placeholders and holograms |
+| NexusScoreboard | CookieSMP expansion: sidebar and tab text with layouts per world and permission |
 | Shop admin editor, integration testing | Stage 10 – done |
 | Integrations, Bedrock, performance, security | Phase 6 – WorldEdit claim selections, BlueMap markers, DecentHolograms crate holograms; tested live with 17 external plugins, a Bedrock client, 40 players and a security pass |
 | NexusParty | Social plugins (2.0) – new: parties, party chat, friendly-fire control, teleports, open parties, GUI |
@@ -106,6 +111,7 @@ none).
 - [NexusJobs guide](documentation/NexusJobs.md) – jobs, payments, salaries, limits, Jobs Reborn import
 - [NexusItems guide](documentation/NexusItems.md) – custom items, abilities, recipes, other plugins' items
 - [NexusCosmetics guide](documentation/NexusCosmetics.md), [NexusDiscord guide](documentation/NexusDiscord.md), [NexusAdmin guide](documentation/NexusAdmin.md)
+- [NexusNPC guide](documentation/NexusNPC.md), [NexusHolograms guide](documentation/NexusHolograms.md), [NexusPortals guide](documentation/NexusPortals.md), [NexusLeaderboards guide](documentation/NexusLeaderboards.md), [NexusScoreboard guide](documentation/NexusScoreboard.md)
 - [Permissions](documentation/PERMISSIONS.md)
 - [Developer guide](documentation/DEVELOPER.md) – using the Nexus API in a plugin
 - [Changelog / test report](documentation/CHANGELOG.md)
