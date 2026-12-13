@@ -35,6 +35,7 @@ public final class ClaimService {
     private final NexusClaims plugin;
     private final NexusAPI nexus;
     private final ClaimRepository repository;
+    private final ClaimMoney money;
     private ClaimSettings settings;
     private final Map<ChunkPos, Claim> index = new HashMap<>();
     private final Map<String, Claim> byId = new LinkedHashMap<>();
@@ -56,10 +57,19 @@ public final class ClaimService {
         this.nexus = nexus;
         this.repository = repository;
         this.settings = settings;
+        this.money = new ClaimMoney(nexus, repository, plugin.getLogger());
+    }
+
+    ClaimMoney money() {
+        return money;
     }
 
     /** Loads every claim from the database. Blocking; called once on enable. */
     public void loadAll() throws SQLException {
+        int empty = repository.deleteEmptyClaims(); // left behind when a crash came between a refund and the claim row's removal
+        if (empty > 0) {
+            plugin.getLogger().info("Removed " + empty + " claim(s) without chunks.");
+        }
         index.clear();
         byId.clear();
         for (Claim c : repository.loadAll(settings.defaultFlags())) {
@@ -236,18 +246,27 @@ public final class ClaimService {
         if (!nexus.economy().isAvailable()) {
             return java.util.concurrent.CompletableFuture.completedFuture(BuyResult.ECONOMY_UNAVAILABLE);
         }
-        if (!nexus.economy().has(player, total) || !nexus.economy().withdraw(player, total).success()) {
+        if (!nexus.economy().has(player, total)) {
             return java.util.concurrent.CompletableFuture.completedFuture(BuyResult.NOT_ENOUGH_MONEY);
         }
         UUID uuid = player.getUniqueId();
-        return changeExtra(uuid, true, amount, false).handle((v, error) -> {
-            if (error != null) {
-                plugin.getLogger().warning("Could not save bought chunks of " + player.getName() + "; refunding: " + error.getMessage());
-                nexus.economy().deposit(plugin.getServer().getOfflinePlayer(uuid), total);
-                return BuyResult.ERROR;
+        java.util.concurrent.CompletableFuture<BuyResult> out = new java.util.concurrent.CompletableFuture<>();
+        // payment and the saved blocks are one journal entry (durable transaction id); a crash in between is settled on the next start
+        money.blocks(uuid, amount, total).whenComplete((error, failure) -> plugin.getServer().getScheduler().runTask(plugin, () -> {
+            if (failure != null) {
+                plugin.getLogger().warning("Could not buy chunks for " + player.getName() + ": " + failure.getMessage());
+                out.complete(BuyResult.ERROR);
+            } else if (error.isEmpty()) {
+                int[] now = extra.get(uuid);
+                if (now != null) {
+                    now[1] += amount;
+                }
+                out.complete(BuyResult.BOUGHT);
+            } else {
+                out.complete(error.equals("Insufficient funds") ? BuyResult.NOT_ENOUGH_MONEY : BuyResult.ERROR);
             }
-            return BuyResult.BOUGHT;
-        });
+        }));
+        return out;
     }
 
     // ------------------------------------------------------------------ other plugins' protected areas
@@ -387,6 +406,14 @@ public final class ClaimService {
     }
 
     private ClaimResult claim(Player player, ChunkPos pos, boolean server, boolean prepaid) {
+        return claim(player, pos, server, prepaid, null);
+    }
+
+    /**
+     * @param collect when not null (claiming an area) the new chunks are collected here and stored by the caller together with
+     *                the payment; when null a paid chunk is stored by its own purchase transaction
+     */
+    private ClaimResult claim(Player player, ChunkPos pos, boolean server, boolean prepaid, List<ClaimMoney.Added> collect) {
         if (!server && settings.isWorldDisabled(pos.world())) {
             return ClaimResult.WORLD_DISABLED;
         }
@@ -433,29 +460,51 @@ public final class ClaimService {
                 if (!nexus.economy().has(player, cost)) {
                     return ClaimResult.NOT_ENOUGH_MONEY;
                 }
-                EconomyResult paid = nexus.economy().withdraw(player, cost);
-                if (!paid.success()) {
-                    return ClaimResult.NOT_ENOUGH_MONEY;
-                }
             }
         }
         boolean created = target == null;
+        boolean journaled = cost > 0 || collect != null; // the purchase transaction writes the claim row and the chunk
         if (created) {
             String name = nextName(owner);
             target = new Claim(UUID.randomUUID().toString(), owner, server ? null : player.getName(), name,
                     pos.world(), System.currentTimeMillis());
             target.parseFlags(null, settings.defaultFlags());
             byId.put(target.id(), target);
-            save(target);
+            if (!journaled) {
+                save(target);
+            }
         } else if (!server && !player.getName().equals(target.ownerName())) {
             target.setOwner(owner, player.getName());
             save(target);
         }
         target.addChunk(pos);
         index.put(pos, target);
-        Claim finalTarget = target;
-        repository.addChunk(target, pos).exceptionally(e -> logError("save chunk of claim " + finalTarget.shortId(), e));
+        ClaimMoney.Added added = new ClaimMoney.Added(target, pos, created);
+        if (collect != null) {
+            collect.add(added);
+        } else if (cost > 0) {
+            String error = money.purchase(owner, cost, List.of(added));
+            if (!error.isEmpty()) {
+                revert(List.of(added));
+                return error.equals("Insufficient funds") ? ClaimResult.NOT_ENOUGH_MONEY : ClaimResult.ECONOMY_UNAVAILABLE;
+            }
+        } else {
+            Claim finalTarget = target;
+            repository.addChunk(target, pos).exceptionally(e -> logError("save chunk of claim " + finalTarget.shortId(), e));
+        }
         return created ? ClaimResult.CLAIMED : ClaimResult.EXTENDED;
+    }
+
+    /** Takes tentatively added chunks out of memory again (the purchase did not go through). */
+    private void revert(List<ClaimMoney.Added> added) {
+        for (int i = added.size() - 1; i >= 0; i--) {
+            ClaimMoney.Added a = added.get(i);
+            a.claim().removeChunk(a.pos());
+            index.remove(a.pos());
+            if (a.created()) {
+                byId.remove(a.claim().id());
+            }
+        }
     }
 
     // ------------------------------------------------------------------ claiming an area (WorldEdit selection)
@@ -530,25 +579,30 @@ public final class ClaimService {
         if (check.problem() != null || check.toClaim().isEmpty()) {
             return check;
         }
-        if (check.cost() > 0) {
-            EconomyResult paid = nexus.economy().withdraw(player, check.cost());
-            if (!paid.success()) {
-                return new AreaCheck(check.toClaim(), check.alreadyYours(), check.cost(), ClaimResult.NOT_ENOUGH_MONEY, null);
+        List<ClaimMoney.Added> added = new ArrayList<>();
+        for (ChunkPos pos : check.toClaim()) {
+            ClaimResult r = claim(player, pos, false, true, added);
+            if (!r.success()) {
+                // Can only happen if something changed between the check and now. Nothing has been paid yet: undo it all.
+                revert(added);
+                plugin.getLogger().warning("Claiming " + player.getName() + "'s selection stopped at " + pos + ": " + r);
+                return new AreaCheck(check.toClaim(), check.alreadyYours(), check.cost(), r, pos);
             }
         }
-        int done = 0;
-        for (ChunkPos pos : check.toClaim()) {
-            ClaimResult r = claim(player, pos, false, true);
-            if (!r.success()) {
-                // Can only happen if something changed between the check and now; pay back the chunks not claimed.
-                double back = settings.costPerChunk() * (check.toClaim().size() - done);
-                if (back > 0) {
-                    nexus.economy().deposit(player, back);
-                }
-                plugin.getLogger().warning("Claiming " + player.getName() + "'s selection stopped at " + pos + ": " + r);
-                break;
+        if (check.cost() > 0) {
+            String error = money.purchase(player.getUniqueId(), check.cost(), added);
+            if (!error.isEmpty()) {
+                revert(added);
+                return new AreaCheck(check.toClaim(), check.alreadyYours(), check.cost(),
+                        error.equals("Insufficient funds") ? ClaimResult.NOT_ENOUGH_MONEY : ClaimResult.ECONOMY_UNAVAILABLE, null);
             }
-            done++;
+        } else {
+            for (ClaimMoney.Added a : added) {
+                if (a.created()) {
+                    save(a.claim());
+                }
+                repository.addChunk(a.claim(), a.pos()).exceptionally(e -> logError("save chunk of claim " + a.claim().shortId(), e));
+            }
         }
         return check;
     }
@@ -622,7 +676,6 @@ public final class ClaimService {
         }
         c.removeChunk(pos);
         index.remove(pos);
-        repository.removeChunk(pos).exceptionally(e -> logError("remove chunk " + pos, e));
         // Sub-claims reaching into the chunk no longer lie inside the claim.
         for (SubClaim sub : List.copyOf(c.subclaims())) {
             if (sub.minX() >> 4 <= pos.x() && sub.maxX() >> 4 >= pos.x()
@@ -631,7 +684,7 @@ public final class ClaimService {
                 repository.deleteSubclaim(sub).exceptionally(e -> logError("delete sub-claim " + sub.name(), e));
             }
         }
-        refund(c, 1);
+        settleRemoval(c, List.of(pos));
         if (c.chunks().isEmpty()) {
             removeClaim(c);
             return ClaimResult.DELETED;
@@ -647,7 +700,7 @@ public final class ClaimService {
         if (!isOwnerOrAdmin(actor, c)) {
             return ClaimResult.NO_PERMISSION;
         }
-        refund(c, c.chunks().size());
+        settleRemoval(c, List.copyOf(c.chunks()));
         removeClaim(c);
         return ClaimResult.DELETED;
     }
@@ -661,19 +714,27 @@ public final class ClaimService {
         repository.deleteClaim(c).exceptionally(e -> logError("delete claim " + c.shortId(), e));
     }
 
-    /** Refund for {@code chunks} chunks, credited to the owner (online or offline). Returns the amount. */
-    private double refund(Claim c, int chunks) {
-        if (c.isServerClaim() || settings.costPerChunk() <= 0 || settings.refundPercent() <= 0 || !nexus.economy().isAvailable()) {
-            return 0;
+    /**
+     * Removes the chunk rows of {@code chunks} (already gone from memory) and pays the refund, as one durable transaction.
+     * The refund is only paid when this call deleted the rows, so repeating it, or a crash and a retry, cannot pay twice.
+     */
+    private void settleRemoval(Claim c, List<ChunkPos> chunks) {
+        if (chunks.isEmpty()) {
+            return;
         }
-        double amount = settings.costPerChunk() * chunks * settings.refundPercent() / 100.0;
-        OfflinePlayer owner = plugin.getServer().getOfflinePlayer(c.owner());
-        EconomyResult r = nexus.economy().deposit(owner, amount);
-        if (!r.success()) {
-            plugin.getLogger().warning("Could not refund " + amount + " to " + c.ownerName() + ": " + r.error());
-            return 0;
+        boolean refundable = !c.isServerClaim() && c.owner() != null && settings.costPerChunk() > 0 && settings.refundPercent() > 0
+                && nexus.economy().isAvailable();
+        if (refundable) {
+            double amount = settings.costPerChunk() * chunks.size() * settings.refundPercent() / 100.0;
+            ClaimMoney.Refund r = money.refund(c.owner(), amount, c, chunks);
+            if (r != ClaimMoney.Refund.FAILED) {
+                return; // paid, or the rows were already gone and so was the refund
+            }
+            plugin.getLogger().warning("Could not refund " + amount + " to " + c.ownerName() + "; the chunks are removed without a refund.");
         }
-        return amount;
+        for (ChunkPos pos : chunks) {
+            repository.removeChunk(pos).exceptionally(e -> logError("remove chunk " + pos, e));
+        }
     }
 
     public double refundFor(int chunks) {
