@@ -63,13 +63,22 @@ public class NexusNetwork extends JavaPlugin implements Listener {
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
-        network = new NetworkService(this, store, NetworkSettings.from(config, "server-" + getServer().getPort()), System::currentTimeMillis);
+        try {
+            network = new NetworkService(this, store, NetworkSettings.from(config, "server-" + getServer().getPort()), System::currentTimeMillis);
+        } catch (IllegalStateException e) {
+            getLogger().severe(e.getMessage());
+            getLogger().severe("NexusNetwork stays off so that no unsigned message can be sent or accepted. A secret you can use: " + SecretPolicy.generate());
+            getLogger().severe("For one server on SQLite only, security.authentication: false turns signing off.");
+            dependenciesMissing = true;
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
         if (nexus.database().type() == dev.nexus.core.database.DatabaseType.SQLITE) {
             getLogger().warning("NexusCore uses SQLite: servers cannot share it, so this server sees only itself. Set database.type to mysql in NexusCore's config.yml for a network.");
         }
         if (!network.signed()) {
-            getLogger().warning("security.secret is empty: bus messages are NOT signed. Anyone who can write to the database can send commands "
-                    + "to every server. Set the same secret on all servers before using the network.");
+            getLogger().warning("Bus messages are NOT signed (security.authentication is off or not set, single server). Anyone who can write to the "
+                    + "database could send commands to this server. Set a secret and security.authentication: true before adding more servers.");
         }
         try {
             network.start();
@@ -201,9 +210,14 @@ public class NexusNetwork extends JavaPlugin implements Listener {
             getLogger().warning("server.id changed: restart the server to use the new id (still '" + network.serverId() + "').");
             fresh = new NetworkSettings(network.serverId(), fresh.group(), fresh.tags(), fresh.connectHost(), fresh.connectPort(), fresh.secret(),
                     fresh.heartbeatSeconds(), fresh.staleSeconds(), fresh.pollMinMillis(), fresh.pollMaxMillis(), fresh.messageTtlSeconds(),
-                    fresh.maxPayload(), fresh.maxSkewSeconds(), fresh.kickInMaintenance(), fresh.maintenanceMessage());
+                    fresh.maxPayload(), fresh.maxSkewSeconds(), fresh.kickInMaintenance(), fresh.maintenanceMessage(), fresh.authentication());
         }
-        network.update(fresh);
+        try {
+            network.update(fresh);
+        } catch (IllegalStateException e) {
+            getLogger().severe("Reload ignored, the previous network settings stay in force: " + e.getMessage());
+            return;
+        }
         nexus.commands().unregisterAll(this);
         NetworkCommands.registerAll(this);
         dev.nexus.menus.NexusMenus.closeMenusOf(this);
