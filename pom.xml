@@ -82,6 +82,7 @@
         <module>NexusTalents</module>
         <module>NexusDuels</module>
         <module>NexusPluginManager</module>
+        <module>NexusHolograms</module>
     </modules>
 
     <properties>
