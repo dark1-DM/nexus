@@ -17,7 +17,7 @@ possible; balance is read on the main thread in small batches because economy pl
 
 ## Commands
 
-`/lb` (aliases `leaderboards`, `top`, `baltop`): `list` (menu of rankings), `stats [player]`, `refresh [ranking]`, `reset <player|all confirm>`,
+`/lb` (aliases `leaderboards`, `top`, `baltop`) opens the menu of rankings. `list` prints them in chat, `stats [player]`, `refresh [ranking]`, `reset <player|all confirm>`,
 `hologram <ranking> [name]`, `reload`, and `/lb <ranking>` opens that ranking.
 
 ## Placeholders
@@ -38,7 +38,11 @@ The title and line format are in config.yml under `hologram:`.
 
 `nexusleaderboards.use` (true), `nexusleaderboards.admin` (op) with `.admin.refresh .reset .hologram .reload`.
 
+## Checked on a live server
+
+Paper 26.3 with Mineflayer bots: kills and deaths are counted from real player kills, the same-victim window drops repeat kills, `/lb stats` and
+the scoreboard placeholders show the numbers, and a ranking hologram lists the leader.
+
 ## Not verified yet
 
-Guild level was tested against a stand-in table; no live NexusGuilds and no real economy plugin were involved. Ranking holograms depend on
-NexusHolograms' display entities, which are unverified on a live server.
+Guild level against a live NexusGuilds, balance and auction rankings against real economy and auction plugins, and the ranking menu clicks.

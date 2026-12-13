@@ -28,6 +28,8 @@ layouts:
 - Tokens: `<player> <online> <max> <world> <ping> <rank> <playtime>`. Any `%placeholder%` works, `%nexus_...%` without PlaceholderAPI.
 - `{anim:name}` inserts the current frame of an animation from the `animations:` block (`interval` ticks per frame, `frames` list).
 
+A line whose `%nexus_...%` placeholder has no answer (for example the balance line without NexusEconomy) is left out; `skip-unresolved-lines: false` shows the raw text instead.
+
 Boards are checked every `update-ticks` (5 to 100); animation speed cannot be finer than that. Only lines that changed are resent.
 `disabled-worlds` turns the plugin off in those worlds.
 
@@ -43,7 +45,12 @@ The command is not called `/scoreboard` because that name belongs to the vanilla
 
 `nexusscoreboard.use` (true), `nexusscoreboard.admin` (op) with `.admin.reload .layouts .others`. Layout permissions are whatever nodes you write in layouts.yml.
 
+## Checked on a live server
+
+Paper 26.3 with a Mineflayer bot: the sidebar shows the lines with filled-in tokens and Leaderboards numbers, the tab header and footer animate
+and update, `/sb` and its menu switch the sidebar off and on, and the switch survives a server restart.
+
 ## Not verified yet
 
-MockBukkit does not implement score text (`Score.customName`), so unit tests cover layout choice, rendering, switches and lifecycle but
-not what the sidebar looks like. That, the tab list text and the TAB warning need a look on a real server.
+How it looks on a real screen (only the packets were read), per-world and per-permission layouts on a live server (unit-tested only), the TAB
+warning with TAB installed, and Bedrock clients.

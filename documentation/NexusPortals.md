@@ -44,6 +44,13 @@ Without NexusSpawn or NexusWorld those destination types are unavailable and the
 
 Each portal can also demand its own permission node.
 
+## Checked on a live server
+
+Paper 26.3 with a Mineflayer bot: the wand sets both corners, a portal made from them teleports a walking player to a stored position, shows the
+message, runs the console command, sends particles, and the cooldown refuses the second use. Players with `nexusportals.bypass.cooldown` (ops by
+default) skip the cooldown.
+
 ## Not verified yet
 
-Unit tests with MockBukkit only; the particle outline, portal sound and warm-up cancel by moving have not been watched on a real server.
+World and spawn destinations on a live server (unit-tested with NexusSpawn only), the warm-up being cancelled by moving, the safe-destination
+check against unsafe ground, and the sound.
