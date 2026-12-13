@@ -23,6 +23,12 @@
             <artifactId>nexus-menus</artifactId>
         </dependency>
         <dependency>
+            <groupId>dev.nexus</groupId>
+            <artifactId>nexus-leaderboards</artifactId>
+            <version>${project.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
         </dependency>
