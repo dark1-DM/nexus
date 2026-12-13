@@ -1,0 +1,66 @@
+# NexusNPC messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>NPC</bold></gradient> <dark_gray>» </dark_gray>"
+
+npc:
+  no-permission: "<prefix><#FF5C7A>You cannot talk to <npc><#FF5C7A>."
+  bad-destination: "<prefix><#FFB84D>That place is not available right now."
+  unknown-menu: "<prefix><#FFB84D>There is no menu called <white><menu><#FFB84D>."
+done:
+  created: "<prefix><gray>Created NPC <white><id><gray> where you stand. Give it actions with <white>/nexusnpc addaction <id> <action><gray>."
+  deleted: "<prefix><gray>Deleted NPC <white><id><gray>."
+  edited: "<prefix><gray>Saved <white><id><gray>."
+error:
+  unknown: "<prefix><#FFB84D>There is no NPC called <white><id><#FFB84D>."
+  exists: "<prefix><#FFB84D>An NPC called <white><id> <#FFB84D>already exists."
+  bad-id: "<prefix><#FFB84D>Ids use letters, digits, - and _ and are at most 32 characters."
+  bad-value: "<prefix><#FFB84D>That value is not allowed. Actions look like <white>[console] say hi<#FFB84D>; skins are a player name."
+  bad-type: "<prefix><#FFB84D><white><type> <#FFB84D>is not an entity type you can use."
+  bad-animation: "<prefix><#FFB84D>Animations: none, swing, swing_offhand, sneak."
+  too-many: "<prefix><#FFB84D>A limit was reached (300 NPCs, 15 actions per NPC)."
+  no-citizens-target: "<prefix><#FFB84D>Look at a Citizens NPC from up to 6 blocks away."
+list:
+  entry: "<prefix><white><id> <gray>(<kind>) <name> in <world> <coordinates>, <actions> actions, enabled <enabled>"
+info:
+  head: "<prefix><white><id> <gray>(<kind>) named <name><gray> in <world> at <coordinates>, skin <white><skin><gray>, permission <white><permission><gray>, looks <white><look><gray>, animation <white><animation><gray>, Citizens <white><citizens>"
+  action: "<dark_gray>  <n>. <white><line>"
+import:
+  usage: "<prefix><#FFB84D>Usage: /nexusnpc import citizens"
+  none: "<prefix><#FFB84D>No Citizens saves.yml was found next to this plugin."
+  done: "<prefix><gray>Imported <white><count> <gray>NPCs. Skipped: <white><skipped>"
+reloaded: "<prefix><gray>Reloaded."
+editor:
+  saved: "<prefix><gray>Saved."
+  bad-value: "<prefix><#FFB84D>That did not work."
+  prompt-name: "<prefix><gray>Type the name (colours and gradients work), or <white>cancel<gray>."
+  prompt-skin: "<prefix><gray>Type a player name for the skin, <white>none<gray>, or <white>cancel<gray>."
+  prompt-permission: "<prefix><gray>Type the permission, <white>none<gray> to remove it, or <white>cancel<gray>."
+  prompt-action: "<prefix><gray>Type the action, for example <white>[player] spawn<gray>, or <white>cancel<gray>."
+  confirm-delete: "Delete <id>?"
+
+commands:
+  npc:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusNPC</bold></gradient> <dark_gray>- commands"
+    create: {usage: "/<label> create <id> [player|mobtype]", description: "make an NPC where you stand"}
+    delete: {usage: "/<label> delete <id>", description: "delete an NPC"}
+    list: {usage: "/<label> list", description: "open the NPC list"}
+    edit: {usage: "/<label> edit <id>", description: "open the editor"}
+    info: {usage: "/<label> info <id>", description: "show an NPC's settings"}
+    name: {usage: "/<label> name <id> <text>", description: "the name shown above it"}
+    skin: {usage: "/<label> skin <id> <player|none>", description: "skin of a player NPC"}
+    type: {usage: "/<label> type <id> <player|mobtype>", description: "change what it looks like"}
+    move: {usage: "/<label> move <id>", description: "move it to you"}
+    tp: {usage: "/<label> tp <id>", description: "go to it"}
+    tphere: {usage: "/<label> tphere <id>", description: "bring it to you"}
+    permission: {usage: "/<label> permission <id> <permission|none>", description: "who may use it"}
+    look: {usage: "/<label> look <id> <true|false>", description: "turn towards players"}
+    animate: {usage: "/<label> animate <id> <none|swing|swing_offhand|sneak> [seconds]", description: "repeating animation"}
+    enable: {usage: "/<label> enable <id>", description: "show an NPC"}
+    disable: {usage: "/<label> disable <id>", description: "hide an NPC"}
+    equip: {usage: "/<label> equip <id>", description: "copy your hand item and armor"}
+    addaction: {usage: "/<label> addaction <id> <[type@click] argument>", description: "add a click action"}
+    delaction: {usage: "/<label> delaction <id> <number>", description: "remove an action"}
+    clearactions: {usage: "/<label> clearactions <id>", description: "remove all actions"}
+    bind: {usage: "/<label> bind <id> <citizensId|none>", description: "run its actions when a Citizens NPC is clicked"}
+    selectcitizens: {usage: "/<label> selectcitizens <id>", description: "bind to the Citizens NPC you look at"}
+    import: {usage: "/<label> import citizens", description: "copy NPCs from Citizens"}
+    reload: {usage: "/<label> reload", description: "reload the plugin"}
