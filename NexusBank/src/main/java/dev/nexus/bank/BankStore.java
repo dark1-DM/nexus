@@ -28,7 +28,9 @@ public final class BankStore {
                         + "updated_at BIGINT NOT NULL, last_interest_day BIGINT NOT NULL DEFAULT 0)",
                 "CREATE TABLE IF NOT EXISTS " + entries + " (id " + d.type().autoIncrementPrimaryKey() + ", owner CHAR(36) NOT NULL, kind VARCHAR(16) NOT NULL, "
                         + "cents BIGINT NOT NULL, balance_after BIGINT NOT NULL, other VARCHAR(48) NOT NULL, note VARCHAR(96) NOT NULL, at_ms BIGINT NOT NULL)",
-                "CREATE INDEX " + d.table("idx_bank_entries_owner") + " ON " + entries + " (owner, id)"))));
+                "CREATE INDEX " + d.table("idx_bank_entries_owner") + " ON " + entries + " (owner, id)")),
+                Migration.of(2, "reserved headroom for deposits in flight", db, d -> List.of(
+                        "ALTER TABLE " + accounts + " ADD COLUMN reserved BIGINT NOT NULL DEFAULT 0"))));
     }
 
     // ---- inside a transaction ----
@@ -47,6 +49,104 @@ public final class BankStore {
             st.setLong(2, delta);
             st.setLong(3, now);
             st.setLong(4, now);
+            st.executeUpdate();
+        }
+    }
+
+    /**
+     * Adds {@code cents} to an account unless that would take it (balance plus money reserved by deposits in flight) over {@code cap}.
+     * The limit is part of the UPDATE's WHERE clause, so two transfers arriving at the same moment cannot both pass a check that
+     * only one of them satisfies. {@code cap <= 0} means no limit. False when the limit would be exceeded; nothing is written then.
+     */
+    public boolean credit(Connection c, UUID id, long cents, long cap, long now) throws SQLException {
+        if (creditExisting(c, id, cents, cap, now)) {
+            return true;
+        }
+        if (exists(c, id) || (cap > 0 && cents > cap)) {
+            return false;
+        }
+        try (var st = c.prepareStatement("INSERT INTO " + accounts + " (uuid, balance, created_at, updated_at) VALUES (?,?,?,?)")) {
+            st.setString(1, id.toString());
+            st.setLong(2, cents);
+            st.setLong(3, now);
+            st.setLong(4, now);
+            st.executeUpdate();
+            return true;
+        } catch (SQLException duplicate) {
+            // somebody created the row between our check and the insert: the guarded update decides now
+            return creditExisting(c, id, cents, cap, now);
+        }
+    }
+
+    private boolean creditExisting(Connection c, UUID id, long cents, long cap, long now) throws SQLException {
+        try (var st = c.prepareStatement("UPDATE " + accounts + " SET balance = balance + ?, updated_at = ? WHERE uuid = ? AND (? <= 0 OR balance + reserved + ? <= ?)")) {
+            st.setLong(1, cents);
+            st.setLong(2, now);
+            st.setString(3, id.toString());
+            st.setLong(4, cap);
+            st.setLong(5, cents);
+            st.setLong(6, cap);
+            return st.executeUpdate() == 1;
+        }
+    }
+
+    private boolean exists(Connection c, UUID id) throws SQLException {
+        try (var st = c.prepareStatement("SELECT 1 FROM " + accounts + " WHERE uuid = ?")) {
+            st.setString(1, id.toString());
+            try (var rs = st.executeQuery()) {
+                return rs.next();
+            }
+        }
+    }
+
+    /**
+     * Sets aside room for a deposit whose money is about to move (same guarded check as {@link #credit}). The reserved cents count
+     * against the limit but cannot be spent. False when there is no room.
+     */
+    public boolean reserve(Connection c, UUID id, long cents, long cap, long now) throws SQLException {
+        if (!exists(c, id)) {
+            try (var st = c.prepareStatement("INSERT INTO " + accounts + " (uuid, balance, created_at, updated_at) VALUES (?,0,?,?)")) {
+                st.setString(1, id.toString());
+                st.setLong(2, now);
+                st.setLong(3, now);
+                st.executeUpdate();
+            } catch (SQLException duplicate) {
+                // created by someone else in the meantime: fine
+            }
+        }
+        try (var st = c.prepareStatement("UPDATE " + accounts + " SET reserved = reserved + ?, updated_at = ? WHERE uuid = ? AND (? <= 0 OR balance + reserved + ? <= ?)")) {
+            st.setLong(1, cents);
+            st.setLong(2, now);
+            st.setString(3, id.toString());
+            st.setLong(4, cap);
+            st.setLong(5, cents);
+            st.setLong(6, cap);
+            return st.executeUpdate() == 1;
+        }
+    }
+
+    /** The deposit's money arrived: the reservation becomes balance. */
+    public void settleReservation(Connection c, UUID id, long cents, long now) throws SQLException {
+        try (var st = c.prepareStatement("UPDATE " + accounts + " SET balance = balance + ?, reserved = CASE WHEN reserved >= ? THEN reserved - ? ELSE 0 END, updated_at = ? WHERE uuid = ?")) {
+            st.setLong(1, cents);
+            st.setLong(2, cents);
+            st.setLong(3, cents);
+            st.setLong(4, now);
+            st.setString(5, id.toString());
+            if (st.executeUpdate() == 1) {
+                return;
+            }
+        }
+        // an intent opened by the version before reservations existed has no account row to settle: create it like a plain credit
+        add(c, id, cents, now);
+    }
+
+    /** The deposit did not happen: give the room back. */
+    public void releaseReservation(Connection c, UUID id, long cents) throws SQLException {
+        try (var st = c.prepareStatement("UPDATE " + accounts + " SET reserved = CASE WHEN reserved >= ? THEN reserved - ? ELSE 0 END WHERE uuid = ?")) {
+            st.setLong(1, cents);
+            st.setLong(2, cents);
+            st.setString(3, id.toString());
             st.executeUpdate();
         }
     }
@@ -103,13 +203,33 @@ public final class BankStore {
         }
     }
 
-    /** Moves cents between two accounts in one transaction. False when {@code from} lacks the money. */
-    public CompletableFuture<Boolean> transfer(UUID from, UUID to, long cents, String fromName, String toName, long now) {
+    /** Why a transfer did not happen. Thrown inside the transaction so that everything it wrote is rolled back. */
+    public static final class Refused extends RuntimeException {
+        private final boolean cap;
+
+        Refused(boolean cap) {
+            super(cap ? "the receiver's balance limit would be exceeded" : "not enough money in the sending account", null, false, false);
+            this.cap = cap;
+        }
+
+        /** True when the receiver's limit stopped it, false when the sender lacked the money. */
+        public boolean cap() {
+            return cap;
+        }
+    }
+
+    /**
+     * Moves cents between two accounts in one transaction. The sender's funds and the receiver's limit are both checked by
+     * guarded UPDATEs inside that transaction. Completes exceptionally with {@link Refused} when either check fails.
+     */
+    public CompletableFuture<Boolean> transfer(UUID from, UUID to, long cents, long cap, String fromName, String toName, long now) {
         return db.transactionAsync(c -> {
             if (!debit(c, from, cents, now)) {
-                return false;
+                throw new Refused(false);
             }
-            add(c, to, cents, now);
+            if (!credit(c, to, cents, cap, now)) {
+                throw new Refused(true);
+            }
             entry(c, from, "SEND", -cents, toName, "", now);
             entry(c, to, "RECEIVE", cents, fromName, "", now);
             return true;

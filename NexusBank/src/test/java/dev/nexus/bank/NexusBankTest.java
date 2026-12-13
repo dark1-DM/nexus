@@ -416,4 +416,123 @@ class NexusBankTest {
         assertTrue(r == BankService.Result.NO_ECONOMY || r == BankService.Result.NOT_SAFE, r.name());
         assertNotNull(UUID.randomUUID());
     }
+
+    // ------------------------------------------------------------------ the receiver's limit under concurrency
+
+    private void setCap(double units) {
+        plugin.settingsFile().set("max-balance", units);
+        bank.update(BankSettings.from(plugin.settingsFile()));
+    }
+
+    private long reserved(PlayerMock p) throws Exception {
+        return core.database().select("SELECT reserved FROM " + core.database().table("bank_accounts") + " WHERE uuid = ?", rs -> rs.getLong(1),
+                p.getUniqueId().toString()).stream().findFirst().orElse(0L);
+    }
+
+    /** Starts all calls at the same moment and returns their futures. */
+    private List<CompletableFuture<BankService.Result>> together(List<java.util.function.Supplier<CompletableFuture<BankService.Result>>> calls) throws Exception {
+        java.util.concurrent.CountDownLatch go = new java.util.concurrent.CountDownLatch(1);
+        List<CompletableFuture<BankService.Result>> futures = new java.util.concurrent.CopyOnWriteArrayList<>();
+        List<Thread> threads = new ArrayList<>();
+        for (var call : calls) {
+            Thread t = new Thread(() -> {
+                try {
+                    go.await();
+                } catch (InterruptedException ignored) {
+                }
+                futures.add(call.get());
+            });
+            threads.add(t);
+            t.start();
+        }
+        go.countDown();
+        for (Thread t : threads) {
+            t.join();
+        }
+        return futures;
+    }
+
+    @Test
+    void simultaneousIncomingTransfersCannotPushTheReceiverOverTheLimit() throws Exception {
+        setCap(100); // 10,000 cents
+        PlayerMock rita = join("Rita", 1000);
+        assertEquals(BankService.Result.OK, result(bank.deposit(rita, 5_000)));
+        List<PlayerMock> senders = new ArrayList<>();
+        for (int i = 0; i < 8; i++) {
+            PlayerMock s = join("Sender" + i, 1000);
+            assertEquals(BankService.Result.OK, result(bank.deposit(s, 5_000)));
+            senders.add(s);
+        }
+        var futures = together(senders.stream().<java.util.function.Supplier<CompletableFuture<BankService.Result>>>map(
+                s -> () -> bank.send(s, rita, 2_000)).toList());
+        long ok = 0;
+        long cap = 0;
+        for (var f : futures) {
+            BankService.Result r = result(f);
+            if (r == BankService.Result.OK) {
+                ok++;
+            } else {
+                assertEquals(BankService.Result.CAP, r);
+                cap++;
+            }
+        }
+        assertEquals(2, ok, "room for exactly two transfers of 2,000 on top of 5,000 with a limit of 10,000");
+        assertEquals(6, cap);
+        assertEquals(9_000, bankOf(rita));
+        assertTrue(bankOf(rita) <= 10_000);
+        long senderTotal = 0;
+        for (PlayerMock s : senders) {
+            senderTotal += bankOf(s);
+        }
+        assertEquals(8 * 5_000 - 2 * 2_000, senderTotal, "refused senders keep their money");
+        assertTrue(rec().clean());
+    }
+
+    @Test
+    void aDepositAndAnIncomingTransferShareTheSameRoom() throws Exception {
+        setCap(100);
+        for (int round = 0; round < 6; round++) {
+            PlayerMock rita = join("Rita" + round, 1000);
+            PlayerMock sender = join("Sender" + round, 1000);
+            assertEquals(BankService.Result.OK, result(bank.deposit(rita, 5_000)));
+            assertEquals(BankService.Result.OK, result(bank.deposit(sender, 5_000)));
+            // room left: 5,000. Each call alone fits, both together do not.
+            var futures = together(List.of(() -> bank.deposit(rita, 4_000), () -> bank.send(sender, rita, 4_000)));
+            List<BankService.Result> results = new ArrayList<>();
+            for (var f : futures) {
+                results.add(result(f));
+            }
+            assertEquals(1, results.stream().filter(r -> r == BankService.Result.OK).count(), "round " + round + ": " + results);
+            assertEquals(1, results.stream().filter(r -> r == BankService.Result.CAP).count(), "round " + round + ": " + results);
+            assertEquals(9_000, bankOf(rita), "round " + round);
+            assertEquals(0, reserved(rita), "no room stays reserved");
+        }
+        assertTrue(rec().clean());
+    }
+
+    @Test
+    void roomReservedForAFailedDepositIsGivenBack() throws Exception {
+        setCap(100);
+        PlayerMock a = join("Alice", 50);
+        assertEquals(BankService.Result.NO_WALLET_FUNDS, result(bank.deposit(a, 9_000)));
+        assertEquals(0, reserved(a));
+        assertEquals(BankService.Result.OK, result(bank.deposit(a, 5_000)));
+        assertEquals(5_000, bankOf(a));
+        assertEquals(0, reserved(a));
+    }
+
+    @Test
+    void aTransferToABrandNewAccountAboveTheLimitIsRefused() throws Exception {
+        setCap(100);
+        PlayerMock sender = join("Sender", 1000);
+        PlayerMock fresh = join("Fresh", 0);
+        assertEquals(BankService.Result.OK, result(bank.deposit(sender, 20_000 / 2)));
+        // limit lowered below the amount: the new account must not be created with more than the limit
+        setCap(50);
+        assertEquals(BankService.Result.CAP, result(bank.send(sender, fresh, 6_000)));
+        assertEquals(0, bankOf(fresh));
+        assertEquals(10_000, bankOf(sender), "nothing was debited");
+        assertEquals(BankService.Result.OK, result(bank.send(sender, fresh, 5_000)));
+        assertEquals(5_000, bankOf(fresh));
+    }
 }
