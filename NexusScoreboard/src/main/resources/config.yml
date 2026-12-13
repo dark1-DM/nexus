@@ -2,6 +2,7 @@
 update-ticks: 10              # how often every board is checked (5-100). Animations move at this granularity.
 default-layout: default       # used when no layout matches the player's world and permissions
 max-lines: 15                 # sidebar lines drawn (1-15)
+skip-unresolved-lines: true   # leave out a line whose %nexus_...% placeholder has no answer (the plugin behind it is not installed)
 disabled-worlds: []           # players in these worlds get no sidebar and no tab text from this plugin
 
 sidebar:

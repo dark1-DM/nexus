@@ -47,8 +47,13 @@ plugins are not meant to run the same holograms side by side.
 
 `nexusholograms.admin` (op) with children `.create .edit .delete .teleport .import .reload`.
 
+## Checked on a live server
+
+Paper 26.3 with Mineflayer bots: text lines with gradients and placeholders and an item line spawn and render; hide/show for one player works;
+a permission removes the hologram for players without it and gives it back when cleared, in shared and in personal mode (personal mode ignored
+the permission and the hidden list until this was found live, now fixed); ranking holograms from NexusLeaderboards fill in names and values.
+
 ## Not verified yet
 
-MockBukkit does not implement per-player entity visibility, so two tests (personal copies and hide/show) are skipped in the unit
-run and have to be checked on a real server. Line spacing was estimated, not looked at in game. Bedrock rendering of display
-entities is untested.
+Line spacing as it looks to a human (it was only read from entity positions), update intervals under load, Bedrock rendering of display
+entities, and the DecentHolograms import with a real DecentHolograms install.

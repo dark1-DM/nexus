@@ -75,6 +75,7 @@ public class NexusScoreboard extends JavaPlugin implements Listener {
         boards.configure(config.getInt("update-ticks", 10), config.getString("default-layout", "default"), config.getInt("max-lines", 15), off,
                 config.getBoolean("sidebar.enabled", true), config.getBoolean("tab.enabled", true), config.getBoolean("sidebar.show-numbers", false),
                 config.getString("tokens.default-rank", "Member"), config.getString("tokens.rank-format", "%s"));
+        boards.skipUnresolved(config.getBoolean("skip-unresolved-lines", true));
         boards.layouts(LayoutSet.parse(layoutsFile.raw(), getLogger()));
         if (boards.layouts().get(config.getString("default-layout", "default")) == null) {
             getLogger().warning("default-layout points at a layout that layouts.yml does not define; players no layout fits get no board.");

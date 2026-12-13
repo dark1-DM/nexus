@@ -37,6 +37,7 @@ public final class BoardService {
     }
 
     private static final Pattern ANIM = Pattern.compile("\\{anim:([A-Za-z0-9_\\-]+)}");
+    private static final Pattern NEXUS_TOKEN = Pattern.compile("%nexus_[A-Za-z0-9_]+%");
     private static final int HARD_MAX_LINES = 15;
 
     /** What was last sent to one player, to skip identical updates. */
@@ -62,6 +63,7 @@ public final class BoardService {
     private boolean sidebarEnabled = true;
     private boolean tabEnabled = true;
     private boolean showNumbers;
+    private boolean skipUnresolved = true;
     private Set<String> disabledWorlds = Set.of();
     private String defaultRank = "Member";
     private String rankFormat = "%s";
@@ -87,6 +89,10 @@ public final class BoardService {
         this.showNumbers = showNumbers;
         this.defaultRank = defaultRank;
         this.rankFormat = rankFormat.contains("%s") ? rankFormat : "%s";
+    }
+
+    public void skipUnresolved(boolean skip) {
+        this.skipUnresolved = skip;
     }
 
     public void layouts(LayoutSet set) {
@@ -194,9 +200,20 @@ public final class BoardService {
             if (lines.size() >= maxLines) {
                 break;
             }
+            if (skipUnresolved && unresolved(player, raw)) {
+                continue;
+            }
             lines.add(format(player, raw, tokens));
         }
         return new Rendered(layout.id(), title, lines, joined(player, layout.header(), tokens), joined(player, layout.footer(), tokens));
+    }
+
+    /** True when a %nexus_...% token of the line has no answer (its plugin is not installed), so the line would show raw text. */
+    private boolean unresolved(Player player, String raw) {
+        if (raw.indexOf("%nexus_") < 0) {
+            return false;
+        }
+        return NEXUS_TOKEN.matcher(TextPlaceholders.apply(nexus, player, expandAnimations(raw))).find();
     }
 
     private Component joined(Player player, List<String> raw, Placeholders tokens) {

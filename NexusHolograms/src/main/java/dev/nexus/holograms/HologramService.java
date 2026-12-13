@@ -365,7 +365,7 @@ public final class HologramService implements Listener {
         }
         if (h.personal()) {
             for (Player p : world.getPlayers()) {
-                if (inRange(p, h)) {
+                if (canSee(p, h)) {
                     v.spawnFor(world, p);
                 }
             }
@@ -427,7 +427,7 @@ public final class HologramService implements Listener {
                 // spawn for players who came near, drop copies of those who left
                 boolean loaded = world.isChunkLoaded(h.location().blockX() >> 4, h.location().blockZ() >> 4);
                 for (Player p : world.getPlayers()) {
-                    if (loaded && inRange(p, h)) {
+                    if (loaded && canSee(p, h)) {
                         v.spawnFor(world, p);
                     } else {
                         v.removeFor(p.getUniqueId());

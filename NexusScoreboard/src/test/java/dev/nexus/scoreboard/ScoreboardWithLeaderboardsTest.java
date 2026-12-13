@@ -60,11 +60,13 @@ class ScoreboardWithLeaderboardsTest {
     }
 
     @Test
-    void withoutLeaderboardsThePlaceholdersStayAsTheyAre() {
+    void withoutLeaderboardsTheLinesThatNeedThemAreLeftOut() {
         MockBukkit.getMock().getPluginManager().disablePlugin(leaderboards);
         PlayerMock alice = server.addPlayer("Alice");
         String all = plugin.boards().render(alice).lines().stream()
                 .map(c -> PlainTextComponentSerializer.plainText().serialize(c)).reduce("", (a, b) -> a + "|" + b);
-        assertTrue(all.contains("%nexus_stats_kills%"), all);
+        assertFalse(all.contains("%nexus_"), all);
+        assertFalse(all.contains("Kills"), all);
+        assertTrue(all.contains("Player Alice"), all);
     }
 }

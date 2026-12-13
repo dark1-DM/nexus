@@ -66,7 +66,13 @@ clicked. NexusNPC does not run Citizens' own NPCs; it only imports and bridges c
 
 An NPC's own `permission` is a separate node you choose.
 
+## Checked on a live server
+
+Paper 26.3 with a Mineflayer bot (through ViaVersion, since the bot library does not know 26.3): a player NPC and a villager NPC spawn,
+the gradient name shows on the Mannequin, right and left clicks run the message, console and menu actions (the dialog opens), and the
+`[type@click]` filter works.
+
 ## Not verified yet
 
-Tested with MockBukkit only. Not seen on a real server: Mannequin skin loading, the look-at rotation and animation, rendering for
-Bedrock players, and a real Citizens install.
+Skin loading (the test server had no access to Mojang's services), the look-at rotation towards a moving player, animations, Bedrock
+rendering, a real Citizens install and the editor menus (covered by unit tests only).
