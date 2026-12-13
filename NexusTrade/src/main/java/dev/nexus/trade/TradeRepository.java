@@ -43,6 +43,22 @@ public final class TradeRepository {
                 e.at(), e.a().toString(), e.aName(), e.b().toString(), e.bName(), e.aMoney(), e.bMoney(), cut(e.aItems()), cut(e.bItems()));
     }
 
+    /** Writes the log row inside a transaction the caller owns (the one that marks the trade done). */
+    void insertIn(java.sql.Connection c, Entry e) throws SQLException {
+        try (var st = c.prepareStatement("INSERT INTO " + log + " (traded_at, player_a, a_name, player_b, b_name, a_money, b_money, a_items, b_items) VALUES (?,?,?,?,?,?,?,?,?)")) {
+            st.setLong(1, e.at());
+            st.setString(2, e.a().toString());
+            st.setString(3, e.aName());
+            st.setString(4, e.b().toString());
+            st.setString(5, e.bName());
+            st.setDouble(6, e.aMoney());
+            st.setDouble(7, e.bMoney());
+            st.setString(8, cut(e.aItems()));
+            st.setString(9, cut(e.bItems()));
+            st.executeUpdate();
+        }
+    }
+
     private static String cut(String text) {
         return text.length() <= 1000 ? text : text.substring(0, 997) + "...";
     }

@@ -34,6 +34,10 @@ trade:
   fail-items: "<prefix><#FF5C7A>The trade failed: offered items are no longer in the inventory. <gray>Nothing was taken."
   fail-money: "<prefix><#FF5C7A>The trade failed: money could not be moved (not enough money or no economy). <gray>Nothing was taken."
   fail-space: "<prefix><#FF5C7A>The trade failed: there is not enough room in an inventory. <gray>Everything was given back."
+  pending: "<prefix><#F5C542>Your trade is being settled. <gray>Money and items arrive as soon as it is finished, also after a restart."
+  settled-late: "<prefix><#5CE1A0>A trade that was interrupted has been finished. <gray>Your items arrived."
+  refunded-late: "<prefix><#F5C542>A trade that was interrupted was cancelled. <gray>You got your items and money back."
+  waiting-space: "<prefix><#F5C542>Items from a trade are waiting for you. <gray>Free some inventory space, they are delivered automatically."
   fail-error: "<prefix><#FF5C7A>The trade failed because of an error. <gray>Tell staff if it keeps happening."
 
 error:
