@@ -1,0 +1,29 @@
+name: NexusScoreboard
+version: '${project.version}'
+main: dev.nexus.scoreboard.NexusScoreboard
+api-version: '26.3'
+description: Sidebar scoreboards and tab list header and footer with layouts per world and permission, animations and placeholders, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [PlaceholderAPI, LuckPerms, NexusLeaderboards, NexusEconomy]
+
+permissions:
+  nexusscoreboard.use:
+    description: Open the scoreboard settings and switch the sidebar and the tab list text on or off for yourself.
+    default: true
+  nexusscoreboard.admin:
+    description: Reload NexusScoreboard and look at layouts. Also grants every admin permission below.
+    default: op
+    children:
+      nexusscoreboard.admin.reload: true
+      nexusscoreboard.admin.layouts: true
+      nexusscoreboard.admin.others: true
+  nexusscoreboard.admin.reload:
+    description: Reload the scoreboard configuration.
+    default: op
+  nexusscoreboard.admin.layouts:
+    description: List layouts and see which one a player gets.
+    default: op
+  nexusscoreboard.admin.others:
+    description: Switch the sidebar or the tab text on or off for another player.
+    default: op
