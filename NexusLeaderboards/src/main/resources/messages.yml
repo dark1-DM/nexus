@@ -1,0 +1,32 @@
+# NexusLeaderboards messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>TOP</bold></gradient> <dark_gray>» </dark_gray>"
+
+unknown: "<prefix><#FFB84D>There is no ranking called <white><metric><#FFB84D>. Use /lb list."
+refreshing: "<prefix><gray>Updating the rankings. This can take a moment."
+reloaded: "<prefix><gray>Reloaded."
+stats: "<prefix><white><player><gray>: <white><kills> <gray>kills, <white><deaths> <gray>deaths, ratio <white><kdr><gray>, streak <white><streak> <gray>(best <white><best><gray>)"
+reset:
+  confirm: "<prefix><#FFB84D>This clears every player's kills, deaths and streaks. Run <white>/lb reset all confirm <#FFB84D>to do it."
+  all: "<prefix><gray>All kill and death counters were reset."
+  player: "<prefix><gray>Reset the counters of <white><player><gray>."
+hologram:
+  created: "<prefix><gray>Created the ranking hologram <white><name><gray>. Move or edit it with /holo."
+  failed: "<prefix><#FFB84D>Could not create <white><name><#FFB84D>. The name may be taken or invalid."
+  missing: "<prefix><#FFB84D>NexusHolograms is not running, so there is no hologram to build."
+list:
+  entry: "<prefix><white><id> <dark_gray>- <gray><name>"
+top:
+  head: "<prefix><gradient:#7F5AF0:#4F8CFF><bold><name></bold></gradient>"
+  entry: "<gray>#<rank> <white><player> <dark_gray>- <gray><value>"
+menu:
+  empty: "-"
+
+commands:
+  leaderboard:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusLeaderboards</bold></gradient> <dark_gray>- commands"
+    list: {usage: "/<label> list", description: "all rankings"}
+    stats: {usage: "/<label> stats [player]", description: "kills, deaths and streaks"}
+    refresh: {usage: "/<label> refresh [ranking]", description: "recompute rankings now"}
+    reset: {usage: "/<label> reset <player|all confirm>", description: "reset kill and death counters"}
+    hologram: {usage: "/<label> hologram <ranking> [name]", description: "put a ranking in a hologram"}
+    reload: {usage: "/<label> reload", description: "reload the plugin"}

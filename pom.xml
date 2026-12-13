@@ -62,6 +62,7 @@
         <module>NexusBusinesses</module>
         <module>NexusPluginManager</module>
         <module>NexusHolograms</module>
+        <module>NexusLeaderboards</module>
     </modules>
 
     <properties>

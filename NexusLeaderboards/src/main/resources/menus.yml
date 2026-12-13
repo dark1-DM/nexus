@@ -1,0 +1,48 @@
+# NexusLeaderboards menus. Never use '.' as an item key.
+boards:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>LEADERBOARDS</bold></gradient>"
+  permission: "nexusleaderboards.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "#### C###"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+  board-item:
+    name: "<#4F8CFF><bold><name>"
+    lore:
+      - "<gray>Leader: <white><leader> <dark_gray>(<leader_value>)"
+      - "<gray>Your rank: <white><rank>"
+      - ""
+      - "<#4F8CFF>Click to open"
+
+board:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold><name></bold></gradient> <dark_gray>› <gray>(<page>/<pages>)"
+  permission: "nexusleaderboards.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<##BC###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+  entry-item:
+    name: "<#FFB84D><bold>#<rank> <white><player>"
+    lore: ["<gray><value>"]
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Nobody is on this list yet"
