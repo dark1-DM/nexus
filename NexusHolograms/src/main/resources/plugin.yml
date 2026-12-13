@@ -1,0 +1,38 @@
+name: NexusHolograms
+version: '${project.version}'
+main: dev.nexus.holograms.NexusHolograms
+api-version: '26.3'
+description: Floating text and item holograms with per-player text and visibility, an in-game editor and a DecentHolograms import, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [PlaceholderAPI, DecentHolograms]
+
+permissions:
+  nexusholograms.admin:
+    description: Open the hologram list and read hologram details.
+    default: op
+    children:
+      nexusholograms.admin.create: true
+      nexusholograms.admin.edit: true
+      nexusholograms.admin.delete: true
+      nexusholograms.admin.teleport: true
+      nexusholograms.admin.import: true
+      nexusholograms.admin.reload: true
+  nexusholograms.admin.create:
+    description: Create holograms.
+    default: op
+  nexusholograms.admin.edit:
+    description: Change lines, position and settings, and use the editor.
+    default: op
+  nexusholograms.admin.delete:
+    description: Delete holograms.
+    default: op
+  nexusholograms.admin.teleport:
+    description: Teleport to a hologram.
+    default: op
+  nexusholograms.admin.import:
+    description: Import holograms from DecentHolograms.
+    default: op
+  nexusholograms.admin.reload:
+    description: Reload NexusHolograms.
+    default: op

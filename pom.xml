@@ -61,6 +61,7 @@
         <module>NexusTowns</module>
         <module>NexusBusinesses</module>
         <module>NexusPluginManager</module>
+        <module>NexusHolograms</module>
     </modules>
 
     <properties>
