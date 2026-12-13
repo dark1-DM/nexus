@@ -68,7 +68,20 @@ public final class NetworkService {
         update(settings);
     }
 
+    /**
+     * Applies new settings. Fails closed: when messages must be signed and the secret is missing or weak this throws and the
+     * previous settings stay in force (a service that was just created has none, so it cannot be built at all).
+     *
+     * @throws IllegalStateException with the reason, never containing the secret
+     */
     public void update(NetworkSettings settings) {
+        boolean shared = store.shared();
+        var problem = settings.secretProblem(shared);
+        if (problem.isPresent()) {
+            throw new IllegalStateException("network authentication is required" + (shared ? " (the database is shared between servers)" : "")
+                    + " but " + problem.get() + ". Set security.secret to the same random text of at least " + SecretPolicy.MIN_LENGTH
+                    + " characters on every server.");
+        }
         this.settings = settings;
         this.signer = new MessageSigner(settings.secret());
     }

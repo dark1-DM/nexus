@@ -46,6 +46,7 @@ public final class TradeService implements Listener {
     private final Plugin plugin;
     private final NexusAPI nexus;
     private final TradeRepository repo;
+    private TradeSettler settler;
     private TradeSettings settings;
     private MessageBundle messages;
 
@@ -62,6 +63,15 @@ public final class TradeService implements Listener {
         this.repo = repo;
         this.settings = settings;
         this.messages = messages;
+    }
+
+    void settler(TradeSettler settler) {
+        this.settler = settler;
+        settler.notifier = (player, key) -> messages.send(player, key);
+    }
+
+    TradeSettler settler() {
+        return settler;
     }
 
     public void update(TradeSettings settings, MessageBundle messages) {
@@ -539,37 +549,25 @@ public final class TradeService implements Listener {
         cancel(session, key, session.a().name());
     }
 
-    private static String summary(Map<Integer, ItemStack> items) {
+    static String summary(Map<Integer, ItemStack> items) {
+        return summary(items.values());
+    }
+
+    static String summary(java.util.Collection<ItemStack> items) {
         if (items.isEmpty()) {
             return "-";
         }
         List<String> parts = new ArrayList<>();
-        for (ItemStack stack : items.values()) {
+        for (ItemStack stack : items) {
             parts.add(stack.getAmount() + "x " + stack.getType().name());
         }
         return String.join(", ", parts);
     }
 
-    private void giveBack(Player player, Map<Integer, ItemStack> items) {
-        for (ItemStack stack : items.values()) {
-            int left = InventoryUtil.give(player.getInventory(), stack, stack.getAmount());
-            if (left > 0) {
-                ItemStack rest = stack.clone();
-                rest.setAmount(left);
-                player.getWorld().dropItemNaturally(player.getLocation(), rest);
-            }
-        }
-    }
-
-    private void refund(Player player, double amount) {
-        if (amount > 0 && !nexus.economy().deposit(player, amount).success()) {
-            plugin.getLogger().severe("Could not refund " + amount + " to " + player.getName() + " after a failed trade.");
-        }
-    }
-
     /**
-     * Hands everything over in one go, on the main thread: money is withdrawn first, then the items are taken, then the
-     * money is paid out and the items are given. Any failure on the way undoes the steps already done and cancels the trade.
+     * Completes a confirmed trade through the persistent escrow ({@link TradeSettler}): money and items are moved in steps that are
+     * written down as they happen, so a crash at any point is finished or undone on the next start. The checks below only decide
+     * whether it is worth starting; the settler repeats the ones that matter.
      */
     void complete(TradeSession session) {
         if (!session.isOpen()) {
@@ -595,85 +593,42 @@ public final class TradeService implements Listener {
                 fail(session, "trade.fail-items");
                 return;
             }
-            if ((totalA > 0 || totalB > 0) && !eco.isAvailable()) {
+            if ((totalA > 0 || totalB > 0) && (!eco.isAvailable() || (totalA > 0 && !eco.has(pa, totalA)) || (totalB > 0 && !eco.has(pb, totalB)))) {
                 fail(session, "trade.fail-money");
-                return;
-            }
-            if ((totalA > 0 && !eco.has(pa, totalA)) || (totalB > 0 && !eco.has(pb, totalB))) {
-                fail(session, "trade.fail-money");
-                return;
-            }
-            if (totalA > 0 && !eco.withdraw(pa, totalA).success()) {
-                fail(session, "trade.fail-money");
-                return;
-            }
-            if (totalB > 0 && !eco.withdraw(pb, totalB).success()) {
-                refund(pa, totalA);
-                fail(session, "trade.fail-money");
-                return;
-            }
-            if (!InventoryUtil.takeSlots(pa.getInventory(), sa.items())) {
-                refund(pa, totalA);
-                refund(pb, totalB);
-                fail(session, "trade.fail-items");
-                return;
-            }
-            if (!InventoryUtil.takeSlots(pb.getInventory(), sb.items())) {
-                giveBack(pa, sa.items());
-                refund(pa, totalA);
-                refund(pb, totalB);
-                fail(session, "trade.fail-items");
-                return;
-            }
-            List<ItemStack> toA = new ArrayList<>();
-            sb.items().values().forEach(s -> toA.add(s.clone()));
-            List<ItemStack> toB = new ArrayList<>();
-            sa.items().values().forEach(s -> toB.add(s.clone()));
-            if (!InventoryUtil.fitsAll(pa.getInventory(), toA) || !InventoryUtil.fitsAll(pb.getInventory(), toB)) {
-                giveBack(pa, sa.items());
-                giveBack(pb, sb.items());
-                refund(pa, totalA);
-                refund(pb, totalB);
-                fail(session, "trade.fail-space");
                 return;
             }
             double netToB = sa.money() - taxOf(sa.money());
             double netToA = sb.money() - taxOf(sb.money());
-            boolean paidB = false;
-            if (netToB > 0) {
-                EconomyResult r = eco.deposit(pb, netToB);
-                if (!r.success()) {
-                    undo(pa, pb, sa, sb, totalA, totalB, false, netToB);
-                    fail(session, "trade.fail-money");
-                    return;
-                }
-                paidB = true;
+            TradeSettler.Run run = settler.start(pa, pb, sa, sb, totalA, totalB, netToA, netToB);
+            if (run.completed()) {
+                finish(session, pa, pb);
+            } else if (run.refunded() && !run.unfinished()) {
+                fail(session, run.failKey());
+            } else {
+                parked(session, pa, pb);
             }
-            if (netToA > 0 && !eco.deposit(pa, netToA).success()) {
-                undo(pa, pb, sa, sb, totalA, totalB, paidB, netToB);
-                fail(session, "trade.fail-money");
-                return;
-            }
-            giveBack(pa, sb.items());
-            giveBack(pb, sa.items());
-            finish(session, pa, pb, netToA, netToB);
-        } catch (RuntimeException e) {
-            plugin.getLogger().log(Level.SEVERE, "Trade " + session.id() + " failed unexpectedly", e);
+        } catch (TradeSettler.NotStarted e) {
+            plugin.getLogger().log(Level.SEVERE, "Trade " + session.id() + " could not be recorded; nothing was moved", e);
             fail(session, "trade.fail-error");
+        } catch (java.sql.SQLException | RuntimeException e) {
+            plugin.getLogger().log(Level.SEVERE, "Trade " + session.id() + " failed unexpectedly", e);
+            // the escrow row decides what happens to anything already moved; recovery finishes it
+            parked(session, pa, pb);
         }
     }
 
-    private void undo(Player pa, Player pb, TradeSide sa, TradeSide sb, double totalA, double totalB, boolean paidB, double netToB) {
-        if (paidB && !nexus.economy().withdraw(pb, netToB).success()) {
-            plugin.getLogger().severe("Could not take back " + netToB + " from " + pb.getName() + " while undoing a trade; check the economy.");
-        }
-        giveBack(pa, sa.items());
-        giveBack(pb, sb.items());
-        refund(pa, totalA);
-        refund(pb, totalB);
+    /** The trade could not finish in this call (a step failed or a player is not ready); the escrow row finishes it later. */
+    private void parked(TradeSession session, Player pa, Player pb) {
+        session.state(TradeSession.State.DONE);
+        sessions.remove(session.a().id(), session);
+        sessions.remove(session.b().id(), session);
+        messages.send(pa, "trade.pending");
+        messages.send(pb, "trade.pending");
+        TradeMenus.closeFor(pa, session);
+        TradeMenus.closeFor(pb, session);
     }
 
-    private void finish(TradeSession session, Player pa, Player pb, double netToA, double netToB) {
+    private void finish(TradeSession session, Player pa, Player pb) {
         session.state(TradeSession.State.DONE);
         sessions.remove(session.a().id(), session);
         sessions.remove(session.b().id(), session);
@@ -688,12 +643,6 @@ public final class TradeService implements Listener {
         nexus.sounds().play(pb, "success");
         TradeMenus.closeFor(pa, session);
         TradeMenus.closeFor(pb, session);
-        TradeRepository.Entry entry = new TradeRepository.Entry(0, System.currentTimeMillis(), sa.id(), sa.name(), sb.id(), sb.name(),
-                sa.money(), sb.money(), summary(sa.items()), summary(sb.items()));
-        repo.insert(entry).exceptionally(e -> {
-            plugin.getLogger().log(Level.WARNING, "Could not write the trade log", e);
-            return 0;
-        });
         nexus.audit().record(pa, plugin, "trade.complete", sb.name(),
                 "gave " + summary(sa.items()) + " + " + sa.money() + ", got " + summary(sb.items()) + " + " + sb.money());
         plugin.getServer().getPluginManager().callEvent(new TradeCompleteEvent(session));
@@ -756,6 +705,12 @@ public final class TradeService implements Listener {
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
         UUID id = event.getPlayer().getUniqueId();
+        // a trade the player left half finished (crash, or items that did not fit) continues now that their inventory is loaded
+        plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
+            if (event.getPlayer().isOnline() && settler != null) {
+                settler.recoverFor(id);
+            }
+        }, 20L);
         nexus.players().getData(id, NS, "requests-off").thenAccept(value -> {
             if (value.isPresent() && value.get().equals("true")) {
                 plugin.getServer().getScheduler().runTask(plugin, () -> requestsOff.add(id));
