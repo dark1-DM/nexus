@@ -1,0 +1,47 @@
+name: NexusPortals
+version: '${project.version}'
+main: dev.nexus.portals.NexusPortals
+api-version: '26.3'
+description: Box-shaped portals between worlds and spawns with permissions, cooldowns, safe-destination checks, effects and commands, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusSpawn, NexusWorld, PlaceholderAPI]
+
+permissions:
+  nexusportals.use:
+    description: Walk through portals (a portal's own permission can still deny it).
+    default: true
+  nexusportals.bypass.cooldown:
+    description: Ignore portal cooldowns.
+    default: op
+  nexusportals.bypass.warmup:
+    description: Skip portal warm-ups.
+    default: op
+  nexusportals.admin:
+    description: Open the portal list and read portal details. Also grants every admin permission below.
+    default: op
+    children:
+      nexusportals.admin.create: true
+      nexusportals.admin.edit: true
+      nexusportals.admin.delete: true
+      nexusportals.admin.teleport: true
+      nexusportals.admin.commands: true
+      nexusportals.admin.reload: true
+  nexusportals.admin.create:
+    description: Create portals and use the selection wand.
+    default: op
+  nexusportals.admin.edit:
+    description: Change a portal's area, destination and settings, and use the editor.
+    default: op
+  nexusportals.admin.delete:
+    description: Delete portals.
+    default: op
+  nexusportals.admin.teleport:
+    description: Teleport to a portal.
+    default: op
+  nexusportals.admin.commands:
+    description: Add commands to portals. Commands run as the console, so give this only to people you trust with it.
+    default: op
+  nexusportals.admin.reload:
+    description: Reload NexusPortals.
+    default: op

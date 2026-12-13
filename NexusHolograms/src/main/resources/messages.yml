@@ -1,0 +1,105 @@
+# NexusHolograms messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>HOLO</bold></gradient> <dark_gray>» </dark_gray>"
+
+done:
+  created: "<prefix><gray>Created hologram <white><name><gray>. Add lines with <white>/holo addline <name> <text><gray>."
+  deleted: "<prefix><gray>Deleted hologram <white><name><gray>."
+  edited: "<prefix><gray>Saved <white><name><gray>."
+error:
+  unknown: "<prefix><#FFB84D>There is no hologram called <white><name><#FFB84D>."
+  exists: "<prefix><#FFB84D>A hologram called <white><name> <#FFB84D>already exists."
+  bad-name: "<prefix><#FFB84D>Names use letters, digits, - and _ and are at most 32 characters."
+  bad-line: "<prefix><#FFB84D>That line is not valid. A hologram keeps at least one line, and lines are at most 400 characters."
+  too-many: "<prefix><#FFB84D>Limit reached (30 lines per hologram, 1000 holograms)."
+  bad-value: "<prefix><#FFB84D>That value is not allowed."
+  world: "<prefix><#FFB84D>That world is not loaded."
+list:
+  entry: "<prefix><white><name> <gray>(<world> <coordinates>, <lines> lines, refresh <interval>t, enabled <enabled>)"
+info:
+  head: "<prefix><white><name> <gray>in <world> at <coordinates>, permission <white><permission><gray>, per-player <white><personal>"
+  line: "<dark_gray>  <n>. <gray><type>: <white><content>"
+import:
+  usage: "/<label> <prefix><#FFB84D>Usage: /holo import decentholograms"
+  none: "<prefix><#FFB84D>No DecentHolograms folder with holograms was found next to this plugin."
+  done: "<prefix><gray>Imported <white><count> <gray>holograms. Skipped: <white><skipped>"
+reloaded: "<prefix><gray>Reloaded."
+editor:
+  saved: "<prefix><gray>Saved."
+  bad-value: "<prefix><#FFB84D>That did not work."
+  hold-item: "<prefix><#FFB84D>Hold the item you want to show."
+  prompt-line: "<prefix><gray>Type the line (colours and <white><gradient:#7F5AF0:#4F8CFF>gradients<gray> work), or <white>cancel<gray>."
+  prompt-permission: "<prefix><gray>Type the permission, <white>none<gray> to remove it, or <white>cancel<gray>."
+  confirm-delete: "Delete <name>?"
+
+commands:
+  holo:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusHolograms</bold></gradient> <dark_gray>- commands"
+    create:
+      usage: "/<label> create <name> [text]"
+      description: "Create a hologram where you stand"
+    delete:
+      usage: "/<label> delete <name>"
+      description: "Delete a hologram"
+    list:
+      usage: "/<label> list"
+      description: "Open the hologram list"
+    edit:
+      usage: "/<label> edit <name>"
+      description: "Open the editor"
+    addline:
+      usage: "/<label> addline <name> <text>"
+      description: "Add a text line"
+    additem:
+      usage: "/<label> additem <name> <material|head:player>"
+      description: "Add a floating item"
+    setline:
+      usage: "/<label> setline <name> <line> <text>"
+      description: "Replace a line"
+    insertline:
+      usage: "/<label> insertline <name> <line> <text>"
+      description: "Insert a line before another"
+    removeline:
+      usage: "/<label> removeline <name> <line>"
+      description: "Remove a line"
+    move:
+      usage: "/<label> move <name>"
+      description: "Move a hologram to you"
+    teleport:
+      usage: "/<label> teleport <name>"
+      description: "Go to a hologram"
+    near:
+      usage: "/<label> near [radius]"
+      description: "Holograms near you"
+    info:
+      usage: "/<label> info <name>"
+      description: "Show a hologram's lines and settings"
+    permission:
+      usage: "/<label> permission <name> <permission|none>"
+      description: "Who may see it"
+    interval:
+      usage: "/<label> interval <name> <ticks>"
+      description: "How often the text refreshes"
+    personal:
+      usage: "/<label> personal <name> <true|false>"
+      description: "Give each viewer their own copy"
+    enable:
+      usage: "/<label> enable <name>"
+      description: "Show a hologram"
+    disable:
+      usage: "/<label> disable <name>"
+      description: "Hide a hologram for everyone"
+    scale:
+      usage: "/<label> scale <name> <size>"
+      description: "Change the text size"
+    hide:
+      usage: "/<label> hide <name> <player>"
+      description: "Hide it for one player"
+    show:
+      usage: "/<label> show <name> <player>"
+      description: "Show it again to one player"
+    import:
+      usage: "/<label> import decentholograms"
+      description: "Copy holograms from DecentHolograms"
+    reload:
+      usage: "/<label> reload"
+      description: "Reload the plugin"

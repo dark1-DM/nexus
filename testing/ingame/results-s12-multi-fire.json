@@ -1,0 +1,17 @@
+[
+ {
+  "name": "two servers: tax collected 151 payments exactly once (112 on one server, 39 on the other, none twice)",
+  "ok": true,
+  "detail": "152 rows incl. the 1 from the first run, 152 distinct"
+ },
+ {
+  "name": "two servers: payroll paid 151 salaries exactly once",
+  "ok": true,
+  "detail": "152 rows incl. 1 earlier, 152 distinct"
+ },
+ {
+  "name": "two servers: total money in all accounts unchanged by tax and payroll",
+  "ok": true,
+  "detail": "76448000000 before and after"
+ }
+]

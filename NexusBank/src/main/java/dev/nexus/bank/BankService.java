@@ -294,6 +294,33 @@ public final class BankService {
         });
     }
 
+    /**
+     * Moves money between two bank accounts by id (a business account has no player). {@code also} runs in the same database transaction:
+     * if it throws, nothing moves. Returns OK, NO_BANK_FUNDS, CAP, TOO_SMALL, BUSY or FAILED.
+     */
+    public CompletableFuture<Result> transfer(UUID from, UUID to, String fromName, String toName, long cents, dev.nexus.core.database.SqlConsumer<Connection> also) {
+        if (from.equals(to)) {
+            return CompletableFuture.completedFuture(Result.SELF);
+        }
+        if (cents < settings.minTransactionCents()) {
+            return CompletableFuture.completedFuture(Result.TOO_SMALL);
+        }
+        Semaphore g = gate(from);
+        if (!g.tryAcquire()) {
+            return CompletableFuture.completedFuture(Result.BUSY);
+        }
+        return store.balance(to).thenCompose(target -> {
+            if (settings.maxBalanceCents() > 0 && target + cents > settings.maxBalanceCents()) {
+                return CompletableFuture.completedFuture(Result.CAP);
+            }
+            return store.transfer(from, to, cents, fromName, toName, System.currentTimeMillis(), also).thenApply(ok -> ok ? Result.OK : Result.NO_BANK_FUNDS);
+        }).exceptionally(t -> Result.FAILED).whenComplete((r, t) -> {
+            cache.remove(from);
+            cache.remove(to);
+            g.release();
+        });
+    }
+
     // ---- interest ----
 
     static long today(long now) {

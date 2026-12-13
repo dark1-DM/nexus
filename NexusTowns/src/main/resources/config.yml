@@ -1,0 +1,29 @@
+# NexusTowns. Money in your currency units.
+create-cost: 2500
+# Paid from the town treasury for each chunk the town claims.
+claim-cost: 250
+base-chunks: 4
+chunks-per-resident: 4
+max-residents: 30
+# Tax: each resident (not the mayor) pays the town's tax once per period. The mayor sets it, up to max-tax.
+tax-period-hours: 24
+max-tax: 500
+# A resident who paid nothing for this many periods in a row is removed.
+kick-after-missed-periods: 3
+# Residents may build in town land that is not a private plot. When false they can only open containers there.
+residents-build: true
+# New chunks must touch the town.
+require-adjacent: true
+min-name-length: 3
+max-name-length: 16
+plot-min-price: 1
+plot-max-price: 1000000
+invite-expire-minutes: 10
+# Menu buttons for quick treasury deposits.
+menu-amounts: [100, 500, 2500]
+# Refuse money moves when the economy cannot make them crash-safe.
+require-atomic-economy: true
+
+commands:
+  town:
+    aliases: [t, towns]

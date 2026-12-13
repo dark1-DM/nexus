@@ -1,0 +1,16 @@
+name: NexusEvents
+version: '${project.version}'
+main: dev.nexus.events.NexusEvents
+api-version: '26.3'
+description: Scheduled competitions counted from progress events, with leaderboards and once-only prizes.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusEconomy]
+
+permissions:
+  nexusevents.use:
+    description: See events and leaderboards.
+    default: true
+  nexusevents.admin:
+    description: Start, stop and reload events.
+    default: op

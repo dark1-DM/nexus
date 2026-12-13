@@ -1,0 +1,15 @@
+# NexusPortals settings.
+wand:
+  material: BLAZE_ROD          # left-click a block: first corner, right-click: second corner
+
+particles:
+  interval-ticks: 10           # how often the outline is drawn for players nearby
+  spacing: 0.6                 # blocks between particles on the edges
+  max-points: 160              # most particles drawn for one portal per step
+  view-range: 40               # only players this close to a portal are sent its particles
+
+commands:
+  portal:
+    enabled: true
+    name: portal
+    aliases: [portals]

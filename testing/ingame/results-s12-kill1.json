@@ -1,0 +1,32 @@
+[
+ {
+  "name": "kill1: no double tax rows",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "name": "kill1: no double payroll rows",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "name": "kill1: no money move is left open in the journal",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "name": "kill1: town treasuries add up to the treasury account",
+  "ok": true,
+  "detail": "2196000 vs 219600000"
+ },
+ {
+  "name": "kill1: bank accounts (incl. businesses) add up to the vault",
+  "ok": true,
+  "detail": "500000 vs 50000000"
+ },
+ {
+  "name": "kill1: /town admin reconcile says clean",
+  "ok": true,
+  "detail": "[02:17:52 INFO]: TOWNS ? Books are clean. Treasuries 21,960 = account 21,960 / [02:17:54 INFO]: BANK ? Books are clean: accounts 5,000, vault 5,000, open moves 0."
+ }
+]
