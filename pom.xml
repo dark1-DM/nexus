@@ -15,6 +15,7 @@
         <module>NexusCore</module>
         <module>NexusMenus</module>
         <module>NexusHomes</module>
+        <module>NexusHub</module>
         <module>NexusEconomy</module>
         <module>NexusWarps</module>
         <module>NexusShop</module>
