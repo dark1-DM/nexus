@@ -35,7 +35,7 @@ NexusNPC's own commands as that admin, so NexusNPC's permissions apply:
 /nexusnpc addaction menu [player] menu
 ```
 
-The NPC then opens the main menu for whoever clicks it. The command and id come from `npc.command` and `npc.id` in
+The NPC then opens the main menu for whoever clicks it. Run it once per id: running it again on an existing NPC adds a second click action. The command and id come from `npc.command` and `npc.id` in
 `config.yml`, the name from `npc.name` in `messages.yml`. The same works by hand for any NPC plugin that can run a
 player command: make a click run `menu`.
 
