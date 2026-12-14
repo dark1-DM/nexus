@@ -7,6 +7,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
+import io.papermc.paper.event.player.PrePlayerAttackEntityEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.world.ChunkLoadEvent;
@@ -40,18 +41,25 @@ public final class NpcListener implements Listener {
         bridge(e.getPlayer(), e.getRightClicked(), NpcAction.Click.RIGHT);
     }
 
+    /**
+     * A hit on an NPC. The NPC entity is invulnerable, and the server stops an attack on an invulnerable entity before it
+     * builds a damage event, so the click has to come from the event that is sent before the attack.
+     */
     @EventHandler(priority = EventPriority.HIGH)
-    public void onLeftClick(EntityDamageByEntityEvent e) {
-        Npc npc = plugin.npcs().of(e.getEntity());
+    public void onAttack(PrePlayerAttackEntityEvent e) {
+        Npc npc = plugin.npcs().of(e.getAttacked());
         if (npc != null) {
             e.setCancelled(true);
-            if (e.getDamager() instanceof Player p) {
-                plugin.npcs().click(p, npc, NpcAction.Click.LEFT);
-            }
+            plugin.npcs().click(e.getPlayer(), npc, NpcAction.Click.LEFT);
             return;
         }
-        if (e.getDamager() instanceof Player p) {
-            bridge(p, e.getEntity(), NpcAction.Click.LEFT);
+        bridge(e.getPlayer(), e.getAttacked(), NpcAction.Click.LEFT);
+    }
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onLeftClick(EntityDamageByEntityEvent e) {
+        if (plugin.npcs().of(e.getEntity()) != null) {
+            e.setCancelled(true);
         }
     }
 

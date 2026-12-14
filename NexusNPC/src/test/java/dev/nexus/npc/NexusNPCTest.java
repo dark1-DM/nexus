@@ -1,6 +1,7 @@
 package dev.nexus.npc;
 
 import dev.nexus.core.NexusCore;
+import io.papermc.paper.event.player.PrePlayerAttackEntityEvent;
 import org.bukkit.Location;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Entity;
@@ -202,10 +203,15 @@ class NexusNPCTest {
         server.getPluginManager().callEvent(off);
         assertTrue(off.isCancelled());
         assertEquals(List.of(), messages(p));
+        // a real server never builds a damage event for an invulnerable entity, so the left click comes from the attack event
+        PrePlayerAttackEntityEvent attack = new PrePlayerAttackEntityEvent(p, e, false);
+        server.getPluginManager().callEvent(attack);
+        assertTrue(attack.isCancelled());
+        assertEquals(List.of("l"), messages(p));
         EntityDamageByEntityEvent left = new EntityDamageByEntityEvent(p, e, EntityDamageEvent.DamageCause.ENTITY_ATTACK, 5.0);
         server.getPluginManager().callEvent(left);
         assertTrue(left.isCancelled());
-        assertEquals(List.of("l"), messages(p));
+        assertEquals(List.of(), messages(p));
     }
 
     @Test
