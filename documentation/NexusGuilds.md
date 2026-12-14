@@ -5,7 +5,7 @@ Requires **NexusCore** and **NexusMenus** (API version 9); money features use Va
 
 ## Installing
 
-Put `NexusGuilds-2.0.0-SNAPSHOT.jar` in `plugins/` next to NexusCore and NexusMenus and restart. NexusGuilds creates
+Put `NexusGuilds-2.0.0.jar` in `plugins/` next to NexusCore and NexusMenus and restart. NexusGuilds creates
 `plugins/NexusGuilds/config.yml`, `messages.yml` and `menus.yml` and stores everything in the shared Nexus database
 (tables `nexus_guilds`, `nexus_guild_members`, `nexus_guild_log`; SQLite or MySQL as configured in NexusCore).
 Guilds are loaded into memory at start-up and every change is written to the database at once. **One server per
