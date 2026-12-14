@@ -1,0 +1,150 @@
+# ============================================================
+#  NexusHub menus. Same format as the other Nexus menus (see NexusCore's gui.yml).
+#  '.' marks the slots that hold categories or plugins; pages are added automatically.
+#  Plugin actions: open-start (getting started page), open-all (every plugin), open (run the plugin's command),
+#  help (list the plugin's commands in chat).
+# ============================================================
+
+hub:
+  title: "<gradient:#7F5AF0:#4F8CFF>Server menu</gradient>"
+  layout:
+    - "a###I###b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#G###A#a"
+    - "<#BC#?#>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+    '?': {preset: filler}
+    'I':
+      material: NETHER_STAR
+      name: "<white><bold>Server menu"
+      lore:
+        - "<gray>Everything this server offers,"
+        - "<gray>in one place."
+        - ""
+        - "<#4F8CFF><available> <gray>plugins available to you"
+    'G':
+      material: WRITABLE_BOOK
+      name: "<#5CE1A0><bold>Getting started"
+      lore:
+        - "<gray>New here? Read this first."
+      action: open-start
+    'A':
+      material: BOOKSHELF
+      name: "<#4F8CFF><bold>All plugins"
+      lore:
+        - "<gray>The full list, with search."
+      action: open-all
+  category-item:
+    material: CHEST
+    name: "<white><bold><category>"
+    lore:
+      - "<gray><description>"
+      - ""
+      - "<#4F8CFF><count> <gray><plural>"
+      - ""
+      - "<dark_gray>Click to browse"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Nothing available yet"
+    lore:
+      - "<dark_gray>No Nexus plugin you may use is installed."
+
+list:
+  title: "<gradient:#7F5AF0:#4F8CFF><category></gradient>"
+  layout:
+    - "a###I###b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "<#BFC#>?#"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+    'F': {preset: search}
+    '?': {preset: filler}
+    'I':
+      material: BOOKSHELF
+      name: "<white><bold><category>"
+      lore:
+        - "<gray><description>"
+  # One item per plugin; the material is replaced by the plugin's own icon.
+  # Placeholders: <name> <summary> <command> <version>
+  entry-item:
+    material: PAPER
+    name: "<white><bold><name>"
+    lore:
+      - "<gray><summary>"
+      - ""
+      - "<#5CE1A0>Click <gray>for the guide"
+      - "<#4F8CFF>Right-click <gray>to open it"
+  entry-item-missing:
+    material: GRAY_DYE
+    name: "<dark_gray><name>"
+    lore:
+      - "<dark_gray>Not installed on this server."
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Nothing here"
+    lore:
+      - "<dark_gray>No plugin matches."
+
+entry:
+  title: "<gradient:#7F5AF0:#4F8CFF><name></gradient>"
+  layout:
+    - "a###I###b"
+    - "#W#H#T#N#"
+    - "#########"
+    - "####O####"
+    - "b#B#M#C#a"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+    'M':
+      material: COMMAND_BLOCK
+      name: "<#FFB84D><bold>Commands"
+      lore:
+        - "<gray>List the commands in chat."
+      action: help
+  icon-item:
+    material: PAPER
+    name: "<white><bold><name>"
+    lore:
+      - "<gray><summary>"
+      - ""
+      - "<dark_gray>Version <version>"
+  # Guide sections, each its own button. The lines of the guide are added below the lore given here.
+  section-what:
+    material: BOOK
+    name: "<#4F8CFF><bold>What it does"
+  section-how:
+    material: WRITABLE_BOOK
+    name: "<#5CE1A0><bold>How to use it"
+  section-tips:
+    material: LANTERN
+    name: "<#FFB84D><bold>Good to know"
+  section-note:
+    material: BELL
+    name: "<#FF5C7A><bold>Requires"
+  open-item:
+    material: LIME_DYE
+    name: "<#5CE1A0><bold>Open <name>"
+    lore:
+      - "<gray>Runs <white>/<command>"

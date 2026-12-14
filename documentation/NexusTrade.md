@@ -5,7 +5,7 @@ full GUI. Requires **NexusCore** and **NexusMenus** (API version 9); money uses 
 
 ## Installing
 
-Put `NexusTrade-2.0.0-SNAPSHOT.jar` in `plugins/` next to NexusCore and NexusMenus and restart. NexusTrade creates
+Put `NexusTrade-2.0.0.jar` in `plugins/` next to NexusCore and NexusMenus and restart. NexusTrade creates
 `plugins/NexusTrade/config.yml`, `messages.yml` and `menus.yml`. Running trades live in memory only; finished trades are
 written to the shared Nexus database (table `nexus_trade_log`; SQLite or MySQL as configured in NexusCore) and
 removed after `history.retention-days`.

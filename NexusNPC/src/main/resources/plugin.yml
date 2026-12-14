@@ -1,0 +1,38 @@
+name: NexusNPC
+version: '${project.version}'
+main: dev.nexus.npc.NexusNPC
+api-version: '26.3'
+description: Player-like and mob NPCs with skins, click actions, menus, animations and an in-game editor, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [Citizens, PlaceholderAPI, NexusSpawn]
+
+permissions:
+  nexusnpc.admin:
+    description: Open the NPC list and read NPC details. Also grants every admin permission below.
+    default: op
+    children:
+      nexusnpc.admin.create: true
+      nexusnpc.admin.edit: true
+      nexusnpc.admin.delete: true
+      nexusnpc.admin.actions: true
+      nexusnpc.admin.import: true
+      nexusnpc.admin.reload: true
+  nexusnpc.admin.create:
+    description: Create NPCs.
+    default: op
+  nexusnpc.admin.edit:
+    description: Change an NPC's name, skin, position, looks and settings, and use the editor.
+    default: op
+  nexusnpc.admin.delete:
+    description: Delete NPCs.
+    default: op
+  nexusnpc.admin.actions:
+    description: Add click actions. Console actions run commands as the console, so give this only to people you trust with it.
+    default: op
+  nexusnpc.admin.import:
+    description: Import NPCs from Citizens.
+    default: op
+  nexusnpc.admin.reload:
+    description: Reload NexusNPC.
+    default: op

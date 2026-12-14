@@ -1,0 +1,33 @@
+name: NexusLeaderboards
+version: '${project.version}'
+main: dev.nexus.leaderboards.NexusLeaderboards
+api-version: '26.3'
+description: Kills, deaths, killstreaks, playtime, balance, auction and guild rankings with menus, placeholders and hologram boards, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusGuilds, NexusAuction, NexusEconomy, NexusHolograms, PlaceholderAPI, Vault]
+
+permissions:
+  nexusleaderboards.use:
+    description: Use /lb and open the ranking menus.
+    default: true
+  nexusleaderboards.admin:
+    description: All NexusLeaderboards admin permissions.
+    default: op
+    children:
+      nexusleaderboards.admin.refresh: true
+      nexusleaderboards.admin.reset: true
+      nexusleaderboards.admin.hologram: true
+      nexusleaderboards.admin.reload: true
+  nexusleaderboards.admin.refresh:
+    description: Recompute rankings now.
+    default: op
+  nexusleaderboards.admin.reset:
+    description: Reset one player's or everybody's kill and death counters.
+    default: op
+  nexusleaderboards.admin.hologram:
+    description: Create ranking holograms (needs NexusHolograms).
+    default: op
+  nexusleaderboards.admin.reload:
+    description: Reload NexusLeaderboards.
+    default: op

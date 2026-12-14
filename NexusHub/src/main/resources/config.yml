@@ -1,0 +1,37 @@
+# ============================================================
+#  NexusHub configuration
+#  Texts are in messages.yml, menus in menus.yml, the list of plugins and
+#  their guides in catalog.yml. Reload with /menu reload or /nexus reload hub.
+# ============================================================
+
+menu:
+  # What a normal click on a plugin does: "details" (open its guide page, which has an Open button) or "open"
+  # (run its command straight away). Right-click and shift-click do the other one. Bedrock players always get
+  # the details page, since it has a single-tap Open button.
+  click-action: details
+  # List plugins that are in the catalog but not installed, greyed out. Off by default so players only see
+  # what the server really has.
+  show-missing: false
+
+first-join:
+  # Tell new players about /menu once their profile is loaded.
+  hint: true
+  # Open the menu for them as well.
+  open-menu: false
+  # Ticks to wait after the profile loaded, so the hint is not lost between other join messages.
+  delay-ticks: 60
+
+npc:
+  # Command of the NPC plugin and the id /menu npc gives the NPC. Needs NexusNPC.
+  command: "nexusnpc"
+  id: "menu"
+
+commands:
+  menu:
+    enabled: true
+    name: "menu"
+    aliases: ["nexusmenu", "main"]
+  guide:
+    enabled: true
+    name: "guide"
+    aliases: ["howto", "tutorial"]

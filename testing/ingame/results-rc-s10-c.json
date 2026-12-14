@@ -1,0 +1,230 @@
+[
+ {
+  "section": "",
+  "name": "economy balances are set up for the wagers",
+  "ok": true,
+  "detail": "10000000"
+ },
+ {
+  "section": "arenas",
+  "name": "an arena built with commands is stored with three points",
+  "ok": true,
+  "detail": "# Arenas. Use /duel arena create <id>, then stand where you want the start points and run\n# /duel arena set <id> first | second | spectate. An arena without all three points is not used.\narenas:\n  pit:\n    name: pit\n    first: world,5.5,101.0,5.5,0.0,0.0\n    second: world,25.5,101.0,5.5,0.0,0.0\n    "
+ },
+ {
+  "section": "arenas",
+  "name": "/duel arenas lists it as free",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "wagered match",
+  "name": "a challenge is sent",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "wagered match",
+  "name": "the target is told how to answer",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "wagered match",
+  "name": "accepting starts a match row (ACTIVE)",
+  "ok": true,
+  "detail": "ACTIVE"
+ },
+ {
+  "section": "wagered match",
+  "name": "both stakes left the wallets",
+  "ok": true,
+  "detail": "900 900"
+ },
+ {
+  "section": "wagered match",
+  "name": "the escrow account holds exactly the pot",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "section": "wagered match",
+  "name": "both are in the arena",
+  "ok": true,
+  "detail": "0.7071067811865476 0.7071067811865476"
+ },
+ {
+  "section": "wagered match",
+  "name": "during the countdown Bob cannot walk",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "section": "wagered match",
+  "name": "commands are blocked inside the arena",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "wagered match",
+  "name": "an outsider cannot hurt a duelist",
+  "ok": true,
+  "detail": "20"
+ },
+ {
+  "section": "wagered match",
+  "name": "and a duelist cannot hurt an outsider",
+  "ok": true,
+  "detail": "20"
+ },
+ {
+  "section": "wagered match",
+  "name": "a normal hit between the duelists hurts",
+  "ok": true,
+  "detail": "16.987562"
+ },
+ {
+  "section": "wagered match",
+  "name": "a lethal hit ends the match: row is DONE with Alice as winner",
+  "ok": true,
+  "detail": "DONE,10920508-d5d8-3eed-93d2-92f193afe7d7"
+ },
+ {
+  "section": "wagered match",
+  "name": "Bob is alive and was put back",
+  "ok": true,
+  "detail": "20 0.7071067811865476"
+ },
+ {
+  "section": "wagered match",
+  "name": "Alice is back where she stood",
+  "ok": true,
+  "detail": "0.7071067811865476"
+ },
+ {
+  "section": "wagered match",
+  "name": "the winner got the pot minus 5% tax",
+  "ok": true,
+  "detail": "1090 900"
+ },
+ {
+  "section": "wagered match",
+  "name": "escrow is empty again",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "section": "wagered match",
+  "name": "ratings moved by +16/-16",
+  "ok": true,
+  "detail": "Alice,1016,Bob,984"
+ },
+ {
+  "section": "wagered match",
+  "name": "/duel top shows the ladder",
+  "ok": true,
+  "detail": " | | | | | | | | | |#1 Alice|#2 Bob| | | | | | | | | | | | | | | | | | |✕ Close| | | "
+ },
+ {
+  "section": "wagered match",
+  "name": "/duel opens the overview menu",
+  "ok": true,
+  "detail": " | | | | | | | | | | | | | | | | | | |Your rating 1016|Ladder|Arenas| | | | | | | | | | | | | |Accept challenge| |Deny challenge| | | | | | | |✕ Close| | | | "
+ },
+ {
+  "section": "best of three with a spectator",
+  "name": "a spectator is moved into the arena in spectator mode",
+  "ok": true,
+  "detail": "3"
+ },
+ {
+  "section": "best of three with a spectator",
+  "name": "one round does not end a best-of-three",
+  "ok": true,
+  "detail": "DONE,ACTIVE"
+ },
+ {
+  "section": "best of three with a spectator",
+  "name": "the second round win ends it",
+  "ok": true,
+  "detail": "DONE,1-0,DONE,0-2"
+ },
+ {
+  "section": "best of three with a spectator",
+  "name": "the spectator is put back in survival",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "section": "best of three with a spectator",
+  "name": "score is stored as 0-2",
+  "ok": true,
+  "detail": "1-0,0-2"
+ },
+ {
+  "section": "forfeit",
+  "name": "a player who logs out loses, the opponent is paid 95",
+  "ok": true,
+  "detail": "1135 vs 1135"
+ },
+ {
+  "section": "forfeit",
+  "name": "the match row is DONE",
+  "ok": true,
+  "detail": "DONE,DONE,DONE"
+ },
+ {
+  "section": "forfeit",
+  "name": "Alice was put back after the forfeit",
+  "ok": true,
+  "detail": "0.7071067811865476"
+ },
+ {
+  "section": "kill -9 with a stake in escrow",
+  "name": "stakes are in escrow before the crash",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "section": "kill -9 with a stake in escrow",
+  "name": "after the restart the open match was voided",
+  "ok": true,
+  "detail": "DONE,DONE,DONE,VOID"
+ },
+ {
+  "section": "kill -9 with a stake in escrow",
+  "name": "both stakes were refunded",
+  "ok": true,
+  "detail": "1135/1135 850/850"
+ },
+ {
+  "section": "kill -9 with a stake in escrow",
+  "name": "escrow is back to zero",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "section": "kill -9 with a stake in escrow",
+  "name": "no match is left ACTIVE",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "kill -9 with a stake in escrow",
+  "name": "on the next join Alice is sent back to where she stood before the match",
+  "ok": true,
+  "detail": "10.5 10.5"
+ },
+ {
+  "section": "kill -9 with a stake in escrow",
+  "name": "the return point is used up",
+  "ok": true,
+  "detail": "faa5dca3-c3d4-354b-ae1b-dde9e5a14b3b"
+ },
+ {
+  "section": "kill -9 with a stake in escrow",
+  "name": "no errors from NexusDuels in the log",
+  "ok": true,
+  "detail": ""
+ }
+]

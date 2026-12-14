@@ -139,6 +139,8 @@ class NexusForgeTest {
 
     @Test
     void failureRulesKeepDowngradeOrBreakTheItem() {
+        // three failures in a row would otherwise raise the chance through the pity bonus and make the third roll luck
+        plugin.settingsFile().set("upgrade.pity-per-fail", 0);
         chances(0);
         PlayerMock p = join("Eve", 100000);
         materials(p, 64);

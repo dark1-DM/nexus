@@ -1,0 +1,24 @@
+# Dialogs: small menus an NPC can open with "[menu] <name>". Each item has a slot (0-based), material, name, lore and
+# the same action lines NPCs use. close: false keeps the menu open after a click.
+welcome:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>WELCOME</bold></gradient>"
+  rows: 3
+  items:
+    shop:
+      slot: 11
+      material: EMERALD
+      name: "<#5CE1A0>Shop"
+      lore: ["<gray>Buy and sell items"]
+      actions: ["[menu] shop"]
+    warps:
+      slot: 13
+      material: COMPASS
+      name: "<#4F8CFF>Warps"
+      lore: ["<gray>Travel around the server"]
+      actions: ["[menu] warps"]
+    rules:
+      slot: 15
+      material: WRITABLE_BOOK
+      name: "<#FFB84D>Rules"
+      lore: ["<gray>Read them in chat"]
+      actions: ["[message] <gray>Be kind, no griefing, no cheating."]

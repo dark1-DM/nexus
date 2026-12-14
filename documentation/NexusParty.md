@@ -5,7 +5,7 @@ Requires **NexusCore** and **NexusMenus** (API version 9).
 
 ## Installing
 
-Put `NexusParty-2.0.0-SNAPSHOT.jar` in `plugins/` next to NexusCore and NexusMenus and restart. NexusParty creates
+Put `NexusParty-2.0.0.jar` in `plugins/` next to NexusCore and NexusMenus and restart. NexusParty creates
 `plugins/NexusParty/config.yml`, `messages.yml` and `menus.yml`. Parties live in memory and end when the server
 stops (members get a message); the only thing stored is each player's "receive party invitations" switch, in the
 NexusCore player data (so it works with SQLite and MySQL alike).

@@ -4,7 +4,7 @@ A modular, from-scratch plugin ecosystem for Paper Survival Multiplayer servers.
 separate JAR built on one shared library, **NexusCore**, plus the shared menu plugin **NexusMenus**, so storage,
 messages, menus, teleports and integrations behave the same everywhere.
 
-Release candidate 2.0.0 (the JARs are still named 2.0.0-SNAPSHOT): 70 modules (NexusCore, NexusMenus and 68 plugins) built from one source tree. The plugins are independent
+Release candidate 2.0.0: 76 modules (NexusCore, NexusMenus and 74 plugins) built from one source tree. The plugins are independent
 JARs; install the ones you want. Each has a guide in [documentation](documentation/).
 
 | Group | Plugins |
@@ -16,6 +16,7 @@ JARs; install the ones you want. Each has a guide in [documentation](documentati
 | Progression | NexusOrigins, NexusSkills, NexusJobs, NexusClasses, NexusTalents, NexusEnchants, NexusForge, NexusMagic, NexusItems, NexusQuests |
 | World and professions | NexusStructures, NexusExploration, NexusPets, NexusMounts, NexusFarming, NexusFishing, NexusMines, NexusAlchemy, NexusCooking |
 | Combat and endgame | NexusCombat, NexusBosses, NexusDungeons, NexusDuels, NexusGraves |
+| Servers and display | NexusNPC, NexusHolograms, NexusPortals, NexusLeaderboards, NexusScoreboard, NexusHub |
 | Community | NexusVotes, NexusRelationships, NexusMentors |
 | Operations | NexusModeration, NexusAntiExploit, NexusAnalytics, NexusDiscord |
 
@@ -37,7 +38,7 @@ What was and was not tested for this release is in [RELEASE.md](documentation/RE
 ## Installing
 
 1. Stop the server.
-2. Put `NexusCore-2.0.0-SNAPSHOT.jar` and `NexusMenus-2.0.0-SNAPSHOT.jar` in `plugins/`. Every other Nexus plugin needs both.
+2. Put `NexusCore-2.0.0.jar` and `NexusMenus-2.0.0.jar` in `plugins/`. Every other Nexus plugin needs both.
 3. (Optional) install Vault plus an economy plugin, PlaceholderAPI, LuckPerms, Geyser/Floodgate.
 4. Start the server. NexusCore creates `plugins/NexusCore/config.yml`, `integrations.yml`, `messages.yml` and
    `data/nexus.db`; NexusMenus creates `plugins/NexusMenus/config.yml`, `menus.yml` and `messages.yml`.
@@ -45,7 +46,7 @@ What was and was not tested for this release is in [RELEASE.md](documentation/RE
 5. To use MySQL: set `database.type: mysql`, fill in `database.mysql`, then restart (changing the database type needs a restart).
 6. Add the Nexus plugins you want to `plugins/` and restart: `NexusEconomy`, `NexusHomes`, `NexusWarps`, `NexusShop`, `NexusAuction`,
    `NexusClaims`, `NexusKits`, `NexusRewards`, `NexusQuests`, `NexusCombat`, `NexusCrates`, `NexusSpawn`,
-   `NexusOrigins`, `NexusSkills`, `NexusJobs`, `NexusItems`, `NexusCosmetics`, `NexusDiscord`, `NexusAdmin` (each `-2.0.0-SNAPSHOT.jar`). Any combination works. Shop and Auction need money: NexusEconomy, or Vault plus an economy plugin; the others only
+   `NexusOrigins`, `NexusSkills`, `NexusJobs`, `NexusItems`, `NexusCosmetics`, `NexusDiscord`, `NexusAdmin` (each `-2.0.0.jar`). Any combination works. Shop and Auction need money: NexusEconomy, or Vault plus an economy plugin; the others only
    use it for money prices or prizes.
    Each creates its own `config.yml`, `messages.yml` and `menus.yml` in its folder.
    If NexusCore can't start (for example the MySQL server is down), each other Nexus plugin logs one line saying so
@@ -60,8 +61,8 @@ Requirements: JDK 25 and Maven 3.9+.
 mvn clean package
 ```
 
-The plugin JARs are written to `<module>/target/`, e.g. `NexusCore/target/NexusCore-2.0.0-SNAPSHOT.jar`
-(ignore `original-*.jar`) and likewise `Nexus<Name>/target/Nexus<Name>-2.0.0-SNAPSHOT.jar` for every other module.
+The plugin JARs are written to `<module>/target/`, e.g. `NexusCore/target/NexusCore-2.0.0.jar`
+(ignore `original-*.jar`) and likewise `Nexus<Name>/target/Nexus<Name>-2.0.0.jar` for every other module.
 `mvn test` runs the unit and MockBukkit server tests. The live tests against a real server (Java bots, a Bedrock
 client, load and security tests) are in `testing/`; see `testing/ingame/README.md` and `testing/bedrock/README.md`.
 
@@ -78,6 +79,7 @@ none).
 - [NexusCore guide](documentation/NexusCore.md) – features, commands, configuration, messages, languages, admin log
 - [NexusMenus guide](documentation/NexusMenus.md) – menu theme, admin panel, Bedrock forms
 - [Integrations](documentation/INTEGRATIONS.md) – the 31 detected plugins and what Nexus does with each
+- [NexusHub guide](documentation/NexusHub.md) – the player menu, per-plugin guides, menu NPC, catalog
 - [NexusHomes guide](documentation/NexusHomes.md) – homes, menus, commands, config
 - [NexusWarps guide](documentation/NexusWarps.md) – server and player warps, menus, commands, config
 - [NexusShop guide](documentation/NexusShop.md) – categories, prices, quantity menu, selling
@@ -94,6 +96,7 @@ none).
 - [NexusJobs guide](documentation/NexusJobs.md) – jobs, payments, salaries, limits, Jobs Reborn import
 - [NexusItems guide](documentation/NexusItems.md) – custom items, abilities, recipes, other plugins' items
 - [NexusCosmetics guide](documentation/NexusCosmetics.md), [NexusDiscord guide](documentation/NexusDiscord.md), [NexusAdmin guide](documentation/NexusAdmin.md)
+- [NexusNPC guide](documentation/NexusNPC.md), [NexusHolograms guide](documentation/NexusHolograms.md), [NexusPortals guide](documentation/NexusPortals.md), [NexusLeaderboards guide](documentation/NexusLeaderboards.md), [NexusScoreboard guide](documentation/NexusScoreboard.md)
 - [Permissions](documentation/PERMISSIONS.md)
 - [Developer guide](documentation/DEVELOPER.md) – using the Nexus API in a plugin
 - [Release notes and test status](documentation/RELEASE.md)

@@ -1,0 +1,1214 @@
+# ============================================================
+#  NexusHub catalog: the plugins the menu can list and the guide of each.
+#  An entry only shows when its plugin is running and the player has its permission.
+#  This file is copied once and never overwritten, so edit it freely; entries you delete stay deleted.
+#
+#  Entry keys: plugin (name of the plugin that must run), category, icon (any material), name, summary,
+#  command (opened by the button, no slash), permission (empty = everybody), what / how / tips (guide lines,
+#  one per line, wrapped automatically) and needs (plugins the feature depends on).
+# ============================================================
+
+categories:
+  essentials:
+    icon: COMPASS
+    name: Essentials
+    description: Travel, kits and the daily basics.
+  economy:
+    icon: GOLD_INGOT
+    name: Money and trade
+    description: Earn, spend, save and trade.
+  social:
+    icon: PLAYER_HEAD
+    name: Social
+    description: Friends, parties, mail and chat.
+  land:
+    icon: GRASS_BLOCK
+    name: Land and communities
+    description: Claims, towns, guilds and diplomacy.
+  progress:
+    icon: EXPERIENCE_BOTTLE
+    name: Progression
+    description: Jobs, skills, quests and achievements.
+  combat:
+    icon: IRON_SWORD
+    name: Combat and magic
+    description: Fighting, gear, classes, pets and mounts.
+  life:
+    icon: WHEAT
+    name: Life skills
+    description: Farming, fishing, mining, brewing and cooking.
+  fun:
+    icon: FIREWORK_ROCKET
+    name: Events and fun
+    description: Crates, events, cosmetics and rankings.
+  staff:
+    icon: COMMAND_BLOCK
+    name: Staff tools
+    description: Only shown to players who have the permission.
+getting-started:
+  plugin: ''
+  category: ''
+  icon: WRITABLE_BOOK
+  name: Getting started
+  summary: Read this first.
+  command: ''
+  permission: ''
+  what:
+  - Everything this server offers is listed in the main menu. Each plugin has a short guide with the steps to start.
+  how:
+  - Open the main menu with /menu.
+  - Pick a category, then click a plugin for its guide. Right-click a plugin to open it straight away.
+  - "/guide <plugin> prints the same guide in chat."
+  - Every command has a /<command> help that lists what it can do.
+  tips:
+  - You only see what you are allowed to use.
+  - On Bedrock, a single tap does the same as a left click.
+  needs: []
+entries:
+  homes:
+    plugin: NexusHomes
+    category: essentials
+    icon: RED_BED
+    name: Homes
+    summary: Save places and come back to them.
+    command: homes
+    permission: nexushomes.use
+    what:
+    - Set named homes where you stand and teleport back to any of them. Each home has its own menu icon.
+    how:
+    - "/sethome <name> saves a home where you stand."
+    - "/home <name> teleports there after a short warm-up; stand still until it ends."
+    - "/homes opens the menu with all your homes."
+    tips:
+    - The number of homes you can have depends on your rank.
+    - "You can share a home with a friend: /homes share <home> <player>."
+    needs: []
+  warps:
+    plugin: NexusWarps
+    category: essentials
+    icon: ENDER_PEARL
+    name: Warps
+    summary: Server warps and warps made by players.
+    command: warps
+    permission: nexuswarps.use
+    what:
+    - "Warps are public places: server warps are set up by staff, player warps by other players."
+    how:
+    - "/warps opens the menu. Click a warp to travel there."
+    - "/warps create <name> makes a player warp where you stand, if you are allowed to."
+    - Warps can be sorted into categories and some cost a small fee per visit.
+    tips:
+    - You only see warps you are allowed to use.
+    needs: []
+  spawn:
+    plugin: NexusSpawn
+    category: essentials
+    icon: RESPAWN_ANCHOR
+    name: Spawn
+    summary: Go back to the spawn point.
+    command: spawn
+    permission: nexusspawn.use
+    what:
+    - Spawn points, the first-join spawn, join and quit messages and spawn protection.
+    how:
+    - "/spawn teleports you to spawn after a short warm-up."
+    - "/spawns lists the spawn points you can use, when the server has more than one."
+    tips:
+    - The warm-up is cancelled if you move or take damage.
+    needs: []
+  kits:
+    plugin: NexusKits
+    category: essentials
+    icon: CHEST_MINECART
+    name: Kits
+    summary: Claim item kits on a cooldown.
+    command: kits
+    permission: nexuskits.use
+    what:
+    - Kits are bundles of items. Each one has its own cooldown and may cost money or need a rank.
+    how:
+    - "/kits opens the menu. Click a kit to claim it, or use /kit <name>."
+    - Preview a kit before you claim it from the menu or with /kit preview <name>.
+    tips:
+    - The menu shows how long is left on a kit you claimed.
+    needs: []
+  rewards:
+    plugin: NexusRewards
+    category: essentials
+    icon: SUNFLOWER
+    name: Daily rewards
+    summary: Log in every day for rewards.
+    command: rewards
+    permission: nexusrewards.use
+    what:
+    - Daily rewards with streaks, plus rewards for playtime, rank, and weekly and monthly claims.
+    how:
+    - "/rewards opens the menu. Click the reward of today to claim it."
+    - "/rewards streak shows how many days in a row you claimed."
+    tips:
+    - Missing a day breaks the streak.
+    needs: []
+  economy:
+    plugin: NexusEconomy
+    category: economy
+    icon: GOLD_NUGGET
+    name: Money
+    summary: Your balance, payments and the top list.
+    command: balance
+    permission: nexuseconomy.balance
+    what:
+    - "Everything about your money: balance, paying other players, history and the richest players."
+    how:
+    - "/balance shows your money."
+    - "/pay <player> <amount> sends money to another player."
+    - "/baltop lists the richest players."
+    tips:
+    - Amounts accept short forms such as 2k or 1.5m.
+    needs: []
+  bank:
+    plugin: NexusBank
+    category: economy
+    icon: ENDER_CHEST
+    name: Bank
+    summary: Keep money safe and earn a little interest.
+    command: bank
+    permission: nexusbank.use
+    what:
+    - A savings account apart from your wallet. The bank pays a small, capped interest once a day.
+    how:
+    - "/bank opens the menu."
+    - "/bank deposit <amount|all> moves money in, /bank withdraw <amount|all> takes it out."
+    - "/bank send <player> <amount> sends bank money to a player."
+    tips:
+    - Amounts accept 500, 12.50, 2k, 1.5m and 3b.
+    needs:
+    - NexusEconomy
+  shop:
+    plugin: NexusShop
+    category: economy
+    icon: EMERALD
+    name: Shop
+    summary: Buy and sell items to the server.
+    command: shop
+    permission: nexusshop.use
+    what:
+    - The server shop sells items in categories and buys what you bring. Prices may change with demand.
+    how:
+    - "/shop opens the categories. Click an item to buy it, or sell from the same menu."
+    - "/sell sells what you hold, /sell all sells everything the shop buys."
+    - "/worth shows the price of the item in your hand."
+    - "/shop search <text> finds an item in every category."
+    tips: []
+    needs: []
+  auction:
+    plugin: NexusAuction
+    category: economy
+    icon: GOLDEN_HELMET
+    name: Auction house
+    summary: Sell to other players for the price you choose.
+    command: ah
+    permission: nexusauction.use
+    what:
+    - A market between players. List an item at a fixed price or as an auction with bids.
+    how:
+    - Hold an item and use /ah sell <price> to list it.
+    - "/ah auction <starting bid> lists it for bidding."
+    - "/ah opens the listings. Use /ah collect for items that came back."
+    tips:
+    - "/ah history shows your own sales and purchases."
+    needs: []
+  playershops:
+    plugin: NexusPlayerShops
+    category: economy
+    icon: BARREL
+    name: Player shops
+    summary: Open a shop of your own.
+    command: pshop
+    permission: nexusplayershops.use
+    what:
+    - Virtual shops run by players. The stock is stored by the server, so there are no chests or signs to place.
+    how:
+    - "/pshop lists open shops."
+    - Hold items and use /pshop sell <price per piece> to put them up for sale.
+    - "/pshop mine shows your shop. Click to buy: left 1, right a stack, shift 8."
+    - Bought items arrive straight in your inventory or wait for /pshop collect.
+    tips: []
+    needs:
+    - NexusEconomy
+  trade:
+    plugin: NexusTrade
+    category: economy
+    icon: HOPPER
+    name: Trade
+    summary: Swap items and money safely.
+    command: trade
+    permission: nexustrade.use
+    what:
+    - A shared trade window with a confirmation countdown, so nobody can swap an offer at the last second.
+    how:
+    - "/trade <player> asks that player to trade."
+    - Both sides put in items or money and accept; the trade completes after the countdown.
+    - "/trade cancel stops it."
+    tips:
+    - "/trade toggle turns trade requests on or off."
+    needs: []
+  contracts:
+    plugin: NexusContracts
+    category: economy
+    icon: WRITABLE_BOOK
+    name: Contracts
+    summary: Order items from other players, or put a bounty on someone.
+    command: contract
+    permission: nexuscontracts.use
+    what:
+    - A board of commissions, deliveries and bounties. The reward is held by the server until the job is done.
+    how:
+    - "/contract opens the board."
+    - Hold the item you want and use /contract commission <amount> <reward> to ask for it.
+    - "/contract bounty <player> <reward> pays whoever kills the target."
+    - "/contract cancel <id> gives you your reward back."
+    tips: []
+    needs:
+    - NexusEconomy
+  reputation:
+    plugin: NexusReputation
+    category: economy
+    icon: NETHER_STAR
+    name: Reputation
+    summary: See how trusted a player is.
+    command: rep
+    permission: nexusreputation.use
+    what:
+    - Players rate each other, and finished deals add points. The score and level show on profiles.
+    how:
+    - "/rep <player> shows someone's reputation."
+    - "/rep like <player> or /rep dislike <player> rates them."
+    - "/rep top lists the highest scores."
+    tips:
+    - You need some playtime before you can rate others.
+    needs: []
+  businesses:
+    plugin: NexusBusinesses
+    category: economy
+    icon: SMITHING_TABLE
+    name: Businesses
+    summary: Run a business with employees and payroll.
+    command: business
+    permission: nexusbusinesses.use
+    what:
+    - A business has an owner, employees and a bank account. Salaries are paid out automatically.
+    how:
+    - "/business create <name> founds one; the fee is taken from your bank balance, so use /bank deposit first."
+    - "/business invite <player> hires someone, /business salary <player> <amount> sets pay."
+    - "/business fund <amount> adds money to the business account."
+    tips: []
+    needs:
+    - NexusBank
+  friends:
+    plugin: NexusFriends
+    category: social
+    icon: CAKE
+    name: Friends
+    summary: Friend list and block list.
+    command: friends
+    permission: nexusfriends.use
+    what:
+    - Add friends, see who is online and block players. Chat, mail and trades respect your block list.
+    how:
+    - "/friends add <player> sends a request."
+    - "/friends accept <player> takes one."
+    - "/friends opens the list. /friends block <player> blocks someone everywhere."
+    tips: []
+    needs: []
+  party:
+    plugin: NexusParty
+    category: social
+    icon: FIREWORK_STAR
+    name: Party
+    summary: Team up for a while.
+    command: party
+    permission: nexusparty.use
+    what:
+    - A temporary group with its own chat. Parties disappear when everybody leaves.
+    how:
+    - "/party create starts one and /party invite <player> invites someone."
+    - "/pc <message> talks in party chat."
+    - "/party friendlyfire on|off decides if members can hurt each other."
+    tips: []
+    needs: []
+  chat:
+    plugin: NexusChat
+    category: social
+    icon: OAK_SIGN
+    name: Chat
+    summary: Channels and private messages.
+    command: channel
+    permission: nexuschat.use
+    what:
+    - Chat channels, whispers and a chat filter.
+    how:
+    - "/channel list shows the channels, /channel mute <channel> hides or shows one."
+    - "/msg <player> <text> sends a private message, /r answers the last one."
+    - "/ignore <player> stops messages from a player."
+    tips: []
+    needs: []
+  mail:
+    plugin: NexusMail
+    category: social
+    icon: FILLED_MAP
+    name: Mail
+    summary: Send messages, items and money to offline players.
+    command: mail
+    permission: nexusmail.use
+    what:
+    - A mailbox. Mail can carry items and money and waits until the receiver logs in.
+    how:
+    - "/mail opens your mailbox."
+    - "/mail compose <player> writes a mail with items and money."
+    - "/mail send <player> <text> sends a short note."
+    - "/mail claim all collects everything."
+    tips: []
+    needs: []
+  profiles:
+    plugin: NexusProfiles
+    category: social
+    icon: NAME_TAG
+    name: Profiles
+    summary: Your profile page.
+    command: profile
+    permission: nexusprofiles.use
+    what:
+    - A page with your bio and showcase items. It also shows your friends, achievements and playtime.
+    how:
+    - "/profile opens yours, /profile <player> another one."
+    - "/profile bio <text> sets your bio."
+    - "/profile privacy public|friends|private decides who may look."
+    tips: []
+    needs: []
+  notifications:
+    plugin: NexusNotifications
+    category: social
+    icon: BELL
+    name: Notifications
+    summary: Your inbox of server messages.
+    command: notifications
+    permission: nexusnotifications.use
+    what:
+    - Notifications from plugins, kept for you when you are offline.
+    how:
+    - "/notifications opens the inbox."
+    - "/notifications settings picks what you receive."
+    - "/notifications dnd switches Do Not Disturb."
+    tips: []
+    needs: []
+  discord:
+    plugin: NexusDiscord
+    category: social
+    icon: GOAT_HORN
+    name: Discord
+    summary: Link your Discord account.
+    command: ndiscord
+    permission: nexusdiscord.use
+    what:
+    - The bridge between this server and its Discord.
+    how:
+    - "/ndiscord link tells you whether your account is linked."
+    - "/ndiscord sync updates your Discord roles."
+    tips: []
+    needs: []
+  claims:
+    plugin: NexusClaims
+    category: land
+    icon: OAK_FENCE_GATE
+    name: Claims
+    summary: Protect your builds.
+    command: claim
+    permission: nexusclaims.use
+    what:
+    - Claim chunks so only you and the players you trust can build, open chests and fight there.
+    how:
+    - "/claim here claims the chunk you stand in."
+    - "/claim trust <player> lets someone help."
+    - "/claim show shows the borders, /claim menu opens your claims."
+    - "/claim flag changes the rules of a claim, such as PvP."
+    tips: []
+    needs: []
+  towns:
+    plugin: NexusTowns
+    category: land
+    icon: BELL
+    name: Towns
+    summary: Found a town with residents and plots.
+    command: town
+    permission: nexustowns.use
+    what:
+    - A town is built on claims. It has a mayor, residents, a treasury and plots that can be sold.
+    how:
+    - "/town create <name> founds a town on the chunk you stand in."
+    - "/town invite <player> brings in residents."
+    - "/town claim adds land, /town deposit <amount> fills the treasury."
+    - "/town opens the menu."
+    tips: []
+    needs:
+    - NexusClaims
+    - NexusEconomy
+  guilds:
+    plugin: NexusGuilds
+    category: land
+    icon: WHITE_BANNER
+    name: Guilds
+    summary: Join forces in a guild.
+    command: guild
+    permission: nexusguilds.use
+    what:
+    - Guilds have ranks, a bank, levels, a home and their own chat.
+    how:
+    - "/guild create <name> <tag> founds one. /guild invite <player> recruits."
+    - "/guild join <guild> enters an open guild."
+    - "/gc <message> talks in guild chat."
+    - "/guild opens the menu."
+    tips: []
+    needs: []
+  alliances:
+    plugin: NexusAlliances
+    category: land
+    icon: SHIELD
+    name: Alliances
+    summary: Diplomacy between guilds and towns.
+    command: alliance
+    permission: nexusalliances.use
+    what:
+    - Guilds and towns can be allied, at war or under a truce. Allies cannot hurt each other.
+    how:
+    - "/alliance opens the diplomacy menu."
+    - "/alliance ally <name> asks for an alliance and /alliance war <name> declares war."
+    - Leaders and officers, or mayors and assistants, can act for their group.
+    tips:
+    - War can only be declared on a neutral party.
+    needs: []
+  jobs:
+    plugin: NexusJobs
+    category: progress
+    icon: IRON_PICKAXE
+    name: Jobs
+    summary: Earn money by working.
+    command: jobs
+    permission: nexusjobs.use
+    what:
+    - Join jobs and get paid for what you do, from mining to fighting. Jobs level up and have daily limits.
+    how:
+    - "/jobs opens the menu. Click a job and join it."
+    - "/jobs info shows your jobs and how much you can still earn today."
+    - "/jobs top shows the best players."
+    tips: []
+    needs: []
+  skills:
+    plugin: NexusSkills
+    category: progress
+    icon: EXPERIENCE_BOTTLE
+    name: Skills
+    summary: Level up by playing.
+    command: skills
+    permission: nexusskills.use
+    what:
+    - Skills grow with use and give bonuses and rewards at higher levels.
+    how:
+    - "/skills opens the menu. Click a skill for its details."
+    - "/skills info lists your levels in chat."
+    - "/skills top shows the leaderboards."
+    tips: []
+    needs: []
+  quests:
+    plugin: NexusQuests
+    category: progress
+    icon: MAP
+    name: Quests
+    summary: Daily, weekly and story quests.
+    command: quests
+    permission: nexusquests.use
+    what:
+    - Quests give you goals and rewards. Daily and weekly ones refresh, story quests come in chains.
+    how:
+    - "/quests opens the menu. Pick a quest to start it."
+    - Progress counts as you play. Claim the reward from the menu or with /quests claim <quest>.
+    - "/quests level shows your quest level."
+    tips: []
+    needs: []
+  achievements:
+    plugin: NexusAchievements
+    category: progress
+    icon: TOTEM_OF_UNDYING
+    name: Achievements
+    summary: Unlock titles and badges.
+    command: achievements
+    permission: nexusachievements.use
+    what:
+    - Achievements unlock as you play. Some give a title or badge you can wear.
+    how:
+    - "/achievements opens the list."
+    - "/achievements titles lets you choose a title."
+    - "/achievements info <id> shows what an achievement needs."
+    tips: []
+    needs: []
+  origins:
+    plugin: NexusOrigins
+    category: progress
+    icon: DRAGON_EGG
+    name: Origins
+    summary: Pick an origin with its own strengths.
+    command: origin
+    permission: nexusorigins.use
+    what:
+    - An origin gives you strengths, weaknesses and abilities, and it levels up.
+    how:
+    - "/origin opens the menu and lets you choose."
+    - "/origin ability uses an ability; sneaking and swapping hands does the same."
+    - "/origin info shows your origin and level."
+    tips: []
+    needs: []
+  classes:
+    plugin: NexusClasses
+    category: progress
+    icon: NETHERITE_SWORD
+    name: Classes
+    summary: Pick a combat role.
+    command: class
+    permission: nexusclasses.use
+    what:
+    - Combat roles with specialisations, class levels and ability loadouts.
+    how:
+    - "/class opens the menu where you choose a class and a specialisation."
+    - "/class abilities and /class loadout set up what you can cast."
+    tips: []
+    needs: []
+  items:
+    plugin: NexusItems
+    category: progress
+    icon: DIAMOND
+    name: Custom items
+    summary: Browse the server's special items.
+    command: nitems browse
+    permission: nexusitems.browse
+    what:
+    - Custom items with rarities, abilities and recipes made for this server.
+    how:
+    - "/nitems browse opens the catalog by category."
+    - "/nitems recipe <item> shows how an item is made."
+    - "/nitems info tells you what the item in your hand is."
+    tips: []
+    needs: []
+  combat:
+    plugin: NexusCombat
+    category: combat
+    icon: DIAMOND_SWORD
+    name: Combat
+    summary: Combat tag and PvP settings.
+    command: combat
+    permission: nexuscombat.use
+    what:
+    - Hitting a player tags you for a while. Logging out while tagged is punished. New players are protected until they turn PvP on.
+    how:
+    - "/combat shows your status."
+    - "/pvp on or /pvp off turns your PvP on or off where the server allows it."
+    tips:
+    - While you are tagged you cannot teleport.
+    needs: []
+  enchants:
+    plugin: NexusEnchants
+    category: combat
+    icon: ENCHANTING_TABLE
+    name: Enchants
+    summary: Custom enchantments.
+    command: enchants
+    permission: nexusenchants.use
+    what:
+    - Custom enchantments with levels and limits, applied with books, an anvil or the enchanting table.
+    how:
+    - "/enchants opens the list of enchantments and what they do."
+    tips: []
+    needs: []
+  forge:
+    plugin: NexusForge
+    category: combat
+    icon: ANVIL
+    name: Forge
+    summary: Upgrade, reforge and repair your gear.
+    command: forge
+    permission: nexusforge.use
+    what:
+    - Upgrades, quality, reforging, sockets, set bonuses, salvage and repair for weapons and armour.
+    how:
+    - "/forge opens the forge menu. Put the item in and choose what to do."
+    tips: []
+    needs: []
+  magic:
+    plugin: NexusMagic
+    category: combat
+    icon: BLAZE_ROD
+    name: Magic
+    summary: Spells, mana and spellbooks.
+    command: magic
+    permission: nexusmagic.use
+    what:
+    - Spells that cost mana and grow with mastery. Spellbooks and scrolls teach them, and a crafting station makes them.
+    how:
+    - "/magic opens the menu with your spells."
+    tips: []
+    needs: []
+  pets:
+    plugin: NexusPets
+    category: combat
+    icon: BONE
+    name: Pets
+    summary: Pets that follow and fight for you.
+    command: pets
+    permission: nexuspets.use
+    what:
+    - Pets follow you, defend you and level up. The stable keeps the ones you own.
+    how:
+    - "/pets opens the stable. Click a pet to call it."
+    - Feed a pet to keep it happy; a sulking pet does not fight.
+    - Eggs hatch into a pet when you right-click them.
+    tips:
+    - One pet can be out at a time.
+    needs: []
+  mounts:
+    plugin: NexusMounts
+    category: combat
+    icon: SADDLE
+    name: Mounts
+    summary: Summon a mount, and lock your horses.
+    command: mount
+    permission: nexusmounts.use
+    what:
+    - A garage of mounts you can summon, with speed, jump and health upgrades and a dash.
+    how:
+    - "/mount opens the garage. Click a mount to ride it."
+    - Press F while riding to dash.
+    - "/mount lock locks a horse you tamed, /mount trust <player> lets a friend ride."
+    tips: []
+    needs: []
+  farming:
+    plugin: NexusFarming
+    category: life
+    icon: WHEAT
+    name: Farming
+    summary: Crops that grow in real time.
+    command: farming
+    permission: nexusfarming.use
+    what:
+    - Crops grow by the clock, also while you are away. Seasons, light, water and fertiliser change the speed and the quality.
+    how:
+    - Plant seeds from the server on farmland. Plain vanilla seeds behave as usual.
+    - "/farming guide explains the crops and how they grow."
+    - Harvest when ripe. Quality changes how much you get.
+    tips: []
+    needs: []
+  fishing:
+    plugin: NexusFishing
+    category: life
+    icon: FISHING_ROD
+    name: Fishing
+    summary: Rarer fish, records and tournaments.
+    command: fishing
+    permission: nexusfishing.use
+    what:
+    - Catches have a rarity, a size and a weight. Bait and hotspots improve your luck.
+    how:
+    - Hold bait in your off hand and cast as usual.
+    - "/fishing log shows what you caught, /fishing records the best catches."
+    - "/fishing sell sells your fish."
+    tips: []
+    needs: []
+  mines:
+    plugin: NexusMines
+    category: life
+    icon: DIAMOND_PICKAXE
+    name: Mines
+    summary: Mine areas that refill.
+    command: mine
+    permission: nexusmines.use
+    what:
+    - Mines refill on a timer or when enough was mined. Better ore needs a better pickaxe.
+    how:
+    - "/mine list shows the mines and /mine tp <id> takes you there."
+    - Leave the mine when the reset warning appears.
+    tips:
+    - You cannot place blocks inside a mine.
+    needs: []
+  alchemy:
+    plugin: NexusAlchemy
+    category: life
+    icon: BREWING_STAND
+    name: Alchemy
+    summary: Brew potions in a cauldron.
+    command: alchemy
+    permission: nexusalchemy.use
+    what:
+    - Cauldron recipes make flasks with several doses. Barrels age them, and too many drinks make you sick.
+    how:
+    - "/alchemy recipes shows what you know and /alchemy guide explains the steps."
+    - Right-click a cauldron with an ingredient, one item at a time.
+    - Right-click with a glass bottle to take a flask.
+    tips: []
+    needs: []
+  cooking:
+    plugin: NexusCooking
+    category: life
+    icon: CAMPFIRE
+    name: Cooking
+    summary: Cook dishes with food buffs.
+    command: cooking
+    permission: nexuscooking.use
+    what:
+    - Pots, grills and cutting boards make dishes with quality. Eating them gives buffs.
+    how:
+    - "/cooking recipes shows what you know and /cooking guide explains the steps."
+    - Add ingredients one at a time; the right mix starts cooking.
+    - Cookbooks teach new recipes when you right-click them.
+    tips: []
+    needs: []
+  structures:
+    plugin: NexusStructures
+    category: life
+    icon: STONE_BRICKS
+    name: Structures
+    summary: Ruins, camps and shrines to find.
+    command: structure
+    permission: nexusstructures.use
+    what:
+    - Natural ruins, camps and shrines in the world, with loot to find.
+    how:
+    - "/structure nearby shows structures close to you."
+    tips: []
+    needs: []
+  exploration:
+    plugin: NexusExploration
+    category: life
+    icon: FILLED_MAP
+    name: Exploration
+    summary: Discover places and fill the codex.
+    command: explore
+    permission: nexusexploration.use
+    what:
+    - A codex of things to discover, an atlas of places you found, treasure maps and one-of-a-kind relics.
+    how:
+    - "/explore opens the codex. Undiscovered entries show as ???."
+    - Treasure maps point to a structure; the reward comes when you arrive.
+    tips: []
+    needs: []
+  crates:
+    plugin: NexusCrates
+    category: fun
+    icon: ENDER_CHEST
+    name: Crates
+    summary: Open crates with keys.
+    command: crate
+    permission: nexuscrates.use
+    what:
+    - Crates give a random prize. Keys are items or stored on your account.
+    how:
+    - "/crate opens the menu. /crate keys shows your keys."
+    - Use a key on a crate block, or /crate open <crate>.
+    - "/crate preview <crate> shows the prizes and chances."
+    tips: []
+    needs: []
+  events:
+    plugin: NexusEvents
+    category: fun
+    icon: CLOCK
+    name: Events
+    summary: Timed competitions.
+    command: event
+    permission: nexusevents.use
+    what:
+    - Events count what you already do, such as mob kills or blocks broken. The best players win prizes.
+    how:
+    - "/event opens the list."
+    - "/event top <event> shows the standings."
+    tips:
+    - Prizes are paid once, also if the server restarts.
+    needs: []
+  cosmetics:
+    plugin: NexusCosmetics
+    category: fun
+    icon: FIREWORK_ROCKET
+    name: Cosmetics
+    summary: Particles, trails and effects.
+    command: cosmetics
+    permission: nexuscosmetics.use
+    what:
+    - Particle effects, trails, join and kill effects and cosmetic pets. Some are unlocked, some can be bought.
+    how:
+    - "/cosmetics opens the menu. Click a cosmetic to wear it."
+    - "/cosmetics preview <cosmetic> shows it for a few seconds."
+    - "/cosmetics hide hides other players' effects."
+    tips: []
+    needs: []
+  leaderboards:
+    plugin: NexusLeaderboards
+    category: fun
+    icon: GOLDEN_HELMET
+    name: Leaderboards
+    summary: Kills, playtime, money and more.
+    command: lb
+    permission: nexusleaderboards.use
+    what:
+    - Rankings for kills, deaths, killstreaks, playtime, balance and more.
+    how:
+    - "/lb opens the rankings."
+    - "/lb stats shows your kills, deaths and streaks."
+    tips: []
+    needs: []
+  scoreboard:
+    plugin: NexusScoreboard
+    category: fun
+    icon: OAK_HANGING_SIGN
+    name: Scoreboard
+    summary: The sidebar and tab list.
+    command: sb
+    permission: nexusscoreboard.use
+    what:
+    - The sidebar and the tab list header and footer.
+    how:
+    - "/sb toggle turns your sidebar or tab list text on or off."
+    tips: []
+    needs: []
+  seasons:
+    plugin: NexusSeasons
+    category: fun
+    icon: OAK_SAPLING
+    name: Seasons
+    summary: The server calendar.
+    command: season
+    permission: nexusseasons.use
+    what:
+    - A shared calendar of seasons. Farming, loot and other plugins can react to it.
+    how:
+    - "/season shows the current season."
+    - "/season calendar opens the menu."
+    tips: []
+    needs: []
+  instances:
+    plugin: NexusInstances
+    category: fun
+    icon: END_PORTAL_FRAME
+    name: Instances
+    summary: Temporary worlds for dungeons and trials.
+    command: instance
+    permission: nexusinstances.use
+    what:
+    - Temporary worlds made from templates, for dungeons, trials and minigames.
+    how:
+    - "/instance templates lists what you can start."
+    - "/instance create <template> makes one and takes you in."
+    - "/instance leave brings you back to where you came from."
+    tips: []
+    needs: []
+  admin:
+    plugin: NexusAdmin
+    category: staff
+    icon: COMMAND_BLOCK
+    name: Admin dashboard
+    summary: Server overview for staff.
+    command: nadmin
+    permission: nexusadmin.use
+    what:
+    - The admin dashboard of the Nexus plugins.
+    how:
+    - "/nadmin opens the dashboard; /nadmin player <name> opens a player."
+    tips: []
+    needs: []
+  moderation:
+    plugin: NexusModeration
+    category: staff
+    icon: IRON_BARS
+    name: Moderation
+    summary: Bans, mutes, warnings and reports.
+    command: mod
+    permission: nexusmoderation.use
+    what:
+    - Bans, mutes, warnings with escalation, kicks, reports and punishment history.
+    how:
+    - "/mod history <player> opens a player's record."
+    - "/mod reports opens the report list."
+    tips: []
+    needs: []
+  permissions:
+    plugin: NexusPermissions
+    category: staff
+    icon: BOOKSHELF
+    name: Permissions
+    summary: Groups, ranks and tracks.
+    command: perms
+    permission: nexusperms.command.use
+    what:
+    - Groups, ranks, tracks, prefixes and permissions.
+    how:
+    - "/perms editor opens the editor."
+    - "/perms check <player> <permission> checks one permission."
+    tips: []
+    needs: []
+  pluginmanager:
+    plugin: NexusPluginManager
+    category: staff
+    icon: REDSTONE_TORCH
+    name: Plugin manager
+    summary: Plugins, dependencies and backups.
+    command: pm
+    permission: pluginmanager.use
+    what:
+    - Overview and checks for every plugin on the server.
+    how:
+    - "/pm opens the menu."
+    - "/pm dependencies shows what is missing."
+    tips: []
+    needs: []
+  analytics:
+    plugin: NexusAnalytics
+    category: staff
+    icon: SPYGLASS
+    name: Analytics
+    summary: Players, peaks and server load.
+    command: analytics
+    permission: nexusanalytics.use
+    what:
+    - Sessions, peak players, retention, TPS and memory.
+    how:
+    - "/analytics menu opens the dashboard."
+    - "/analytics report prints numbers in chat."
+    tips: []
+    needs: []
+  antiexploit:
+    plugin: NexusAntiExploit
+    category: staff
+    icon: TARGET
+    name: Anti-exploit
+    summary: Detections and violations.
+    command: antiexploit
+    permission: nexusantiexploit.use
+    what:
+    - Server-side checks for impossible items, spam and floods.
+    how:
+    - "/antiexploit log shows the newest detections."
+    tips: []
+    needs: []
+  world:
+    plugin: NexusWorld
+    category: staff
+    icon: GRASS_BLOCK
+    name: Regions
+    summary: Regions and flags.
+    command: region
+    permission: nexusworld.command.use
+    what:
+    - Regions with flags for build, PvP, mobs, entry and more.
+    how:
+    - "/region wand gives the selection wand."
+    - "/region define <name> creates a region from your selection."
+    - "/region flags <region> opens the flag editor."
+    tips: []
+    needs: []
+  network:
+    plugin: NexusNetwork
+    category: staff
+    icon: BEACON
+    name: Network
+    summary: Several servers as one network.
+    command: network
+    permission: nexusnetwork.transfer
+    what:
+    - The server list, presence and player transfers across servers.
+    how:
+    - "/network list shows the servers."
+    - "/network transfer <server> moves you."
+    tips: []
+    needs: []
+  loot:
+    plugin: NexusLoot
+    category: staff
+    icon: CHEST
+    name: Loot tables
+    summary: Weighted loot tables.
+    command: loot
+    permission: nexusloot.admin
+    what:
+    - Loot tables with conditions, luck and pity.
+    how:
+    - "/loot list shows the tables."
+    - "/loot preview <table> shows the drop rates."
+    tips: []
+    needs: []
+  mobs:
+    plugin: NexusMobs
+    category: staff
+    icon: ZOMBIE_HEAD
+    name: Custom mobs
+    summary: Custom mobs and spawners.
+    command: mobs
+    permission: nexusmobs.spawn
+    what:
+    - Custom mobs with stats, equipment, drops and spawn rules.
+    how:
+    - "/mobs list shows the mobs."
+    - "/mobs spawn <mob> spawns one where you look."
+    tips: []
+    needs: []
+  npc:
+    plugin: NexusNPC
+    category: staff
+    icon: VILLAGER_SPAWN_EGG
+    name: NPCs
+    summary: Make and edit NPCs.
+    command: nexusnpc
+    permission: nexusnpc.admin
+    what:
+    - NPCs with skins, click actions and an in-game editor.
+    how:
+    - "/nexusnpc list opens the NPC list."
+    - "/menu npc puts an NPC that opens this menu."
+    tips: []
+    needs: []
+  holograms:
+    plugin: NexusHolograms
+    category: staff
+    icon: NAME_TAG
+    name: Holograms
+    summary: Floating text.
+    command: holo
+    permission: nexusholograms.admin
+    what:
+    - Floating text and item holograms.
+    how:
+    - "/holo opens the editor."
+    tips: []
+    needs: []
+  portals:
+    plugin: NexusPortals
+    category: staff
+    icon: OBSIDIAN
+    name: Portals
+    summary: Portals between worlds and spawns.
+    command: portal
+    permission: nexusportals.admin
+    what:
+    - Box-shaped portals with permissions, cooldowns and effects.
+    how:
+    - "/portal opens the editor."
+    tips: []
+    needs: []
+  bosses:
+    plugin: NexusBosses
+    category: combat
+    icon: WITHER_SKELETON_SKULL
+    name: Bosses
+    summary: Fight bosses and share the rewards.
+    command: boss
+    permission: nexusbosses.use
+    what:
+    - Bosses have phases and warn you before their big attacks. Damage you deal counts towards your place in the ranking.
+    how:
+    - "/boss list shows the bosses and when they come back."
+    - "/boss rank shows who did the most damage to the current boss."
+    - Rewards are paid once to everyone who took part enough.
+    tips:
+    - Hitting a boss only to leech a reward does not count; the ranking checks that you really fight.
+    needs: []
+  dungeons:
+    plugin: NexusDungeons
+    category: combat
+    icon: IRON_BARS
+    name: Dungeons
+    summary: Clear a dungeon with your party.
+    command: dungeon
+    permission: nexusdungeons.use
+    what:
+    - Every run builds a new dungeon from rooms, in a world of its own, with a boss at the end.
+    how:
+    - "/dungeon create starts a run. Others join and use /dungeon ready."
+    - "/dungeon records shows the fastest runs."
+    - "/dungeon revive brings back a fallen party member if you have the means."
+    tips:
+    - Some dungeons need a key. /dungeon keys shows what you have.
+    needs: []
+  duels:
+    plugin: NexusDuels
+    category: combat
+    icon: CROSSBOW
+    name: Duels
+    summary: Fight one other player, with a wager if you like.
+    command: duel
+    permission: nexusduels.use
+    what:
+    - Best-of matches in arenas. Wagers are held safely until the match ends.
+    how:
+    - "/duel <player> [wager] [best-of] sends a challenge."
+    - "/duel accept or /duel deny answers one."
+    - "/duel top shows the ladder, /duel spectate <player> lets you watch."
+    tips: []
+    needs: []
+  graves:
+    plugin: NexusGraves
+    category: life
+    icon: MOSSY_COBBLESTONE
+    name: Graves
+    summary: Your items wait for you where you died.
+    command: grave
+    permission: nexusgraves.use
+    what:
+    - When you die, a grave keeps your items and experience. You can loot it first; later others can, and it expires in the end.
+    how:
+    - "/grave list shows your graves."
+    - "/grave track points you to one."
+    - "/grave open opens a grave you can reach."
+    tips: []
+    needs: []
+  mentors:
+    plugin: NexusMentors
+    category: social
+    icon: LANTERN
+    name: Mentors
+    summary: Get help from an experienced player.
+    command: mentor
+    permission: nexusmentors.use
+    what:
+    - New players are paired with a mentor. The mentor is rewarded for what you reach.
+    how:
+    - "/mentor request asks for a mentor, /mentor browse shows who is available."
+    - "/mentor apply is for experienced players who want to help."
+    - "/mentor chat <message> talks in the private pair chat."
+    tips:
+    - Staff can read pair chats, to keep them safe.
+    needs: []
+  relationships:
+    plugin: NexusRelationships
+    category: social
+    icon: PINK_TULIP
+    name: Partners
+    summary: Pair up with a friend.
+    command: partner
+    permission: nexusrelationships.use
+    what:
+    - One partner per player. A couple shares a home, can teleport to each other and earns a small reward for time together.
+    how:
+    - "/partner propose <friend> asks, /partner accept <player> says yes."
+    - "/partner home and /partner tp take you to your partner."
+    - "/partner divorce ends it."
+    tips: []
+    needs: []
+  talents:
+    plugin: NexusTalents
+    category: progress
+    icon: AMETHYST_SHARD
+    name: Talents
+    summary: Spend points on talent trees.
+    command: talents
+    permission: nexustalents.use
+    what:
+    - Points buy ranks of nodes in a tree. The effects stay until you respec.
+    how:
+    - "/talents opens the trees."
+    - "/talents spend <tree> <node> buys a rank."
+    - "/talents respec gives your points back."
+    tips: []
+    needs: []

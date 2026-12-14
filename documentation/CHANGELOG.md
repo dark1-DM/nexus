@@ -1,5 +1,14 @@
 # Changelog
 
+## CookieSMP expansion: NPC, Holograms, Portals, Leaderboards, Scoreboard
+
+New modules: NexusNPC, NexusHolograms, NexusPortals, NexusLeaderboards, NexusScoreboard. See their pages.
+- NexusCore: `TextPlaceholders.apply` expands `%nexus_...%` without PlaceholderAPI plus PlaceholderAPI text, for plugins that draw text outside the chat.
+- Merged into the 2.0.0 release candidate on top of Stage 11; built on Core API 10.
+- NexusNPC: a left click on an NPC did nothing on a real server. The NPC entity is invulnerable and the server does not build a damage event for an attack on an invulnerable entity, so the action never ran (the unit test called the damage event by hand). The click now comes from `PrePlayerAttackEntityEvent`. Found by the live run of the release candidate.
+- NexusHub (own page) is part of the release. Its catalog has entries for NexusBosses, Dungeons, Duels, Graves, Mentors, Relationships and Talents.
+- Versions: every module is now `2.0.0` (no `-SNAPSHOT`).
+
 ## Stage 11 - Hardening and release candidate (2026-12-14)
 
 No new plugins. All 70 modules built from one tree, the hardening branch merged in, and the whole set run together on Paper 26.3 with MariaDB. Details and test status: `RELEASE.md`.

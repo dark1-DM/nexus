@@ -1,0 +1,28 @@
+PASS [relationships] only friends can propose
+PASS [relationships] a proposal reaches the friend
+PASS [relationships] /partner proposals opens a menu
+PASS [relationships] accepting creates one link with two members
+PASS [relationships] a taken player cannot be proposed to
+PASS [relationships] and a player with a partner cannot propose either
+PASS [relationships] /partner tp brings Alice to Bob
+PASS [relationships] with teleports switched off Alice stays where she is
+PASS [relationships] a home can be shared with the partner
+PASS [relationships] /partner home takes Bob to it
+PASS [relationships] /partner opens the menu
+PASS [relationships] /partner divorce asks for a confirmation
+PASS [relationships] divorce removes the link
+PASS [relationships] the shared home is no longer shared
+PASS [relationships] a new proposal is held back by the divorce cooldown
+PASS [mentors] a player applies and is active at once (auto-approve)
+PASS [mentors] a new player enters the queue
+PASS [mentors] the mentor sees the queue in a menu
+PASS [mentors] accepting makes a pair and empties the queue
+PASS [mentors] the new player gets the pair chat
+PASS [mentors] an outsider does not
+PASS [mentors] staff with the spy permission do
+PASS [mentors] the answer goes back
+PASS [mentors] a report is stored
+PASS [mentors] /mentor opens the menu
+PASS [mentors] stopping ends the pair
+PASS [mentors] the chat no longer reaches anyone
+27/27 passed
