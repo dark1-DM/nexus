@@ -1,0 +1,312 @@
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.969 s -- in dev.nexus.core.FormulaAndFilterTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.424 s -- in dev.nexus.core.DatabaseServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in dev.nexus.core.util.StaggeredTaskTest
+[WARNING] Tests run: 4, Failures: 0, Errors: 0, Skipped: 4, Time elapsed: 0.016 s -- in dev.nexus.core.database.MysqlIntegrationTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.351 s -- in dev.nexus.core.database.PlayerLanesTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.077 s -- in dev.nexus.core.database.BackupServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.619 s -- in dev.nexus.core.CommandConflictTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.120 s -- in dev.nexus.core.Api10Test
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.085 s -- in dev.nexus.core.ConfigMigrationTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in dev.nexus.core.TextFormatterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in dev.nexus.core.integration.MapMarkerServiceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in dev.nexus.core.ForkNamesTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.053 s -- in dev.nexus.core.DiagnosticsReportTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.726 s -- in dev.nexus.core.CoreServicesTest
+[WARNING] Tests run: 3, Failures: 0, Errors: 0, Skipped: 3, Time elapsed: 0.010 s -- in dev.nexus.core.ledger.MoneyJournalMysqlTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.923 s -- in dev.nexus.core.ledger.MoneyJournalTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.037 s -- in dev.nexus.core.ItemTextCacheTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in dev.nexus.core.InventoryAndItemTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.082 s -- in dev.nexus.core.ConfigValidatorTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.032 s -- in dev.nexus.core.PluginYmlTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.052 s -- in dev.nexus.core.UtilTest
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.840 s -- in dev.nexus.core.NexusCoreTest
+[WARNING] Tests run: 119, Failures: 0, Errors: 0, Skipped: 7
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.952 s -- in dev.nexus.menus.MenuFrameworkTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.481 s -- in dev.nexus.menus.BedrockFormsTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.118 s -- in dev.nexus.menus.LegacyGuiImportTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.394 s -- in dev.nexus.menus.MenusAndCommandTest
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.985 s -- in dev.nexus.homes.NexusHomesTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.487 s -- in dev.nexus.hub.NexusHubTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.314 s -- in dev.nexus.economy.NexusEconomyTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.191 s -- in dev.nexus.economy.VaultModesTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.088 s -- in dev.nexus.economy.SystemAccountsTest
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.461 s -- in dev.nexus.warps.WarpCategoriesAndCostsTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.880 s -- in dev.nexus.warps.NexusWarpsTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.403 s -- in dev.nexus.shop.NexusShopTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0
+org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (no such table: nexus_auction_listings)
+org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (no such table: nexus_auction_listings)
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.832 s -- in dev.nexus.auction.NexusAuctionTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.436 s -- in dev.nexus.claims.NexusClaimsTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.130 s -- in dev.nexus.claims.ClaimMoneyRecoveryTest
+[INFO] Tests run: 32, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.702 s -- in dev.nexus.kits.KitEditorAndTimedKitsTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.674 s -- in dev.nexus.kits.NexusKitsTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.310 s -- in dev.nexus.rewards.NexusRewardsTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.771 s -- in dev.nexus.quests.QuestFeaturesTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.760 s -- in dev.nexus.quests.NexusQuestsTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.985 s -- in dev.nexus.combat.CombatFeaturesTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.505 s -- in dev.nexus.combat.NexusCombatTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.931 s -- in dev.nexus.crates.NexusCratesTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.708 s -- in dev.nexus.spawn.NexusSpawnTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.811 s -- in dev.nexus.skills.NexusSkillsTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.558 s -- in dev.nexus.jobs.NexusJobsTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.874 s -- in dev.nexus.origins.NexusOriginsTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.996 s -- in dev.nexus.items.NexusItemsTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.043 s -- in dev.nexus.cosmetics.NexusCosmeticsTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.77 s -- in dev.nexus.discord.NexusDiscordTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.102 s -- in dev.nexus.admin.NexusAdminTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.939 s -- in dev.nexus.permissions.NexusPermissionsTest
+[WARNING] Tests run: 2, Failures: 0, Errors: 0, Skipped: 2, Time elapsed: 0.019 s -- in dev.nexus.permissions.MysqlStoreTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in dev.nexus.permissions.CalculatorTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in dev.nexus.permissions.SnapshotTest
+[WARNING] Tests run: 28, Failures: 0, Errors: 0, Skipped: 2
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.159 s -- in dev.nexus.world.NexusWorldTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.176 s -- in dev.nexus.party.NexusPartyTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.055 s -- in dev.nexus.network.NetworkFailClosedTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.499 s -- in dev.nexus.network.NexusNetworkTest
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 22.48 s -- in dev.nexus.guilds.NexusGuildsSyncTest
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.636 s -- in dev.nexus.guilds.NexusGuildsTest
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 28, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.429 s -- in dev.nexus.mail.NexusMailTest
+[INFO] Tests run: 28, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.958 s -- in dev.nexus.notifications.NexusNotificationsTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.170 s -- in dev.nexus.seasons.NexusSeasonsTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.068 s -- in dev.nexus.loot.NexusLootTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.230 s -- in dev.nexus.loot.LootEngineTest
+[INFO] Tests run: 30, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.847 s -- in dev.nexus.instances.NexusInstancesTest
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.648 s -- in dev.nexus.mobs.NexusMobsTest
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 28, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.777 s -- in dev.nexus.trade.NexusTradeTest
+[INFO] Tests run: 78, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.289 s -- in dev.nexus.trade.TradeCrashRecoveryTest
+[INFO] Tests run: 106, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.581 s -- in dev.nexus.moderation.NexusModerationTest
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.706 s -- in dev.nexus.antiexploit.NexusAntiExploitTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.877 s -- in dev.nexus.analytics.NexusAnalyticsTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.801 s -- in dev.nexus.friends.NexusFriendsIntegrationTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.908 s -- in dev.nexus.friends.NexusFriendsTest
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.098 s -- in dev.nexus.chat.NexusChatTest
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.413 s -- in dev.nexus.achievements.NexusAchievementsTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.592 s -- in dev.nexus.profiles.NexusProfilesTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.851 s -- in dev.nexus.bank.NexusBankTest
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.849 s -- in dev.nexus.playershops.NexusPlayerShopsTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.289 s -- in dev.nexus.reputation.NexusReputationTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.172 s -- in dev.nexus.contracts.NexusContractsTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.513 s -- in dev.nexus.events.NexusEventsTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.350 s -- in dev.nexus.alliances.NexusAlliancesTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
+[ERROR] Tests run: 21, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 4.429 s <<< FAILURE! -- in dev.nexus.towns.NexusTownsTest
+[ERROR] dev.nexus.towns.NexusTownsTest.theMenuFlowResidentsAndKicking -- Time elapsed: 0.148 s <<< FAILURE!
+[ERROR] Failures: 
+[ERROR]   NexusTownsTest.theMenuFlowResidentsAndKicking:618->click:561 button exists ==> expected: <true> but was: <false>
+[ERROR] Tests run: 21, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] There are test failures.
+[ERROR] Tests run: 13, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 2.911 s <<< FAILURE! -- in dev.nexus.businesses.NexusBusinessesTest
+[ERROR] dev.nexus.businesses.NexusBusinessesTest.aFiredEmployeeIsNotPaid -- Time elapsed: 1.484 s <<< FAILURE!
+[ERROR] Failures: 
+[ERROR]   NexusBusinessesTest.aFiredEmployeeIsNotPaid:258 expected: <0> but was: <1>
+[ERROR] Tests run: 13, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] There are test failures.
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.386 s -- in dev.nexus.enchants.NexusEnchantsTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.324 s -- in dev.nexus.forge.NexusForgeTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.104 s -- in dev.nexus.classes.NexusClassesTest
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0
+[WARNING] Tests run: 26, Failures: 0, Errors: 0, Skipped: 3, Time elapsed: 3.853 s -- in dev.nexus.magic.NexusMagicTest
+[WARNING] Tests run: 26, Failures: 0, Errors: 0, Skipped: 3
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.192 s -- in dev.nexus.structures.NexusStructuresTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.084 s -- in dev.nexus.structures.StructuresIntegrationTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.377 s -- in dev.nexus.exploration.NexusExplorationTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.595 s -- in dev.nexus.pets.NexusPetsTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.481 s -- in dev.nexus.mounts.NexusMountsTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.586 s -- in dev.nexus.farming.NexusFarmingTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.327 s -- in dev.nexus.fishing.NexusFishingTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.602 s -- in dev.nexus.mines.NexusMinesTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.513 s -- in dev.nexus.alchemy.NexusAlchemyTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.635 s -- in dev.nexus.cooking.NexusCookingTest
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 39, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.850 s -- in dev.nexus.bosses.NexusBossesTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in dev.nexus.bosses.RankingTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in dev.nexus.bosses.BossDefinitionTest
+[INFO] Tests run: 55, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.626 s -- in dev.nexus.dungeons.DungeonStoreTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in dev.nexus.dungeons.LockoutWindowTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in dev.nexus.dungeons.DungeonLayoutTest
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.424 s -- in dev.nexus.dungeons.DungeonServiceTest
+[INFO] Tests run: 53, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.037 s -- in dev.nexus.graves.MenuFileTest
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.874 s -- in dev.nexus.graves.NexusGravesTest
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.728 s -- in dev.nexus.votes.NexusVotesTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in dev.nexus.votes.MenuFileTest
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.013 s -- in dev.nexus.relationships.NexusRelationshipsTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in dev.nexus.relationships.MenuFileTest
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in dev.nexus.mentors.MenuFileTest
+[INFO] Tests run: 28, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.120 s -- in dev.nexus.mentors.NexusMentorsTest
+[INFO] Tests run: 29, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.391 s -- in dev.nexus.talents.NexusTalentsTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in dev.nexus.talents.MenuFileTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0
+[20:54:22 WARNING]: Money journal: could not mark intent 1 FAILED
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 28.22 s -- in dev.nexus.duels.NexusDuelsTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in dev.nexus.duels.MenuFileTest
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.48 s -- in dev.nexus.pluginmanager.GuiTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.404 s -- in dev.nexus.pluginmanager.ConflictDetectorTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.106 s -- in dev.nexus.pluginmanager.PerformanceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.752 s -- in dev.nexus.pluginmanager.UpdateCommandsTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in dev.nexus.pluginmanager.JarScannerTest
+2026-12-14T20:54:48.410412868Z main ERROR once
+2026-12-14T20:54:48.590095870Z main ERROR an error
+2026-12-14T20:54:48.591253513Z main ERROR must be ignored
+2026-12-14T20:54:48.601887744Z main ERROR after close
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.663 s -- in dev.nexus.pluginmanager.ErrorMonitoringTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s -- in dev.nexus.pluginmanager.GuiPreviewTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.145 s -- in dev.nexus.pluginmanager.updates.UpdateCheckerTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.568 s -- in dev.nexus.pluginmanager.NexusPluginManagerTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in dev.nexus.pluginmanager.DependencyAnalyzerTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.084 s -- in dev.nexus.pluginmanager.BackupManagerTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in dev.nexus.pluginmanager.IntegrationManagerTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.544 s -- in dev.nexus.pluginmanager.ConfigCommandsTest
+[WARNING] Tests run: 110, Failures: 0, Errors: 0, Skipped: 1
+[WARNING] Tests run: 15, Failures: 0, Errors: 0, Skipped: 2, Time elapsed: 2.874 s -- in dev.nexus.holograms.NexusHologramsTest
+[WARNING] Tests run: 15, Failures: 0, Errors: 0, Skipped: 2
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.777 s -- in dev.nexus.leaderboards.NexusLeaderboardsTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.435 s -- in dev.nexus.leaderboards.BoardsWithHologramsTest
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.866 s -- in dev.nexus.portals.NexusPortalsTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.274 s -- in dev.nexus.portals.PortalsWithSpawnTest
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.943 s -- in dev.nexus.npc.NexusNPCTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.498 s -- in dev.nexus.scoreboard.NexusScoreboardTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.124 s -- in dev.nexus.scoreboard.ScoreboardWithLeaderboardsTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Reactor Summary for Nexus 2.0.0:
+[INFO] Nexus .............................................. SUCCESS [  0.216 s]
+[INFO] NexusCore .......................................... SUCCESS [ 11.830 s]
+[INFO] NexusMenus ......................................... SUCCESS [  4.174 s]
+[INFO] NexusHomes ......................................... SUCCESS [  4.140 s]
+[INFO] NexusHub ........................................... SUCCESS [  4.524 s]
+[INFO] NexusEconomy ....................................... SUCCESS [  4.897 s]
+[INFO] NexusWarps ......................................... SUCCESS [  4.392 s]
+[INFO] NexusShop .......................................... SUCCESS [  4.624 s]
+[INFO] NexusAuction ....................................... SUCCESS [  5.102 s]
+[INFO] NexusClaims ........................................ SUCCESS [  8.153 s]
+[INFO] NexusKits .......................................... SUCCESS [  4.455 s]
+[INFO] NexusRewards ....................................... SUCCESS [  4.348 s]
+[INFO] NexusQuests ........................................ SUCCESS [  4.626 s]
+[INFO] NexusCombat ........................................ SUCCESS [  4.392 s]
+[INFO] NexusCrates ........................................ SUCCESS [  3.947 s]
+[INFO] NexusSpawn ......................................... SUCCESS [  3.608 s]
+[INFO] NexusSkills ........................................ SUCCESS [  4.876 s]
+[INFO] NexusJobs .......................................... SUCCESS [  4.691 s]
+[INFO] NexusOrigins ....................................... SUCCESS [  4.875 s]
+[INFO] NexusItems ......................................... SUCCESS [  5.125 s]
+[INFO] NexusCosmetics ..................................... SUCCESS [  4.071 s]
+[INFO] NexusDiscord ....................................... SUCCESS [ 12.175 s]
+[INFO] NexusAdmin ......................................... SUCCESS [  8.022 s]
+[INFO] NexusPermissions ................................... SUCCESS [ 10.017 s]
+[INFO] NexusWorld ......................................... SUCCESS [  3.182 s]
+[INFO] NexusParty ......................................... SUCCESS [  9.188 s]
+[INFO] NexusNetwork ....................................... SUCCESS [  4.516 s]
+[INFO] NexusGuilds ........................................ SUCCESS [ 25.200 s]
+[INFO] NexusMail .......................................... SUCCESS [  4.442 s]
+[INFO] NexusNotifications ................................. SUCCESS [  3.904 s]
+[INFO] NexusSeasons ....................................... SUCCESS [  3.086 s]
+[INFO] NexusLoot .......................................... SUCCESS [  4.301 s]
+[INFO] NexusInstances ..................................... SUCCESS [  5.924 s]
+[INFO] NexusMobs .......................................... SUCCESS [  4.547 s]
+[INFO] NexusTrade ......................................... SUCCESS [  8.006 s]
+[INFO] NexusModeration .................................... SUCCESS [  5.590 s]
+[INFO] NexusAntiExploit ................................... SUCCESS [  3.717 s]
+[INFO] NexusAnalytics ..................................... SUCCESS [  3.785 s]
+[INFO] NexusFriends ....................................... SUCCESS [  3.575 s]
+[INFO] NexusChat .......................................... SUCCESS [  3.918 s]
+[INFO] NexusAchievements .................................. SUCCESS [  3.135 s]
+[INFO] NexusProfiles ...................................... SUCCESS [  3.423 s]
+[INFO] NexusBank .......................................... SUCCESS [  4.680 s]
+[INFO] NexusPlayerShops ................................... SUCCESS [  3.634 s]
+[INFO] NexusReputation .................................... SUCCESS [  3.034 s]
+[INFO] NexusContracts ..................................... SUCCESS [  3.941 s]
+[INFO] NexusEvents ........................................ SUCCESS [  3.395 s]
+[INFO] NexusAlliances ..................................... SUCCESS [  4.132 s]
+[INFO] NexusTowns ......................................... SUCCESS [  5.387 s]
+[INFO] NexusBusinesses .................................... SUCCESS [  3.657 s]
+[INFO] NexusEnchants ...................................... SUCCESS [  4.205 s]
+[INFO] NexusForge ......................................... SUCCESS [  4.132 s]
+[INFO] NexusClasses ....................................... SUCCESS [  3.913 s]
+[INFO] NexusMagic ......................................... SUCCESS [  4.821 s]
+[INFO] NexusStructures .................................... SUCCESS [  4.301 s]
+[INFO] NexusExploration ................................... SUCCESS [  3.353 s]
+[INFO] NexusPets .......................................... SUCCESS [  3.372 s]
+[INFO] NexusMounts ........................................ SUCCESS [  3.290 s]
+[INFO] NexusFarming ....................................... SUCCESS [  3.431 s]
+[INFO] NexusFishing ....................................... SUCCESS [  3.130 s]
+[INFO] NexusMines ......................................... SUCCESS [  3.368 s]
+[INFO] NexusAlchemy ....................................... SUCCESS [  3.391 s]
+[INFO] NexusCooking ....................................... SUCCESS [  3.414 s]
+[INFO] NexusBosses ........................................ SUCCESS [  5.817 s]
+[INFO] NexusDungeons ...................................... SUCCESS [  6.125 s]
+[INFO] NexusGraves ........................................ SUCCESS [  3.777 s]
+[INFO] NexusVotes ......................................... SUCCESS [  3.501 s]
+[INFO] NexusRelationships ................................. SUCCESS [  3.879 s]
+[INFO] NexusMentors ....................................... SUCCESS [  3.932 s]
+[INFO] NexusTalents ....................................... SUCCESS [  3.168 s]
+[INFO] NexusDuels ......................................... SUCCESS [ 29.065 s]
+[INFO] NexusPluginManager ................................. SUCCESS [ 20.445 s]
+[INFO] NexusHolograms ..................................... SUCCESS [  3.756 s]
+[INFO] NexusLeaderboards .................................. SUCCESS [  4.096 s]
+[INFO] NexusPortals ....................................... SUCCESS [  4.079 s]
+[INFO] NexusNPC ........................................... SUCCESS [  3.854 s]
+[INFO] NexusScoreboard .................................... SUCCESS [  3.527 s]
+[INFO] BUILD SUCCESS
