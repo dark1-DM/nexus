@@ -31,6 +31,19 @@ permission-overrides:
 
 The admin panel itself uses `nexus.command.menu` (and the matching `nexus.command.*` node per button).
 
+## NexusHub
+
+| Permission | Default | Description |
+|---|---|---|
+| `nexushub.player` | everyone | Parent of `nexushub.use` and `nexushub.guide`. |
+| `nexushub.use` | everyone | `/menu`, the main menu. |
+| `nexushub.guide` | everyone | `/guide` and the guide pages. |
+| `nexushub.admin` | op | Parent of the admin nodes below. |
+| `nexushub.admin.reload` | op | `/menu reload`. |
+| `nexushub.admin.npc` | op | `/menu npc`. |
+
+A plugin appears in the menu only for players who have that plugin's own permission (from `catalog.yml`).
+
 ## NexusHomes
 
 | Permission | Default | Description |

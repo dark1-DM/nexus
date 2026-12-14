@@ -90,6 +90,7 @@ none).
 - [NexusCore guide](documentation/NexusCore.md) – features, commands, configuration, messages, languages, admin log
 - [NexusMenus guide](documentation/NexusMenus.md) – menu theme, admin panel, Bedrock forms
 - [Integrations](documentation/INTEGRATIONS.md) – the 31 detected plugins and what Nexus does with each
+- [NexusHub guide](documentation/NexusHub.md) – the player menu, per-plugin guides, menu NPC, catalog
 - [NexusHomes guide](documentation/NexusHomes.md) – homes, menus, commands, config
 - [NexusWarps guide](documentation/NexusWarps.md) – server and player warps, menus, commands, config
 - [NexusShop guide](documentation/NexusShop.md) – categories, prices, quantity menu, selling

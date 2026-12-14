@@ -1,0 +1,65 @@
+# ============================================================
+#  NexusHub messages. Same format as NexusCore's messages.yml:
+#  MiniMessage, hex (&#RRGGBB) and legacy colours, <prefix>, [actionbar]/[title]/[sound] lines.
+#  Set a message to "" to disable it.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>MENU</bold></gradient> <dark_gray>»</dark_gray> "
+plural-one: "plugin"
+plural-many: "plugins"
+
+hint:
+  first-join: "<prefix><gray>Welcome! Type <#4F8CFF>/<label></#4F8CFF> to see everything this server offers."
+
+guide:
+  not-found: "<prefix><#FF5C7A>No guide called <white><id></white>. Try <white>/<label> list</white>."
+  header: "<prefix><white><bold><name></bold> <dark_gray>- <summary>"
+  section: "<#4F8CFF><bold><title>"
+  line: "<gray>  <line>"
+  command: "<gray>  Open it with <#4F8CFF>/<command></#4F8CFF>"
+  not-installed: "<prefix><#FF5C7A><name> is not installed on this server."
+  no-permission: "<prefix><#FF5C7A>You can't use <white><name></white>."
+  section-titles:
+    what: "What it does"
+    how: "How to use it"
+    tips: "Good to know"
+    needs: "Requires"
+
+command:
+  reloaded:
+    - "<prefix><#5CE1A0>NexusHub reloaded in <ms>ms (<count> catalog entries)."
+    - "[sound] success"
+  list-header: "<prefix><gray>Available to you (<white><count></white>):"
+  list-entry: "<gray>  <#4F8CFF>●</#4F8CFF> <white><name></white> <dark_gray>/<command> - <summary>"
+  list-empty: "<gray>  Nothing is installed that you may use."
+
+npc:
+  created: "<prefix><#5CE1A0>NPC <white><id></white> created where you stand. Clicking it runs <white>/<label></white>."
+  missing: "<prefix><#FF5C7A>NexusNPC is not installed, so there is no NPC to create."
+  failed: "<prefix><#FF5C7A>NexusNPC did not accept the command <white>/<command></white>. Check its messages above."
+  name: "<gradient:#7F5AF0:#4F8CFF>Server guide"
+
+commands:
+  menu:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusHub</bold></gradient> <dark_gray>- commands"
+    list:
+      usage: "/<label> list"
+      description: "list the plugins you can use"
+    npc:
+      usage: "/<label> npc"
+      description: "put a menu NPC where you stand"
+    reload:
+      usage: "/<label> reload"
+      description: "reload NexusHub"
+  guide:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>Guides</bold></gradient> <dark_gray>- commands"
+    chat:
+      usage: "/<label> chat <plugin>"
+      description: "print a guide in chat"
+    list:
+      usage: "/<label> list"
+      description: "list all guides"
+
+list:
+  all-title: "All plugins"
+  all-description: "Everything you can use on this server."
