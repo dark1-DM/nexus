@@ -1,0 +1,36 @@
+# NexusFarming settings. Crops, fertilisers and devices live in crops.yml, texts in messages.yml, menus in menus.yml.
+commands:
+  farming:
+    enabled: true
+    name: farming
+    aliases: [farm, crops]
+
+growth:
+  sweep-seconds: 30        # how often loaded crops are brought up to date (spread over ticks)
+  save-seconds: 60         # how often growth is written to the database
+  out-of-season: 0.25      # growth speed of a crop outside its seasons (greenhouses ignore this)
+  dry-soil: 0.5            # growth speed on dry soil when no sprinkler reaches the crop
+  allow-bone-meal: false   # bone meal would skip the clock, so it is refused on tracked crops
+
+greenhouse:
+  region-prefixes: [greenhouse]   # NexusWorld regions whose id starts with this keep crops in season
+
+harvest:
+  replant: true                   # a harvested crop starts again without a seed
+  return-seed-when-unripe: true   # breaking a young crop gives its seed back
+  drop-naturally: true            # false puts the harvest straight into the inventory
+
+quality:
+  base: 10
+  spread: 60               # a random 0 to spread-1 is added to the base, then fertiliser and scarecrows
+  tiers:
+    normal: {name: "Normal", min: 0, yield: 1.0}
+    good: {name: "Good", min: 55, yield: 1.2}
+    excellent: {name: "Excellent", min: 80, yield: 1.5}
+    perfect: {name: "Perfect", min: 100, yield: 2.0}
+
+limits:
+  speed-bonus: 1.0         # most growth speed fertiliser and sprinklers can add together (1.0 = twice as fast)
+  quality-bonus: 40
+  yield-bonus: 0.5
+  devices-per-player: 10

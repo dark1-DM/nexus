@@ -1,0 +1,13 @@
+# Relics are one-of-a-kind items. The first player to click the block a relic sits on gets it; nobody else ever can,
+# until an admin releases it. A relic is bound either to a fixed block (world, x, y, z) or to the point of interest
+# of the first standing structure of a template.
+relics:
+  shrine_lantern:
+    name: "<#FFB84D>Lantern of the Old Shrine"
+    material: LANTERN
+    lore:
+      - "<gray>Found by <white><finder><gray>."
+      - "<dark_gray>There is only one."
+    structure: old_shrine
+    poi: altar
+    hint: "Something rests on the altar of an old shrine."

@@ -1,0 +1,86 @@
+# NexusMounts menus. Never use '.' as an item key.
+garage:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>MOUNTS</bold></gradient> <dark_gray>› <gray>Garage <dark_gray>(<page>/<pages>)"
+  permission: "nexusmounts.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<###C###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+  mount-item:
+    name: "<#9d8cff><bold><name>"
+    lore:
+      - "<gray><kind>"
+      - "<gray>Speed <white><speed>/<max> <dark_gray>- <gray>Jump <white><jump>/<max> <dark_gray>- <gray>Health <white><health>/<max>"
+      - "<state>"
+      - ""
+      - "<#4F8CFF>Left click: call or send home"
+      - "<#4F8CFF>Right click: upgrades"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>You have no mounts yet"
+
+mount:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>MOUNT</bold></gradient> <dark_gray>› <gray><name>"
+  permission: "nexusmounts.use"
+  layout:
+    - "a#######b"
+    - "#i#c#r#d#"
+    - "#s#j#h###"
+    - "b###B###C"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+    'c':
+      action: call
+      material: LIME_DYE
+      name: "<#5CE1A0>Call or send home"
+      lore:
+        - "<gray>State: <state>"
+    'r':
+      action: rename
+      material: NAME_TAG
+      name: "<#4F8CFF>Rename"
+      lore:
+        - "<gray>Type the new name in chat."
+    'd':
+      action: release
+      material: BARRIER
+      name: "<#FF6B6B>Release"
+      lore:
+        - "<gray>Lets the mount go for good."
+    's':
+      action: upgrade-speed
+      material: FEATHER
+      name: "<#4F8CFF>Speed <white><speed>/<max>"
+      lore:
+        - "<gray>Next level costs <white><speed-cost>"
+    'j':
+      action: upgrade-jump
+      material: SLIME_BALL
+      name: "<#4F8CFF>Jump <white><jump>/<max>"
+      lore:
+        - "<gray>Next level costs <white><jump-cost>"
+    'h':
+      action: upgrade-health
+      material: GOLDEN_APPLE
+      name: "<#4F8CFF>Health <white><health>/<max>"
+      lore:
+        - "<gray>Next level costs <white><health-cost>"
+  info-item:
+    name: "<#9d8cff><bold><name>"
+    lore:
+      - "<gray><kind>"
+      - "<gray>Speed <white><speed> <dark_gray>- <gray>Jump <white><jump> <dark_gray>- <gray>Health <white><health>"
+      - "<state>"

@@ -326,10 +326,13 @@ class NexusFriendsTest {
         PlayerMock a = join("Alice");
         PlayerMock b = join("Bob");
         server.dispatchCommand(a, "friends add Bob");
-        settle();
-        settle();
-        String said = drain(a);
-                assertTrue(said.contains("request sent"), said);
+        StringBuilder heard = new StringBuilder();
+        until(() -> {
+            heard.append(drain(a));
+            return heard.toString().contains("request sent");
+        });
+        String said = heard.toString();
+        assertTrue(said.contains("request sent"), said);
         server.dispatchCommand(b, "friends accept Alice");
         settle();
         settle();

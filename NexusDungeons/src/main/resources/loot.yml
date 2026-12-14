@@ -1,0 +1,44 @@
+# Loot tables used by the sample dungeon. Edit them or point dungeons.yml at your own tables.
+tables:
+  dungeon-chest:
+    rolls: 1-2
+    distribution: personal
+    entries:
+      iron:
+        weight: 50
+        count: 3-6
+        reward:
+          items: [ { material: IRON_INGOT } ]
+      gold:
+        weight: 30
+        count: 2-4
+        reward:
+          items: [ { material: GOLD_INGOT } ]
+      emerald:
+        weight: 20
+        count: 1-2
+        reward:
+          items: [ { material: EMERALD } ]
+  dungeon-clear:
+    rolls: 2
+    distribution: personal
+    guaranteed:
+      xp:
+        reward:
+          xp: 300
+    entries:
+      diamond:
+        weight: 40
+        count: 1-2
+        reward:
+          items: [ { material: DIAMOND } ]
+      emerald:
+        weight: 40
+        count: 4-8
+        reward:
+          items: [ { material: EMERALD } ]
+      golden-apple:
+        weight: 20
+        count: 1
+        reward:
+          items: [ { material: GOLDEN_APPLE } ]

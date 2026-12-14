@@ -1,0 +1,21 @@
+name: NexusBosses
+version: '${project.version}'
+main: dev.nexus.bosses.NexusBosses
+api-version: '26.3'
+description: Multi-phase bosses with abilities, damage rankings, anti-leech rules, rank rewards and persisted respawn timers.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus, NexusMobs, NexusLoot]
+softdepend: [NexusParty, NexusEvents, NexusNotifications, NexusDiscord, NexusQuests, NexusItems, NexusWorld, NexusInstances]
+
+# The command (/boss) is registered at runtime so its name and aliases can be changed in config.yml.
+
+permissions:
+  nexusbosses.use:
+    description: Open the boss list and the rankings, read boss info.
+    default: true
+  nexusbosses.spawn:
+    description: Spawn bosses and set respawn timers.
+    default: op
+  nexusbosses.admin:
+    description: Kill bosses without rewards, reload, see every ranking.
+    default: op

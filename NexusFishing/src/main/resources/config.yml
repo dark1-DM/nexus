@@ -1,0 +1,45 @@
+# NexusFishing settings. Fish and bait are in fish.yml, texts in messages.yml, menus in menus.yml.
+commands:
+  fishing:
+    enabled: true
+    name: fishing
+    aliases: [fish]
+
+disabled-worlds: []
+
+catch:
+  take-over-fish-only: true   # true: vanilla treasure and junk stay as they are, only the four vanilla fish are replaced
+  weight-factor: 1.0          # scales every fish weight
+  announce-records: true
+
+sell:
+  multiplier: 1.0             # needs an economy plugin
+
+# Better fishing inside NexusWorld regions. The key is the region id.
+hotspots:
+  hotspot_demo:
+    luck: 2
+    rare-boost: 2.0
+
+tournament:
+  default-minutes: 30
+  # Rewards by final rank. Items are only given to players who are online; the rest get them when they join.
+  prizes:
+    1:
+      money: 500
+    2:
+      money: 250
+    3:
+      money: 100
+    other:
+      money: 10
+
+collection:
+  # Species caught in total, then a reward given once per player.
+  milestones:
+    3:
+      reward:
+        money: 50
+    6:
+      reward:
+        money: 150

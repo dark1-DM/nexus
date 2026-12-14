@@ -1,0 +1,49 @@
+# NexusVotes messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>VOTES</bold></gradient> <dark_gray>»</dark_gray> "
+
+link: "<prefix><#4F8CFF><click:open_url:'<url>'><site></click> <dark_gray>- <gray><url>"
+
+links:
+  header: "<prefix><gray>Vote on these sites:"
+
+info:
+  paid: "<prefix><#5CE1A0>Thanks for voting on <white><service><#5CE1A0>. Total <white><total><#5CE1A0>, this month <white><month><#5CE1A0>, streak <white><streak> <#5CE1A0>day(s)."
+  streak-milestone: "<prefix><#FFB84D>A streak of <white><streak> <#FFB84D>days. Bonus paid."
+  announce: "<prefix><white><player> <gray>voted on <white><service><gray>. <#4F8CFF>/vote"
+  blocked: "<prefix><#FF5C7A>Your vote on <service> was not paid: too many votes from one address today."
+  reloaded: "<prefix><#5CE1A0>NexusVotes reloaded."
+
+streak:
+  plain: "<prefix><gray>Your vote streak is <white><streak> <gray>day(s)."
+  next: "<prefix><gray>Your vote streak is <white><streak> <gray>day(s). Next bonus at <white><next><gray>."
+
+stats:
+  self: "<prefix><gray>Votes: <white><total> <gray>in total, <white><month> <gray>this month, streak <white><streak><gray>."
+  other: "<prefix><white><player><gray>: <white><total> <gray>votes in total, <white><month> <gray>this month."
+
+top:
+  header: "<prefix><gray>Top voters of <white><month>"
+  line: "<gray><rank>. <white><player> <dark_gray>- <#5CE1A0><votes>"
+  empty: "<prefix><gray>Nobody has voted this month."
+
+admin:
+  test: "<prefix><gray>Test vote for <white><player><gray>: <white><result>"
+  queue: "<prefix><gray>Votes waiting for their player: <white><count>"
+
+error:
+  player-only: "<prefix><#FF5C7A>Only players can do that."
+
+command:
+  reloaded:
+    - "<prefix><#5CE1A0>NexusVotes reloaded in <ms>ms."
+
+commands:
+  vote:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusVotes</bold></gradient> <dark_gray>- commands"
+    links: {usage: "/<label> links", description: "the sites to vote on"}
+    streak: {usage: "/<label> streak", description: "your vote streak"}
+    stats: {usage: "/<label> stats [player]", description: "vote numbers"}
+    top: {usage: "/<label> top", description: "top voters of the month"}
+    test: {usage: "/<label> test <player> [site]", description: "send a test vote through the queue"}
+    queue: {usage: "/<label> queue", description: "votes still waiting"}
+    reload: {usage: "/<label> reload", description: "reload the config"}

@@ -13,8 +13,11 @@ server:
   connect-port: 25565
 
 security:
-  # Shared secret of all servers. Messages are signed with it; unsigned or forged messages are dropped. Use a long random text and the
-  # same value everywhere. Empty = no signing (single server only).
+  # Messages between servers are signed and unsigned or forged ones are dropped. With true (the default) NexusNetwork refuses to start
+  # unless security.secret is set to a strong secret. With a shared database (MySQL/MariaDB) signing is always required, whatever
+  # this says. false is only honoured for one server on SQLite.
+  authentication: true
+  # Shared secret of all servers: at least 32 random characters, the same text on every server. The start-up error prints a fresh one.
   secret: ""
   max-clock-skew-seconds: 60
 

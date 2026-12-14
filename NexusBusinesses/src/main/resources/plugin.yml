@@ -1,0 +1,16 @@
+name: NexusBusinesses
+version: '${project.version}'
+main: dev.nexus.businesses.NexusBusinesses
+api-version: '26.3'
+description: 'Businesses with owners, employees and payroll. The money lives in Bank accounts.'
+authors: [Nexus]
+depend: [NexusCore, NexusMenus, NexusBank]
+softdepend: [NexusEconomy, NexusPlayerShops]
+
+permissions:
+  nexusbusinesses.use:
+    description: Use /business.
+    default: true
+  nexusbusinesses.admin:
+    description: Run payroll by hand and reload.
+    default: op

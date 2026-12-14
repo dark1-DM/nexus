@@ -1,0 +1,22 @@
+# NexusEvents messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>EVENTS</bold></gradient> <dark_gray>»</dark_gray> "
+
+broadcast:
+  started: "<prefix><#5CE1A0>The <white><event> <#5CE1A0>competition has started! <gray>/event"
+  ended: "<prefix><gray>The <white><event> <gray>competition is over. Winner: <#FFB84D><winner>"
+list:
+  running: "<prefix><white><event> <dark_gray>(<id>) <#5CE1A0>running <gray>- <left> left"
+  idle: "<prefix><white><event> <dark_gray>(<id>) <gray>not running"
+top:
+  line: "<prefix><#FFB84D>#<position> <white><player> <gray>- <score>"
+info:
+  won: "<prefix><gray>You finished <#FFB84D>#<position> <gray>in <white><event><gray>!"
+  reloaded: "<prefix><gray>Reloaded."
+admin:
+  started: "<prefix><gray>Event started."
+  stopped: "<prefix><gray>Event ended and prizes paid."
+error:
+  unknown: "<prefix><#FF5C7A>No such event."
+  not-running: "<prefix><#FFB84D>That event is not running."
+  already-running: "<prefix><#FFB84D>That event is already running."
+  failed: "<prefix><#FF5C7A>That did not work."

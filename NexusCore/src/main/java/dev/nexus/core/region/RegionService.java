@@ -96,6 +96,12 @@ public final class RegionService {
         return p != null && p.exists(world, id);
     }
 
+    /** Deletes a region by id (for plugins that define regions for their own content and take them away again). */
+    public boolean remove(String world, String id) {
+        RegionProvider p = provider;
+        return p != null && p.remove(world, id);
+    }
+
     private void fail(RegionProvider p, Throwable e) {
         if (provider == p) {
             provider = null;

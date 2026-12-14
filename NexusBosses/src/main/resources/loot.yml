@@ -1,0 +1,70 @@
+# Loot tables used by the sample bosses (see NexusLoot's tables.yml for the format). Edit them or point bosses.yml at your own tables.
+tables:
+  boss-common:
+    rolls: 1-2
+    distribution: personal
+    guaranteed:
+      xp:
+        reward:
+          xp: 150
+    entries:
+      iron:
+        weight: 50
+        count: 4-8
+        reward:
+          items: [ { material: IRON_INGOT } ]
+      gold:
+        weight: 30
+        count: 2-4
+        reward:
+          items: [ { material: GOLD_INGOT } ]
+      emerald:
+        weight: 20
+        count: 1-3
+        reward:
+          items: [ { material: EMERALD } ]
+  boss-high:
+    rolls: 2
+    distribution: personal
+    guaranteed:
+      xp:
+        reward:
+          xp: 300
+    entries:
+      diamond:
+        weight: 55
+        count: 2-4
+        reward:
+          items: [ { material: DIAMOND } ]
+      emerald:
+        weight: 35
+        count: 4-8
+        reward:
+          items: [ { material: EMERALD } ]
+      shard:
+        weight: 10
+        reward:
+          items: [ { material: ECHO_SHARD } ]
+  boss-top:
+    rolls: 3
+    distribution: personal
+    guaranteed:
+      xp:
+        reward:
+          xp: 500
+      diamonds:
+        reward:
+          items: [ { material: DIAMOND, amount: 4 } ]
+    entries:
+      netherite:
+        weight: 20
+        reward:
+          items: [ { material: NETHERITE_SCRAP } ]
+      diamond-block:
+        weight: 40
+        reward:
+          items: [ { material: DIAMOND_BLOCK } ]
+      totem:
+        weight: 40
+        reward:
+          items: [ { material: TOTEM_OF_UNDYING } ]

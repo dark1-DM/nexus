@@ -1,0 +1,83 @@
+# The spells. Learn them from spellbooks (/magic give <player> book <spell>), cast with the wand.
+# type: PROJECTILE, AREA, BUFF, SUMMON or UTILITY. AREA, BUFF and UTILITY use the shared ability actions
+# (DASH, LEAP, HEAL, EFFECTS, FIREBALL, BLINK, SHOCKWAVE, LIGHTNING, TARGET_EFFECTS).
+# Damage is raised by mastery and limited by caps.spell-damage in config.yml.
+# craft: components are taken from the inventory, the book appears if the spells in requires-learned are known.
+
+spells:
+  firebolt:
+    name: "Firebolt"
+    school: fire
+    type: PROJECTILE
+    icon: BLAZE_POWDER
+    mana: 8
+    cooldown: 3
+    damage: 6
+    range: 24
+    fire-ticks: 60
+    particle: FLAME
+    description: "A bolt of fire along your line of sight."
+    craft:
+      components: {BLAZE_POWDER: 3, BOOK: 1}
+      cost: 50
+
+  frost_nova:
+    name: "Frost Nova"
+    school: frost
+    type: AREA
+    icon: SNOWBALL
+    mana: 14
+    cooldown: 10
+    description: "A ring of cold that throws back everything around you."
+    action: {type: SHOCKWAVE, radius: 5, damage: 4, knockback: 1.2}
+    craft:
+      components: {SNOWBALL: 8, BOOK: 1}
+      cost: 80
+      requires-learned: [firebolt]
+
+  blink:
+    name: "Blink"
+    school: arcane
+    type: UTILITY
+    icon: ENDER_PEARL
+    mana: 10
+    cooldown: 8
+    description: "Jump a few blocks forward."
+    action: {type: BLINK, distance: 8}
+
+  mend:
+    name: "Mend"
+    school: holy
+    type: UTILITY
+    icon: GLISTERING_MELON_SLICE
+    mana: 12
+    cooldown: 12
+    description: "Close your wounds."
+    action: {type: HEAL, amount: 6}
+
+  swiftness:
+    name: "Swiftness"
+    school: arcane
+    type: BUFF
+    icon: SUGAR
+    mana: 10
+    cooldown: 25
+    description: "Move faster for a while."
+    action:
+      type: EFFECTS
+      effects:
+        - {effect: SPEED, seconds: 12, amplifier: 1}
+
+  wolf_pack:
+    name: "Wolf Pack"
+    school: nature
+    type: SUMMON
+    icon: BONE
+    mana: 25
+    cooldown: 45
+    description: "Two wolves fight beside you for a short time."
+    summon: {entity: WOLF, count: 2, seconds: 30}
+    craft:
+      components: {BONE: 6, BOOK: 1}
+      cost: 120
+      requires-learned: [mend]

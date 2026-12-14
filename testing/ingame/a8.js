@@ -202,7 +202,7 @@ function configureDiscord() {
   const m = out.match(/plugins\/NexusAdmin\/reports\/(debug-[\w-]+\.txt)/);
   const report = m ? fs.readFileSync(PL + 'NexusAdmin/reports/' + m[1], 'utf8') : '';
   check('admin: debug report written', !!m && /== Nexus modules/.test(report) && /NexusCosmetics/.test(report), out);
-  check('admin: debug report has no secrets (database password, webhook URLs)', report.length > 0 && !/nexuspw/.test(report) && !/api\/webhooks/.test(report), '');
+  check('admin: debug report has no secrets (database password, webhook URLs)', report.length > 0 && !(process.env.NEXUS_TEST_DB_PASSWORD && report.includes(process.env.NEXUS_TEST_DB_PASSWORD)) && !/api\/webhooks/.test(report), '');
   await bot.closeWin();
   const errs = logSince(n0).split('\n').filter(l => /Exception|SEVERE/.test(l) && !/minecraftservices|authlib|tunnel through proxy/.test(l));
   check('no errors in the log during the Phase 5 tests', errs.length === 0, errs.slice(0, 3).join(' / '));

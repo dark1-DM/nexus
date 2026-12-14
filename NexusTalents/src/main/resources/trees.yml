@@ -1,0 +1,65 @@
+# Talent trees. Nodes sit on a grid: row 1-4, col 1-9.
+# Effect types: attribute (attribute, amount, operation add|multiply-base|multiply-total), potion (effect, amplifier, icon), command (commands, remove-commands; %player% is replaced).
+# Attribute amounts and potion amplifiers grow with the rank unless per-rank is false. Other plugins can add their own types through TalentService.registerEffect.
+survival:
+  name: "Survival"
+  icon: IRON_CHESTPLATE
+  pool: talent
+  nodes:
+    vitality:
+      name: "Vitality"
+      icon: GOLDEN_APPLE
+      description: "More maximum health."
+      row: 1
+      col: 3
+      cost: 1
+      max-rank: 3
+      effects:
+        - {type: attribute, attribute: max_health, amount: 2.0, operation: add}
+    swift:
+      name: "Swift Feet"
+      icon: SUGAR
+      description: "Move a little faster."
+      row: 1
+      col: 7
+      cost: 1
+      max-rank: 2
+      effects:
+        - {type: attribute, attribute: movement_speed, amount: 0.1, operation: multiply-base}
+    toughness:
+      name: "Toughness"
+      icon: IRON_INGOT
+      description: "Take less damage from hits."
+      row: 2
+      col: 3
+      cost: 2
+      max-rank: 2
+      requires:
+        vitality: 2
+      effects:
+        - {type: attribute, attribute: armor, amount: 2.0, operation: add}
+    night-eyes:
+      name: "Night Eyes"
+      icon: GOLDEN_CARROT
+      description: "See in the dark."
+      row: 2
+      col: 7
+      cost: 3
+      max-rank: 1
+      requires:
+        swift: 1
+      effects:
+        - {type: potion, effect: night_vision, amplifier: 0}
+    second-wind:
+      name: "Second Wind"
+      icon: TOTEM_OF_UNDYING
+      description: "Capstone of the tree."
+      row: 3
+      col: 5
+      cost: 5
+      max-rank: 1
+      requires:
+        toughness: 1
+        night-eyes: 1
+      effects:
+        - {type: attribute, attribute: max_health, amount: 4.0, operation: add}

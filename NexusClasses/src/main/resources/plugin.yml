@@ -1,0 +1,28 @@
+name: NexusClasses
+version: '${project.version}'
+main: dev.nexus.classes.NexusClasses
+api-version: '26.3'
+description: Combat roles with specialisations, class levels, ability loadouts and balance tools.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusOrigins, NexusEconomy, NexusCombat, NexusAnalytics, NexusParty, NexusMagic]
+
+permissions:
+  nexusclasses.use:
+    description: Open the class menu, cast abilities and use the focus item.
+    default: true
+  nexusclasses.choose:
+    description: Take a class.
+    default: true
+  nexusclasses.switch:
+    description: Switch to another class after the first one.
+    default: true
+  nexusclasses.class.*:
+    description: Allow every class. Deny a single one with nexusclasses.class.<id> set to false.
+    default: true
+  nexusclasses.bypass.cooldown:
+    description: Ignore ability cooldowns.
+    default: false
+  nexusclasses.admin:
+    description: Set, reset and give XP, simulate balance, open the usage panel, reload.
+    default: op

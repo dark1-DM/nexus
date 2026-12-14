@@ -1,0 +1,54 @@
+# NexusExploration messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>EXPLORE</bold></gradient> <dark_gray>»</dark_gray> "
+
+discovered: "<prefix><gray>Discovered <white><name><gray>."
+discovered-bar: "<#9d8cff>Discovered: <white><name>"
+page-complete: "<prefix><gray>You completed <white><page><gray>."
+codex-line: "<gray>Codex: <white><found>/<total> <dark_gray>(<percent>%) <gray>Relics: <white><relics>"
+
+relic:
+  taken: "<prefix><gray>You take <white><name><gray>."
+  broadcast: "<prefix><white><player> <gray>found <white><name><gray>."
+  gone: "<prefix><#FFB84D><name> <#FFB84D>is gone. Someone took it first."
+  loading: "<prefix><#FFB84D>Your discoveries are still loading. Try again in a moment."
+  list-line: "<gray>- <white><id> <dark_gray>(<state>)"
+  bound: "<prefix><gray>Relic <white><id> <gray>is now at <white><x> <y> <z><gray>."
+  unbound: "<prefix><gray>Relic <white><id> <gray>has no place any more."
+  released: "<prefix><gray>Relic <white><id> <gray>can be found again."
+
+treasure:
+  started: "<prefix><gray>Your compass points to <white><name><gray>."
+  distance: "<#FFB84D>Treasure: <white><name> <dark_gray>- <white><distance> blocks <gray><direction>"
+  other-world: "<#FFB84D>Treasure: <white><name> <gray>is in another world"
+  found: "<prefix><gray>You found the treasure at <white><name><gray>!"
+  dropped: "<prefix><gray>You put the map away, so the compass is free again."
+  bad-world: "<prefix><#FFB84D>That map points to a world that is not loaded."
+  given: "<prefix><gray>Gave <white><player> <gray>a map to <white><name><gray>."
+  none: "<prefix><#FFB84D>There is no structure to point to yet."
+track:
+  set: "<prefix><gray>Your compass points to <white><name><gray>."
+  cleared: "<prefix><gray>Compass reset."
+
+stats:
+  - "<prefix><white><player>"
+  - "<gray>Discoveries: <white><found> <dark_gray>| <gray>Codex: <white><codex>/<total> <dark_gray>| <gray>Pages done: <white><pages>"
+  - "<gray><breakdown>"
+admin:
+  discovered: "<prefix><gray><player> now has <white><key><gray>."
+  already: "<prefix><#FFB84D><player> had <white><key> <#FFB84D>already, or their data is not loaded."
+  forgot: "<prefix><gray>Removed <white><n> <gray>entries from <player>."
+  reloaded: "<prefix><gray>Reloaded <white><pages> <gray>pages and <white><relics> <gray>relics."
+error:
+  no-player: "<prefix><#FFB84D>Player <white><player> <#FFB84D>is not online."
+  no-relic: "<prefix><#FFB84D>There is no relic called <white><id><#FFB84D>."
+  no-block: "<prefix><#FFB84D>Look at a block first."
+  bad-key: "<prefix><#FFB84D>Keys are 3 to 100 characters of letters, digits and _.:/-."
+  no-structures: "<prefix><#FFB84D>NexusStructures is not running, so there is nothing to point to."
+  unknown-poi: "<prefix><#FFB84D>You have not discovered <white><key><#FFB84D>."
+  no-world: "<prefix><#FFB84D>That place is in a world that is not loaded."
+help:
+  - "<prefix><white>/explore <gray>commands"
+  - "<gray>/explore codex, atlas, relics, stats, track <key|clear>"
+  - "<gray>/explore map give <player> [structure]"
+  - "<gray>/explore relic list|bind <id>|unbind <id>|release <id>"
+  - "<gray>/explore grant <player> <key>, forget <player> [key], reload"

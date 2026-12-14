@@ -26,4 +26,19 @@ templates:
     pvp: false
     mobs: false
     gamerules:
-      keepInventory: true
+      keep_inventory: true
+  dungeon:
+    display: "Dungeon"
+    generator: void
+    max-players: 8
+    pool-size: 0
+    ttl-minutes: 90
+    idle-seconds: 300
+    spawn: {x: 4.5, y: 65, z: 4.5, yaw: 0}
+    pvp: false
+    mobs: false
+    time: 18000
+    storm: false
+    difficulty: NORMAL
+    gamerules:
+      keep_inventory: true

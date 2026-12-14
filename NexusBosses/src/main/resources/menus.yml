@@ -1,0 +1,55 @@
+# NexusBosses menus. Never use '.' as an item key.
+list:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>BOSSES</bold></gradient> <dark_gray>› <gray>Overview <dark_gray>(<page>/<pages>)"
+  permission: "nexusbosses.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<###C###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+  boss-item:
+    name: "<display>"
+    lore:
+      - "<status>"
+      - "<gray>Kills recorded <white><kills>"
+      - "<gray>Last kill <white><last>"
+      - ""
+      - "<#4F8CFF>Click for the ranking"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No bosses are defined"
+
+ranking:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>RANKING</bold></gradient> <dark_gray>› <gray><boss> <dark_gray>(<page>/<pages>)"
+  permission: "nexusbosses.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<##B#C##>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+  entry-item:
+    name: "<#9d8cff><bold>#<rank> <white><name>"
+    lore:
+      - "<gray>Damage <white><damage>"
+      - "<gray>Time in the arena <white><presence>"
+      - "<verdict>"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Nobody has hit this boss yet"

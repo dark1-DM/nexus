@@ -1,0 +1,174 @@
+# NexusClasses menus. Never use '.' as an item key. Slot buttons use the characters 1-5, specialisations p, q and r.
+class:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>YOUR CLASS</bold></gradient>"
+  permission: "nexusclasses.use"
+  layout:
+    - "a#######b"
+    - "#I#12345#"
+    - "#########"
+    - "#p##q##r#"
+    - "b###A###a"
+    - "###BCH###"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back}
+    'C': {preset: close}
+    'H':
+      material: COMPASS
+      name: "<#4F8CFF><bold>Change class"
+      action: choose
+      requires-handler: true
+      lore:
+        - "<gray>See every class and pick another."
+    'A':
+      material: BOOK
+      name: "<#9d8cff><bold>All abilities"
+      action: abilities
+      requires-handler: true
+      lore:
+        - "<gray>Every ability of your class and when it unlocks."
+  info-item:
+    name: "<#FFB84D><bold><class>"
+    lore:
+      - "<gray><description>"
+      - ""
+      - "<gray>Role: <white><role>"
+      - "<gray>Level: <white><level>/<max_level> <dark_gray>(<xp>/<xp_needed> XP)"
+      - "<gray>Specialisation: <white><spec>"
+      - "<gray>Abilities cast: <white><casts>"
+  no-class:
+    material: BARRIER
+    name: "<#FFB84D>No class yet"
+    lore:
+      - "<gray>Use the compass to pick one."
+  slot-item:
+    name: "<#9d8cff><bold>Slot <slot>: <white><ability>"
+    lore:
+      - "<gray><description>"
+      - ""
+      - "<gray>State: <white><state>"
+      - "<marker>"
+      - "<dark_gray>Left click: cast"
+      - "<dark_gray>Right click: choose ability"
+      - "<dark_gray>Shift click: select for sneak + swap hands"
+  slot-empty-item:
+    name: "<gray><bold>Slot <slot>: <ability>"
+    lore:
+      - "<dark_gray>Right click to choose an ability"
+  spec-item:
+    material: ENCHANTED_BOOK
+    name: "<#5CE1A0><bold><spec>"
+    lore:
+      - "<gray><description>"
+      - ""
+      - "<gray><state>"
+      - "<dark_gray>Changing later costs <cost>"
+  slot-empty: "empty"
+  slot-ready: "ready"
+  slot-selected: "<#5CE1A0>Selected for sneak + swap hands"
+  spec-chosen: "<#5CE1A0>Chosen"
+  spec-open: "Click to choose"
+  spec-locked: "Unlocks at level <spec_level>"
+
+picker:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>CLASSES</bold></gradient> <dark_gray>› <gray>Choose <dark_gray>(<page>/<pages>)"
+  permission: "nexusclasses.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<##BC###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back}
+    'C': {preset: close}
+  entry-item:
+    name: "<#FFB84D><bold><class>"
+    lore:
+      - "<gray><description>"
+      - ""
+      - "<gray>Role: <white><role>"
+      - "<gray>Abilities: <white><abilities> <gray>and <white><specs> <gray>specialisations (from level <spec_level>)"
+      - "<gray><state>"
+  state-current: "<#5CE1A0>Your class"
+  state-owned: "Level <level>, free to switch back"
+  state-new: "Costs <price>"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No classes are set up"
+
+abilities:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>ABILITIES</bold></gradient> <dark_gray>(<page>/<pages>)"
+  permission: "nexusclasses.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<##BC###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back}
+    'C': {preset: close}
+  entry-item:
+    name: "<#9d8cff><bold><ability>"
+    lore:
+      - "<gray><description>"
+      - ""
+      - "<gray>Cooldown: <white><cooldown>s <dark_gray>(<type>)"
+      - "<gray><state>"
+  locked-item:
+    name: "<dark_gray><ability>"
+    lore:
+      - "<gray><description>"
+      - ""
+      - "<gray><state>"
+  state-ready: "<#5CE1A0>Unlocked"
+  state-cooldown: "Ready in <time>"
+  state-locked: "<#FF5C7A>Unlocks at level <level>"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Take a class to see its abilities"
+
+balance:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>CLASS BALANCE</bold></gradient> <dark_gray>(<page>/<pages>)"
+  permission: "nexusclasses.admin"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<###C###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'C': {preset: close}
+  entry-item:
+    name: "<#FFB84D><bold><class> <dark_gray>(<role>)"
+    lore:
+      - "<gray>Players: <white><players>"
+      - "<gray>Average level: <white><avg_level>"
+      - "<gray>Abilities cast: <white><casts>"
+      - ""
+      - "<gray>Damage multiplier: <white><damage>"
+      - "<gray>Heal multiplier: <white><heal>"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No data yet"
+  loading-item:
+    material: CLOCK
+    name: "<gray>Loading..."

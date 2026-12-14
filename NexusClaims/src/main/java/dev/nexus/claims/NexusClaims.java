@@ -18,6 +18,7 @@ import java.util.logging.Level;
 public class NexusClaims extends JavaPlugin {
 
     /** True when a required plugin was not running at start-up; nothing was set up, so nothing is shut down. */
+    private org.bukkit.scheduler.BukkitTask moneyTask;
     private boolean dependenciesMissing;
 
     private NexusAPI nexus;
@@ -41,6 +42,11 @@ public class NexusClaims extends JavaPlugin {
             }
         }
         nexus = Nexus.api();
+        if (!nexus.versions().require(this, 10)) { // MoneyJournal
+            dependenciesMissing = true;
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
         config = nexus.configs().load(this, "config.yml");
         menus = nexus.configs().load(this, "menus.yml");
         messages = nexus.messages().load(this, "messages.yml");
@@ -48,7 +54,10 @@ public class NexusClaims extends JavaPlugin {
         try {
             ClaimRepository repository = new ClaimRepository(nexus.database(), getLogger());
             claims = new ClaimService(this, nexus, repository, ClaimSettings.from(config));
+            claims.money().register();
+            claims.money().recover(); // settle purchases and refunds a crash left open, before the claims are read
             claims.loadAll();
+            claims.money().fresh();
         } catch (SQLException e) {
             getLogger().log(Level.SEVERE, "Could not load claims; disabling NexusClaims. Fix the database and restart.", e);
             getServer().getPluginManager().disablePlugin(this);
@@ -118,12 +127,31 @@ public class NexusClaims extends JavaPlugin {
             out.put("server_claims", String.valueOf(server));
         });
         ClaimMapMarkers.register(this);
+        // the economy registers its ledger a little after the plugins start, so unfinished transactions are tried again now and then
+        moneyTask = getServer().getScheduler().runTaskTimer(this, () -> {
+            claims.money().recover();
+            if (claims.money().stale()) {
+                try {
+                    claims.loadAll();
+                    claims.money().fresh();
+                    getLogger().info("Reloaded claims after settling unfinished transactions.");
+                } catch (SQLException e) {
+                    getLogger().log(Level.WARNING, "Could not reload claims", e);
+                }
+            }
+        }, 200L, 600L);
     }
 
     @Override
     public void onDisable() {
         if (dependenciesMissing) {
             return;
+        }
+        if (moneyTask != null) {
+            moneyTask.cancel();
+        }
+        if (claims != null) {
+            claims.money().unregister();
         }
         if (visualizer != null) {
             visualizer.stopAll();

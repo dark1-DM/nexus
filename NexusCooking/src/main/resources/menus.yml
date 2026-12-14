@@ -1,0 +1,34 @@
+# NexusCooking menus. Never use '.' as an item key.
+book:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>COOKING</bold></gradient> <dark_gray>› <gray>Recipes <dark_gray>(<page>/<pages>)"
+  permission: "nexuscooking.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<###C###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+  recipe-item:
+    name: "<#9d8cff><bold><name>"
+    lore:
+      - "<gray>On the <white><station>"
+      - "<gray>Needs <white><ingredients>"
+      - "<gray>Tool <white><tool>"
+      - "<gray>Cooks in <white><seconds>s <gray>for <white><yield> <gray>portions"
+      - "<kind>"
+      - "<state>"
+  hidden-item:
+    material: GRAY_DYE
+    name: "<dark_gray>???"
+    lore:
+      - "<gray>A recipe you have not found yet."
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No recipes are set up"

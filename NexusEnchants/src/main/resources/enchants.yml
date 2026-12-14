@@ -1,0 +1,84 @@
+# Custom enchantments.
+#   effect:      LIFESTEAL, VENOM, REFLECT, SMELTER, MAGNET, SCHOLAR, SWIFT or SIGHT
+#   values:      one number per level (see the effect list in the docs for what the number means)
+#   applies-to:  SWORD, AXE, PICKAXE, SHOVEL, HOE, BOW, CROSSBOW, TRIDENT, MACE, HELMET, CHESTPLATE, LEGGINGS, BOOTS,
+#                ARMOR, WEAPON, TOOL or ANY
+#   weight:      how often the enchanting table picks it (0 = never from the table)
+enchants:
+  lifesteal:
+    name: "Lifesteal"
+    max-level: 3
+    rarity: rare
+    effect: LIFESTEAL
+    values: [0.08, 0.14, 0.20]
+    applies-to: [SWORD, AXE]
+    conflicts: [venom]
+    weight: 6
+    description: "Heals you for a part of the melee damage you deal."
+  venom:
+    name: "Venom"
+    max-level: 3
+    rarity: uncommon
+    effect: VENOM
+    values: [20, 35, 50]
+    seconds: 4
+    applies-to: [SWORD, AXE]
+    conflicts: [lifesteal]
+    weight: 10
+    description: "Chance to poison what you hit."
+  thornmail:
+    name: "Thornmail"
+    max-level: 3
+    rarity: rare
+    effect: REFLECT
+    values: [0.08, 0.14, 0.20]
+    applies-to: [CHESTPLATE, LEGGINGS]
+    weight: 8
+    description: "Sends a part of melee damage back to the attacker."
+  smelter:
+    name: "Smelter"
+    max-level: 2
+    rarity: uncommon
+    effect: SMELTER
+    values: [60, 100]
+    applies-to: [PICKAXE, SHOVEL]
+    conflicts: [scholar]
+    weight: 8
+    description: "Raw ore and sand drop already smelted."
+  magnet:
+    name: "Magnet"
+    max-level: 1
+    rarity: common
+    effect: MAGNET
+    values: [1]
+    applies-to: [TOOL]
+    weight: 12
+    description: "Broken blocks drop straight into your inventory."
+  scholar:
+    name: "Scholar"
+    max-level: 3
+    rarity: epic
+    effect: SCHOLAR
+    values: [25, 50, 100]
+    applies-to: [WEAPON, TOOL]
+    conflicts: [smelter]
+    weight: 5
+    description: "More experience from kills and ores."
+  swiftstep:
+    name: "Swift Step"
+    max-level: 2
+    rarity: uncommon
+    effect: SWIFT
+    values: [1, 2]
+    applies-to: [BOOTS]
+    weight: 8
+    description: "Speed while the boots are worn."
+  nightsight:
+    name: "Night Sight"
+    max-level: 1
+    rarity: common
+    effect: SIGHT
+    values: [1]
+    applies-to: [HELMET]
+    weight: 8
+    description: "See in the dark while the helmet is worn."

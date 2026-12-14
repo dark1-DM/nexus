@@ -1,0 +1,21 @@
+name: NexusDungeons
+version: '${project.version}'
+main: dev.nexus.dungeons.NexusDungeons
+api-version: '26.3'
+description: Procedurally assembled dungeon runs in instances, with ready checks, lives, objectives, keys, lockouts and records.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus, NexusMobs, NexusLoot, NexusInstances, NexusStructures, NexusBosses]
+softdepend: [NexusParty, NexusNotifications, NexusQuests, NexusAchievements, NexusItems]
+
+# The command (/dungeon) is registered at runtime so its name and aliases can be changed in config.yml.
+
+permissions:
+  nexusdungeons.use:
+    description: Open the dungeon menus, see records, leave a run.
+    default: true
+  nexusdungeons.create:
+    description: Open a dungeon lobby.
+    default: true
+  nexusdungeons.admin:
+    description: Give keys and revive shards, end runs, reload.
+    default: op

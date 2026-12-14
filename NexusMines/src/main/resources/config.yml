@@ -1,0 +1,18 @@
+# NexusMines settings. Block tables are in tables.yml, texts in messages.yml, menus in menus.yml.
+commands:
+  mine:
+    enabled: true
+    name: mine
+    aliases: [mines]
+
+reset:
+  blocks-per-tick: 2000       # blocks changed per tick while a mine refills
+  default-minutes: 60         # used by /mine create when no time is given (0 = never by time)
+  default-percent: 60         # refill when this share of the area was mined (0 = never by amount)
+  warning-seconds: 10         # players inside are warned this long before a reset starts
+
+protect:
+  block-placing: true         # nobody but admins can place blocks in a mine, so ore cannot be placed and mined again
+  define-regions: true        # create a NexusWorld region for each mine that allows breaking and denies building
+
+save-seconds: 60

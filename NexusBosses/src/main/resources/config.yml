@@ -1,0 +1,28 @@
+# NexusBosses settings. Boss definitions are in bosses.yml, loot tables in loot.yml, texts in messages.yml, menus in menus.yml.
+commands:
+  boss:
+    enabled: true
+    name: boss
+    aliases: [bosses]
+
+fight:
+  tick-ticks: 10              # how often a fight is processed (bar, presence, phases, abilities)
+  max-fights: 6               # bosses alive at the same time on this server; more are refused
+  max-zones-per-boss: 6       # hazard zones alive at once for one boss
+  save-ledger-seconds: 10     # how often the damage ledger of a living world boss is written, so a restart keeps the ranking
+
+respawn:
+  check-seconds: 5            # how often waiting bosses are checked
+  reconcile-seconds: 30       # how often living world bosses are checked against the world (entity gone after a crash)
+  lost-respawn-seconds: 20    # a world boss that vanished from a loaded chunk comes back after this long
+  keep-kills-days: 90         # kill history older than this is removed
+
+rewards:
+  announce-top: 3             # how many ranks the kill announcement lists
+  deliver-on-join: true       # rewards of players who were offline at the kill are given when they join
+
+announce:
+  broadcast-spawn: true
+  broadcast-kill: true
+  notifications-category: bosses
+  discord-channel: ""         # a NexusDiscord channel name; empty = no Discord post

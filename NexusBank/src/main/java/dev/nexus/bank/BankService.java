@@ -3,6 +3,7 @@ package dev.nexus.bank;
 import dev.nexus.core.api.NexusAPI;
 import dev.nexus.core.ledger.LedgerService.Leg;
 import dev.nexus.core.ledger.MoneyJournal;
+import dev.nexus.core.ledger.SystemAccounts;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
@@ -83,8 +84,21 @@ public final class BankService {
                 UUID id = UUID.fromString(p[0]);
                 long cents = Long.parseLong(p[1]);
                 long now = System.currentTimeMillis();
-                store.add(c, id, cents, now);
+                store.settleReservation(c, id, cents, now); // the room was reserved before the money moved
                 store.entry(c, id, "DEPOSIT", cents, "", "", now);
+            }
+
+            @Override
+            public void rollback(MoneyJournal.Entry e) {
+                String[] p = parts(e);
+                try {
+                    nexus.database().transaction(c -> {
+                        store.releaseReservation(c, UUID.fromString(p[0]), Long.parseLong(p[1]));
+                        return null;
+                    });
+                } catch (SQLException ex) {
+                    plugin.getLogger().log(Level.SEVERE, "Could not release the reserved room of a failed deposit for " + p[0], ex);
+                }
             }
         });
         journal.register(SCOPE, "withdraw", new MoneyJournal.Handler() {
@@ -155,21 +169,10 @@ public final class BankService {
     }
 
     private void provisionVault() {
-        if (!nexus.economy().isAvailable()) {
-            return;
-        }
-        OfflinePlayer vault = plugin.getServer().getOfflinePlayer(VAULT);
-        if (nexus.economy().getBalance(vault) != 0) {
-            return;
-        }
-        // creating the account may add the starting balance: put a cent in, then take everything out again
-        if (!nexus.ledger().apply(null, "bank vault", List.of(new Leg(VAULT, 0.01))).ok()) {
-            return;
-        }
-        double now = nexus.economy().getBalance(vault);
-        if (now > 0) {
-            nexus.ledger().apply(null, "bank vault", List.of(new Leg(VAULT, -now)));
-            nexus.ledger().sync();
+        try {
+            SystemAccounts.provision(nexus, VAULT, SCOPE, "vault-provisioned", "bank vault");
+        } catch (SQLException e) {
+            plugin.getLogger().log(Level.SEVERE, "Could not prepare the bank vault account", e);
         }
     }
 
@@ -224,16 +227,17 @@ public final class BankService {
         if (!g.tryAcquire()) {
             return CompletableFuture.completedFuture(Result.BUSY);
         }
-        return store.balance(id).thenCompose(bal -> {
-            if (settings.maxBalanceCents() > 0 && bal + cents > settings.maxBalanceCents()) {
-                return CompletableFuture.completedFuture(Result.CAP);
+        // the limit is checked where the room is reserved, in the same transaction that opens the journal intent
+        long cap = settings.maxBalanceCents();
+        return nexus.journal().run(SCOPE, "deposit", id + "|" + cents, "bank deposit", legs(id, cents / 100.0, VAULT),
+                c -> store.reserve(c, id, cents, cap, System.currentTimeMillis())).thenApply(o -> {
+            if (o.ok()) {
+                return Result.OK;
             }
-            return nexus.journal().run(SCOPE, "deposit", id + "|" + cents, "bank deposit", legs(id, cents / 100.0, VAULT)).thenApply(o -> {
-                if (o.ok()) {
-                    return Result.OK;
-                }
-                return o.error() != null && o.error().toLowerCase().contains("insufficient") ? Result.NO_WALLET_FUNDS : Result.FAILED;
-            });
+            if ("refused".equals(o.error())) {
+                return Result.CAP;
+            }
+            return o.error() != null && o.error().toLowerCase().contains("insufficient") ? Result.NO_WALLET_FUNDS : Result.FAILED;
         }).whenComplete((r, t) -> {
             cache.remove(id);
             g.release();
@@ -281,15 +285,52 @@ public final class BankService {
         if (!g.tryAcquire()) {
             return CompletableFuture.completedFuture(Result.BUSY);
         }
-        return store.balance(b).thenCompose(target -> {
-            if (settings.maxBalanceCents() > 0 && target + cents > settings.maxBalanceCents()) {
-                return CompletableFuture.completedFuture(Result.CAP);
+        // both the sender's funds and the receiver's limit are checked inside the transfer's own transaction
+        return store.transfer(a, b, cents, settings.maxBalanceCents(), from.getName() == null ? a.toString() : from.getName(),
+                to.getName() == null ? b.toString() : to.getName(), System.currentTimeMillis()).handle((ok, error) -> {
+            if (error == null) {
+                return Result.OK;
             }
-            return store.transfer(a, b, cents, from.getName() == null ? a.toString() : from.getName(),
-                    to.getName() == null ? b.toString() : to.getName(), System.currentTimeMillis()).thenApply(ok -> ok ? Result.OK : Result.NO_BANK_FUNDS);
+            Throwable cause = error instanceof java.util.concurrent.CompletionException && error.getCause() != null ? error.getCause() : error;
+            if (cause instanceof BankStore.Refused refused) {
+                return refused.cap() ? Result.CAP : Result.NO_BANK_FUNDS;
+            }
+            plugin.getLogger().log(Level.WARNING, "Bank transfer failed", cause);
+            return Result.FAILED;
         }).whenComplete((r, t) -> {
             cache.remove(a);
             cache.remove(b);
+            g.release();
+        });
+    }
+
+    /**
+     * Moves money between two bank accounts by id (a business account has no player). {@code also} runs in the same database transaction:
+     * if it throws, nothing moves. Returns OK, NO_BANK_FUNDS, CAP, TOO_SMALL, BUSY or FAILED.
+     */
+    public CompletableFuture<Result> transfer(UUID from, UUID to, String fromName, String toName, long cents, dev.nexus.core.database.SqlConsumer<Connection> also) {
+        if (from.equals(to)) {
+            return CompletableFuture.completedFuture(Result.SELF);
+        }
+        if (cents < settings.minTransactionCents()) {
+            return CompletableFuture.completedFuture(Result.TOO_SMALL);
+        }
+        Semaphore g = gate(from);
+        if (!g.tryAcquire()) {
+            return CompletableFuture.completedFuture(Result.BUSY);
+        }
+        return store.transfer(from, to, cents, settings.maxBalanceCents(), fromName, toName, System.currentTimeMillis(), also).handle((ok, error) -> {
+            if (error == null) {
+                return Result.OK;
+            }
+            Throwable cause = error instanceof java.util.concurrent.CompletionException && error.getCause() != null ? error.getCause() : error;
+            if (cause instanceof BankStore.Refused refused) {
+                return refused.cap() ? Result.CAP : Result.NO_BANK_FUNDS;
+            }
+            return Result.FAILED;
+        }).whenComplete((r, t) -> {
+            cache.remove(from);
+            cache.remove(to);
             g.release();
         });
     }

@@ -1,0 +1,16 @@
+name: NexusCooking
+version: '${project.version}'
+main: dev.nexus.cooking.NexusCooking
+api-version: '26.3'
+description: Pots, grills and cutting boards, recipes with quality, food buffs with caps, feasts and cookbooks.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusFarming, NexusFishing, NexusAlchemy, NexusSkills, NexusSeasons, NexusShop, NexusEvents]
+
+permissions:
+  nexuscooking.use:
+    description: Use cooking stations, eat dishes, read cookbooks, open the recipe book.
+    default: true
+  nexuscooking.admin:
+    description: Give cooking items, force discoveries, ignore station limits, reload.
+    default: op

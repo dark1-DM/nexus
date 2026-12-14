@@ -1,0 +1,98 @@
+[
+ {
+  "section": "mounts",
+  "name": "garage opens with both mounts",
+  "ok": true,
+  "detail": " , , , , , , , , , ,Horse,Donkey, , , , , , , , , , , , , , , , ,✕ Close, , , , "
+ },
+ {
+  "section": "mounts",
+  "name": "right click opens the mount menu",
+  "ok": true,
+  "detail": "MOUNT › Horse"
+ },
+ {
+  "section": "mounts",
+  "name": "upgrade without money is refused",
+  "ok": true,
+  "detail": "MOUNTS » You cannot pay for that."
+ },
+ {
+  "section": "mounts",
+  "name": "call puts the player on a horse",
+  "ok": true,
+  "detail": "MOUNTS » Horse is here.\nAB:Stamina ||||||||||\nAB:Stamina |||||||||| horse"
+ },
+ {
+  "section": "mounts",
+  "name": "one horse exists",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "mounts",
+  "name": "first dash goes through (no stamina message)",
+  "ok": true,
+  "detail": "AB:Stamina ||||||||||\nAB:Stamina ||||||||||"
+ },
+ {
+  "section": "mounts",
+  "name": "second dash goes through",
+  "ok": true,
+  "detail": "AB:Stamina ||||||||||"
+ },
+ {
+  "section": "mounts",
+  "name": "repeated dashing runs out of stamina and says so",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "mounts",
+  "name": "getting off sends the mount home",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "mounts",
+  "name": "calling another mount replaces the first",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "mounts",
+  "name": "away removes it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "mounts",
+  "name": "owner can lock their tamed horse",
+  "ok": true,
+  "detail": "MOUNTS » Locked. Only you and people you trust can ride it."
+ },
+ {
+  "section": "mounts",
+  "name": "somebody else cannot ride a locked horse",
+  "ok": true,
+  "detail": "SPAWN » Check your money with /balance and pay friends with /pay.\nMOUNTS » This horse is locked. vehicle undefined"
+ },
+ {
+  "section": "mounts",
+  "name": "somebody else cannot hurt it",
+  "ok": true,
+  "detail": "[21:08:56 INFO]: System chat: Horse has the following entity data: 53.0f / [21:09:00 INFO]: System chat: Horse has the following entity data: 53.0f"
+ },
+ {
+  "section": "mounts",
+  "name": "a trusted player can ride it",
+  "ok": true,
+  "detail": "horse"
+ },
+ {
+  "section": "mounts",
+  "name": "owner can unlock it",
+  "ok": true,
+  "detail": "MOUNTS » Unlocked."
+ }
+]
