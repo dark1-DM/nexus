@@ -104,10 +104,19 @@ public final class BusinessService {
         return n;
     }
 
-    /** Reads from the database into the live objects (existing objects are updated in place). */
+    /** Reads from the database into the live objects (existing objects are updated in place). Waits for queued saves first. */
     public void load() throws SQLException {
-        Map<UUID, Business> fresh = new ConcurrentHashMap<>();
-        store.load(fresh);
+        // A join, firing or raise whose write is still queued would otherwise be undone by the rows read here.
+        Map<UUID, Business> read;
+        long before;
+        int attempt = 0;
+        do {
+            flushWrites();
+            before = saved;
+            read = new ConcurrentHashMap<>();
+            store.load(read);
+        } while (before != saved && ++attempt < 5); // a save was queued during the read: the rows may already be out of date
+        Map<UUID, Business> fresh = read;
         businesses.keySet().removeIf(id -> !fresh.containsKey(id));
         for (Business f : fresh.values()) {
             Business cur = businesses.get(f.id());
@@ -169,11 +178,35 @@ public final class BusinessService {
         return bank.balance(b.id());
     }
 
-    private void async(String what, dev.nexus.core.database.SqlConsumer<Connection> work) {
-        store.db().runAsync(work).exceptionally(e -> {
-            plugin.getLogger().log(Level.SEVERE, "Businesses: could not save " + what, e);
-            return null;
-        });
+    /** Tail of the chain of membership and salary writes; they run one after the other, in the order they were made. */
+    private CompletableFuture<Void> writes = CompletableFuture.completedFuture(null);
+
+    /** Counts the saves queued so far; a read of the database is only trusted when no save was queued while it ran. */
+    private volatile long saved;
+
+    private synchronized void async(String what, dev.nexus.core.database.SqlConsumer<Connection> work) {
+        saved++;
+        writes = writes.handle((v, t) -> (Void) null)
+                .thenCompose(v -> store.db().runAsync(work))
+                .exceptionally(e -> {
+                    plugin.getLogger().log(Level.SEVERE, "Businesses: could not save " + what, e);
+                    return null;
+                });
+    }
+
+    /** Waits until every write made so far has reached the database. */
+    private void flushWrites() {
+        CompletableFuture<Void> tail;
+        synchronized (this) {
+            tail = writes;
+        }
+        try {
+            tail.get(10, java.util.concurrent.TimeUnit.SECONDS);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        } catch (java.util.concurrent.ExecutionException | java.util.concurrent.TimeoutException e) {
+            plugin.getLogger().warning("Businesses: pending saves did not finish before a reload: " + e);
+        }
     }
 
     private void onMain(Runnable r) {
