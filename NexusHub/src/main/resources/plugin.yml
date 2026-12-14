@@ -1,0 +1,40 @@
+name: NexusHub
+version: '${project.version}'
+main: dev.nexus.hub.NexusHub
+api-version: '26.3'
+description: Player menu that lists every installed Nexus plugin, with a short guide for each. Part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+
+# /menu and /guide are registered at runtime so their names and aliases can be changed in config.yml.
+
+permissions:
+  nexushub.player:
+    description: Everything a normal player needs.
+    default: true
+    children:
+      nexushub.use: true
+      nexushub.guide: true
+  nexushub.use:
+    description: Open the main menu (/menu).
+    default: true
+  nexushub.guide:
+    description: Read the guides (/guide and the guide buttons of the menu).
+    default: true
+  nexushub.admin:
+    description: Every NexusHub admin permission.
+    default: op
+    children:
+      nexushub.player: true
+      nexushub.admin.reload: true
+      nexushub.admin.npc: true
+      nexushub.admin.all: true
+  nexushub.admin.reload:
+    description: Reload NexusHub (/menu reload).
+    default: op
+  nexushub.admin.npc:
+    description: Create the menu NPC (/menu npc).
+    default: op
+  nexushub.admin.all:
+    description: See every catalog entry, also those whose permission you lack (/menu all).
+    default: op
