@@ -328,6 +328,8 @@ class NexusAdminTest {
             }
         }
         assertTrue(log.loaded(), "the log finished loading");
+        // the menu draws the rows in a task scheduled when the list arrives, so give that task its tick
+        settle();
         assertTrue(slotOf(log, "eco.give") >= 0);
         assertTrue(slotOf(log, "warp.delete") >= 0);
         LogMenu eco = new LogMenu(plugin, "eco", true);
