@@ -1,0 +1,13 @@
+PASS multi: alpha sees both servers online
+PASS multi: beta sees both servers online
+PASS multi: alpha finds Bob on beta
+PASS multi: beta finds Alice on alpha
+PASS multi: a broadcast sent on alpha is shown to the player on beta
+KICKED Late: This server is in maintenance. Please try again later.
+PASS multi: maintenance switched on beta from alpha refuses a login on beta
+PASS multi: both servers see the same starting balances
+PASS multi: no money created or lost across servers (sum stays 2000)
+PASS multi: the balances are exactly what the payments add up to (970 / 1030)
+PASS multi: a guild created on alpha shows up on beta
+PASS multi: no errors from Nexus plugins in either server log
+== multi-s8: 11/11 passed

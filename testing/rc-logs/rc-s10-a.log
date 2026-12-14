@@ -1,0 +1,52 @@
+PASS [graves] Alice carries the items before dying
+PASS [graves] a grave row exists after the death
+PASS [graves] the items are not on the ground or in the inventory
+PASS [graves] the grave row holds the items (written before the drops were cleared)
+PASS [graves] /grave list opens a menu that shows the grave
+PASS [graves] another player cannot open it during the owner window
+PASS [graves] the owner opens the grave and sees the items
+PASS [graves] the items came back to the owner
+PASS [graves] the emptied grave row is gone
+PASS [graves] second grave row written
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:216:20) {
+  errno: -104,
+  code: 'ECONNRESET',
+  syscall: 'read'
+}
+ERR Bob: read ECONNRESET
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:216:20) {
+  errno: -104,
+  code: 'ECONNRESET',
+  syscall: 'read'
+}
+ERR Alice: read ECONNRESET
+PASS [graves] the grave row survives kill -9
+PASS [graves] after the restart the grave is still listed
+PASS [graves] opening it after the restart shows the emerald
+PASS [graves] grave expires after expire-seconds and the row is deleted/dropped
+PASS [graves] the expiry dropped the contents as items at the grave
+PASS [votes] a signed vote is accepted
+PASS [votes] online voter was paid: money rose and stats show 1 vote
+PASS [votes] a vote for an offline player is accepted
+PASS [votes] it waits in the queue
+PASS [votes] the same vote sent twice is not queued twice
+PASS [votes] a vote with a wrong signature is refused
+PASS [votes] and nothing was queued for it
+PASS [votes] the queued vote is paid when Zed joins
+PASS [votes] /vote streak answers
+PASS [votes] /vote opens the menu
+PASS [votes] a second site vote the same day keeps the streak at one day
+PASS [talents] a locked node is refused until its prerequisite is met
+PASS [talents] two ranks bought
+PASS [talents] max health rose by 4 (2 ranks of +2)
+PASS [talents] with the prerequisite met the node can be bought
+PASS [talents] effects are restored at the next join
+PASS [talents] /talents opens the tree list
+PASS [talents] the tree menu shows the nodes
+PASS [talents] free respec works
+PASS [talents] effects removed after the respec
+PASS [talents] points are back
+PASS [talents] a second respec in a row is held back (cooldown or cost)
+37/37 passed

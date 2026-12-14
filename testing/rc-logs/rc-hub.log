@@ -1,0 +1,28 @@
+PASS [player menu] /menu opens the server menu
+PASS [player menu] Essentials category is listed
+PASS [player menu] Staff tools are hidden from a normal player
+PASS [player menu] Getting started and All plugins buttons exist
+PASS [player menu] category button counts plugins
+PASS [player menu] category list shows the installed plugins
+PASS [player menu] plugins that are not installed are not listed
+PASS [player menu] left click opens the guide page
+PASS [player menu] guide text keeps <angle brackets>
+PASS [player menu] Open button runs the plugin command and opens its menu
+  homes window: HOMES › PlayerA
+  warps via right click: WARPS › Browse
+PASS [player menu] right click opens the plugin directly (not the guide)
+PASS [player menu] Commands button lists the plugin commands in chat
+PASS [player menu] /guide chat prints the guide
+FAIL [player menu] a guide of a plugin that is not installed is "not found" :: 
+PASS [player menu] /guide opens Getting started
+PASS [player menu] /menu npc is refused without permission
+PASS [admin] staff see the Staff tools category
+PASS [admin] NPC plugin is listed under staff tools
+PASS [admin] /menu npc creates the NPC
+[19:52:11 INFO]: NPC ? menu (player) named <gradient:#7F5AF0:#4F8CFF>Server guide in world at 40, -60, 40, skin -, permission -, looks true, animation none, Citizens -
+[19:52:11 INFO]:   1. [player] menu
+PASS [admin] the NPC has the click action
+  entities near: nautilus#12@124.9, skeleton#13@102.0, item#28@55.3, item#35@54.0, glow_squid#37@86.5, glow_squid#38@83.7, glow_squid#39@87.4, glow_squid#40@84.5, bat#49@99.4, bat#50@101.3, bat#51@98.5, bat#52@97.1, creeper#60@95.3, creeper#61@96.3, skeleton#65@104.4, bat#85@102.2, bat#90@104.0, bat#91@104.3, bat#92@113.3, bat#93@113.5, skeleton#94@95.5, skeleton#95@100.4, creeper#97@95.8, creeper#98@92.7, creeper#101@110.5, creeper#102@107.2, bat#103@111.5, bat#104@101.0, bat#105@100.2, bat#106@99.6, spider#108@107.4, drowned#109@98.0, zombie_nautilus#110@101.6, bat#111@97.9, creeper#117@106.4, creeper#118@109.4, creeper#120@102.1, bat#122@100.5, skeleton#125@106.8, skeleton#126@109.1, skeleton#127@108.3, skeleton#128@108.8, creeper#130@114.3, creeper#133@99.8, spider#135@96.1, skeleton#136@93.1, skeleton#137@100.2, spider#138@118.7, creeper#141@95.4, creeper#142@94.2, creeper#143@92.3, spider#144@93.3, creeper#145@98.0, skeleton#146@104.8, player#147@189.1, zombie#149@95.3, zombie#151@78.7, zombie#152@78.6, creeper#153@99.4, skeleton#154@110.8, skeleton#155@78.4, creeper#158@95.0, bat#162@87.0, bat#163@84.4, bat#164@76.6, bat#165@89.9, creeper#166@60.7, creeper#167@63.5, squid#205@125.7, squid#206@126.5, nautilus#207@122.0, nautilus#208@119.4, creeper#209@71.4, creeper#210@86.6, zombie#211@46.2, zombie#214@30.6, creeper#215@76.0, creeper#216@69.9, creeper#217@80.0, creeper#218@79.4, skeleton#219@78.0, skeleton#220@77.0, spider#221@28.8, creeper#224@71.3, creeper#225@69.2, creeper#226@71.2, skeleton#227@66.9, zombie#228@69.2, creeper#229@95.1, zombie#230@77.2, spider#231@90.0, spider#232@100.5, creeper#234@85.7, zombie#235@51.0, zombie#239@44.6, zombie#240@38.7, zombie#241@48.1, skeleton#242@82.7, skeleton#243@80.8, spider#244@30.8, creeper#245@31.2, creeper#246@30.5, creeper#247@31.9, skeleton#248@103.4, skeleton#249@104.3, skeleton#250@100.0, skeleton#251@98.8, skeleton#252@69.8, skeleton#253@72.7, spider#254@72.7, spider#255@68.3, skeleton#256@71.5, skeleton#257@42.9, bat#258@77.2, mannequin#262@2.0, bat#263@29.4, creeper#264@37.5, zombie#265@87.9, bat#267@40.4, creeper#268@75.5, zombie#269@80.4, player#270@0.0, text_display#295@190.2, salmon#296@142.8, salmon#297@139.5, glow_squid#298@86.9, salmon#299@126.0, salmon#300@133.3, salmon#301@132.5, salmon#302@132.7, salmon#303@134.5, salmon#304@134.2, salmon#305@135.5, salmon#306@144.2, salmon#307@142.0, salmon#308@143.4, salmon#309@136.2, salmon#310@136.6, salmon#311@136.0, salmon#312@136.7, salmon#314@136.7, salmon#315@126.4
+PASS [admin] the NPC is visible to a player
+PASS [admin] clicking the NPC opens the server menu
+21/22 passed

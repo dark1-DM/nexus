@@ -1,0 +1,224 @@
+[
+ {
+  "section": "graves",
+  "name": "Alice carries the items before dying",
+  "ok": true,
+  "detail": "5"
+ },
+ {
+  "section": "graves",
+  "name": "a grave row exists after the death",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "section": "graves",
+  "name": "the items are not on the ground or in the inventory",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "section": "graves",
+  "name": "the grave row holds the items (written before the drops were cleared)",
+  "ok": true,
+  "detail": "2007a337b8e6 10920508-d5d8-3eed-93d2-92f193afe7d7 Alice NULL world 20 101 20 100 H4sIAAAAAAAA/+NiYGBm4HZJLEkMSy0qzszPY2A"
+ },
+ {
+  "section": "graves",
+  "name": "/grave list opens a menu that shows the grave",
+  "ok": true,
+  "detail": " | | | | | | | | | |Grave 2007a337b8e6| | | | | | | | | | | | | | | | |✕ Close| | | | "
+ },
+ {
+  "section": "graves",
+  "name": "another player cannot open it during the owner window",
+  "ok": true,
+  "detail": "GRAVES » No such grave."
+ },
+ {
+  "section": "graves",
+  "name": "the owner opens the grave and sees the items",
+  "ok": true,
+  "detail": "purple_stained_glass_pane,black_stained_glass_pane,black_stained_glass_pane,black_stained_glass_pane,black_stained_glass_pane,black_stained_glass_pane,black_stained_glass_pane,black_stained_glass_pane,blue_stained_glass_pane,black_stained_glass_pane,stone_sword,stone_pickaxe,stone_axe,bread,torch,di"
+ },
+ {
+  "section": "graves",
+  "name": "the items came back to the owner",
+  "ok": true,
+  "detail": "5/7"
+ },
+ {
+  "section": "graves",
+  "name": "the emptied grave row is gone",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "section": "graves",
+  "name": "second grave row written",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "section": "graves",
+  "name": "the grave row survives kill -9",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "section": "graves",
+  "name": "after the restart the grave is still listed",
+  "ok": true,
+  "detail": " | | | | | | | | | |Grave fb3d44beb023| | | | | | | | | | | | | | | | |✕ Close| | | | "
+ },
+ {
+  "section": "graves",
+  "name": "opening it after the restart shows the emerald",
+  "ok": true,
+  "detail": "purple_stained_glass_pane,black_stained_glass_pane,black_stained_glass_pane,black_stained_glass_pane,black_stained_glass_pane,black_stained_glass_pane,black_stained_glass_pane,black_stained_glass_pane,blue_stained_glass_pane,black_stained_glass_pane,stone_sword,stone_pickaxe,stone_axe,bread,torch,em"
+ },
+ {
+  "section": "graves",
+  "name": "grave expires after expire-seconds and the row is deleted/dropped",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "section": "graves",
+  "name": "the expiry dropped the contents as items at the grave",
+  "ok": true,
+  "detail": "[19:45:37 INFO]: System chat: Test passed. Count: 6\n"
+ },
+ {
+  "section": "votes",
+  "name": "a signed vote is accepted",
+  "ok": true,
+  "detail": "{\"status\":\"ok\"}"
+ },
+ {
+  "section": "votes",
+  "name": "online voter was paid: money rose and stats show 1 vote",
+  "ok": true,
+  "detail": "1000000->3500000"
+ },
+ {
+  "section": "votes",
+  "name": "a vote for an offline player is accepted",
+  "ok": true,
+  "detail": "{\"status\":\"ok\"}"
+ },
+ {
+  "section": "votes",
+  "name": "it waits in the queue",
+  "ok": true,
+  "detail": "PAID,QUEUED"
+ },
+ {
+  "section": "votes",
+  "name": "the same vote sent twice is not queued twice",
+  "ok": true,
+  "detail": "PAID,QUEUED"
+ },
+ {
+  "section": "votes",
+  "name": "a vote with a wrong signature is refused",
+  "ok": true,
+  "detail": "{\"status\":\"error\",\"cause\":\"VotifierError\",\"errorMessage\":\"Signature does not match\"}"
+ },
+ {
+  "section": "votes",
+  "name": "and nothing was queued for it",
+  "ok": true,
+  "detail": "PAID,QUEUED"
+ },
+ {
+  "section": "votes",
+  "name": "the queued vote is paid when Zed joins",
+  "ok": true,
+  "detail": "PAID,PAID"
+ },
+ {
+  "section": "votes",
+  "name": "/vote streak answers",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "votes",
+  "name": "/vote opens the menu",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "votes",
+  "name": "a second site vote the same day keeps the streak at one day",
+  "ok": true,
+  "detail": "15e4f325-c748-36a3-8c9a-e454e9162eca,1,1,20801,faa5dca3-c3d4-354b-ae1b-dde9e5a14b3b,1,1,20801"
+ },
+ {
+  "section": "talents",
+  "name": "a locked node is refused until its prerequisite is met",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "talents",
+  "name": "two ranks bought",
+  "ok": true,
+  "detail": "faa5dca3-c3d4-354b-ae1b-dde9e5a14b3b,survival,vitality,2,2"
+ },
+ {
+  "section": "talents",
+  "name": "max health rose by 4 (2 ranks of +2)",
+  "ok": true,
+  "detail": "20 -> 24"
+ },
+ {
+  "section": "talents",
+  "name": "with the prerequisite met the node can be bought",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "talents",
+  "name": "effects are restored at the next join",
+  "ok": true,
+  "detail": "24"
+ },
+ {
+  "section": "talents",
+  "name": "/talents opens the tree list",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "talents",
+  "name": "the tree menu shows the nodes",
+  "ok": true,
+  "detail": " | | | | | | | | | | |Vitality [2/3]| | | |Swift Feet [0/2]| | | | |Toughness [1/2]| | | |Night Eyes [locked]| | | | | | |Second Wind [locked]| | | | | | | | | | | | | | | | |Respec| |✕ Close| | "
+ },
+ {
+  "section": "talents",
+  "name": "free respec works",
+  "ok": true,
+  "detail": "TALENTS » Reset survival. Your points are back."
+ },
+ {
+  "section": "talents",
+  "name": "effects removed after the respec",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "talents",
+  "name": "points are back",
+  "ok": true,
+  "detail": "faa5dca3-c3d4-354b-ae1b-dde9e5a14b3b,talent,8"
+ },
+ {
+  "section": "talents",
+  "name": "a second respec in a row is held back (cooldown or cost)",
+  "ok": true,
+  "detail": ""
+ }
+]

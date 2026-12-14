@@ -1,0 +1,26 @@
+[
+ {
+  "section": "talents respec rules",
+  "name": "a normal player buys a rank",
+  "ok": true,
+  "detail": "TALENTS » Bought vitality."
+ },
+ {
+  "section": "talents respec rules",
+  "name": "the first respec is free",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "section": "talents respec rules",
+  "name": "the second respec is held back by cooldown or cost",
+  "ok": true,
+  "detail": "TALENTS » You can respec again later."
+ },
+ {
+  "section": "talents respec rules",
+  "name": "the points were not refunded by the refused respec",
+  "ok": true,
+  "detail": "7 vs 7"
+ }
+]

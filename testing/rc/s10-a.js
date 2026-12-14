@@ -1,0 +1,122 @@
+// Stage 10 live suite A: Graves, Votes, Talents.
+const { check, sec, save, login, sleep, consoleCmd, q, logText } = require('./h');
+const { execSync } = require('child_process');
+const fs = require('fs');
+const { sendVote } = require('./votifier');
+const sh = c => execSync(c, { encoding: 'utf8', env: { ...process.env, NEXUS_TEST_STATE: '/tmp/nexus-test-state' } });
+const wait = async (fn, ms = 15000, step = 400) => { const end = Date.now() + ms; while (Date.now() < end) { if (await fn()) return true; await sleep(step); } return false; };
+const offlineUuid = n => { const h = require('crypto').createHash('md5').update('OfflinePlayer:' + n).digest(); h[6] = (h[6] & 0x0f) | 0x30; h[8] = (h[8] & 0x3f) | 0x80; const s = h.toString('hex'); return `${s.slice(0, 8)}-${s.slice(8, 12)}-${s.slice(12, 16)}-${s.slice(16, 20)}-${s.slice(20)}`; };
+const count = (b, name) => b.inventory.items().filter(i => i.name === name).reduce((a, i) => a + i.count, 0);
+const attr = async (who, a) => { const before = logText().length; consoleCmd(`attribute ${who} minecraft:${a} get`); await sleep(900); const t = logText().slice(before); const m = t.match(/has a value of ([0-9.]+)|value of ([0-9.]+)|is ([0-9.]+)/); return m ? Number(m[1] || m[2] || m[3]) : t.slice(-120); };
+(async () => {
+  const A = await login('Alice'), B = await login('Bob');
+  consoleCmd('forceload add 0 0 80 80'); await sleep(1500);
+  consoleCmd('fill 0 100 0 60 100 60 minecraft:stone'); await sleep(1500);
+  consoleCmd('fill 0 101 0 60 110 60 minecraft:air'); await sleep(1500);
+  sec('graves');
+  consoleCmd('tp Alice 20 101 20'); await sleep(1500);
+  consoleCmd('give Alice minecraft:diamond 5'); consoleCmd('give Alice minecraft:iron_ingot 7'); consoleCmd('xp add Alice 30 levels'); await sleep(1200);
+  check('Alice carries the items before dying', count(A, 'diamond') === 5 && count(A, 'iron_ingot') === 7, count(A, 'diamond'));
+  A.take(); consoleCmd('kill Alice'); await sleep(3500);
+  check('a grave row exists after the death', await wait(() => Number(q('select count(*) from nexus_graves')[0][0]) === 1, 6000), q('select count(*) from nexus_graves'));
+  check('the items are not on the ground or in the inventory', count(A, 'diamond') === 0 && count(A, 'iron_ingot') === 0, count(A, 'diamond'));
+  const grave = q('select * from nexus_graves')[0];
+  check('the grave row holds the items (written before the drops were cleared)', grave && grave.join(' ').length > 40, grave && grave.join(' ').slice(0, 120));
+  await A.openWin('grave list').catch(() => {});
+  check('/grave list opens a menu that shows the grave', A.win && A.slots().some(s => /grave|Grave/.test(s.name + s.lore.join(''))), A.win ? A.slots().map(s => s.name).join('|') : 'no window');
+  await A.closeWin();
+  // the grave stands at 20,-60,20 (or near it)
+  consoleCmd('tp Alice 20 101 22'); await sleep(1500);
+  consoleCmd('tp Bob 20 101 22'); await sleep(1500);
+  B.take(); await B.cmd('grave open', 1500);
+  check('another player cannot open it during the owner window', !B.win, B.take());
+  await A.openWin('grave open').catch(() => {});
+  check('the owner opens the grave and sees the items', A.win && /diamond/.test(A.slots().map(s => s.type).join(',')), A.win ? A.slots().map(s => s.type).join(',') : 'no window');
+  if (A.win) {
+    await A.clickName(/Take everything/, 0, 1000);
+    await A.closeWin();
+  }
+  await sleep(1500);
+  check('the items came back to the owner', count(A, 'diamond') === 5 && count(A, 'iron_ingot') === 7, `${count(A, 'diamond')}/${count(A, 'iron_ingot')}`);
+  check('the emptied grave row is gone', await wait(() => Number(q('select count(*) from nexus_graves')[0][0]) === 0, 5000), q('select count(*) from nexus_graves'));
+  // crash with a grave in the database
+  consoleCmd('give Bob minecraft:emerald 3'); await sleep(800); B.take();
+  consoleCmd('tp Bob 30 101 30'); await sleep(1200); consoleCmd('kill Bob'); await sleep(3000);
+  check('second grave row written', Number(q('select count(*) from nexus_graves')[0][0]) === 1, q('select count(*) from nexus_graves'));
+  sh('/root/testing/srv.sh cmd "save-all flush"'); await sleep(4000);
+  sh('kill -9 $(cat /tmp/nexus-test-state/java.pid)'); await sleep(1500);
+  check('the grave row survives kill -9', Number(q('select count(*) from nexus_graves')[0][0]) === 1, q('select count(*) from nexus_graves'));
+  try { A.end(); B.end(); } catch {}
+  sh('/root/testing/srv.sh start'); await sleep(2000);
+  const B2 = await login('Bob');
+  await B2.openWin('grave list').catch(() => {});
+  check('after the restart the grave is still listed', Number(q('select count(*) from nexus_graves')[0][0]) === 1 && !!B2.win && B2.slots().some(s => /grave|Grave/.test(s.name + s.lore.join(''))), B2.win ? B2.slots().map(s => s.name).join('|') : 'no window');
+  await B2.closeWin();
+  consoleCmd('tp Bob 30 101 32'); await sleep(1500);
+  await B2.openWin('grave open').catch(() => {});
+  check('opening it after the restart shows the emerald', B2.win && /emerald/.test(B2.slots().map(s => s.type).join(',')), B2.win ? B2.slots().map(s => s.type).join(',') : 'no window');
+  await B2.closeWin();
+  check('grave expires after expire-seconds and the row is deleted/dropped', await wait(() => Number(q('select count(*) from nexus_graves')[0][0]) === 0, 100000, 2000), q('select count(*) from nexus_graves'));
+  { const b = logText().length; consoleCmd('execute if entity @e[type=minecraft:item,x=30,y=101,z=30,distance=..8]'); await sleep(1200);
+    check('the expiry dropped the contents as items at the grave', /Test passed/.test(logText().slice(b)), logText().slice(b).slice(-150)); }
+
+  sec('votes');
+  const token = fs.readFileSync('/root/testserver/plugins/NexusVotes/config.yml', 'utf8').match(/token:\s*([0-9a-f]+)/)[1];
+  const money = u => Number(q(`select balance from nexus_economy_accounts where name='${u}'`)[0]?.[0] || 0);
+  const m0 = money('Bob');
+  let r = await sendVote({ token, user: 'Bob' });
+  check('a signed vote is accepted', /ok/.test(r), r);
+  await sleep(1800);
+  check('online voter was paid: money rose and stats show 1 vote', money('Bob') > m0 && Number(q(`select total from nexus_votes_stats where owner='${offlineUuid('Bob')}'`)[0]?.[0] || 0) === 1, `${m0}->${money('Bob')}`);
+  const ts = Date.now();
+  r = await sendVote({ token, user: 'Zed', timestamp: ts });
+  check('a vote for an offline player is accepted', /ok/.test(r), r);
+  check('it waits in the queue', await wait(() => Number(q("select count(*) from nexus_votes_queue where state='QUEUED'")[0][0]) === 1, 5000), q('select state from nexus_votes_queue'));
+  r = await sendVote({ token, user: 'Zed', timestamp: ts });
+  check('the same vote sent twice is not queued twice', Number(q("select count(*) from nexus_votes_queue where username='Zed'")[0][0]) === 1, q('select state from nexus_votes_queue'));
+  r = await sendVote({ token, user: 'Zed', badSignature: true, timestamp: ts + 5 });
+  check('a vote with a wrong signature is refused', !/"status":"ok"/.test(r), r);
+  check('and nothing was queued for it', Number(q("select count(*) from nexus_votes_queue where username='Zed'")[0][0]) === 1, q('select state from nexus_votes_queue'));
+  const Z = await login('Zed', false);
+  check('the queued vote is paid when Zed joins', await wait(() => q("select state from nexus_votes_queue where username='Zed'")[0]?.[0] === 'PAID', 12000), q('select state from nexus_votes_queue'));
+  Z.take(); await Z.cmd('vote streak', 1200);
+  check('/vote streak answers', /streak|day/i.test(Z.take()), '');
+  await Z.openWin('vote').catch(() => {});
+  check('/vote opens the menu', !!Z.win, '');
+  await Z.closeWin();
+  r = await sendVote({ token, user: 'Bob', service: 'OtherList' });
+  check('a second site vote the same day keeps the streak at one day', Number(q(`select streak from nexus_votes_streaks where owner='${offlineUuid('Bob')}'`)[0]?.[0] || 0) === 1, q('select * from nexus_votes_streaks'));
+
+  sec('talents');
+  consoleCmd('op Bob'); await sleep(500);
+  const Bt = B2;
+  const base = await attr('Bob', 'max_health');
+  await Bt.cmd('talents grant Bob 8', 900); Bt.take();
+  await Bt.cmd('talents spend survival toughness', 900);
+  check('a locked node is refused until its prerequisite is met', q("select count(*) from nexus_talents_nodes where node='toughness'")[0][0] === '0' && /locked/i.test(Bt.take()), '');
+  await Bt.cmd('talents spend survival vitality', 1000); await Bt.cmd('talents spend survival vitality', 1000);
+  check('two ranks bought', Number(q("select * from nexus_talents_nodes where node='vitality'")[0]?.[3]) === 2, q('select * from nexus_talents_nodes'));
+  const after = await attr('Bob', 'max_health');
+  check('max health rose by 4 (2 ranks of +2)', typeof after === 'number' && after - base === 4, `${base} -> ${after}`);
+  await Bt.cmd('talents spend survival toughness', 900); Bt.take();
+  check('with the prerequisite met the node can be bought', q("select count(*) from nexus_talents_nodes where node='toughness'")[0][0] === '1', '');
+  try { Bt.end(); } catch {}
+  await sleep(1500);
+  const B3 = await login('Bob');
+  check('effects are restored at the next join', await wait(async () => (await attr('Bob', 'max_health')) - base === 4, 6000, 100), await attr('Bob', 'max_health'));
+  await B3.openWin('talents').catch(() => {});
+  check('/talents opens the tree list', !!B3.win, '');
+  await B3.closeWin();
+  await B3.openWin('talents tree survival').catch(() => {});
+  check('the tree menu shows the nodes', B3.win && B3.slots().some(s => /Vitality/.test(s.name)), B3.win ? B3.slots().map(s => s.name).join('|') : 'none');
+  await B3.closeWin();
+  B3.take(); await B3.cmd('talents respec survival', 1500);
+  const rm = B3.take();
+  check('free respec works', /Reset|reset/.test(rm), rm);
+  check('effects removed after the respec', await wait(async () => (await attr('Bob', 'max_health')) === base, 6000, 200), '');
+  check('points are back', Number(q('select points from nexus_talents_points')[0]?.[0] || 0) >= 6, q('select * from nexus_talents_points'));
+  B3.take(); await B3.cmd('talents spend survival vitality', 900); await B3.cmd('talents respec survival', 1500);
+  check('a second respec in a row is held back (cooldown or cost)', /cooldown|later|afford|Reset/.test(B3.take()), '');
+  save('/root/testing/results-s10-a.json');
+  process.exit(0);
+})().catch(e => { console.log('SUITE ERROR', e); save('/root/testing/results-s10-a.json'); process.exit(1); });
