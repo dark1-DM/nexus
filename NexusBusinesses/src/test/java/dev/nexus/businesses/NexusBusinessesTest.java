@@ -253,9 +253,11 @@ class NexusBusinessesTest {
         hire(b, ann, cat, 10000);
         bankDeposit(ann, 50000);
         result(svc.fund(ann, 50000));
-        svc.fire(ann, cat.getUniqueId());
+        assertEquals(Result.OK, svc.fire(ann, cat.getUniqueId()));
         settle();
-        assertEquals(0, svc.runPayroll(System.currentTimeMillis() + period()));
+        assertTrue(b.employees().isEmpty() || !b.employees().containsKey(cat.getUniqueId()), "cat is no longer an employee: " + b.employees().keySet());
+        int paid = svc.runPayroll(System.currentTimeMillis() + period());
+        assertEquals(0, paid, "payroll paid " + paid + ", employees " + b.employees().values() + ", cat's bank " + bankOf(cat.getUniqueId()));
         assertEquals(0, bankOf(cat.getUniqueId()));
     }
 
