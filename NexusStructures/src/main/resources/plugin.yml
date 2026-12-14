@@ -1,0 +1,26 @@
+name: NexusStructures
+version: '${project.version}'
+main: dev.nexus.structures.NexusStructures
+api-version: '26.3'
+description: Structure templates, a sliced placement engine with crash-safe undo, natural ruins, camps and shrines, and points of interest.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusWorld, NexusLoot, NexusMobs, NexusClaims, NexusInstances, WorldEdit, FastAsyncWorldEdit]
+
+permissions:
+  nexusstructures.use:
+    description: Browse templates and see structures near you.
+    default: true
+  nexusstructures.place:
+    description: Place and undo structures.
+    default: op
+  nexusstructures.record:
+    description: Record templates from the world.
+    default: op
+  nexusstructures.admin:
+    description: Everything above, plus placing over regions, deleting templates and reloading.
+    default: op
+    children:
+      nexusstructures.use: true
+      nexusstructures.place: true
+      nexusstructures.record: true

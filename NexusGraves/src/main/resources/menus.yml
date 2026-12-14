@@ -1,0 +1,67 @@
+# NexusGraves menus. Never use '.' as an item key.
+list:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>GRAVES</bold></gradient> <dark_gray>› <gray>Your graves <dark_gray>(<page>/<pages>)"
+  permission: "nexusgraves.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<###C###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+  grave-item:
+    material: CHEST_MINECART
+    name: "<#9d8cff><bold>Grave <ref>"
+    lore:
+      - "<gray><world> <white><coords>"
+      - "<gray>Things: <white><stacks> <gray>stacks"
+      - "<gray>Now: <white><state>"
+      - "<gray>Gone in <white><left>"
+      - ""
+      - "<#4F8CFF>Click: open it, if you are close"
+      - "<#4F8CFF>Right click: point the compass here"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>You have no graves"
+
+grave:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>GRAVE</bold></gradient> <dark_gray>› <gray><player> <dark_gray>(<page>/<pages>)"
+  permission: "nexusgraves.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "<B#TiC#>x"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'x': {preset: filler}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'T':
+      action: take
+      material: LIME_DYE
+      name: "<#5CE1A0><bold>Take everything"
+      lore:
+        - "<gray>Moves what fits into your inventory."
+        - "<gray>Experience: <white><xp>"
+    'i':
+      material: PAPER
+      name: "<#9d8cff><bold><player>'s grave"
+      lore:
+        - "<gray>At <white><coords>"
+        - "<gray>Gone in <white><time>"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Empty"

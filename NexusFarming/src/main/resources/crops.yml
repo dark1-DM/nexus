@@ -1,0 +1,89 @@
+# Crops, fertilisers and devices.
+#
+# crops.<id>:
+#   seed: material the player plants. One of WHEAT_SEEDS, CARROT, POTATO, BEETROOT_SEEDS, NETHER_WART, SWEET_BERRIES,
+#         TORCHFLOWER_SEEDS, PITCHER_POD. It decides the block that grows.
+#   produce: material of the harvest
+#   growth-minutes: time to ripen at normal speed (real minutes)
+#   yield: {min, max}
+#   seasons: seasons it likes (empty = all). Needs NexusSeasons.
+#   min-light: below this light level the crop does not grow
+#   needs-water: dry soil slows it unless a sprinkler is near
+#   sell-value: used by the guide only
+crops:
+  strawberry:
+    name: "Strawberry"
+    seed: SWEET_BERRIES
+    produce: SWEET_BERRIES
+    growth-minutes: 20
+    yield: {min: 2, max: 4}
+    seasons: [spring, summer]
+    description: "A quick berry for the warm months."
+  golden_wheat:
+    name: "Golden wheat"
+    seed: WHEAT_SEEDS
+    produce: WHEAT
+    growth-minutes: 40
+    yield: {min: 2, max: 3}
+    seasons: [summer, autumn]
+  sweet_carrot:
+    name: "Sweet carrot"
+    seed: CARROT
+    produce: CARROT
+    growth-minutes: 30
+    yield: {min: 2, max: 4}
+    seasons: [spring, autumn]
+  winter_potato:
+    name: "Winter potato"
+    seed: POTATO
+    produce: POTATO
+    growth-minutes: 35
+    yield: {min: 2, max: 3}
+    seasons: [autumn, winter]
+    needs-water: false
+  red_beet:
+    name: "Red beet"
+    seed: BEETROOT_SEEDS
+    produce: BEETROOT
+    growth-minutes: 25
+    yield: {min: 1, max: 3}
+    seasons: [spring, summer, autumn]
+  ember_wart:
+    name: "Ember wart"
+    seed: NETHER_WART
+    produce: NETHER_WART
+    growth-minutes: 45
+    yield: {min: 2, max: 4}
+    needs-water: false
+    min-light: 0
+
+fertilisers:
+  growth_tonic:
+    name: "Growth tonic"
+    item: GLOWSTONE_DUST
+    speed: 0.5
+  rich_compost:
+    name: "Rich compost"
+    item: BONE_MEAL
+    quality: 15
+    yield: 0.1
+  harvest_blend:
+    name: "Harvest blend"
+    item: SUGAR
+    speed: 0.25
+    quality: 10
+    yield: 0.2
+
+devices:
+  sprinkler:
+    name: "Sprinkler"
+    block: COPPER_GRATE
+    kind: SPRINKLER
+    radius: 4
+    amount: 0.25
+  scarecrow:
+    name: "Scarecrow"
+    block: CARVED_PUMPKIN
+    kind: SCARECROW
+    radius: 5
+    amount: 12

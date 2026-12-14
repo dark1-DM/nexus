@@ -1,0 +1,46 @@
+# NexusVotes settings. Texts are in messages.yml, menus in menus.yml.
+commands:
+  vote:
+    enabled: true
+    name: vote
+    aliases: [votes]
+
+listener:                    # Votifier protocol 2 (token). Voting sites need host, port and the token.
+  enabled: true
+  host: 0.0.0.0
+  port: 8192
+  token: ""                  # empty: a random token is written here on first start
+  max-age-days: 7            # older votes are refused
+
+timezone: UTC                # decides where one voting day ends (streaks, monthly counts)
+queue-expire-days: 30        # a vote nobody claims in this time is dropped
+same-address-limit: 3        # votes from one address paid within 24 hours; the rest is blocked (0 = off)
+announce: true               # tell the server when somebody votes
+
+sites:
+  example:
+    name: "Example list"
+    url: "https://example.com/vote"
+    icon: PAPER
+
+rewards:
+  vote:                      # every vote; any reward bundle key works (items, money, xp, commands, ...)
+    money: 250
+    items:
+      - {material: DIAMOND, amount: 1}
+    messages: []
+
+streak-rewards:              # paid when the streak reaches this number of days, on top of the vote reward
+  3:
+    money: 500
+  7:
+    items:
+      - {material: EMERALD, amount: 8}
+  30:
+    commands: ["crate key give {player} vote 3"]   # needs NexusCrates with a crate named vote
+
+goals:                       # votes of the whole server in one month; each is paid once
+  100:
+    broadcast: ["<gradient:#7F5AF0:#4F8CFF>The server reached 100 votes this month!</gradient>"]
+    online-players:
+      money: 1000

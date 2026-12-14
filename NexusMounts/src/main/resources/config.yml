@@ -1,0 +1,40 @@
+# NexusMounts settings. Kinds live in mounts.yml, texts in messages.yml, menus in menus.yml.
+commands:
+  mount:
+    enabled: true
+    name: mount
+    aliases: [mounts, garage]
+
+garage:
+  base: 3                  # mounts everybody can own (nexusmounts.limit.<n> sets more for a rank)
+
+upgrades:
+  max-level: 5
+  cost: 400                # first level costs this, then it multiplies by the level reached
+
+limits:
+  active-total: 200
+
+summon:
+  resummon-on-join: false
+disabled-worlds: []
+# Region flag "mounts-ride" set to deny keeps mounts out of a region.
+
+combat:
+  dismount: true           # needs NexusCombat: a tagged player is put on the ground
+
+downed:
+  seconds: 60              # a mount that lost a fight needs this long before it can come back
+
+stamina:
+  max: 100
+  regen-per-second: 8
+  dash-cost: 35
+  dash-power: 1.1          # press the swap-hands key (F) while riding
+
+locks:
+  enabled: true            # /mount lock on your own tamed horse
+
+names:
+  min: 2
+  max: 16

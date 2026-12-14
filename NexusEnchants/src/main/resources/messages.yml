@@ -1,0 +1,27 @@
+# NexusEnchants messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>ENCHANTS</bold></gradient> <dark_gray>»</dark_gray> "
+
+list-line: "<gray>- <white><name> <dark_gray>(<id>, max <max>)"
+item-info:
+  - "<prefix><white><name> <dark_gray>(<id>)"
+  - "<gray>Maximum level: <white><max> <dark_gray>| <gray>Rarity: <white><rarity>"
+  - "<gray>Fits: <white><targets>"
+  - "<gray>Clashes with: <white><conflicts>"
+  - "<gray><description>"
+done:
+  given: "<prefix><gray>Gave <white><player> <gray>the book <white><name> <level><gray>."
+  applied: "<prefix><gray>Added <white><name> <level> <gray>to the item in your hand."
+  removed: "<prefix><gray>Removed <white><id> <gray>from the item in your hand."
+reloaded: "<prefix><gray>Reloaded."
+error:
+  unknown: "<prefix><#FFB84D>There is no enchantment called <white><id><#FFB84D>."
+  no-player: "<prefix><#FFB84D>Player <white><player> <#FFB84D>is not online."
+  no-item: "<prefix><#FFB84D>Hold an item first."
+  not-on-item: "<prefix><#FFB84D>The item in your hand does not have <white><id><#FFB84D>."
+  wrong-item: "<prefix><#FFB84D><name> does not fit this item."
+  conflict: "<prefix><#FFB84D><name> clashes with an enchantment on this item."
+  limit: "<prefix><#FFB84D>An item can carry at most <limit> custom enchantments."
+  not-better: "<prefix><#FFB84D>The item already has <name> at that level or higher."
+  bad-level: "<prefix><#FFB84D>That level is not allowed (maximum <max>)."
+  no-item-stack: "<prefix><#FFB84D>Put one item in your hand, not a stack."
+  unknown-result: "<prefix><#FF5C7A>That did not work."

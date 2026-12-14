@@ -57,6 +57,8 @@ public final class MobService implements Listener {
     private final LongSupplier clock;
     private volatile MobSettings settings;
     private volatile Map<String, MobDefinition> defs = Map.of();
+    private final Map<String, MobDefinition> extra = new ConcurrentHashMap<>();
+    private volatile Map<String, MobDefinition> configured = Map.of();
     private final NamespacedKey defKey;
     private final Map<UUID, TrackedMob> tracked = new ConcurrentHashMap<>();
     private LootService loot;
@@ -81,7 +83,8 @@ public final class MobService implements Listener {
 
     public void update(MobSettings s, Map<String, MobDefinition> d) {
         this.settings = s;
-        this.defs = Map.copyOf(d);
+        this.configured = Map.copyOf(d);
+        this.defs = merged();
         // mobs already alive keep working with their new definition, or stay as plain mobs when it was removed
         for (var e : List.copyOf(tracked.entrySet())) {
             MobDefinition fresh = defs.get(e.getValue().def().id());
@@ -94,6 +97,26 @@ public final class MobService implements Listener {
                 tracked.put(e.getKey(), nt);
             }
         }
+    }
+
+    private Map<String, MobDefinition> merged() {
+        Map<String, MobDefinition> all = new java.util.LinkedHashMap<>(extra);
+        all.putAll(configured); // a definition in mobs.yml wins over one added by another plugin
+        return Map.copyOf(all);
+    }
+
+    /**
+     * Adds a definition that lives outside mobs.yml (NexusBosses keeps its bosses and their adds in its own file). It survives
+     * reloads of mobs.yml; call {@link #unregisterExtra} when the owner shuts down.
+     */
+    public void registerExtra(MobDefinition def) {
+        extra.put(def.id(), def);
+        defs = merged();
+    }
+
+    public void unregisterExtra(String id) {
+        extra.remove(id);
+        defs = merged();
     }
 
     public Map<String, MobDefinition> definitions() {

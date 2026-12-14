@@ -1,0 +1,46 @@
+# NexusMagic settings. Spells themselves are in spells.yml.
+
+commands:
+  magic:
+    enabled: true
+    aliases: [spell, spells]
+
+# How often mana and mastery are written to the database (also on quit and shutdown).
+save-interval-seconds: 120
+
+mana:
+  base: 60
+  regen-per-second: 1.5
+  # Added to the pool for every mastery level above the first, summed over all known spells.
+  per-mastery-level: 2
+  max-cap: 400
+  # Extra mana by class id (needs NexusClasses).
+  class-bonus:
+    cleric: 30
+    ranger: 10
+
+mastery:
+  # Casts needed for mastery levels 1, 2, 3, ...
+  thresholds: [0, 20, 60, 150, 400]
+  power-per-level: 0.08
+  # Mana discount per level above the first, never more than 50 percent in total.
+  cost-reduction-per-level: 0.04
+
+loadout-slots: 4
+
+caps:
+  particles-per-cast: 40
+  spell-damage: 16
+
+summon:
+  per-player: 3
+  total: 60
+  allowed: [WOLF, IRON_GOLEM, SNOW_GOLEM, ALLAY, BEE]
+
+disabled-worlds: []
+
+action-bar: true
+
+wand:
+  material: STICK
+  name: "<#4F8CFF>Spell Wand"

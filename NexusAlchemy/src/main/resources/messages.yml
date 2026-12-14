@@ -1,0 +1,60 @@
+# NexusAlchemy messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>ALCHEMY</bold></gradient> <dark_gray>»</dark_gray> "
+
+help:
+  - "<prefix><gray>/alchemy <dark_gray>- <white>recipe book"
+  - "<prefix><gray>/alchemy guide <dark_gray>- <white>how brewing works"
+  - "<prefix><gray>/alchemy sickness <dark_gray>- <white>how ill you are"
+  - "<prefix><gray>/alchemy stats <dark_gray>- <white>flasks brewed and drunk"
+
+guide:
+  - "<prefix><gray>Place an alchemy cauldron and right click it with ingredients, one at a time."
+  - "<prefix><gray>When the contents match a recipe, it starts brewing. Come back and right click it with glass bottles."
+  - "<prefix><gray>Sneak with an empty hand to take back ingredients before a brew starts."
+  - "<prefix><gray>Some flasks improve in an aging barrel."
+
+reloaded: "<prefix><gray>Reloaded."
+error: "<prefix><#FF5C7A>Something went wrong, try again."
+sickness: "<prefix><gray>Sickness <white><stacks>/<limit>"
+stats: "<prefix><gray>Brewed <white><brewed> <gray>flasks, drank <white><drunk> <gray>doses."
+discover: "<prefix><gray>Unlocked <white><count> <gray>recipes."
+
+recipe:
+  discovered: "<prefix><#5CE1A0>New recipe: <white><name><gray>."
+
+station:
+  limit: "<prefix><#FFB84D>You cannot place more stations."
+
+cauldron:
+  brewing: "<prefix><gray>Still brewing, <white><seconds>s <gray>left."
+  ready: "<prefix><gray>Ready. Right click with a glass bottle. <white><count> <gray>left."
+  empty: "<prefix><#FFB84D>Nothing left to take."
+  filled: "<prefix><gray>You filled a flask."
+  emptied: "<prefix><gray>Took back <white><count> <gray>items."
+  contents: "<prefix><gray>The cauldron holds <white><count>/<max> <gray>items."
+  add:
+    added: "<prefix><gray>Added. <white><count>/<max>"
+    not_ingredient: "<prefix><#FFB84D>No recipe uses that."
+    full: "<prefix><#FFB84D>The cauldron is full."
+    busy: "<prefix><#FFB84D>The cauldron is busy."
+    started: "<prefix><#5CE1A0>The mixture begins to brew."
+
+barrel:
+  empty: "<prefix><gray>The barrel is empty. Right click with a flask that can age."
+  started: "<prefix><gray>The flask is now aging."
+  cannot: "<prefix><#FFB84D>That cannot be aged."
+  aging: "<prefix><gray>Aging, <white><seconds>s <gray>left. Sneak and right click to take it out early."
+  early: "<prefix><gray>You took the flask out early; it has not improved."
+  done: "<prefix><#5CE1A0>The flask has aged well."
+
+drink:
+  ok: "<prefix><gray>You drank <white><name><gray>. Doses left in the flask: <white><left>"
+  sick: "<prefix><#FFB84D>You feel too ill to drink more right now."
+  combat: "<prefix><#FFB84D>You cannot drink while in combat."
+  not_a_flask: "<prefix><#FFB84D>That is not a flask."
+  world: "<prefix><#FFB84D>You cannot drink here."
+  side-effect: "<prefix><#FFB84D>Something does not agree with you."
+
+give:
+  ok: "<prefix><gray>Gave <white><player> <gray>the item."
+  unknown: "<prefix><#FFB84D>Unknown kind or id."

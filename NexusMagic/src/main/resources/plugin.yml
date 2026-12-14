@@ -1,0 +1,22 @@
+name: NexusMagic
+version: '${project.version}'
+main: dev.nexus.magic.NexusMagic
+api-version: '26.3'
+description: Spells with mana, mastery, spellbooks, scrolls, summons and a crafting station.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusItems, NexusEconomy, NexusClasses, NexusSkills, NexusCombat]
+
+permissions:
+  nexusmagic.use:
+    description: Open the spell book, cast spells and use the wand, books and scrolls.
+    default: true
+  nexusmagic.school.*:
+    description: Allow every school of magic. Deny one with nexusmagic.school.<school> set to false.
+    default: true
+  nexusmagic.bypass.cooldown:
+    description: Ignore spell cooldowns.
+    default: false
+  nexusmagic.admin:
+    description: Hand out books and scrolls, make players forget spells, set mana, reload.
+    default: op

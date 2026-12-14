@@ -214,8 +214,36 @@ public final class ItemFactory {
             meta.displayName(oldMeta.displayName());
             meta.getPersistentDataContainer().set(new NamespacedKey(plugin, "renamed"), PersistentDataType.STRING, "1");
         }
+        copyForeignData(oldMeta, meta);
         fresh.setItemMeta(meta);
+        plugin.getServer().getPluginManager().callEvent(new dev.nexus.items.event.ItemRefreshedEvent(item, fresh));
         return fresh;
+    }
+
+    /** Keeps what other plugins stored on the stack (upgrade levels, sockets, enchantments); this plugin's own keys are rebuilt. */
+    private void copyForeignData(ItemMeta from, ItemMeta to) {
+        PersistentDataContainer source = from.getPersistentDataContainer();
+        PersistentDataContainer target = to.getPersistentDataContainer();
+        for (NamespacedKey key : source.getKeys()) {
+            if (key.getNamespace().equals(idKey.getNamespace())) {
+                continue;
+            }
+            copyEntry(source, target, key);
+        }
+    }
+
+    private static void copyEntry(PersistentDataContainer source, PersistentDataContainer target, NamespacedKey key) {
+        if (source.has(key, PersistentDataType.STRING)) {
+            target.set(key, PersistentDataType.STRING, source.get(key, PersistentDataType.STRING));
+        } else if (source.has(key, PersistentDataType.INTEGER)) {
+            target.set(key, PersistentDataType.INTEGER, source.get(key, PersistentDataType.INTEGER));
+        } else if (source.has(key, PersistentDataType.LONG)) {
+            target.set(key, PersistentDataType.LONG, source.get(key, PersistentDataType.LONG));
+        } else if (source.has(key, PersistentDataType.DOUBLE)) {
+            target.set(key, PersistentDataType.DOUBLE, source.get(key, PersistentDataType.DOUBLE));
+        } else if (source.has(key, PersistentDataType.BYTE)) {
+            target.set(key, PersistentDataType.BYTE, source.get(key, PersistentDataType.BYTE));
+        }
     }
 
     public NamespacedKey idKey() {

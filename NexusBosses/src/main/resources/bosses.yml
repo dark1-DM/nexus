@@ -1,0 +1,165 @@
+# ============================================================
+#  Bosses. Each boss has a mob (same keys as NexusMobs mobs.yml) and optional adds the boss can summon.
+#  The mob and the adds are handed to NexusMobs, so damage tracking, caps and chasing are the ones from there.
+#
+#  bosses:
+#    <id>:                           lower-case letters, digits, - and _
+#      display: "<red>Name"          shown in the bar, the menus and announcements
+#      icon: WITHER_SKELETON_SKULL
+#      mob: { type: ..., health: ..., damage: ... }     NexusMobs keys; loot-table must stay empty, rewards are handled here
+#      adds: { <name>: { ...mob keys... } }
+#      bar: { color: PURPLE, style: SEGMENTED_10 }
+#      arena: 40                     players this close count as present and see the bar
+#      leash: 60                     the boss walks back (and heals a little) when it is pulled farther than this from its start
+#      evade-seconds: 45             nobody in the arena for this long: the boss resets to full health and forgets the damage
+#      regen-after-seconds: 25       nobody damaged it for this long while players stand in the arena: it heals 3% per second
+#      enrage: { after-seconds: 600, damage-scale: 1.5 }
+#      anti-leech:
+#        min-damage: 40              damage needed to count as a participant
+#        min-share: 0.03             share of all damage needed
+#        min-presence-seconds: 20    seconds spent in the arena
+#        active-window-seconds: 120  the last hit must be this recent when the boss dies (0 = off)
+#      rewards:
+#        tiers: [ { ranks: "1", table: boss-top }, { ranks: "2-3", table: boss-high } ]
+#        participation: boss-common
+#        party-share: true           party members who were present get the participation reward
+#      spawn: { world: world, x: 0, y: 64, z: 0, respawn-minutes: 120, enabled: false }
+#      event: ""                     an id from NexusEvents: the boss appears when that event starts
+#      phases:                       listed in order; a phase begins when the health drops to `health` (percent) or `after` seconds passed
+#        - name: "..."
+#          health: 100
+#          message: "..."            said to players in the arena
+#          heal: 0                   percent of max health restored when the phase begins
+#          invulnerable: 0           seconds the boss cannot be hurt when the phase begins
+#          abilities:
+#            - { type: slam, every: 9, windup: 20, radius: 6, damage: 8, strength: 1.2 }
+#
+#  Ability types: slam (ring around the boss), lightning (strikes at players), summon (adds), charge (dash at a player),
+#  pull (drags players in), hazard (damage zones on the ground), heal-pulse (heals the boss while adds live).
+#  Common keys: every (seconds), windup (ticks of warning), radius, damage, count, add (name from adds), seconds, strength.
+# ============================================================
+bosses:
+  grave_warden:
+    display: "<#9B7BFF><bold>Grave Warden</bold>"
+    icon: WITHER_SKELETON_SKULL
+    mob:
+      type: WITHER_SKELETON
+      display: "<#9B7BFF><bold>Grave Warden</bold>"
+      health: 900
+      damage: 14
+      speed: 0.27
+      armor: 10
+      scale: 1.6
+      knockback-resistance: 1.0
+      chase: true
+      aggro-range: 40
+      follow-range: 48
+      equipment:
+        HAND: NETHERITE_SWORD
+        HEAD: NETHERITE_HELMET
+      on-hit:
+        - "wither:4:1"
+    adds:
+      bone_servant:
+        type: SKELETON
+        display: "<gray>Bone Servant"
+        health: 24
+        damage: 4
+        chase: true
+        aggro-range: 30
+        equipment:
+          HAND: BOW
+    bar: { color: PURPLE, style: SEGMENTED_10 }
+    arena: 40
+    leash: 60
+    evade-seconds: 45
+    regen-after-seconds: 25
+    enrage: { after-seconds: 600, damage-scale: 1.5 }
+    anti-leech:
+      min-damage: 40
+      min-share: 0.03
+      min-presence-seconds: 20
+      active-window-seconds: 120
+    rewards:
+      tiers:
+        - { ranks: "1", table: boss-top }
+        - { ranks: "2-3", table: boss-high }
+      participation: boss-common
+      party-share: true
+    spawn: { enabled: false, world: world, x: 0.5, y: 80, z: 0.5, respawn-minutes: 120 }
+    event: ""
+    phases:
+      - name: "Awakened"
+        health: 100
+        message: "<#9B7BFF>The Warden rises from the ground."
+        abilities:
+          - { type: slam, every: 9, windup: 20, radius: 6, damage: 8, strength: 1.2 }
+          - { type: charge, every: 14, windup: 15, radius: 18, damage: 10 }
+      - name: "Calling the dead"
+        health: 65
+        message: "<#FFB84D>The Warden calls his servants."
+        heal: 0
+        invulnerable: 3
+        abilities:
+          - { type: summon, every: 16, count: 3, add: bone_servant }
+          - { type: slam, every: 8, windup: 20, radius: 7, damage: 10, strength: 1.4 }
+          - { type: hazard, every: 12, windup: 30, radius: 3, damage: 4, seconds: 6, count: 2 }
+      - name: "Last stand"
+        health: 30
+        message: "<#FF5C7A>The Warden's armor cracks. He fights without restraint."
+        abilities:
+          - { type: lightning, every: 7, windup: 25, radius: 2.5, damage: 12, count: 3 }
+          - { type: pull, every: 18, radius: 16, strength: 1.1 }
+          - { type: slam, every: 6, windup: 15, radius: 8, damage: 12, strength: 1.6 }
+
+  crypt_keeper:
+    display: "<#4F8CFF><bold>Crypt Keeper</bold>"
+    icon: ZOMBIE_HEAD
+    mob:
+      type: ZOMBIE
+      display: "<#4F8CFF><bold>Crypt Keeper</bold>"
+      health: 320
+      damage: 9
+      speed: 0.25
+      armor: 8
+      scale: 1.4
+      knockback-resistance: 0.9
+      chase: true
+      aggro-range: 30
+      equipment:
+        HAND: IRON_AXE
+        HEAD: IRON_HELMET
+    adds:
+      grave_ghoul:
+        type: ZOMBIE
+        display: "<gray>Grave Ghoul"
+        health: 20
+        damage: 3
+        chase: true
+        aggro-range: 24
+    bar: { color: BLUE, style: SEGMENTED_6 }
+    arena: 24
+    leash: 36
+    evade-seconds: 40
+    regen-after-seconds: 20
+    anti-leech:
+      min-damage: 20
+      min-share: 0.05
+      min-presence-seconds: 10
+      active-window-seconds: 90
+    rewards:
+      tiers:
+        - { ranks: "1", table: boss-high }
+      participation: boss-common
+      party-share: true
+    phases:
+      - name: "Keeper"
+        health: 100
+        abilities:
+          - { type: slam, every: 8, windup: 20, radius: 5, damage: 6, strength: 1.0 }
+      - name: "Awakening"
+        health: 50
+        message: "<#FFB84D>The dead answer the Keeper."
+        abilities:
+          - { type: summon, every: 14, count: 2, add: grave_ghoul }
+          - { type: slam, every: 7, windup: 18, radius: 6, damage: 8, strength: 1.2 }

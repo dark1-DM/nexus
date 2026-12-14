@@ -1,0 +1,28 @@
+# NexusFarming menus. Never use '.' as an item key.
+guide:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>FARMING</bold></gradient> <dark_gray>› <gray>Crops <dark_gray>(<page>/<pages>)"
+  permission: "nexusfarming.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<###C###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+  crop-item:
+    name: "<#9d8cff><bold><name>"
+    lore:
+      - "<gray>Ripens in <white><minutes> <gray>minutes"
+      - "<gray>Yield <white><min>-<max>"
+      - "<gray>Likes <white><seasons>"
+      - "<gray>Needs light <white><light>"
+      - "<now>"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No crops are set up"

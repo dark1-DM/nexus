@@ -1,0 +1,50 @@
+# NexusMines messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>MINES</bold></gradient> <dark_gray>»</dark_gray> "
+
+help:
+  - "<prefix><gray>/mine <dark_gray>- <white>list of mines"
+  - "<prefix><gray>/mine info <id> <dark_gray>- <white>state of one mine"
+  - "<prefix><gray>/mine tp <id> <dark_gray>- <white>go to a mine"
+
+reloaded: "<prefix><gray>Reloaded."
+no-such-mine: "<prefix><#FFB84D>There is no mine with that id."
+deleted: "<prefix><gray>Mine deleted."
+setexit: "<prefix><gray>Exit point set to where you stand."
+pos: "<prefix><gray>Corner <white><n> <gray>set."
+tables: "<prefix><gray>Tables: <white><tables>"
+
+list:
+  none: "<prefix><gray>There are no mines yet."
+  line: "<prefix><white><id> <dark_gray>- <gray><percent>% mined, refill in <white><eta>"
+
+info: "<prefix><white><id> <dark_gray>- <gray>world <white><world><gray>, table <white><table><gray>, <white><size> <gray>blocks, <white><percent>% <gray>mined (refill at <percent-limit>%), next refill <white><eta>"
+
+tp:
+  resetting: "<prefix><#FFB84D>That mine is refilling right now."
+
+create:
+  ok: "<prefix><gray>Mine <white><id> <gray>created and filling."
+  exists: "<prefix><#FFB84D>A mine with that id exists."
+  bad_id: "<prefix><#FFB84D>Use lower-case letters, digits and _."
+  no_table: "<prefix><#FFB84D>Unknown block table. See /mine tables."
+  no_selection: "<prefix><#FFB84D>Set both corners with /mine pos1 and /mine pos2 first."
+  other_world: "<prefix><#FFB84D>The corners are in different worlds."
+  overlap: "<prefix><#FFB84D>That area overlaps another mine."
+  error: "<prefix><#FF5C7A>The mine could not be saved."
+
+reset:
+  started: "<prefix><gray>Mine <white><id> <gray>is refilling."
+  cannot: "<prefix><#FFB84D>That mine cannot be reset right now."
+  warning: "<prefix><#FFB84D>This mine refills in <white><seconds> <#FFB84D>seconds. Leave the area."
+  ejected: "<prefix><gray>Mine <white><mine> <gray>is refilling, so you were moved out."
+
+break:
+  resetting: "<prefix><#FFB84D>The mine is refilling."
+  tier: "<prefix><#FFB84D>You need a pickaxe of tier <white><need> <#FFB84D>for this."
+
+place:
+  denied: "<prefix><#FFB84D>You cannot place blocks in a mine."
+
+boost:
+  usage: "<prefix><#FFB84D>Use /mine boost <multiplier 1-5> <minutes>."
+  on: "<prefix><gray>Ore drops in mines are multiplied by <white><mult> <gray>for <white><minutes> <gray>minutes."

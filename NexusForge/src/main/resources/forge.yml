@@ -1,0 +1,79 @@
+# Forge content: reforge modifiers, gems and item sets.
+
+# Modifiers a reforge can roll. The value is picked between min and max (scaled by the item's quality).
+modifiers:
+  keen:
+    name: "Keen"
+    attribute: attack_damage
+    category: WEAPON
+    min: 0.3
+    max: 1.2
+    weight: 12
+  swift_blade:
+    name: "Swift"
+    attribute: attack_speed
+    category: WEAPON
+    min: 0.05
+    max: 0.25
+    weight: 8
+  sturdy:
+    name: "Sturdy"
+    attribute: armor
+    category: ARMOR
+    min: 0.3
+    max: 1.0
+    weight: 12
+  warded:
+    name: "Warded"
+    attribute: armor_toughness
+    category: ARMOR
+    min: 0.2
+    max: 0.8
+    weight: 8
+  hearty:
+    name: "Hearty"
+    attribute: max_health
+    category: ARMOR
+    min: 0.5
+    max: 2.0
+    weight: 6
+
+# Gems are put into sockets from the off hand. 'category' says which gear takes them.
+gems:
+  ruby:
+    name: "Ruby"
+    material: RED_DYE
+    color: "<#FF5C7A>"
+    attribute: attack_damage
+    amount: 0.8
+    category: WEAPON
+  topaz:
+    name: "Topaz"
+    material: YELLOW_DYE
+    color: "<#FFB84D>"
+    attribute: attack_speed
+    amount: 0.1
+    category: WEAPON
+  sapphire:
+    name: "Sapphire"
+    material: LAPIS_LAZULI
+    color: "<#4F8CFF>"
+    attribute: armor
+    amount: 0.8
+    category: ARMOR
+  emerald_gem:
+    name: "Emerald"
+    material: EMERALD
+    color: "<#5CE1A0>"
+    attribute: max_health
+    amount: 1.0
+    category: ARMOR
+
+# Sets match NexusItems ids. Bonuses apply while enough pieces are worn.
+sets:
+  example_set:
+    name: "Guardian"
+    items: []
+    bonuses:
+      - {pieces: 2, attribute: armor, amount: 1.0, text: "+1 armor"}
+      - {pieces: 4, attribute: max_health, amount: 4.0, text: "+4 health"}

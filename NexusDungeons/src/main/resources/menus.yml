@@ -1,0 +1,118 @@
+# NexusDungeons menus. Never use '.' as an item key.
+list:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>DUNGEONS</bold></gradient> <dark_gray>› <gray>Choose <dark_gray>(<page>/<pages>)"
+  permission: "nexusdungeons.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<###C###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+  dungeon-item:
+    name: "<display>"
+    lore:
+      - "<gray><description>"
+      - ""
+      - "<gray>Party <white><party>"
+      - "<gray>Your keys <white><keys> <dark_gray>(cost <white><cost><dark_gray>)"
+      - "<status>"
+      - ""
+      - "<#4F8CFF>Click to choose a difficulty"
+      - "<#9d8cff>Right-click for the records"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No dungeons are defined"
+
+difficulty:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>DIFFICULTY</bold></gradient> <dark_gray>› <gray>Choose"
+  permission: "nexusdungeons.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "b#######a"
+    - "<##B#C##>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+  entry-item:
+    name: "<display>"
+    lore:
+      - "<dungeon>"
+      - "<gray>Enemy health <white>x<health>"
+      - "<gray>Enemy damage <white>x<damage>"
+      - "<gray>Enemy count <white>x<mobs>"
+      - "<gray>Lives <white><lives>"
+      - "<gray>Your best <white><best>"
+      - ""
+      - "<#4F8CFF>Click to open the lobby"
+
+ready:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>READY CHECK</bold></gradient>"
+  permission: "nexusdungeons.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "b#######a"
+    - "<#Y#N#X#>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'Y':
+      material: LIME_DYE
+      name: "<#7CE08A><bold>Ready"
+      action: ready-yes
+    'N':
+      material: GRAY_DYE
+      name: "<#FFB84D><bold>Not ready"
+      action: ready-no
+    'X':
+      material: BARRIER
+      name: "<#FF5C7A><bold>Leave lobby"
+      action: ready-leave
+  entry-item:
+    name: "<name>"
+    lore:
+      - "<state>"
+      - "<dungeon>"
+
+records:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>RECORDS</bold></gradient> <dark_gray>› <gray>Fastest"
+  permission: "nexusdungeons.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<##B#C##>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+  entry-item:
+    name: "<#9d8cff><bold>#<rank> <white><name>"
+    lore:
+      - "<dungeon> <dark_gray>- <gray><difficulty>"
+      - "<gray>Best time <white><time>"
+      - "<gray>Clears <white><clears>"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Nobody has cleared this yet"

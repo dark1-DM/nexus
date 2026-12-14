@@ -1,0 +1,16 @@
+name: NexusAlliances
+version: '${project.version}'
+main: dev.nexus.alliances.NexusAlliances
+api-version: '26.3'
+description: Alliances, wars and truces between guilds, towns and other organisations.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusGuilds]
+
+permissions:
+  nexusalliances.use:
+    description: Open the diplomacy menu and use /alliance.
+    default: true
+  nexusalliances.admin:
+    description: Force relations and reload.
+    default: op

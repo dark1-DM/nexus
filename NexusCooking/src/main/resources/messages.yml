@@ -1,0 +1,54 @@
+# NexusCooking messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>COOKING</bold></gradient> <dark_gray>»</dark_gray> "
+
+help:
+  - "<prefix><gray>/cooking <dark_gray>- <white>recipe book"
+  - "<prefix><gray>/cooking guide <dark_gray>- <white>how cooking works"
+  - "<prefix><gray>/cooking buffs <dark_gray>- <white>food buffs running now"
+  - "<prefix><gray>/cooking stats <dark_gray>- <white>portions cooked and eaten"
+
+guide:
+  - "<prefix><gray>Place a pot, grill or cutting board and right click it with ingredients, one at a time."
+  - "<prefix><gray>When the contents match a recipe for that station it starts cooking. Right click it again to collect."
+  - "<prefix><gray>A feast gives one portion per click, to anybody."
+  - "<prefix><gray>Sneak with an empty hand to take your ingredients back before a recipe starts."
+
+reloaded: "<prefix><gray>Reloaded."
+error: "<prefix><#FF5C7A>Something went wrong, try again."
+stats: "<prefix><gray>Cooked <white><cooked> <gray>portions, ate <white><eaten><gray>."
+discover: "<prefix><gray>Unlocked <white><count> <gray>recipes."
+
+recipe:
+  discovered: "<prefix><#5CE1A0>New recipe: <white><name><gray>."
+
+book:
+  learned: "<prefix><#5CE1A0>You learned <white><count> <#5CE1A0>new recipes."
+  known: "<prefix><gray>You already know everything in this book."
+
+buffs:
+  none: "<prefix><gray>No food buff is running."
+  line: "<prefix><white><name> <dark_gray>- <gray><seconds>s left"
+
+station:
+  limit: "<prefix><#FFB84D>You cannot place more stations."
+  cooking: "<prefix><gray>Still cooking, <white><seconds>s <gray>left."
+  empty: "<prefix><#FFB84D>Nothing left to take."
+  served: "<prefix><gray>You took a portion. <white><left> <gray>left."
+  collected: "<prefix><gray>You took the dish."
+  emptied: "<prefix><gray>Took back <white><count> <gray>items."
+  contents: "<prefix><gray>It holds <white><count>/<max> <gray>items."
+  add:
+    added: "<prefix><gray>Added. <white><count>/<max>"
+    not_ingredient: "<prefix><#FFB84D>No recipe uses that."
+    full: "<prefix><#FFB84D>It is full."
+    busy: "<prefix><#FFB84D>It is busy."
+    started: "<prefix><#5CE1A0>It starts to cook."
+    no_tool: "<prefix><#FFB84D>This recipe needs its tool in your off hand."
+
+eat:
+  capped: "<prefix><#FFB84D>You are full of other food buffs. This one gave no bonus."
+  cooldown: "<prefix><#FFB84D>Too soon after the last meal. No bonus this time."
+
+give:
+  ok: "<prefix><gray>Gave <white><player> <gray>the item."
+  unknown: "<prefix><#FFB84D>Unknown kind or id."

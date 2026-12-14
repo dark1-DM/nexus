@@ -1,7 +1,7 @@
 #!/bin/bash
 # srv.sh start|cmd "..."|stop|log
 S=${NEXUS_TEST_STATE:-/tmp/nexus-test-state}; mkdir -p "$S"
-cd /home/user/testserver
+cd /root/testserver
 case "$1" in
 start)
   service mariadb status >/dev/null 2>&1 || service mariadb start >/dev/null 2>&1

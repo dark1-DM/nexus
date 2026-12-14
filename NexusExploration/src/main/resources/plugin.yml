@@ -1,0 +1,16 @@
+name: NexusExploration
+version: '${project.version}'
+main: dev.nexus.exploration.NexusExploration
+api-version: '26.3'
+description: Discovery codex, atlas, treasure maps and unique relics. Reports discoveries as events; pays nothing itself except codex page rewards.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusStructures, NexusWorld, NexusQuests, NexusJobs, NexusAchievements, NexusProfiles, NexusItems, NexusLoot, BlueMap]
+
+permissions:
+  nexusexploration.use:
+    description: Open the codex, atlas and relic list and use treasure maps.
+    default: true
+  nexusexploration.admin:
+    description: Bind and release relics, give maps, grant or remove discoveries, reload.
+    default: op

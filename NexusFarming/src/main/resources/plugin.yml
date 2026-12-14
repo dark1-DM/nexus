@@ -1,0 +1,16 @@
+name: NexusFarming
+version: '${project.version}'
+main: dev.nexus.farming.NexusFarming
+api-version: '26.3'
+description: Crops that grow by the clock, with seasons, fertiliser, quality tiers, sprinklers and scarecrows.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusSeasons, NexusWorld, NexusSkills, NexusJobs, NexusItems]
+
+permissions:
+  nexusfarming.use:
+    description: Plant custom crops, use fertiliser and devices, open the guide.
+    default: true
+  nexusfarming.admin:
+    description: Give farming items, force a growth sweep, reload.
+    default: op

@@ -1,0 +1,122 @@
+[
+ {
+  "section": "alchemy",
+  "name": "cauldron station is placed",
+  "ok": true,
+  "detail": "cauldron"
+ },
+ {
+  "section": "alchemy",
+  "name": "an item that is in no recipe is refused",
+  "ok": true,
+  "detail": "BrewerA has made the advancement [Stone Age]\n[Server: Replaced 1 slot(s) on BrewerA with [Cobblestone]]\nALCHEMY » No recipe uses that."
+ },
+ {
+  "section": "alchemy",
+  "name": "first ingredient is accepted",
+  "ok": true,
+  "detail": "ALCHEMY » Added. 1/8"
+ },
+ {
+  "section": "alchemy",
+  "name": "sneak-click with an empty hand returns the contents",
+  "ok": true,
+  "detail": "[Server: Replaced 1 slot(s) on BrewerA with [Air]]\nALCHEMY » Took back 1 items.\nSPAWN » Check your money with /balance and pay friends with /pay."
+ },
+ {
+  "section": "alchemy",
+  "name": "last ingredient starts the brew",
+  "ok": true,
+  "detail": "[Server: Replaced 1 slot(s) on BrewerA with [Nether Wart]]\nAB:You're all set. Have fun!\nALCHEMY » New recipe: Swiftness draught.\nALCHEMY » The mixture begins to brew."
+ },
+ {
+  "section": "alchemy",
+  "name": "clicking a brewing cauldron shows the time left",
+  "ok": true,
+  "detail": "ALCHEMY » Still brewing, 5s left."
+ },
+ {
+  "section": "alchemy",
+  "name": "exactly three flasks come out of the brew",
+  "ok": true,
+  "detail": "filled 3, other 1"
+ },
+ {
+  "section": "alchemy",
+  "name": "the three flasks are in the inventory (server count)",
+  "ok": true,
+  "detail": "potions 6"
+ },
+ {
+  "section": "alchemy",
+  "name": "drinking a flask applies its effects",
+  "ok": true,
+  "detail": "[01:24:02 INFO]: System chat: BrewerA has the following entity data: [{id: \"minecraft:speed\", duration: 1321, amplifier: 3b, show_icon: 1b}] | ALCHEMY » You drank Swiftness draught. Doses left in the flask: 2"
+ },
+ {
+  "section": "alchemy",
+  "name": "second cauldron placed",
+  "ok": true,
+  "detail": "cauldron"
+ },
+ {
+  "section": "alchemy",
+  "name": "a lone sugar is accepted as a possible ingredient",
+  "ok": true,
+  "detail": "[Server: Teleported BrewerA to 202.500000, -60.000000, 198.500000]\n[Server: Replaced 1 slot(s) on BrewerA with [Sugar]]\nALCHEMY » Added. 1/8"
+ },
+ {
+  "section": "alchemy",
+  "name": "breaking a cauldron removes the block",
+  "ok": true,
+  "detail": "air"
+ },
+ {
+  "section": "alchemy",
+  "name": "barrel station is placed",
+  "ok": true,
+  "detail": "barrel"
+ },
+ {
+  "section": "alchemy",
+  "name": "a flask that can age is accepted by the barrel",
+  "ok": true,
+  "detail": "ALCHEMY » The flask is now aging."
+ },
+ {
+  "section": "alchemy",
+  "name": "the barrel says how long is left",
+  "ok": true,
+  "detail": "ALCHEMY » Aging, 59s left. Sneak and right click to take it out early."
+ },
+ {
+  "section": "alchemy",
+  "name": "barrel state is stored",
+  "ok": true,
+  "detail": "AGING"
+ },
+ {
+  "section": "alchemy",
+  "name": "after the aging time the barrel gives the flask back",
+  "ok": true,
+  "detail": "ALCHEMY » The flask has aged well."
+ },
+ {
+  "section": "alchemy",
+  "name": "the barrel is empty again",
+  "ok": true,
+  "detail": "IDLE"
+ },
+ {
+  "section": "alchemy",
+  "name": "a strong dose is drunk while the sickness points allow it (1 from before + 2)",
+  "ok": true,
+  "detail": "ALCHEMY » You drank Giant's vigour. Doses left in the flask: 1"
+ },
+ {
+  "section": "alchemy",
+  "name": "the next dose would pass the limit of 4 points and is refused",
+  "ok": true,
+  "detail": "[\"ALCHEMY » You feel too ill to drink more right now.\",\"ALCHEMY » You feel too ill to drink more right now.\"]"
+ }
+]

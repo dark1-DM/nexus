@@ -1,0 +1,39 @@
+# NexusVotes menus. Never use '.' as an item key.
+main:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>VOTE</bold></gradient> <dark_gray>› <gray>Vote and get rewards"
+  permission: "nexusvotes.use"
+  layout:
+    - "a#######b"
+    - "#sssssss#"
+    - "#ss###ss#"
+    - "##i#t#n##"
+    - "b#######a"
+    - "####C####"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+    'i':
+      material: PLAYER_HEAD
+      name: "<#9d8cff><bold>Your votes"
+      lore:
+        - "<gray>Total: <white><total>"
+        - "<gray>This month: <white><month>"
+    't':
+      action: top
+      material: GOLD_INGOT
+      name: "<#FFB84D><bold>Top voters"
+      lore: ["<gray>Click to list this month's best."]
+    'n':
+      material: CLOCK
+      name: "<#4F8CFF><bold>Streak <white><streak>"
+      lore:
+        - "<gray>Vote every day to keep it."
+        - "<gray>Next bonus at <white><next>"
+  site-item:
+    name: "<#5CE1A0><bold><site>"
+    lore:
+      - "<gray><url>"
+      - ""
+      - "<#4F8CFF>Click to get the link"

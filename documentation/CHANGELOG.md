@@ -1,5 +1,37 @@
 # Changelog
 
+## Stage 9 - Bosses and Dungeons (2026-12-14)
+
+New modules: NexusBosses, NexusDungeons. See their pages.
+- NexusMobs: `MobService.registerExtra` and `unregisterExtra` let another plugin add mob definitions that `mobs.yml` can still override.
+- NexusStructures: `StructureService.forgetWorld(world)` drops the placements and journals of a world that is going away (used when a dungeon instance closes). Covered by a test.
+- NexusInstances: the default `templates.yml` gets a `dungeon` template. The game rule in the `void` template is now written `keep_inventory`; the old camel-case name was ignored by Paper 26 with a warning.
+- Found by the live runs and fixed before release: dungeon rooms never woke up because the position check ignored the origin of the instance layout (unit test added); a boss that was killed came back after a crash when the chunk saved before the kill still held its entity (unit test added).
+- Not built: see the "Not built" list on each page.
+
+## Stage 8 - Professions: Farming, Fishing, Mines, Alchemy, Cooking (2026-12-14)
+
+New modules: NexusFarming, NexusFishing, NexusMines, NexusAlchemy, NexusCooking. See their pages.
+- No change to NexusCore; all five depend on Core and Menus only. Seasons, Loot, Combat, Economy, Skills and World are soft dependencies.
+- Found by the live run and fixed before release: cookbooks did nothing on a right click in the air (Bukkit reports such clicks with the block side denied), and a station row left behind by a missing block made the next placement there fail.
+- Fishing prizes, Cooking feast portions, Alchemy flasks, Farming harvests and the Mines reset flag are written before the item or block change, and were checked with kill -9 on a live server.
+- Not built: see the "Not built" list on each page.
+
+## Stage 7 - World: Structures, Exploration, Pets, Mounts (2026-12-13)
+
+New modules: NexusStructures, NexusExploration, NexusPets, NexusMounts. See their pages.
+- NexusCore: `RegionProvider.remove(world, id)` and `RegionService.remove(world, id)` (default method, returns false, so existing providers keep working; API stays 10). NexusWorld implements it.
+- Structures uses its own template format (.nxs) and not NBT, so templates cannot carry chest contents or command text. NBT and schematic import are not built.
+- Known flaky test: NexusAuction `historyAndRecentSales` compares rows by timestamp and failed once in a full build (same millisecond); it passes alone. Not changed in this stage.
+
+## Stage 5 - Governance and events: Events, Alliances, Towns, Businesses (2026-12-13)
+
+New modules: NexusEvents, NexusAlliances, NexusTowns, NexusBusinesses. See their pages.
+- NexusClaims: `ClaimService.AccessProvider`, so another plugin can say who may do what on a claim (Towns uses it). Also claim, unclaim and delete for an owner id that is not a player.
+- NexusBank: `transfer` can write extra rows in the same transaction (payroll uses it).
+- NexusMenus: menu items accept `requires-handler: true` (the button only shows when the plugin handles its action), titles can use per-viewer placeholders (`titleWith`), and page tokens `(<page>/<pages>)` in titles are dropped because an inventory title cannot change after opening.
+- NexusFriends: one flaky test fixed.
+
 ## Stage 4 - Economy group: Bank, PlayerShops, Reputation, Contracts (2026-12-12)
 
 New modules: NexusBank, NexusPlayerShops, NexusReputation, NexusContracts. See their pages and `MoneyJournal.md`.

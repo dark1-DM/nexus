@@ -1,0 +1,28 @@
+name: NexusMines
+version: '${project.version}'
+main: dev.nexus.mines.NexusMines
+api-version: '26.3'
+description: Mine areas that refill by timer or by how much was mined, with rich veins and pickaxe tiers.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusWorld, NexusLoot, NexusSkills, NexusJobs, NexusEvents, NexusClaims]
+
+permissions:
+  nexusmines.use:
+    description: Open the mine list and teleport to mines.
+    default: true
+  nexusmines.admin:
+    description: Create, change, reset and delete mines; ignore tiers and placing rules.
+    default: op
+  nexusmines.tier.1:
+    description: Counts as a stone pickaxe for tier checks.
+    default: false
+  nexusmines.tier.2:
+    description: Counts as an iron pickaxe for tier checks.
+    default: false
+  nexusmines.tier.3:
+    description: Counts as a diamond pickaxe for tier checks.
+    default: false
+  nexusmines.tier.4:
+    description: Counts as a netherite pickaxe for tier checks.
+    default: false

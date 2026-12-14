@@ -1,0 +1,182 @@
+[
+ {
+  "section": "kill9-mines",
+  "name": "big mine exists in the database",
+  "ok": true,
+  "detail": "bigmine"
+ },
+ {
+  "section": "kill9-mines",
+  "name": "the resetting flag is stored while the job runs",
+  "ok": true,
+  "detail": "flag 1"
+ },
+ {
+  "section": "kill9-mines",
+  "name": "server is back after kill -9",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "kill9-mines",
+  "name": "the log says the interrupted reset is being repeated",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "kill9-mines",
+  "name": "the repeated reset finishes and clears the flag",
+  "ok": true,
+  "detail": "flag 0"
+ },
+ {
+  "section": "kill9-mines",
+  "name": "the mine area is full of blocks after the repeated reset",
+  "ok": true,
+  "detail": "[\"stone\",\"stone\",\"stone\",\"stone\",\"stone\",\"coal_ore\",\"stone\"]"
+ },
+ {
+  "section": "kill9-alchemy",
+  "name": "brew started before the crash test",
+  "ok": true,
+  "detail": "BREWING\t3"
+ },
+ {
+  "section": "kill9-alchemy",
+  "name": "one flask taken",
+  "ok": true,
+  "detail": "ALCHEMY » You filled a flask."
+ },
+ {
+  "section": "kill9-alchemy",
+  "name": "the database already shows two flasks left",
+  "ok": true,
+  "detail": "outputs 2"
+ },
+ {
+  "section": "kill9-alchemy",
+  "name": "after kill -9 the cauldron still holds two flasks, not three",
+  "ok": true,
+  "detail": "outputs 2"
+ },
+ {
+  "section": "kill9-alchemy",
+  "name": "two more flasks come out after the restart and no more",
+  "ok": true,
+  "detail": "filled 2"
+ },
+ {
+  "section": "kill9-alchemy",
+  "name": "the cauldron is idle again",
+  "ok": true,
+  "detail": "IDLE"
+ },
+ {
+  "section": "kill9-cooking",
+  "name": "feast started",
+  "ok": true,
+  "detail": "COOKING\t1\t4"
+ },
+ {
+  "section": "kill9-cooking",
+  "name": "two portions taken, two left in the database",
+  "ok": true,
+  "detail": "outputs 2"
+ },
+ {
+  "section": "kill9-cooking",
+  "name": "after kill -9 the feast still has two portions",
+  "ok": true,
+  "detail": "2"
+ },
+ {
+  "section": "kill9-cooking",
+  "name": "exactly two more portions after the restart",
+  "ok": true,
+  "detail": "took 2"
+ },
+ {
+  "section": "kill9-farming",
+  "name": "crop planted",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "kill9-farming",
+  "name": "growth progress survives kill -9 (at most one save interval lost)",
+  "ok": true,
+  "detail": "before 4103.4, after 4103.4"
+ },
+ {
+  "section": "kill9-farming",
+  "name": "after restart the crop caught up to ripe from the clock",
+  "ok": true,
+  "detail": "age 7"
+ },
+ {
+  "section": "kill9-farming",
+  "name": "harvest deleted the ripe row and replanted a fresh one",
+  "ok": true,
+  "detail": "1\t0"
+ },
+ {
+  "section": "kill9-farming",
+  "name": "kill -9 right after a harvest does not bring the ripe crop back",
+  "ok": true,
+  "detail": "1\t0"
+ },
+ {
+  "section": "kill9-fishing",
+  "name": "caught fish during the tournament",
+  "ok": true,
+  "detail": "caught 2"
+ },
+ {
+  "section": "kill9-fishing",
+  "name": "the tournament is stored while running",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "kill9-fishing",
+  "name": "the tournament survives kill -9",
+  "ok": true,
+  "detail": "1\tCOUNT\t1797212225431\t1797212345431\tACTIVE"
+ },
+ {
+  "section": "kill9-fishing",
+  "name": "scores are stored",
+  "ok": true,
+  "detail": "1\ta5da0ee9-5bdb-333d-8ae8-82416becab9f\t2\t2"
+ },
+ {
+  "section": "kill9-fishing",
+  "name": "prize row exists after the tournament ends",
+  "ok": true,
+  "detail": "rows 1"
+ },
+ {
+  "section": "kill9-fishing",
+  "name": "the winner prize is claimed once",
+  "ok": true,
+  "detail": "claimed 1"
+ },
+ {
+  "section": "kill9-fishing",
+  "name": "winner received the first prize exactly once (500, stored in 4 decimals)",
+  "ok": true,
+  "detail": "before 1000000, after 6000000"
+ },
+ {
+  "section": "kill9-fishing",
+  "name": "after another kill -9 and join the prize is not paid again",
+  "ok": true,
+  "detail": "after 6000000, then 6000000"
+ },
+ {
+  "section": "kill9-fishing",
+  "name": "still one prize row",
+  "ok": true,
+  "detail": ""
+ }
+]

@@ -1,0 +1,100 @@
+# NexusMentors messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>MENTORS</bold></gradient> <dark_gray>»</dark_gray> "
+
+role:
+  mentee: "new player"
+  mentor: "mentor"
+  pending: "waiting for approval"
+  revoked: "mentor rights removed"
+  none: "none"
+
+state:
+  "yes": "taking new players"
+  "no": "not taking new players"
+
+chat:
+  line: "<prefix><#9d8cff><player> <dark_gray>» <white>"
+  spy: "<dark_gray>[mentor-chat <from> -> <to>] <gray>"
+
+result:
+  ok: "<prefix><#5CE1A0>Done."
+  pending: "<prefix><#FFB84D>Your application waits for a staff member."
+  too-new: "<prefix><#FFB84D>You need more playtime to become a mentor."
+  already: "<prefix><#FFB84D>That is already set."
+  not-mentor: "<prefix><#FF5C7A>You are not an approved mentor."
+  not-newbie: "<prefix><#FFB84D>Mentoring is for new players."
+  is-mentor: "<prefix><#FFB84D>Mentors cannot ask for a mentor."
+  queued: "<prefix><#5CE1A0>You are in the queue. A mentor will take you on soon."
+  full-queue: "<prefix><#FFB84D>The queue is full, try again later."
+  not-queued: "<prefix><#FFB84D>That player is not in the queue."
+  mentee-taken: "<prefix><#FFB84D>That player has a mentor already."
+  mentor-full: "<prefix><#FFB84D>You have all the mentees you can take."
+  before: "<prefix><#FFB84D>You mentored that player before."
+  same-address: "<prefix><#FF5C7A>Accounts on one address cannot be paired."
+  not-paired: "<prefix><#FFB84D>You are not in a mentoring."
+  many-mentees: "<prefix><#FFB84D>You have several mentees. Use /mentor stop <player>."
+  not-accepting: "<prefix><#FFB84D>You turned new players off. /mentor toggle"
+  offline: "<prefix><#FFB84D>That player is not online."
+  blocked: "<prefix><#FF5C7A>One of you blocked the other."
+  too-long: "<prefix><#FFB84D>That line is too long."
+  empty: "<prefix><#FFB84D>Write something."
+  self: "<prefix><#FF5C7A>That is you."
+  not-found: "<prefix><#FFB84D>No mentor profile for <player>."
+  failed: "<prefix><#FF5C7A>That did not work."
+
+info:
+  new-request: "<prefix><white><player> <gray>is looking for a mentor. <#5CE1A0>/mentor accept <player>"
+  matched-mentee: "<prefix><#5CE1A0><player> is your mentor now. Write with <white>/mentor chat <message><#5CE1A0>."
+  matched-mentor: "<prefix><#5CE1A0>You mentor <white><player> <#5CE1A0>now. Write with <white>/mentor chat <message><#5CE1A0>."
+  ended: "<prefix><#FFB84D><player> ended the mentoring."
+  you-ended: "<prefix><gray>The mentoring is over."
+  graduated: "<prefix><#5CE1A0>You are on your own now. Thank you, <player>!"
+  graduated-mentor: "<prefix><#5CE1A0><player> graduated. Thank you for your help."
+  milestone-mentee: "<prefix><#5CE1A0>Milestone reached: <white><milestone>"
+  milestone-mentor: "<prefix><#5CE1A0>Your mentee <white><mentee> <#5CE1A0>reached <white><milestone><#5CE1A0>."
+  accepting-on: "<prefix><gray>You take new players."
+  accepting-off: "<prefix><gray>You do not take new players for now."
+  reported: "<prefix><#5CE1A0>Your report went to the staff."
+  reloaded: "<prefix><#5CE1A0>NexusMentors reloaded."
+
+status:
+  mentee: "<prefix><gray>Your mentor is <white><player><gray>."
+  mentor: "<prefix><gray>You mentor <white><player><gray>."
+  none: "<prefix><gray>You are not in a mentoring."
+
+staff:
+  application: "<prefix><#FFB84D><player> applied as mentor. <#5CE1A0>/mentor approve <player>"
+  report: "<prefix><#FF5C7A><player> sent a mentor report. Check the console log."
+  approved: "<prefix><#5CE1A0><player> is a mentor now."
+  revoked: "<prefix><gray><player> is not a mentor any more."
+  none-pending: "<prefix><gray>No applications waiting."
+  pending-line: "<gray>- <white><player>"
+
+report:
+  prompt: "<gray>Write what happened. Staff will read it."
+
+confirm:
+  stop: "End the mentoring?"
+
+command:
+  reloaded:
+    - "<prefix><#5CE1A0>NexusMentors reloaded in <ms>ms."
+
+commands:
+  mentor:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusMentors</bold></gradient> <dark_gray>- commands"
+    apply: {usage: "/<label> apply", description: "become a mentor"}
+    request: {usage: "/<label> request", description: "ask for a mentor (new players)"}
+    cancel: {usage: "/<label> cancel", description: "leave the queue"}
+    queue: {usage: "/<label> queue", description: "new players waiting for a mentor"}
+    browse: {usage: "/<label> browse", description: "mentors who are online"}
+    accept: {usage: "/<label> accept <player>", description: "take a new player on"}
+    stop: {usage: "/<label> stop [player]", description: "end a mentoring"}
+    chat: {usage: "/<label> chat <message>", description: "write to your mentor or mentees"}
+    report: {usage: "/<label> report <text>", description: "tell the staff about a problem"}
+    toggle: {usage: "/<label> toggle", description: "take new players or not"}
+    status: {usage: "/<label> status", description: "who you mentor or who mentors you"}
+    approve: {usage: "/<label> approve <player>", description: "staff: make somebody a mentor"}
+    revoke: {usage: "/<label> revoke <player>", description: "staff: remove mentor rights"}
+    pending: {usage: "/<label> pending", description: "staff: applications waiting"}
+    reload: {usage: "/<label> reload", description: "reload the config"}

@@ -1,0 +1,81 @@
+# Pet species. Edit freely; /pets reload applies it. Keys: entity (a mob), rarity, icon, foods, stats, passive, ability, evolve, skins.
+pets:
+  fox:
+    name: "Fox"
+    entity: FOX
+    rarity: common
+    icon: SWEET_BERRIES
+    description: "Quick and curious. Likes berries."
+    foods: [SWEET_BERRIES, GLOW_BERRIES]
+    stats: {health: 12, health-per-level: 0.8, damage: 2, damage-per-level: 0.4, speed: 1.2}
+    passive:
+      - {effect: speed, amplifier: 0, min-level: 5, text: "Speed I"}
+    ability: {id: dash, name: "Second Wind", type: heal, amount: 4, per-level: 0.1, cooldown: 90, min-level: 3, description: "Heals you a little."}
+    evolve: {level: 15, into: arctic_fox, cost: 1000}
+    skins: {red: RED, snow: SNOW}
+    default-skin: red
+  arctic_fox:
+    name: "Arctic Fox"
+    entity: FOX
+    rarity: uncommon
+    icon: SNOWBALL
+    description: "A fox that grew up in the cold."
+    foods: [SWEET_BERRIES, COD, SALMON]
+    stats: {health: 20, health-per-level: 1, damage: 3, damage-per-level: 0.5, speed: 1.25}
+    passive:
+      - {effect: speed, amplifier: 0, min-level: 1}
+      - {attribute: max_health, amount: 2, per-level: 0.1, min-level: 5}
+    ability: {id: frost, name: "Cold Snap", type: shield, amount: 4, per-level: 0.1, cooldown: 120, min-level: 1, description: "Gives you some absorption hearts."}
+    skins: {snow: SNOW, red: RED}
+    default-skin: snow
+  wolfling:
+    name: "Wolf Pup"
+    entity: WOLF
+    rarity: common
+    icon: BONE
+    description: "Loyal and hungry."
+    baby: true
+    foods: [BEEF, PORKCHOP, MUTTON, CHICKEN, ROTTEN_FLESH]
+    stats: {health: 14, health-per-level: 0.8, damage: 3, damage-per-level: 0.5, speed: 1.2}
+    passive:
+      - {attribute: attack_damage, amount: 0.5, per-level: 0.05, min-level: 3}
+    ability: {id: bite, name: "Bite", type: strike, amount: 5, per-level: 0.3, cooldown: 45, min-level: 1, description: "Hits the closest hostile mob."}
+  rabbit:
+    name: "Hare"
+    entity: RABBIT
+    rarity: common
+    icon: CARROT
+    description: "Jumps further than you can."
+    foods: [CARROT, GOLDEN_CARROT, DANDELION]
+    stats: {health: 8, health-per-level: 0.5, damage: 1, damage-per-level: 0.2, speed: 1.4}
+    passive:
+      - {effect: jump_boost, amplifier: 0, min-level: 3, text: "Jump Boost I"}
+    ability: {id: leap, name: "Spring", type: boost, cooldown: 60, min-level: 5, effects: ["speed:8:1", "jump_boost:8:1"], description: "Speed and jump for a short time."}
+    skins: {brown: BROWN, white: WHITE, gold: GOLD}
+    default-skin: brown
+  parrot:
+    name: "Parrot"
+    entity: PARROT
+    rarity: uncommon
+    icon: FEATHER
+    description: "Keeps you company on long trips."
+    foods: [WHEAT_SEEDS, MELON_SEEDS, BEETROOT_SEEDS]
+    stats: {health: 8, health-per-level: 0.4, damage: 1, damage-per-level: 0.2, speed: 1.1}
+    passive:
+      - {effect: slow_falling, amplifier: 0, min-level: 10, text: "Slow Falling"}
+    ability: {id: cheer, name: "Cheer", type: boost, cooldown: 120, min-level: 3, effects: ["haste:20:0", "luck:20:0"], description: "Haste and luck for a while."}
+    skins: {red: RED_BLUE, blue: BLUE, green: GREEN, cyan: CYAN}
+    default-skin: red
+  axolotl:
+    name: "Axolotl"
+    entity: AXOLOTL
+    rarity: rare
+    icon: TROPICAL_FISH_BUCKET
+    description: "Likes water and fights well in it."
+    foods: [TROPICAL_FISH]
+    stats: {health: 14, health-per-level: 0.8, damage: 2, damage-per-level: 0.4, speed: 1.0}
+    passive:
+      - {effect: water_breathing, amplifier: 0, min-level: 5, text: "Water Breathing"}
+    ability: {id: regen, name: "Playing Dead", type: heal, amount: 6, per-level: 0.2, cooldown: 120, min-level: 5, description: "Heals you."}
+    skins: {pink: LUCY, brown: WILD, gold: GOLD, cyan: CYAN, blue: BLUE}
+    default-skin: pink

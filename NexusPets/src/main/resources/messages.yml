@@ -1,0 +1,77 @@
+# NexusPets messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>PETS</bold></gradient> <dark_gray>»</dark_gray> "
+
+help:
+  - "<prefix><gray>/pets <dark_gray>- <white>open your stable"
+  - "<prefix><gray>/pets call [name] <dark_gray>- <white>bring a pet out"
+  - "<prefix><gray>/pets home <dark_gray>- <white>send it home"
+  - "<prefix><gray>/pets mode [follow|defend|passive]"
+  - "<prefix><gray>/pets ability, /pets rename <name>, /pets evolve, /pets release <name>"
+
+no-such-pet: "<prefix><#FFB84D>You have no pet like that."
+none-out: "<prefix><#FFB84D>You have no pet out."
+not-your-pet: "<prefix><#FFB84D>That is not your pet."
+not-loaded: "<prefix><#FFB84D>Your pets are still loading. Try again in a moment."
+stable-full: "<prefix><#FFB84D>Your stable is full. Release a pet or buy a slot."
+hatched: "<prefix><gray>A <white><species> <gray>hatched."
+home: "<prefix><gray>Your pet went home."
+mode: "<prefix><gray>Mode: <white><mode>"
+levelup: "<prefix><white><name> <gray>reached level <white><level><gray>."
+sulking: "<prefix><#FFB84D><name> is sulking. Feed it."
+downed: "<prefix><#FF6B6B><name> lost the fight and needs <seconds> seconds to recover."
+released: "<prefix><gray>You said goodbye to <white><name><gray>."
+release-confirm: "<prefix><#FFB84D>Type /pets release <name> confirm to let <name> go for good."
+reloaded: "<prefix><gray>Reloaded."
+
+summon:
+  ok: "<prefix><gray><name> is with you."
+  not_loaded: "<prefix><#FFB84D>Your pets are still loading."
+  not_yours: "<prefix><#FFB84D>That pet is not yours."
+  downed: "<prefix><#FFB84D>That pet is still recovering."
+  combat: "<prefix><#FFB84D>You cannot call a pet while in combat."
+  region: "<prefix><#FFB84D>Pets are not allowed here."
+  cap: "<prefix><#FFB84D>Too many pets are out on the server right now."
+  world: "<prefix><#FFB84D>Pets are not allowed in this world."
+  error: "<prefix><#FFB84D>That pet could not be called."
+
+feed:
+  ok: "<prefix><white><name> <gray>enjoyed it. Happiness <white><happiness><gray>."
+  wait: "<prefix><#FFB84D>It is not hungry yet. Wait <seconds>s."
+
+ability:
+  ok: "<prefix><gray>Done."
+  none: "<prefix><#FFB84D>Nothing to use it on."
+  level: "<prefix><#FFB84D>Your pet is not strong enough for that yet."
+  cooldown: "<prefix><#FFB84D>Not ready yet."
+  sulking: "<prefix><#FFB84D>Your pet is sulking."
+  no_pet: "<prefix><#FFB84D>You have no pet out."
+
+evolve:
+  ok: "<prefix><gray>Your pet evolved."
+  not_ready: "<prefix><#FFB84D>Your pet cannot evolve yet."
+  no_money: "<prefix><#FFB84D>You cannot pay for that."
+  error: "<prefix><#FFB84D>Evolving failed."
+
+rename:
+  prompt: "<prefix><gray>Type the new name in chat."
+  ok: "<prefix><gray>Renamed to <white><name><gray>."
+  bad: "<prefix><#FFB84D>That name is not allowed."
+skin:
+  none: "<prefix><#FFB84D>No other look available for this pet."
+slot:
+  bought: "<prefix><gray>You got another stable slot."
+  failed: "<prefix><#FFB84D>You cannot buy another slot."
+give:
+  ok: "<prefix><gray>Gave <white><player> <gray>a pet."
+  stable_full: "<prefix><#FFB84D><player>'s stable is full."
+  unknown_species: "<prefix><#FFB84D>No such species."
+  not_loaded: "<prefix><#FFB84D><player>'s pets are still loading."
+egg:
+  given: "<prefix><gray>Gave <white><player> <gray>an egg."
+level:
+  set: "<prefix><gray>Level set to <white><level><gray>."
+
+confirm:
+  release: "Release <name> for good?"
+menus:
+  empty: "No pets yet"

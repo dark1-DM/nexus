@@ -56,6 +56,31 @@
         <module>NexusPlayerShops</module>
         <module>NexusReputation</module>
         <module>NexusContracts</module>
+        <module>NexusEvents</module>
+        <module>NexusAlliances</module>
+        <module>NexusTowns</module>
+        <module>NexusBusinesses</module>
+        <module>NexusEnchants</module>
+        <module>NexusForge</module>
+        <module>NexusClasses</module>
+        <module>NexusMagic</module>
+        <module>NexusStructures</module>
+        <module>NexusExploration</module>
+        <module>NexusPets</module>
+        <module>NexusMounts</module>
+        <module>NexusFarming</module>
+        <module>NexusFishing</module>
+        <module>NexusMines</module>
+        <module>NexusAlchemy</module>
+        <module>NexusCooking</module>
+        <module>NexusBosses</module>
+        <module>NexusDungeons</module>
+        <module>NexusGraves</module>
+        <module>NexusVotes</module>
+        <module>NexusRelationships</module>
+        <module>NexusMentors</module>
+        <module>NexusTalents</module>
+        <module>NexusDuels</module>
         <module>NexusPluginManager</module>
     </modules>
 

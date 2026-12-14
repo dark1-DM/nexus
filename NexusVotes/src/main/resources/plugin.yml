@@ -1,0 +1,16 @@
+name: NexusVotes
+version: '${project.version}'
+main: dev.nexus.votes.NexusVotes
+api-version: '26.3'
+description: Vote rewards with an offline queue, streaks and server goals, over Votifier protocol 2.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusCrates, Votifier, NuVotifier]
+
+permissions:
+  nexusvotes.use:
+    description: Use /vote.
+    default: true
+  nexusvotes.admin:
+    description: Send test votes, read the queue, reload.
+    default: op

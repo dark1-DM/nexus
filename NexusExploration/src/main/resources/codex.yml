@@ -1,0 +1,46 @@
+# Codex pages. An entry key is what a discovery is called: biome:<id>, structure:<template>, poi:<template>:<point>, cave:deep,
+# landmark:<id> (needs a "landmark" block) or relic:<id>. Discoveries that are not listed here still count as found
+# but do not belong to a page. A page pays its reward once, when its last entry is found.
+pages:
+  overworld:
+    name: "Overworld biomes"
+    icon: GRASS_BLOCK
+    description: "The common biomes of the overworld."
+    reward:
+      items:
+        - { material: EMERALD, amount: 3 }
+      xp-levels: 5
+    entries:
+      - { key: "biome:plains", name: "Plains", description: "Flat grassland." }
+      - { key: "biome:forest", name: "Forest", description: "Oak and birch woods." }
+      - { key: "biome:desert", name: "Desert", description: "Sand, cactus and heat." }
+      - { key: "biome:taiga", name: "Taiga", description: "Spruce forest." }
+      - { key: "biome:swamp", name: "Swamp", description: "Murky water and vines." }
+      - { key: "biome:savanna", name: "Savanna", description: "Dry grassland with acacia." }
+      - { key: "biome:jungle", name: "Jungle", description: "Dense and tall." }
+      - { key: "biome:river", name: "River", description: "Flowing water." }
+      - { key: "biome:beach", name: "Beach", description: "Where land meets the sea." }
+  underground:
+    name: "Underground"
+    icon: AMETHYST_BLOCK
+    description: "Caves and what lives below."
+    reward:
+      items:
+        - { material: AMETHYST_SHARD, amount: 8 }
+      xp-levels: 5
+    entries:
+      - { key: "cave:deep", name: "Deep underground", description: "Below the surface, away from the sky." }
+      - { key: "biome:lush_caves", name: "Lush caves", description: "Glow berries and azalea." }
+      - { key: "biome:dripstone_caves", name: "Dripstone caves", description: "Stalactites and stalagmites." }
+  ruins:
+    name: "Ruins and shrines"
+    icon: MOSSY_STONE_BRICKS
+    description: "Places left behind by earlier travellers (from NexusStructures)."
+    reward:
+      items:
+        - { material: DIAMOND, amount: 2 }
+      xp-levels: 8
+    entries:
+      - { key: "structure:ruined_watchtower", name: "Ruined Watchtower", description: "A collapsed lookout." }
+      - { key: "structure:wanderer_camp", name: "Wanderer's Camp", description: "A camp nobody came back to." }
+      - { key: "structure:old_shrine", name: "Old Shrine", description: "A weathered shrine." }

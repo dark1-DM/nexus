@@ -1,0 +1,3 @@
+# Arenas. Use /duel arena create <id>, then stand where you want the start points and run
+# /duel arena set <id> first | second | spectate. An arena without all three points is not used.
+arenas: {}

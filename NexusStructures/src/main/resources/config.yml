@@ -1,0 +1,55 @@
+# NexusStructures config. Templates live in the templates folder (<id>.nxs with an optional <id>.yml next to it).
+
+commands:
+  structure:
+    enabled: true
+    name: structure
+    aliases: [structures, nxs]
+
+# Cells placed per tick. A placement is done in slices of this size; the journal write for a slice finishes before its blocks change.
+blocks-per-tick: 2500
+# Biggest template (width * height * depth) that can be recorded, loaded or placed. 262144 = 64 x 64 x 64.
+max-volume: 262144
+# Placements and undos waiting behind the one that is running.
+max-queue: 64
+# Refuse to place over chests, signs, furnaces and other block entities unless the admin forces it.
+refuse-over-tile-entities: true
+# Blocks that are never placed from a template, whatever the file says.
+denied-blocks: [SPAWNER, TRIAL_SPAWNER, VAULT, COMMAND_BLOCK, CHAIN_COMMAND_BLOCK, REPEATING_COMMAND_BLOCK, STRUCTURE_BLOCK, JIGSAW, TEST_BLOCK, TEST_INSTANCE_BLOCK]
+
+samples:
+  # Write the four example templates when the template folder has no templates.
+  generate: true
+
+journal:
+  # Keep the journal of naturally placed structures too, so /structure undo works on them. Costs database space.
+  natural: true
+
+natural:
+  enabled: true
+  # Worlds where new chunks may get structures. Empty list = none.
+  worlds: [world]
+  # Structures (any template) are kept at least this far apart, in blocks.
+  min-spacing: 96
+  # Most natural placements queued per minute, across all worlds.
+  max-per-minute: 6
+
+regen:
+  check-seconds: 60
+  # A structure is not regenerated while a player is this close.
+  idle-radius: 48
+
+poi:
+  # Radius of the "structure:<template>" point of interest, added to half the footprint.
+  structure-radius-extra: 12
+
+loot:
+  default-table: structures-common
+
+preview:
+  seconds: 20
+
+bluemap:
+  enabled: true
+  label: Structures
+  default-hidden: true

@@ -1,0 +1,38 @@
+[
+ {
+  "section": "soak",
+  "name": "the field is built",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "soak",
+  "name": "2,000 crop rows inserted",
+  "ok": true,
+  "detail": "2000"
+ },
+ {
+  "section": "soak",
+  "name": "the plugin loaded 2,000 crops at start",
+  "ok": true,
+  "detail": "Loaded 6 crops and tracking 2000 planted."
+ },
+ {
+  "section": "soak",
+  "name": "tick time stays under 50 ms while 2,000 crops are swept",
+  "ok": true,
+  "detail": "[{\"avg\":1.4,\"min\":0.9,\"max\":6.1},{\"avg\":1.2,\"min\":0.9,\"max\":3.3},{\"avg\":1.2,\"min\":0.8,\"max\":4.6}]"
+ },
+ {
+  "section": "soak",
+  "name": "TPS stays near 20",
+  "ok": true,
+  "detail": "[20,20,20,20,20,20,20,20]"
+ },
+ {
+  "section": "soak",
+  "name": "progress moves for the whole field",
+  "ok": true,
+  "detail": "avg progress ms 18000"
+ }
+]

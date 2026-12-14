@@ -1,0 +1,63 @@
+# NexusBosses messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>BOSSES</bold></gradient> <dark_gray>»</dark_gray> "
+
+help:
+  - "<prefix><gray>/boss <dark_gray>- <white>overview of the bosses"
+  - "<prefix><gray>/boss info <id> <dark_gray>- <white>state of one boss"
+  - "<prefix><gray>/boss rank [id] <dark_gray>- <white>damage ranking of a fight or the last kill"
+  - "<prefix><gray>/boss spawn <id> <dark_gray>- <white>spawn a boss where you stand"
+  - "<prefix><gray>/boss schedule <id> <minutes> <dark_gray>- <white>set the respawn timer"
+  - "<prefix><gray>/boss setspawn <id> <dark_gray>- <white>make your position the spawn point"
+  - "<prefix><gray>/boss kill <key> <dark_gray>- <white>remove a boss without rewards"
+
+reloaded: "<prefix><gray>Reloaded <white><count> <gray>bosses."
+reload-problems: "<prefix><#FFB84D>Problem in bosses.yml: <white><problem>"
+no-such-boss: "<prefix><#FFB84D>There is no boss with that id."
+nothing-to-rank: "<prefix><gray>There is no fight and no recorded kill for that boss yet."
+
+list:
+  none: "<prefix><gray>No bosses are defined."
+  alive: "<prefix><boss> <dark_gray>- <white>alive<gray>, <white><health>% <gray>health, <white><phase>"
+  waiting: "<prefix><boss> <dark_gray>- <gray>returns in <white><eta>"
+  idle: "<prefix><boss> <dark_gray>- <gray>no spawn point set"
+  instance: "<prefix><boss> <dark_gray>- <gray>appears in dungeons only"
+
+info:
+  line: "<prefix><boss> <dark_gray>- <gray>arena <white><arena> <gray>blocks, <white><phases> <gray>phases, kills <white><kills>"
+
+spawn:
+  ok: "<prefix><gray>Spawned <boss><gray>."
+  unknown: "<prefix><#FFB84D>There is no boss with that id."
+  already: "<prefix><#FFB84D>That boss is already alive."
+  limit: "<prefix><#FFB84D>Too many bosses are alive on this server."
+  refused: "<prefix><#FFB84D>NexusMobs refused the spawn (mob cap or another plugin)."
+
+schedule:
+  ok: "<prefix><gray>The boss returns in <white><minutes> <gray>minutes."
+  cannot: "<prefix><#FFB84D>That boss is alive, or has no spawn point. Use /boss setspawn first."
+setspawn: "<prefix><gray>The spawn point of <white><boss> <gray>is now where you stand."
+kill:
+  ok: "<prefix><gray>Boss removed without rewards."
+  none: "<prefix><#FFB84D>No living boss with that key."
+
+fight:
+  leashed: "<prefix><boss> <gray>returned to its spot."
+phase:
+  enrage: "<prefix><boss> <#FF5C7A>is enraged."
+
+reward:
+  ranked: "<prefix><gray>You placed <white>#<rank> <gray>with <white><damage> <gray>damage. Reward: <white><table>"
+  shared: "<prefix><gray>You share the reward of your party. Reward: <white><table>"
+  pending: "<prefix><gray>You have <white><count> <gray>boss reward(s) waiting. They are being handed out."
+
+announce:
+  spawn: "<prefix><boss> <gray>has appeared at <white><where><gray>."
+  kill: "<prefix><boss> <gray>was defeated in <white><time><gray>. Top: <white><top>"
+
+verdict:
+  OK: "<#7CE08A>Counted"
+  SHARED: "<#4F8CFF>Shared with the party"
+  TOO_LITTLE_DAMAGE: "<#FFB84D>Not enough damage"
+  TOO_LITTLE_SHARE: "<#FFB84D>Too small a share of the damage"
+  TOO_LITTLE_PRESENCE: "<#FFB84D>Not enough time in the arena"
+  INACTIVE: "<#FFB84D>No recent hit when it died"
