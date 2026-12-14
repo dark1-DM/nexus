@@ -64,7 +64,6 @@ public final class HubCommands {
     }
 
     private static void list(NexusHub plugin, CommandSender sender, Player player) {
-        MessageBundle msg = plugin.messages();
         if (player == null) {
             // Console: everything that is installed, no permission filter.
             List<GuideEntry> all = plugin.catalog().entries().stream()
