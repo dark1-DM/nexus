@@ -86,7 +86,7 @@ With WorldEdit or FastAsyncWorldEdit installed, select an area with the wand (`/
 `/claim selection`. Nexus shows how many chunks the selection touches (new ones and ones you already own) and the
 cost. `/claim selection confirm` claims them as one claim, or nothing at all: every chunk is checked first (disabled
 worlds, other claims, the buffer, GriefPrevention claims and WorldGuard regions, your chunk and claim limits, money).
-The money is taken once and refunded if anything fails partway. Chunks touching a claim of yours join it. The most
+The money is taken once, in one transaction with the chunk rows; if the payment fails nothing is stored. Chunks touching a claim of yours join it. The most
 chunks at once is `worldedit.max-chunks` (64); `worldedit.enabled: false` turns the command off.
 
 ## Web map (BlueMap)
@@ -202,6 +202,13 @@ The full list is in [PERMISSIONS.md](PERMISSIONS.md#nexusclaims).
 With `claims.cost-per-chunk` above 0 each chunk is paid when claimed. Unclaiming or deleting pays back
 `refund-percent` of the price to the owner (also if an admin did it). Server claims are free. If the price is above
 0 and no economy is installed, claiming is refused with a clear message.
+
+Purchases (chunks, claim blocks) and refunds run through the money journal and are recorded in the table
+`claim_transactions` under a durable transaction id (kind `PURCHASE`, `REFUND` or `BLOCKS`, state `PENDING`, `DONE` or
+`CANCELLED`). The claim rows change in the same database transaction as the journal intent, and a refund is only paid when
+that transaction deleted the chunk rows, so unclaiming can never be refunded twice, also not after a crash. After a crash the
+next start keeps the rows when the money move was stored and puts them back (purchase: removes them) when it was not. A
+`PENDING` row that stays for more than a minute means the economy could not tell what happened: see `/nexus journal`.
 
 ## Placeholders (PlaceholderAPI)
 

@@ -326,20 +326,12 @@ class NexusFriendsTest {
         PlayerMock a = join("Alice");
         PlayerMock b = join("Bob");
         server.dispatchCommand(a, "friends add Bob");
-        settle();
-        settle();
-        StringBuilder sb = new StringBuilder(drain(a));
-        for (int i = 0; i < 100 && !sb.toString().contains("request sent"); i++) {
-            // the answer comes after a database round trip; wait for it instead of hoping two settles were enough
-            server.getScheduler().performTicks(2);
-            try {
-                Thread.sleep(25);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-            sb.append(drain(a));
-        }
-        String said = sb.toString();
+        StringBuilder heard = new StringBuilder();
+        until(() -> {
+            heard.append(drain(a));
+            return heard.toString().contains("request sent");
+        });
+        String said = heard.toString();
         assertTrue(said.contains("request sent"), said);
         server.dispatchCommand(b, "friends accept Alice");
         settle();

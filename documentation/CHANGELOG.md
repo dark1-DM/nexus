@@ -32,6 +32,17 @@ New modules: NexusEvents, NexusAlliances, NexusTowns, NexusBusinesses. See their
 - NexusMenus: menu items accept `requires-handler: true` (the button only shows when the plugin handles its action), titles can use per-viewer placeholders (`titleWith`), and page tokens `(<page>/<pages>)` in titles are dropped because an inventory title cannot change after opening.
 - NexusFriends: one flaky test fixed.
 
+## Hardening pass (2026-12-13)
+
+Money and trade safety fixes. Every item has regression tests; see the pull request for the list of files.
+- **MoneyJournal** (NexusCore, API stays 10): leases and conditional state changes, so several servers on one database can run recovery without settling an intent twice; periodic recovery sweep; `shutdown()` waits for running moves. New columns `lease_owner` and `lease_until` are added by an automatic migration.
+- **NexusTrade**: trades now go through a persistent escrow (`trade_escrow` table, created automatically). Needs Core API 10 (was 9). A crash at any step is finished or undone on the next start. New messages `trade.pending`, `settled-late`, `refunded-late`, `waiting-space` are added to `messages.yml` by the config merge.
+- **NexusClaims**: paid claims, area claims, claim blocks and refunds run through the money journal with durable transaction ids (`claim_transactions` table, created automatically). Refunds can no longer be paid twice. Needs Core API 10. Claims without chunks left over from a crash are removed at start.
+- **NexusBank**: the receiver's `max-balance` is checked atomically in the database. New column `bank_accounts.reserved` (automatic migration). Intents opened by the previous version are still settled.
+- **NexusNetwork**: new `security.authentication` (default `true`). **Upgrade note:** NexusNetwork now refuses to start without a secret of at least 32 characters. Set the same `security.secret` on every server, or on a single SQLite server set `security.authentication: false`. See `NexusNetwork.md`.
+- CI: GitHub Actions workflow `.github/workflows/ci.yml` builds and tests all modules on Java 25.
+- Test scripts no longer carry a database password: `testing/ingame/s5.js` reads `NEXUS_TEST_DB_PASSWORD`.
+
 ## Stage 4 - Economy group: Bank, PlayerShops, Reputation, Contracts (2026-12-12)
 
 New modules: NexusBank, NexusPlayerShops, NexusReputation, NexusContracts. See their pages and `MoneyJournal.md`.
