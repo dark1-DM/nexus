@@ -1,5 +1,15 @@
 # Changelog
 
+## Stage 11 - Hardening and release candidate (2026-12-14)
+
+No new plugins. All 70 modules built from one tree, the hardening branch merged in, and the whole set run together on Paper 26.3 with MariaDB. Details and test status: `RELEASE.md`.
+- NexusCore: `SystemAccounts.provision(...)` prepares accounts that hold plugin money. NexusBank (vault), NexusContracts (escrow), NexusTowns (treasury) and NexusDuels (escrow) used the same start-up routine, which decided from a balance read whether an account was empty. A read of an account that does not exist yet is not reliable: it could leave an economy's starting balance on the account as money from nowhere, or, if the read showed zero for an account that held money, empty it. The cleanup now runs once and is recorded in the shared once-guard. Additive, API stays 10.
+- NexusMenus: `PaginatedMenu` built the full entry list again for every page-count and next-page question while drawing one frame. It builds it once per frame now. With 40 busy players on the origin selection menu the average tick went from about 45 ms to about 19 ms.
+- Merged the hardening branch (journal leases, trade escrow, claim transactions, bank limit in the database, network authentication, CI). In NexusBank the payroll hook of NexusBusinesses now takes the receiver limit as well, and a refused transfer is reported as CAP or NO_BANK_FUNDS like a player transfer.
+- Documentation: guides for NexusClasses, NexusEnchants, NexusForge, NexusMagic, NexusDuels, NexusGraves, NexusMentors, NexusRelationships, NexusTalents, NexusVotes and NexusPluginManager were missing from the repository and are added. README rewritten for the current module list.
+- Upgrade note: NexusNetwork refuses to start without a shared secret of at least 32 characters (see the hardening entry below).
+- Known flaky test: NexusTowns `theTreasuryMenuDepositsAndOnlyTheMayorWithdraws` failed once in a full build and passed on the rerun.
+
 ## Stage 9 - Bosses and Dungeons (2026-12-14)
 
 New modules: NexusBosses, NexusDungeons. See their pages.

@@ -1,5 +1,6 @@
 package dev.nexus.towns;
 
+import dev.nexus.core.ledger.SystemAccounts;
 import dev.nexus.claims.Claim;
 import dev.nexus.claims.ChunkPos;
 import dev.nexus.claims.ClaimResult;
@@ -217,24 +218,11 @@ public final class TownService implements ClaimService.AccessProvider {
         return n;
     }
 
-    private final java.util.concurrent.atomic.AtomicBoolean provisioned = new java.util.concurrent.atomic.AtomicBoolean();
-
-    /** Runs once per service: a second run would empty an account that holds town money. */
     private void provisionTreasury() {
-        if (!nexus.economy().isAvailable() || !provisioned.compareAndSet(false, true)) {
-            return;
-        }
-        OfflinePlayer acct = plugin.getServer().getOfflinePlayer(TREASURY);
-        if (nexus.economy().getBalance(acct) != 0) {
-            return;
-        }
-        if (!nexus.ledger().apply(null, "town treasury", List.of(new Leg(TREASURY, 0.01))).ok()) {
-            return;
-        }
-        double now = nexus.economy().getBalance(acct);
-        if (now > 0) {
-            nexus.ledger().apply(null, "town treasury", List.of(new Leg(TREASURY, -now)));
-            nexus.ledger().sync();
+        try {
+            SystemAccounts.provision(nexus, TREASURY, SCOPE, "treasury-provisioned", "town treasury");
+        } catch (SQLException e) {
+            plugin.getLogger().log(Level.SEVERE, "Could not prepare the town treasury account", e);
         }
     }
 

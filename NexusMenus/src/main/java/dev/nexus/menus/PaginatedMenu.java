@@ -34,10 +34,30 @@ public abstract class PaginatedMenu extends Menu {
         return null;
     }
 
+    /**
+     * Entries of the frame being drawn. {@link #entries()} can be expensive (items with parsed lore) and the frame asks for
+     * the page count more than once, so it is built once per render.
+     */
+    private List<MenuItem> frameEntries;
+
+    private List<MenuItem> currentEntries() {
+        List<MenuItem> held = frameEntries;
+        return held != null ? held : entries();
+    }
+
     @Override
     protected final void render() {
-        List<Integer> slots = contentSlots();
         List<MenuItem> all = entries();
+        frameEntries = all;
+        try {
+            draw(all);
+        } finally {
+            frameEntries = null;
+        }
+    }
+
+    private void draw(List<MenuItem> all) {
+        List<Integer> slots = contentSlots();
         int perPage = Math.max(1, slots.size());
         int maxPage = Math.max(0, (all.size() - 1) / perPage);
         if (page > maxPage) {
@@ -63,7 +83,7 @@ public abstract class PaginatedMenu extends Menu {
 
     public int pageCount() {
         int perPage = Math.max(1, contentSlots().size());
-        return Math.max(1, (entries().size() + perPage - 1) / perPage);
+        return Math.max(1, (currentEntries().size() + perPage - 1) / perPage);
     }
 
     public boolean hasPrevious() {

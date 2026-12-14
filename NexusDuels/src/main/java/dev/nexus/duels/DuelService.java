@@ -1,5 +1,6 @@
 package dev.nexus.duels;
 
+import dev.nexus.core.ledger.SystemAccounts;
 import dev.nexus.core.api.NexusAPI;
 import dev.nexus.core.config.ConfigFile;
 import dev.nexus.core.ledger.LedgerService.Leg;
@@ -164,25 +165,8 @@ public final class DuelService {
      * exist yet can show that starting balance, so the account is cleaned once and the fact is stored; reading the balance is not a reliable test.
      */
     private boolean provisionEscrow() {
-        if (!nexus.economy().isAvailable()) {
-            return false;
-        }
         try {
-            if (nexus.once().isClaimed(SCOPE, "escrow-provisioned")) {
-                return true;
-            }
-            OfflinePlayer escrow = plugin.getServer().getOfflinePlayer(ESCROW);
-            if (!nexus.ledger().apply(null, "duel escrow", List.of(new Leg(ESCROW, 0.01))).ok()) {
-                return false;
-            }
-            nexus.ledger().sync();
-            double now = nexus.economy().getBalance(escrow);
-            if (now > 0 && !nexus.ledger().apply(null, "duel escrow", List.of(new Leg(ESCROW, -now))).ok()) {
-                return false;
-            }
-            nexus.ledger().sync();
-            nexus.once().claim(SCOPE, "escrow-provisioned", "duels");
-            return true;
+            return SystemAccounts.provision(nexus, ESCROW, SCOPE, "escrow-provisioned", "duel escrow");
         } catch (SQLException e) {
             plugin.getLogger().log(Level.SEVERE, "Could not prepare the duel escrow account", e);
             return false;

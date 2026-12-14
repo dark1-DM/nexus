@@ -3,6 +3,7 @@ package dev.nexus.bank;
 import dev.nexus.core.api.NexusAPI;
 import dev.nexus.core.ledger.LedgerService.Leg;
 import dev.nexus.core.ledger.MoneyJournal;
+import dev.nexus.core.ledger.SystemAccounts;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
@@ -168,21 +169,10 @@ public final class BankService {
     }
 
     private void provisionVault() {
-        if (!nexus.economy().isAvailable()) {
-            return;
-        }
-        OfflinePlayer vault = plugin.getServer().getOfflinePlayer(VAULT);
-        if (nexus.economy().getBalance(vault) != 0) {
-            return;
-        }
-        // creating the account may add the starting balance: put a cent in, then take everything out again
-        if (!nexus.ledger().apply(null, "bank vault", List.of(new Leg(VAULT, 0.01))).ok()) {
-            return;
-        }
-        double now = nexus.economy().getBalance(vault);
-        if (now > 0) {
-            nexus.ledger().apply(null, "bank vault", List.of(new Leg(VAULT, -now)));
-            nexus.ledger().sync();
+        try {
+            SystemAccounts.provision(nexus, VAULT, SCOPE, "vault-provisioned", "bank vault");
+        } catch (SQLException e) {
+            plugin.getLogger().log(Level.SEVERE, "Could not prepare the bank vault account", e);
         }
     }
 
