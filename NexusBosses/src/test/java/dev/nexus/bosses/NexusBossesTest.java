@@ -40,7 +40,8 @@ class NexusBossesTest {
     private LootService loot;
     private BossService service;
     private World world;
-    private final AtomicLong clock = new AtomicLong(1_000_000);
+    // Kill times must look recent: the plugin purges old kills in the background right after it starts.
+    private final AtomicLong clock = new AtomicLong(System.currentTimeMillis());
 
     @BeforeEach
     void setUp() {

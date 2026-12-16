@@ -261,6 +261,19 @@ class NexusBusinessesTest {
         assertEquals(0, bankOf(cat.getUniqueId()));
     }
 
+    @Test
+    void aReloadDoesNotBringBackSomeoneFiredBeforeTheirRowWasDeleted() throws Exception {
+        PlayerMock ann = join("Ann", 5000);
+        Business b = found(ann, "Corner Shop");
+        PlayerMock cat = join("Cat", 100);
+        hire(b, ann, cat, 10000);
+        assertEquals(Result.OK, svc.fire(ann, cat.getUniqueId()));
+        svc.load(); // the DELETE of the firing may still be queued here
+        settle();
+        assertFalse(b.employees().containsKey(cat.getUniqueId()), "a reload brought the fired employee back");
+        assertNull(svc.of(cat.getUniqueId()));
+    }
+
     // ------------------------------------------------------------------ closing, restart, sales
 
     @Test
