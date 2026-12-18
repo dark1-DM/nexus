@@ -41,7 +41,7 @@ player command: make a click run `menu`.
 
 ## The catalog
 
-`catalog.yml` is the list of plugins. It has 72 entries for the Nexus plugins up to Stage 10 plus NexusNPC, Holograms,
+`catalog.yml` is the list of plugins. It has 73 entries for the Nexus plugins up to Stage 10 plus NexusNPC, Holograms,
 Portals, Leaderboards and Scoreboard. The file is copied once and never merged back, so you can edit or delete entries
 and your changes stay. When a new plugin is released, add an entry like this:
 

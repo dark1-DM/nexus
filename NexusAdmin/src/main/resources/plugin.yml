@@ -32,6 +32,8 @@ permissions:
       nexusadmin.section.jobs: true
       nexusadmin.section.claims: true
       nexusadmin.section.rewards: true
+      nexusadmin.section.store: true
+      nexusadmin.section.roles: true
       nexusadmin.plugins: true
       nexusadmin.plugins.reload: true
       nexusadmin.integrations: true
@@ -92,6 +94,12 @@ permissions:
     default: op
   nexusadmin.section.rewards:
     description: Open the rewards section.
+    default: op
+  nexusadmin.section.store:
+    description: Open the coin store editor from the dashboard.
+    default: op
+  nexusadmin.section.roles:
+    description: Open the roles panel from the dashboard.
     default: op
   nexusadmin.plugins:
     description: See which Nexus plugins are installed and running.

@@ -68,7 +68,14 @@ baltop:
 #     symbol-after: true
 #     decimals: 0
 #     starting-balance: 0
-currencies: {}
+# `coins` is the premium currency NexusStore sells its products for (/store, /coins). Remove it if you don't use the store.
+currencies:
+  coins:
+    name: "<#FFB86B>Coins"
+    symbol: "⛁"
+    symbol-after: true
+    decimals: 0
+    starting-balance: 0
 
 storage:
   # Lazy account loading keeps only online players' accounts in memory and reads others when needed; the ranking

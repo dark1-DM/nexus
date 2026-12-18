@@ -19,6 +19,7 @@
         <module>NexusEconomy</module>
         <module>NexusWarps</module>
         <module>NexusShop</module>
+        <module>NexusStore</module>
         <module>NexusAuction</module>
         <module>NexusClaims</module>
         <module>NexusKits</module>
