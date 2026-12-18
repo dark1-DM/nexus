@@ -21,6 +21,7 @@ permissions:
       nexusperms.command.track: true
       nexusperms.command.promote: true
       nexusperms.command.editor: true
+      nexusperms.command.roles: true
       nexusperms.command.sync: true
       nexusperms.command.export: true
       nexusperms.command.import: true
@@ -42,6 +43,9 @@ permissions:
     default: op
   nexusperms.command.promote:
     description: Promote and demote players along a track.
+    default: op
+  nexusperms.command.roles:
+    description: Use the roles panel (/roles) to create roles, set their permissions and assign them to players.
     default: op
   nexusperms.command.editor:
     description: Open the permissions editor menu.

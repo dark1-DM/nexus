@@ -200,6 +200,24 @@ entries:
     - "/shop search <text> finds an item in every category."
     tips: []
     needs: []
+  store:
+    plugin: NexusStore
+    category: economy
+    icon: SUNFLOWER
+    name: Coin store
+    summary: Spend coins on ranks, keys and more.
+    command: store
+    permission: nexusstore.use
+    what:
+    - The coin store sells ranks, crate keys, items and extras for coins, a premium currency kept apart from normal money.
+    how:
+    - "/store opens the categories. Click a product to see the price, then confirm to buy it."
+    - "/coins shows how many coins you have."
+    - "/store history lists what you bought."
+    - A product with a limit can only be bought that many times. Items are delivered straight to your inventory.
+    tips: []
+    needs:
+    - NexusEconomy
   auction:
     plugin: NexusAuction
     category: economy

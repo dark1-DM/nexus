@@ -1,0 +1,132 @@
+# ============================================================
+#  NexusStore messages. Same format as NexusCore's messages.yml.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>STORE</bold></gradient> <dark_gray>»</dark_gray> "
+unlimited: "unlimited"
+none: "none"
+
+store:
+  bought:
+    - "<prefix><#5CE1A0>You bought <white><product></white> for <white><price></white>."
+    - "[sound] success"
+  refunded:
+    - "<prefix><#FFB86B>The purchase of <white><product></white> could not be completed, so <white><price></white> went back to your balance."
+
+error:
+  no-currency: "<prefix><#FF5C7A>The store is closed: the currency <white><currency></white> does not exist. Ask an admin to check NexusEconomy."
+  not-enough: "<prefix><#FF5C7A>You need <white><price></white> but only have <white><balance></white>."
+  limit: "<prefix><#FF5C7A>You already bought <white><product></white> the most often you can (<white><limit></white>)."
+  no-permission: "<prefix><#FF5C7A>You can't buy <white><product></white>."
+  inventory-full: "<prefix><#FF5C7A>Make room in your inventory for <white><product></white> first."
+  loading: "<prefix><yellow>Your purchases are still loading, try again in a moment."
+  failed: "<prefix><#FF5C7A>That purchase failed and nothing was charged."
+  unknown-category: "<prefix><#FF5C7A>No store category called <white><category></white>."
+  unknown-product: "<prefix><#FF5C7A>No product <white><product></white> in <white><category></white>."
+  unknown-player: "<prefix><#FF5C7A>Unknown player <white><player></white>."
+
+confirm:
+  buy: "Buy <product> for <price>?"
+
+coins:
+  console-usage: "<prefix><gray>Use <white>/coins <player></white> or <white>/coins give|take|set <player> <amount></white>."
+  not-enough: "<prefix><#FF5C7A><white><player></white> doesn't have <white><amount></white>."
+  changed:
+    give: "<prefix><#5CE1A0>Gave <white><amount></white> to <white><player></white>. New balance: <white><balance></white>."
+    take: "<prefix><#5CE1A0>Took <white><amount></white> from <white><player></white>. New balance: <white><balance></white>."
+    set: "<prefix><#5CE1A0>Set the balance of <white><player></white> to <white><balance></white>."
+  balance: "<prefix><gray>You have <white><balance></white>."
+  balance-other: "<prefix><gray><white><player></white> has <white><balance></white>."
+  no-currency: "<prefix><#FF5C7A>The currency <white><currency></white> is not set up."
+
+command:
+  reloaded:
+    - "<prefix><#5CE1A0>NexusStore reloaded in <ms>ms (<categories> categories, <products> products)."
+    - "[sound] success"
+  list-category: "<gray>  <#4F8CFF>●</#4F8CFF> <category> <dark_gray>(<id>, <products> products)"
+  log-header: "<prefix><gray>Last <white><count></white> purchases of <white><player></white>:"
+  log-everyone: "everyone"
+  log-line: "<dark_gray><time></dark_gray> <white><player></white> <gray>bought <white><product></white> for <white><price></white>"
+  log-empty: "<prefix><gray>No purchases logged."
+  log-failed: "<prefix><#FF5C7A>Could not read the purchase log; see the console."
+  history-empty: "<prefix><gray>You haven't bought anything yet."
+
+history:
+  line: "<dark_gray><time>"
+
+editor:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>STORE EDITOR</bold></gradient>"
+  prompt-name: "<prefix><gray>Type the new name (MiniMessage works), or <white>cancel</white>."
+  prompt-price: "<prefix><gray>Type the price in coins."
+  prompt-limit: "<prefix><gray>Type how often one player may buy this (<white>0</white> = unlimited)."
+  prompt-permission: "<prefix><gray>Type the permission needed to see and buy this, or <white>none</white>."
+  prompt-description: "<prefix><gray>Type a description line to add, <white>clear</white> to remove them all, or <white>cancel</white>."
+  prompt-command: "<prefix><gray>Type a command to run after payment (no slash, <white>{player}</white> and <white>{uuid}</white> work), <white>clear</white> to remove them all."
+  prompt-message: "<prefix><gray>Type the message the buyer gets, or <white>none</white>."
+  prompt-product-id: "<prefix><gray>Type an id for the new product (letters, digits, <white>_</white> and <white>-</white>), or <white>cancel</white>."
+  prompt-category-id: "<prefix><gray>Type an id for the new category (letters, digits, <white>_</white> and <white>-</white>), or <white>cancel</white>."
+  saved: "<prefix><#5CE1A0>Saved."
+  bad-value: "<prefix><#FF5C7A>That isn't a valid value."
+  bad-price: "<prefix><#FF5C7A>That isn't a valid price (a number above 0)."
+  failed: "<prefix><#FF5C7A>That didn't work: check the ids (a-z, 0-9, _ and -) and the price."
+  hold-item: "<prefix><#FF5C7A>Hold the item you want to use."
+  product-added: "<prefix><#5CE1A0>Added <white><product></white> to <white><category></white>."
+  product-removed: "<prefix><gray>Removed <white><product></white> from <white><category></white>."
+  category-added: "<prefix><#5CE1A0>Added the category <white><category></white>."
+  category-removed: "<prefix><gray>Removed the category <white><category></white>."
+  item-set: "<prefix><#5CE1A0>The product now gives the item in your hand."
+  item-cleared: "<prefix><gray>The product no longer gives an item."
+  icon-set: "<prefix><#5CE1A0>Icon changed."
+  confirm-delete: "Delete <product>?"
+  confirm-delete-category: "Delete <category> and its <count> products?"
+
+commands:
+  store:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusStore</bold></gradient> <dark_gray>- commands"
+    open:
+      usage: "/<label> open <category>"
+      description: "open a store category"
+    history:
+      usage: "/<label> history"
+      description: "your recent purchases"
+    log:
+      usage: "/<label> log [player] [count]"
+      description: "latest purchases"
+    list:
+      usage: "/<label> list"
+      description: "list categories"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the store"
+    editor:
+      usage: "/<label> editor"
+      description: "edit the store in a menu"
+    addcategory:
+      usage: "/<label> addcategory <id> [icon]"
+      description: "add a category"
+    removecategory:
+      usage: "/<label> removecategory <id>"
+      description: "remove a category"
+    addproduct:
+      usage: "/<label> addproduct <category> <id> <price>"
+      description: "add a product (the held item becomes its icon and delivery)"
+    removeproduct:
+      usage: "/<label> removeproduct <category> <id>"
+      description: "remove a product"
+    setprice:
+      usage: "/<label> setprice <category> <id> <price>"
+      description: "change a price"
+  coins:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>Coins</bold></gradient> <dark_gray>- commands"
+    balance:
+      usage: "/<label> [player]"
+      description: "show a coin balance"
+    give:
+      usage: "/<label> give <player> <amount>"
+      description: "give coins"
+    take:
+      usage: "/<label> take <player> <amount>"
+      description: "take coins"
+    set:
+      usage: "/<label> set <player> <amount>"
+      description: "set a balance"

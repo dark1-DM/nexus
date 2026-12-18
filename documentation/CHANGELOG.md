@@ -1,5 +1,18 @@
 # Changelog
 
+## Control panels: coin store and roles panel
+
+New module: NexusStore (see its page). Changes to existing modules:
+- NexusEconomy: the default `config.yml` defines the extra currency `coins`. Servers that already have a config keep
+  `currencies: {}` and add the block themselves.
+- NexusPermissions: the roles panel (`/roles`) with templates (`roles.yml`), a permission picker grouped by plugin,
+  prefix colors, inheritance and members, plus `/roles create|templates|edit|give|remove`. New permission
+  `nexusperms.command.roles`. Registers a Roles tile in the admin dashboard.
+- NexusAdmin: Coin store and Roles tiles on the dashboard, coin buttons in the economy section, permissions
+  `nexusadmin.section.store` and `nexusadmin.section.roles`.
+- NexusHub: catalog entry for the store (73 entries).
+- Module count: 77.
+
 ## CookieSMP expansion: NPC, Holograms, Portals, Leaderboards, Scoreboard
 
 New modules: NexusNPC, NexusHolograms, NexusPortals, NexusLeaderboards, NexusScoreboard. See their pages.

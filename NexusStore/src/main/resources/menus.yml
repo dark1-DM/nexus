@@ -1,0 +1,267 @@
+# ============================================================
+#  NexusStore menus (NexusCore menu format, see docs/DESIGN.md).
+# ============================================================
+
+# Main menu. Categories go to their `slot` from store.yml, or to the next '.' slot.
+# Plugin actions: history, add-category (editor only).
+# Placeholders: <balance> <currency> <categories> <products>
+main:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>COIN STORE</bold></gradient>"
+  layout:
+    - "a###I###b"
+    - "#########"
+    - "#.......#"
+    - "#.......#"
+    - "#########"
+    - "b#H#N#C#a"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+    'I':
+      material: SUNFLOWER
+      name: "<#FFB86B><bold>Your coins"
+      lore:
+        - "<gray>Balance: <white><balance>"
+        - ""
+        - "<dark_gray><products> products in <categories> categories"
+    'H':
+      material: WRITABLE_BOOK
+      name: "<#4F8CFF><bold>Your purchases"
+      lore:
+        - "<gray>What you bought and when"
+      action: history
+      permission: "nexusstore.history"
+      locked: {preset: filler}
+    # Only shown in the editor (the button needs its handler).
+    'N':
+      material: LIME_DYE
+      name: "<#5CE1A0><bold>New category"
+      lore:
+        - "<gray>You'll type its id in chat."
+      action: add-category
+      requires-handler: true
+      unavailable: {preset: filler}
+  # Placeholders: <category> <products>. The category's description lines are added below.
+  category-item:
+    material: CHEST
+    name: "<category>"
+    lore:
+      - "<dark_gray><products> products"
+
+# Placeholders: <category> <balance>
+category:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>STORE</bold></gradient> <dark_gray>› <white><category>"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "<BINSX#C>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+    'I':
+      material: SUNFLOWER
+      name: "<#FFB86B><bold>Your coins"
+      lore:
+        - "<gray>Balance: <white><balance>"
+    # Editor only: use the item in your hand as this category's icon. Plugin action: set-category-icon
+    'S':
+      material: ITEM_FRAME
+      name: "<#4F8CFF><bold>Category icon"
+      lore:
+        - "<gray>Click with an item in your hand"
+        - "<gray>to use it as the icon"
+      action: set-category-icon
+      requires-handler: true
+      unavailable: {preset: filler}
+    # Editor only: delete the category (asks first). Plugin action: delete-category
+    'X':
+      material: BARRIER
+      name: "<#FF5C7A><bold>Delete category"
+      lore:
+        - "<gray>Removes it with all its products"
+      action: delete-category
+      requires-handler: true
+      unavailable: {preset: filler}
+    # Only shown in the editor: adds a product from the item in your hand. Plugin action: add-product
+    'N':
+      material: LIME_DYE
+      name: "<#5CE1A0><bold>New product"
+      lore:
+        - "<gray>Uses the item in your hand as icon"
+        - "<gray>and as the item that is given."
+      action: add-product
+      requires-handler: true
+      unavailable: {preset: filler}
+  # Placeholders: <name> <price> <balance> <limit> <bought>
+  product-item:
+    material: PAPER
+    name: "<name>"
+  price-line: "<gray>Price: <#FFB86B><price>"
+  limit-line: "<gray>Bought: <white><bought></white><dark_gray>/<limit>"
+  hint-lines:
+    - ""
+    - "<#4F8CFF>Click <gray>to buy"
+  poor-lines:
+    - ""
+    - "<#FF5C7A>You need <price> but have <balance>"
+  locked-lines:
+    - ""
+    - "<#FF5C7A>Not available to you"
+  maxed-lines:
+    - ""
+    - "<#FF5C7A>You already bought this"
+  editor-lines:
+    - ""
+    - "<dark_gray>id: <id>"
+    - "<#4F8CFF>Click <gray>to edit"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Nothing for sale here yet"
+
+# Placeholders: <time> <product> <price>
+history:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>YOUR PURCHASES</bold></gradient>"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "<#B#C#>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+  entry:
+    material: PAPER
+    name: "<product>"
+    lore:
+      - "<gray>Paid: <#FFB86B><price>"
+      - "<dark_gray><time>"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No purchases yet"
+
+# Product editor. 'i' = the product icon. Actions: set-name, set-price, set-limit, set-permission, set-description,
+# set-commands, set-message, set-item, clear-item, set-icon, preview, delete.
+# Placeholders: <id> <category> <price> <limit> <permission> <commands> <item>
+product-editor:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>EDIT PRODUCT</bold></gradient> <dark_gray>› <white><id>"
+  layout:
+    - "a###i###b"
+    - "#N#P#L#R#"
+    - "#D#K#M#I#"
+    - "#S#U#E#X#"
+    - "B#######C"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+    'N':
+      material: NAME_TAG
+      name: "<#4F8CFF><bold>Name"
+      lore:
+        - "<gray>Click to type a new name"
+      action: set-name
+    'P':
+      material: SUNFLOWER
+      name: "<#FFB86B><bold>Price"
+      lore:
+        - "<gray>Now: <white><price>"
+        - "<gray>Click to type a price"
+      action: set-price
+    'L':
+      material: HOPPER
+      name: "<#4F8CFF><bold>Purchase limit"
+      lore:
+        - "<gray>Per player: <white><limit>"
+        - "<gray>Click to change"
+      action: set-limit
+    'R':
+      material: IRON_BARS
+      name: "<#4F8CFF><bold>Permission"
+      lore:
+        - "<gray>Needed: <white><permission>"
+        - "<gray>Click to change"
+      action: set-permission
+    'D':
+      material: BOOK
+      name: "<#4F8CFF><bold>Description"
+      lore:
+        - "<gray>Click to add a line"
+        - "<gray>(type <white>clear</white> to remove all)"
+      action: set-description
+    'K':
+      material: COMMAND_BLOCK
+      name: "<#9D7BFF><bold>Commands"
+      lore:
+        - "<gray>Run after payment: <white><commands>"
+        - "<gray>Click to add one"
+        - "<gray>(type <white>clear</white> to remove all)"
+      action: set-commands
+    'M':
+      material: OAK_SIGN
+      name: "<#4F8CFF><bold>Message"
+      lore:
+        - "<gray>Sent to the buyer"
+        - "<gray>Click to change"
+      action: set-message
+    'I':
+      material: ITEM_FRAME
+      name: "<#4F8CFF><bold>Icon"
+      lore:
+        - "<gray>Click with an item in your hand"
+        - "<gray>to use it as the icon"
+      action: set-icon
+    'S':
+      material: CHEST
+      name: "<#5CE1A0><bold>Given item"
+      lore:
+        - "<gray>Now: <white><item>"
+        - "<gray>Click with an item in your hand"
+        - "<gray>to give that item (and its amount)"
+      action: set-item
+    'U':
+      material: HOPPER
+      name: "<#FFB86B><bold>Remove given item"
+      lore:
+        - "<gray>The product will only run its commands"
+      action: clear-item
+    'E':
+      material: PLAYER_HEAD
+      name: "<#4F8CFF><bold>Preview"
+      lore:
+        - "<gray>Opens the product as a player sees it"
+      action: preview
+    'X':
+      material: BARRIER
+      name: "<#FF5C7A><bold>Delete"
+      lore:
+        - "<gray>Removes this product"
+      action: delete
+  item-lore:
+    - ""
+    - "<dark_gray><category> / <id>"
+
+# Extra lines on categories in the editor. Placeholders: <category> <products> <id>
+editor:
+  category-lines:
+    - ""
+    - "<dark_gray>id: <id>"
+    - "<#4F8CFF>Click <gray>to edit its products"

@@ -115,6 +115,24 @@ A plugin appears in the menu only for players who have that plugin's own permiss
 | `nexusshop.admin.log` | op | `/shop log [player] [count]`: the purchase and sale log. |
 | `permission:` in shop.yml | – | Any node you choose, restricting a category or item. |
 
+## NexusStore
+
+| Permission | Default | Description |
+|---|---|---|
+| `nexusstore.player` | everyone | Parent of `use`, `buy`, `history`, `coins`. |
+| `nexusstore.use` | everyone | `/store` and the store menus. |
+| `nexusstore.buy` | everyone | Buy products. |
+| `nexusstore.history` | everyone | `/store history`. |
+| `nexusstore.coins` | everyone | `/coins`. |
+| `nexusstore.admin` | op | `admin.edit`, `admin.reload`, `admin.log`, `admin.coins`. |
+| `nexusstore.admin.edit` | op | `/store editor` and the add, remove and set subcommands. |
+| `nexusstore.admin.reload` | op | `/store reload`. |
+| `nexusstore.admin.log` | op | `/store log`: everyone's purchases. |
+| `nexusstore.admin.coins` | op | `/coins give`, `take`, `set` and looking at other players' balances. |
+| `nexusstore.bypass.limit` | – | Ignore the per-player purchase limit. |
+| `nexusstore.bypass.permission` | – | Buy products and see categories whose permission you do not have. |
+| `permission:` in store.yml | – | Any node you choose, restricting a category or a product. |
+
 ## NexusAuction
 
 | Permission | Default | Description |
@@ -409,6 +427,8 @@ Discord commands (`!status`, `!profile`...) are limited by Discord roles in conf
 | `nexusadmin.section.jobs` | op | Open the jobs section. |
 | `nexusadmin.section.claims` | op | Open the claims section. |
 | `nexusadmin.section.rewards` | op | Open the rewards section. |
+| `nexusadmin.section.store` | op | The Coin store tile of the dashboard. |
+| `nexusadmin.section.roles` | op | The Roles tile of the dashboard. |
 | `nexusadmin.plugins` | op | See which Nexus plugins are installed and running. |
 | `nexusadmin.plugins.reload` | op | Reload one Nexus plugin from the plugin list (logged). |
 | `nexusadmin.integrations` | op | See the status of integrations (Vault, LuckPerms, DiscordSRV, ...). |
