@@ -7,6 +7,8 @@ Bedrock support can be updated on their own. It provides:
   picker, per-menu permissions, open/click sounds, anti-spam, live refresh);
 - the Nexus theme in `menus.yml` (dark panes, purple `#7F5AF0` and blue `#4F8CFF` accents);
 - the `/nexus` admin panel and its modules page;
+- **GUI Studio** (`/nexus gui`): an in-game editor for the title, size and buttons of any menu, stored apart from the
+  plugin's own files (`GUI-STUDIO.md`);
 - an optional **Bedrock form view**: Bedrock players (Floodgate) can get native forms instead of chest menus.
 
 Install it next to NexusCore. Every Nexus plugin that has menus lists it as a dependency.
@@ -24,6 +26,7 @@ Install it next to NexusCore. Every Nexus plugin that has menus lists it as a de
 |---|---|
 | `/nexus` and `/nexus menu` (`nexus.command.menu`) | Opens the admin panel. |
 | `/nexus menu modules` (`nexus.command.menu` + `nexus.command.modules`) | Opens the modules page directly. |
+| `/nexus gui` (`nexus.menus.studio`, default op) | GUI Studio: edit any plugin menu in game. See `GUI-STUDIO.md`. |
 | `nexus.menus.bedrock-chest` (default false) | A Bedrock player with this permission always gets chest menus. |
 
 ## Chest menus and Bedrock
