@@ -93,7 +93,7 @@ public final class FishCommands {
         cmd.addSub(SubCommand.of("give").permission("nexusfishing.admin").minArgs(3).executes(ctx -> {
             Player target = ctx.onlinePlayerArg(0).orElse(null);
             if (target == null) {
-                ctx.reply("error.no-player", Placeholders.of("player", ctx.arg(0)));
+                ctx.coreMessages().send(ctx.sender(), "general.player-not-online", Placeholders.of("player", ctx.arg(0)));
                 return;
             }
             String id = ctx.arg(2).toLowerCase(Locale.ROOT);

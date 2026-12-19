@@ -47,4 +47,4 @@ place:
 
 boost:
   usage: "<prefix><#FFB84D>Use /mine boost <multiplier 1-5> <minutes>."
-  on: "<prefix><gray>Ore drops in mines are multiplied by <white><mult> <gray>for <white><minutes> <gray>minutes."
+  "on": "<prefix><gray>Ore drops in mines are multiplied by <white><mult> <gray>for <white><minutes> <gray>minutes."

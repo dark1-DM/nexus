@@ -46,8 +46,8 @@ hide:
   shown: "<prefix><gray>Other players' cosmetics are now <white>shown</white> again."
 
 world:
-  off: "<prefix><gray>Your cosmetics are now <white>off</white> in <white><world></white>."
-  on: "<prefix><gray>Your cosmetics are now <white>on</white> in <white><world></white>."
+  "off": "<prefix><gray>Your cosmetics are now <white>off</white> in <white><world></white>."
+  "on": "<prefix><gray>Your cosmetics are now <white>on</white> in <white><world></white>."
 
 wardrobe:
   started: "<prefix><gray>Previewing your <white><count></white> equipped cosmetics."

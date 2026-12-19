@@ -64,7 +64,7 @@ public final class CookingCommands {
         cmd.addSub(SubCommand.of("give").permission("nexuscooking.admin").minArgs(3).executes(ctx -> {
             Player target = ctx.onlinePlayerArg(0).orElse(null);
             if (target == null) {
-                ctx.reply("error.no-player", Placeholders.of("player", ctx.arg(0)));
+                ctx.coreMessages().send(ctx.sender(), "general.player-not-online", Placeholders.of("player", ctx.arg(0)));
                 return;
             }
             String kind = ctx.arg(1).toLowerCase(Locale.ROOT);
@@ -107,7 +107,7 @@ public final class CookingCommands {
         cmd.addSub(SubCommand.of("discover").permission("nexuscooking.admin").minArgs(2).executes(ctx -> {
             Player target = ctx.onlinePlayerArg(0).orElse(null);
             if (target == null) {
-                ctx.reply("error.no-player", Placeholders.of("player", ctx.arg(0)));
+                ctx.coreMessages().send(ctx.sender(), "general.player-not-online", Placeholders.of("player", ctx.arg(0)));
                 return;
             }
             int n = 0;

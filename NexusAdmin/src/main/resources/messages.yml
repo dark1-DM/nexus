@@ -19,10 +19,10 @@ report-failed: "<prefix><#FF5C7A>Could not write the debug report: <error>"
 reloaded: "<prefix><gray>NexusAdmin reloaded."
 empty-input: "<prefix><#FF5C7A>Nothing entered; cancelled."
 bad-input: "<prefix><#FF5C7A>'<input>' can't be used here (letters, numbers, - _ . only)."
-yes: "<#5CE1A0>yes"
+"yes": "<#5CE1A0>yes"
 online: "<#5CE1A0>online"
 offline: "<gray>offline"
-no: "<#FF5C7A>no"
+"no": "<#FF5C7A>no"
 
 # Chat prompts used by buttons (prompts: [...] in menus.yml). Type 'cancel' to stop.
 prompt:
