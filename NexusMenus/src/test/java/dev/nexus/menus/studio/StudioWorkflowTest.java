@@ -150,6 +150,24 @@ class StudioWorkflowTest {
     }
 
     @Test
+    void visibleIfHidesAButtonFromViewersWhoFailTheRule() throws Exception {
+        java.util.Map<String, Object> item = new java.util.LinkedHashMap<>();
+        item.put("material", "EMERALD");
+        item.put("name", "Vip only");
+        item.put("visible-if", java.util.List.of("permission:test.vip"));
+        item.put("sound", "success");
+        plugin.studioStore().save("NexusMenus", "menus.admin", MenuCustomization.EMPTY
+                .withSlot(10, MenuCustomization.SlotEdit.button(item)));
+        Menu without = new AdminMenu(plugin);
+        without.open(admin);
+        assertFalse(without.getInventory().getItem(10) != null && without.getInventory().getItem(10).getType() == Material.EMERALD);
+        admin.addAttachment(plugin, "test.vip", true);
+        Menu with = new AdminMenu(plugin);
+        with.open(admin);
+        assertEquals(Material.EMERALD, with.getInventory().getItem(10).getType());
+    }
+
+    @Test
     void backupsMenuLoadsAnEarlierVersionIntoTheDraft() throws Exception {
         MenuRegistry.Entry entry = plugin.studioRegistry().find("NexusMenus", "menus.admin").orElseThrow();
         plugin.studioStore().save("NexusMenus", "menus.admin", MenuCustomization.EMPTY.withTitle("first"));

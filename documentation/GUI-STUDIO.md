@@ -29,6 +29,19 @@ button. The bottom row has undo, redo, title, row count, backups (menus of up to
 - Text accepts MiniMessage. Actions are `close`, `back`, `refresh`, `previous-page`, `next-page`, `command:<command>`
   or the action name a plugin defines for that button.
 
+## Conditions and sounds
+
+Every menu button (not only customised ones) accepts two options in `menus.yml`; the editor sets them for you:
+
+- `sound: <name>`: played when the button is clicked, instead of the shared click sound. A NexusCore sound name
+  (`success`) or a Minecraft sound key.
+- `visible-if:` a list of up to five rules; the button is shown only when all pass. A button that fails shows its
+  `locked` item if it has one, otherwise nothing. A rule that cannot be read fails, so a typo hides a button instead of
+  showing it.
+  - `permission:<node>` and `!permission:<node>`
+  - `placeholder:<text> <op> <value>` with `==`, `!=`, `>=`, `<=`, `>`, `<`. The text may contain `%nexus_...%` or
+    PlaceholderAPI placeholders. Numbers compare as numbers; other values compare as text (only `==` and `!=`).
+
 ## How it is stored
 
 The plugin's own `menus.yml` is never touched. Customisations live in separate files:
@@ -89,6 +102,6 @@ usable by other tools, for example a future web panel.
 
 ## Not done yet
 
-Drag and drop, animations, conditional visibility, pagination settings, reusable components and templates, live preview
+Drag and drop, animations, pagination settings, reusable components and templates, live preview
 beyond the canvas, per-language titles, and an API for plugins to declare editable properties
 beyond the layout. See `ROADMAP-3.0.md`.

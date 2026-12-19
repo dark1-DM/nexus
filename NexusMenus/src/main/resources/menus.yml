@@ -460,7 +460,7 @@ menus:
     layout:
       - "a###p###b"
       - "#IMNLXKG#"
-      - "#APD#####"
+      - "#APDOEF##"
       - "#Y#####Z#"
       - "B#######C"
     items:
@@ -538,6 +538,28 @@ menus:
           - "<#4F8CFF>Click <gray>to type a number"
           - "<dark_gray>Type <white>none</white> to remove it"
         action: edit-model
+      'O':
+        material: NOTE_BLOCK
+        name: "<#4F8CFF>Click sound"
+        lore:
+          - "<gray>Now: <white><sound>"
+          - "<#4F8CFF>Click <gray>to type a sound name"
+          - "<dark_gray>Type <white>none</white> to use the menu's sound"
+        action: edit-sound
+      'E':
+        material: COMPARATOR
+        name: "<#4F8CFF>Show only if..."
+        lore:
+          - "<gray>Conditions: <white><conditions>"
+          - "<#4F8CFF>Click <gray>to add a condition"
+          - "<dark_gray>permission:<node>  or  placeholder:%x% >= 10"
+        action: add-condition
+      'F':
+        material: MILK_BUCKET
+        name: "<#FFB454>Always show"
+        lore:
+          - "<gray>Removes every condition"
+        action: clear-conditions
       'Y':
         material: ORANGE_DYE
         name: "<#FFB454>Undo my changes here"
