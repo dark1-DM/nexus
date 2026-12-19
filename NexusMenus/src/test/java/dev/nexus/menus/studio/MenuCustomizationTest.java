@@ -3,7 +3,10 @@ package dev.nexus.menus.studio;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.MemoryConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockbukkit.mockbukkit.MockBukkit;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -17,6 +20,17 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class MenuCustomizationTest {
+
+    /** Material lookups need a server for the registries; without one the first use poisons the whole test JVM. */
+    @BeforeEach
+    void startServer() {
+        MockBukkit.mock();
+    }
+
+    @AfterEach
+    void stopServer() {
+        MockBukkit.unmock();
+    }
 
     private static final List<String> LAYOUT = List.of("#########", "#.......#", "B###X###C");
 
