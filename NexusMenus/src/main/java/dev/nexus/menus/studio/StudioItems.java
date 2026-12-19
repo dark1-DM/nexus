@@ -18,7 +18,7 @@ final class StudioItems {
     /** Options the editor can carry over from a plugin's own definition. */
     private static final List<String> COPIED = List.of("material", "amount", "name", "lore", "glow", "custom-model-data",
             "item-model", "tooltip-style", "hide-tooltip", "hide-attributes", "skull-texture", "skull-owner", "action",
-            "permission");
+            "permission", "sound", "visible-if");
 
     private StudioItems() {
     }
@@ -33,7 +33,7 @@ final class StudioItems {
                     continue;
                 }
                 Object v = resolved.get(key);
-                if (key.equals("lore")) {
+                if (key.equals("lore") || key.equals("visible-if")) {
                     v = List.copyOf(resolved.getStringList(key));
                 } else if (key.equals("material")) {
                     v = String.valueOf(v).toUpperCase(java.util.Locale.ROOT);

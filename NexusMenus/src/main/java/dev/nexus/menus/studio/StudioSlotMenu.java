@@ -84,6 +84,9 @@ public final class StudioSlotMenu extends Menu {
                 .add("action", item.getOrDefault("action", none))
                 .add("permission", item.getOrDefault("permission", none))
                 .add("model", item.getOrDefault("custom-model-data", none))
+                .add("sound", item.getOrDefault("sound", none))
+                .add("conditions", item.get("visible-if") instanceof List<?> c && !c.isEmpty()
+                        ? String.join("; ", c.stream().map(String::valueOf).toList()) : none)
                 .parsed("status", plugin.messages().text(glow ? "studio.status-saved" : "studio.status-default", "", viewer));
         Map<String, Consumer<MenuClick>> actions = new HashMap<>();
         actions.put("pick-icon", click -> IconPickerMenu.create(plugin, null, ItemParser.parseMaterial(String.valueOf(item.get("material"))),
@@ -146,6 +149,22 @@ public final class StudioSlotMenu extends Menu {
                 throw new MenuCustomization.Invalid("custom model data must be a whole number");
             }
         }));
+        actions.put("edit-sound", click -> prompt(click, "studio.prompt-sound",
+                text -> with("sound", text.equalsIgnoreCase("none") ? null : text)));
+        actions.put("add-condition", click -> prompt(click, "studio.prompt-condition", text -> {
+            Map<String, Object> next = current();
+            List<String> rules = new ArrayList<>(next.get("visible-if") instanceof List<?> l ? l.stream().map(String::valueOf).toList() : List.of());
+            rules.add(text.trim());
+            next.put("visible-if", rules);
+            return next;
+        }));
+        actions.put("clear-conditions", click -> {
+            Map<String, Object> next = current();
+            next.remove("visible-if");
+            if (commit(click.player(), next)) {
+                refresh();
+            }
+        });
         actions.put("revert-slot", click -> {
             session.change(session.draft().withSlot(slot, null));
             refresh();

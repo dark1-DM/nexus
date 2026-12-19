@@ -42,10 +42,12 @@ public final class MenuCustomization {
     /** Item keys a customised slot may carry. Everything else is rejected so a typo never silently does nothing. */
     private static final Set<String> ITEM_KEYS = Set.of("material", "amount", "name", "lore", "glow", "custom-model-data",
             "item-model", "tooltip-style", "hide-tooltip", "hide-attributes", "skull-texture", "skull-owner", "action",
-            "permission");
+            "permission", "sound", "visible-if");
 
     private static final java.util.regex.Pattern PLUGIN_ACTION = java.util.regex.Pattern.compile("[A-Za-z0-9_\\-]{1,64}");
     private static final java.util.regex.Pattern NAMESPACED = java.util.regex.Pattern.compile("[a-z0-9_.\\-]+:[a-z0-9_.\\-/]+");
+    private static final java.util.regex.Pattern SOUND = java.util.regex.Pattern.compile("[A-Za-z0-9_.:\\-]{1,64}");
+    public static final int MAX_CONDITIONS = 5;
     private static final java.util.regex.Pattern PERMISSION = java.util.regex.Pattern.compile("[A-Za-z0-9_.\\-*]{1,128}");
 
     public static final MenuCustomization EMPTY = new MenuCustomization(null, null, new TreeMap<>());
@@ -213,6 +215,23 @@ public final class MenuCustomization {
                     }
                 }
                 case "action" -> validateAction(field, v);
+                case "sound" -> {
+                    if (!(v instanceof String s) || !SOUND.matcher(s).matches()) {
+                        throw new Invalid(field + " is not a sound name");
+                    }
+                }
+                case "visible-if" -> {
+                    if (!(v instanceof List<?> list) || list.size() > MAX_CONDITIONS) {
+                        throw new Invalid(field + " must be a list of at most " + MAX_CONDITIONS + " conditions");
+                    }
+                    for (Object rule : list) {
+                        try {
+                            dev.nexus.menus.MenuCondition.parse(String.valueOf(rule));
+                        } catch (IllegalArgumentException bad) {
+                            throw new Invalid(field + ": " + bad.getMessage());
+                        }
+                    }
+                }
                 case "permission" -> {
                     if (!(v instanceof String s) || !PERMISSION.matcher(s).matches()) {
                         throw new Invalid(field + " is not a valid permission node");

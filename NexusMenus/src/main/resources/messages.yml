@@ -18,6 +18,8 @@ studio:
   prompt-lore: "<prefix><gray>Type one lore line, or <white>cancel</white>:"
   prompt-action: "<prefix><gray>Type the action: <white>command:spawn</white>, <white>close</white>, <white>back</white> or a plugin action, or <white>cancel</white>:"
   prompt-permission: "<prefix><gray>Type a permission node, <white>none</white> to remove it, or <white>cancel</white>:"
+  prompt-sound: "<prefix><gray>Type a sound name such as <white>success</white> or <white>entity.player.levelup</white>, <white>none</white> to use the menu's sound, or <white>cancel</white>:"
+  prompt-condition: "<prefix><gray>Type a condition: <white>permission:some.node</white>, <white>!permission:some.node</white> or <white>placeholder:%nexus_balance% >= 100</white>, or <white>cancel</white>:"
   prompt-model: "<prefix><gray>Type a custom model data number, <white>none</white> to remove it, or <white>cancel</white>:"
   invalid: "<prefix><#FF5C7A>Not changed: <reason>"
   saved: "<prefix><#5CE1A0>Saved <white><menu></white>. Players see it the next time they open the menu."

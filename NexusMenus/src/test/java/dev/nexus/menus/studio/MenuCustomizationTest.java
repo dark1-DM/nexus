@@ -130,7 +130,18 @@ class MenuCustomizationTest {
         good.put("permission", "nexus.warps.use");
         good.put("custom-model-data", 12);
         good.put("lore", List.of("a", "b"));
+        good.put("sound", "entity.player.levelup");
+        good.put("visible-if", List.of("permission:x.y", "placeholder:%nexus_balance% >= 100"));
         MenuCustomization.EMPTY.withSlot(1, MenuCustomization.SlotEdit.button(good));
+        Map<String, Object> badRule = button("STONE", "x");
+        badRule.put("visible-if", List.of("whenever"));
+        assertThrows(MenuCustomization.Invalid.class, () -> MenuCustomization.EMPTY.withSlot(1, MenuCustomization.SlotEdit.button(badRule)));
+        Map<String, Object> tooMany = button("STONE", "x");
+        tooMany.put("visible-if", List.of("permission:a", "permission:b", "permission:c", "permission:d", "permission:e", "permission:f"));
+        assertThrows(MenuCustomization.Invalid.class, () -> MenuCustomization.EMPTY.withSlot(1, MenuCustomization.SlotEdit.button(tooMany)));
+        Map<String, Object> badSound = button("STONE", "x");
+        badSound.put("sound", "no spaces allowed");
+        assertThrows(MenuCustomization.Invalid.class, () -> MenuCustomization.EMPTY.withSlot(1, MenuCustomization.SlotEdit.button(badSound)));
     }
 
     @Test

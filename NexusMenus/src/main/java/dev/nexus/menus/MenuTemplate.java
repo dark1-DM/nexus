@@ -457,7 +457,9 @@ public final class MenuTemplate {
             ConfigurationSection effective = GuiContext.resolve(def);
             String action = effective.getString("action", "").trim();
             String permission = effective.getString("permission", "").trim();
-            if (!permission.isEmpty() && !hasPermission(menu.viewer(), permission)) {
+            boolean conditionsPass = !effective.isList("visible-if")
+                    || MenuCondition.allPass(effective.getStringList("visible-if"), menu.viewer());
+            if (!conditionsPass || (!permission.isEmpty() && !hasPermission(menu.viewer(), permission))) {
                 // Button the viewer may not use: show the 'locked' item if there is one, otherwise nothing.
                 ItemStack locked = effective.isConfigurationSection("locked")
                         ? ItemParser.parse(effective.getConfigurationSection("locked"), ph) : null;
@@ -477,6 +479,15 @@ public final class MenuTemplate {
             if (available || effective.getBoolean("show-when-unavailable", false)) {
                 stack = ItemParser.parse(def, ph);
                 handler = available && !action.isEmpty() ? resolveAction(menu, action, handlers) : null;
+                String sound = effective.getString("sound", "").trim();
+                if (handler != null && !sound.isEmpty()) {
+                    // A button's own sound replaces the shared click sound for this button.
+                    Consumer<MenuClick> plain = handler;
+                    handler = click -> {
+                        GuiContext.sounds().play(click.player(), sound);
+                        plain.accept(click);
+                    };
+                }
                 if (handler != null && !permission.isEmpty()) {
                     // Checked again on click, so a menu opened before a permission was removed can't be used.
                     Consumer<MenuClick> inner = handler;
