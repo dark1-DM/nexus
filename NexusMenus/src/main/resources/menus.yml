@@ -340,3 +340,203 @@ menus:
       - ELYTRA
       - TRIDENT
       - SPYGLASS
+
+  # ---------------------------------------------------------------- GUI Studio (/nexus gui)
+  studio-plugins:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>GUI Studio</bold></gradient> <dark_gray>› <gray>Plugins"
+    layout-preset: list
+    items:
+      'S': { preset: filler }
+    plugin-item:
+      material: BOOKSHELF
+      name: "<#9D7BFF><bold><plugin>"
+      lore:
+        - "<gray>Menus: <white><menus>"
+        - "<gray>Customised: <white><custom>"
+        - ""
+        - "<#4F8CFF>Click <gray>to choose a menu"
+    empty-item:
+      material: STRUCTURE_VOID
+      name: "<gray>No editable menus found"
+      lore:
+        - "<dark_gray>Plugins list their menus in menus.yml"
+
+  studio-menus:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>GUI Studio</bold></gradient> <dark_gray>› <gray><plugin>"
+    layout-preset: list
+    items:
+      'S': { preset: filler }
+    menu-item:
+      material: CHEST
+      name: "<#9D7BFF><bold><label>"
+      lore:
+        - "<dark_gray><path>"
+        - "<gray>Rows: <white><rows>"
+        - "<gray>Status: <status>"
+        - ""
+        - "<#4F8CFF>Click <gray>to edit"
+    empty-item:
+      material: STRUCTURE_VOID
+      name: "<gray>No editable menus found"
+
+  studio-editor:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>Studio</bold></gradient> <dark_gray>› <gray><menu>"
+    layout:
+      - "........."
+      - "........."
+      - "........."
+      - "........."
+      - "........."
+      - "BURTNVZSC"
+    items:
+      'B': { preset: back }
+      'U':
+        material: ORANGE_DYE
+        name: "<#FFB454>↶ Undo"
+        lore:
+          - "<gray>Steps to undo: <white><undo>"
+        action: undo
+        show-when-unavailable: true
+      'R':
+        material: LIME_DYE
+        name: "<#5CE1A0>↷ Redo"
+        lore:
+          - "<gray>Steps to redo: <white><redo>"
+        action: redo
+        show-when-unavailable: true
+      'T':
+        material: NAME_TAG
+        name: "<#4F8CFF>Menu title"
+        lore:
+          - "<gray>Now: <white><title>"
+          - ""
+          - "<#4F8CFF>Click <gray>to type a new title"
+          - "<dark_gray>Type <white>reset</white> to use the plugin's title"
+        action: title
+      'N':
+        material: CHEST
+        name: "<#4F8CFF>Rows: <white><rows>"
+        lore:
+          - "<#4F8CFF>Click <gray>for the next size"
+          - "<dark_gray>Rows with plugin content can't be removed"
+        action: rows
+      'V':
+        material: SPECTRAL_ARROW
+        name: "<#4F8CFF>Scroll"
+        lore:
+          - "<gray>Showing rows <white><from></white>-<white><to></white>"
+        action: scroll
+        requires-handler: true
+      'Z':
+        material: TNT
+        name: "<#FF5C7A>Reset to default"
+        lore:
+          - "<gray>Remove every change and go back"
+          - "<gray>to the plugin's own menu"
+        action: reset
+      'S':
+        material: EMERALD
+        name: "<#5CE1A0><bold>Save"
+        lore:
+          - "<gray>Changes: <status>"
+          - ""
+          - "<#5CE1A0>Click <gray>to save and reload the menu"
+        action: save
+        show-when-unavailable: true
+      'C': { preset: close }
+
+  studio-slot:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>Studio</bold></gradient> <dark_gray>› <gray>Slot <slot>"
+    layout:
+      - "a###p###b"
+      - "#IMNLXKG#"
+      - "#APD#####"
+      - "#Y#####Z#"
+      - "B#######C"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      'B': { preset: back }
+      'C': { preset: close }
+      'I':
+        material: ITEM_FRAME
+        name: "<#4F8CFF>Pick an icon"
+        lore:
+          - "<gray>Now: <white><material>"
+          - "<#4F8CFF>Click <gray>to choose from a list"
+        action: pick-icon
+      'M':
+        material: WRITABLE_BOOK
+        name: "<#4F8CFF>Type a material"
+        lore:
+          - "<gray>Now: <white><material>"
+          - "<#4F8CFF>Click <gray>to type any item name"
+        action: type-material
+      'N':
+        material: NAME_TAG
+        name: "<#4F8CFF>Item name"
+        lore:
+          - "<gray>Now: <white><name>"
+          - "<#4F8CFF>Click <gray>to type a name"
+          - "<dark_gray>MiniMessage works: <gradient:red:blue>text"
+        action: edit-name
+      'L':
+        material: PAPER
+        name: "<#4F8CFF>Add a lore line"
+        lore:
+          - "<gray>Lines: <white><lines>"
+          - "<#4F8CFF>Click <gray>to type a line"
+        action: add-lore
+      'X':
+        material: RED_DYE
+        name: "<#FFB454>Remove last lore line"
+        lore:
+          - "<gray>Lines: <white><lines>"
+        action: remove-lore
+      'K':
+        material: BARRIER
+        name: "<#FFB454>Clear lore"
+        action: clear-lore
+      'G':
+        material: GLOWSTONE_DUST
+        name: "<#4F8CFF>Glow: <status>"
+        lore:
+          - "<#4F8CFF>Click <gray>to switch"
+        action: toggle-glow
+      'A':
+        material: COMMAND_BLOCK
+        name: "<#4F8CFF>Action"
+        lore:
+          - "<gray>Now: <white><action>"
+          - "<#4F8CFF>Click <gray>to type an action"
+          - "<dark_gray>command:spawn, close, back, or a plugin action"
+        action: edit-action
+      'P':
+        material: IRON_DOOR
+        name: "<#4F8CFF>Permission"
+        lore:
+          - "<gray>Now: <white><permission>"
+          - "<#4F8CFF>Click <gray>to type a permission"
+          - "<dark_gray>Type <white>none</white> to remove it"
+        action: edit-permission
+      'D':
+        material: PAINTING
+        name: "<#4F8CFF>Custom model data"
+        lore:
+          - "<gray>Now: <white><model>"
+          - "<#4F8CFF>Click <gray>to type a number"
+          - "<dark_gray>Type <white>none</white> to remove it"
+        action: edit-model
+      'Y':
+        material: ORANGE_DYE
+        name: "<#FFB454>Undo my changes here"
+        lore:
+          - "<gray>Use the plugin's own button again"
+        action: revert-slot
+      'Z':
+        material: TNT
+        name: "<#FF5C7A>Remove this button"
+        lore:
+          - "<gray>The slot stays empty"
+        action: remove-slot
