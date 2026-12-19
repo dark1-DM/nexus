@@ -1,5 +1,12 @@
 # Changelog
 
+## Quality sweep: menus and messages
+
+- NexusClaims: the `/claims` menu lost its next-page arrow (the layout row was 10 characters wide and the last was cut off).
+- Unquoted `on`, `off`, `yes` and `no` keys in messages.yml of NexusAdmin, NexusPluginManager, NexusChat, NexusCombat, NexusCosmetics, NexusDiscord, NexusDuels, NexusMines and NexusPermissions are quoted. YAML read them as booleans, so those messages and menu texts showed "Missing message". Servers that already have these files keep the old keys until they are quoted by hand or the file is regenerated: the default file is only merged by key, so the quoted keys are added next to the old ones.
+- NexusAlchemy, NexusCooking, NexusFarming, NexusFishing, NexusMounts and NexusPets used a message key they never defined when a named player was offline; they use the shared message now.
+- New test `MenuDefinitionsLintTest` checks every module's default menus and message keys on each build.
+
 ## GUI Studio: conditions and sounds
 
 - NexusMenus: every menu button accepts `visible-if` (permission and placeholder rules) and `sound` (own click sound). The button editor sets both. See `GUI-STUDIO.md`. Menus that do not use the options behave as before.
