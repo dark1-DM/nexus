@@ -434,6 +434,16 @@ menus:
           - "<gray>Remove every change and go back"
           - "<gray>to the plugin's own menu"
         action: reset
+      # Shares its slot with the scroll button: shown only for menus of five rows or fewer.
+      backups:
+        slot: 50
+        material: CLOCK
+        name: "<#4F8CFF>Backups"
+        lore:
+          - "<gray>Load an earlier saved version"
+          - "<dark_gray>For six-row menus use /nexus gui restore"
+        action: backups
+        requires-handler: true
       'S':
         material: EMERALD
         name: "<#5CE1A0><bold>Save"
@@ -540,3 +550,24 @@ menus:
         lore:
           - "<gray>The slot stays empty"
         action: remove-slot
+
+  studio-backups:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>Studio</bold></gradient> <dark_gray>› <gray>Backups of <menu>"
+    layout-preset: list
+    items:
+      'S': { preset: filler }
+    backup-item:
+      material: PAPER
+      name: "<#9D7BFF><bold><time>"
+      lore:
+        - "<gray>Title: <white><title>"
+        - "<gray>Rows: <white><rows>"
+        - "<gray>Changed slots: <white><slots>"
+        - ""
+        - "<#4F8CFF>Click <gray>to load it into the editor"
+        - "<dark_gray>It is not saved until you press Save"
+    empty-item:
+      material: STRUCTURE_VOID
+      name: "<gray>No backups yet"
+      lore:
+        - "<dark_gray>A backup is made each time you save"

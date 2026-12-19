@@ -150,6 +150,25 @@ class StudioWorkflowTest {
     }
 
     @Test
+    void backupsMenuLoadsAnEarlierVersionIntoTheDraft() throws Exception {
+        MenuRegistry.Entry entry = plugin.studioRegistry().find("NexusMenus", "menus.admin").orElseThrow();
+        plugin.studioStore().save("NexusMenus", "menus.admin", MenuCustomization.EMPTY.withTitle("first"));
+        plugin.studioStore().save("NexusMenus", "menus.admin", MenuCustomization.EMPTY.withTitle("second"));
+        StudioEditorMenu.open(plugin, admin, entry, null);
+        StudioSession session = plugin.studioSession(admin, entry);
+        assertEquals("second", session.draft().title());
+        click(50);
+        server.getScheduler().performTicks(2);
+        Thread.sleep(300);
+        server.getScheduler().performTicks(2);
+        assertInstanceOf(StudioBackupsMenu.class, admin.getOpenInventory().getTopInventory().getHolder());
+        click(10);
+        assertEquals("first", session.draft().title());
+        assertTrue(session.dirty());
+        assertInstanceOf(StudioEditorMenu.class, admin.getOpenInventory().getTopInventory().getHolder());
+    }
+
+    @Test
     void contentSlotsOfPaginatedMenusCannotBeEdited() {
         MenuRegistry.Entry modules = plugin.studioRegistry().find("NexusMenus", "menus.modules").orElseThrow();
         StudioEditorMenu.open(plugin, admin, modules, null);

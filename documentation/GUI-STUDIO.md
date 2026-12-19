@@ -12,12 +12,14 @@ This page describes what exists today (the first slice) and what is planned. The
 | `/nexus gui` | Opens the list of plugins that have editable menus. |
 | `/nexus gui <plugin> <menu>` | Opens the editor for one menu. `<menu>` is the path in menus.yml (`menus.homes`) or its last part (`homes`) when that is unique in the plugin. |
 | `/nexus gui restore <plugin> <menu>` | Brings back the newest backup of a menu's customisation. |
+| `/nexus gui export <plugin> <menu>` | Writes the saved customisation to `plugins/NexusMenus/exports/<Plugin>.<menu>.yml`. |
+| `/nexus gui import <file>` | Reads a file from the `exports` folder (tab completes the names) into the menu it names. The previous version is backed up. |
 
 Permission: `nexus.menus.studio` (default: op).
 
 Workflow: plugin list, then menu list, then the editor. The editor draws the menu slot by slot. Click a slot to open the
 button editor, where you can change the icon, name, lore, glow, custom model data, permission and action, or remove the
-button. The bottom row has undo, redo, title, row count, scroll (six-row menus), reset, save and close.
+button. The bottom row has undo, redo, title, row count, backups (menus of up to five rows) or scroll (six rows), reset, save and close. The backups list shows earlier saved versions; picking one loads it into the draft, and it only takes effect when you save.
 
 - Nothing is written until you press Save. Leaving the editor keeps unsaved work for the rest of the session; it is
   dropped when you log out.
@@ -88,5 +90,5 @@ usable by other tools, for example a future web panel.
 ## Not done yet
 
 Drag and drop, animations, conditional visibility, pagination settings, reusable components and templates, live preview
-beyond the canvas, import and export files, per-language titles, and an API for plugins to declare editable properties
+beyond the canvas, per-language titles, and an API for plugins to declare editable properties
 beyond the layout. See `ROADMAP-3.0.md`.
