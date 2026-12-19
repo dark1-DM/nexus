@@ -93,7 +93,7 @@ Your ten phases, with where each stands. Each PR is small and independently revi
 | Step | Content | Status |
 |---|---|---|
 | S1 | Overlay model, store with backups and validation, registry, `/nexus gui`, slot editor, undo and redo, tests | This PR |
-| S2 | Import and export of a menu customisation as one file; backups list in the editor | Planned |
+| S2 | Import and export of a menu customisation as one file; backups list in the editor | Done  |
 | S3 | Conditional visibility (permission, placeholder, plugin state), sound per button | Planned |
 | S4 | Reusable components and templates (a saved header row, a footer) | Planned |
 | S5 | Pagination and content-area settings for menus that opt in | Planned |

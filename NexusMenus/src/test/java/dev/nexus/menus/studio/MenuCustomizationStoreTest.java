@@ -148,4 +148,41 @@ class MenuCustomizationStoreTest {
             assertEquals(List.of("menu.yml"), files.map(p -> p.getFileName().toString()).toList(), "no temp files left behind");
         }
     }
+
+    @Test
+    void exportedFileCanBeImportedElsewhere() throws IOException {
+        MenuCustomizationStore a = store();
+        a.save("NexusHomes", "menus.homes", titled("<gold>Homes").withRows(4));
+        String name = a.export("NexusHomes", "menus.homes");
+        assertEquals("NexusHomes.menus.homes.yml", name);
+        assertEquals(List.of(name), a.exportNames());
+
+        // A second server: its own folder, the file copied over by hand.
+        Path other = dir.resolve("other");
+        Files.createDirectories(other.resolve("exports"));
+        Files.copy(dir.resolve("exports").resolve(name), other.resolve("exports").resolve(name));
+        MenuCustomizationStore b = new MenuCustomizationStore(other, Logger.getLogger("test"));
+        MenuCustomizationStore.Exported read = b.readExport(name);
+        assertEquals("NexusHomes", read.plugin());
+        assertEquals("menus.homes", read.menu());
+        assertEquals(titled("<gold>Homes").withRows(4), read.customization());
+        b.save(read.plugin(), read.menu(), read.customization());
+        assertTrue(b.isCustomized("NexusHomes", "menus.homes"));
+    }
+
+    @Test
+    void importRefusesBadNamesMissingFilesAndUnlabelledFiles() throws IOException {
+        MenuCustomizationStore s = store();
+        assertThrows(IOException.class, () -> s.readExport("../secret.yml"));
+        assertThrows(IOException.class, () -> s.readExport("a/b.yml"));
+        assertThrows(IOException.class, () -> s.readExport("missing.yml"));
+        assertThrows(IOException.class, () -> s.export("P", "menu"), "nothing saved to export");
+        Files.createDirectories(dir.resolve("exports"));
+        Files.writeString(dir.resolve("exports/nolabel.yml"), "schema: 1\ntitle: x\n");
+        assertTrue(assertThrows(IOException.class, () -> s.readExport("nolabel.yml")).getMessage().contains("does not name"));
+        Files.writeString(dir.resolve("exports/bad.yml"), "plugin: P\nmenu: m\nrows: 40\n");
+        assertTrue(assertThrows(IOException.class, () -> s.readExport("bad.yml")).getMessage().contains("not a valid"));
+        Files.writeString(dir.resolve("exports/evil.yml"), "plugin: ../x\nmenu: m\ntitle: t\n");
+        assertThrows(IOException.class, () -> s.readExport("evil.yml"));
+    }
 }
