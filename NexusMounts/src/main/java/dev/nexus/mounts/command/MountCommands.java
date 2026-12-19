@@ -86,7 +86,7 @@ public final class MountCommands {
         cmd.addSub(SubCommand.of("give").permission("nexusmounts.admin").minArgs(2).executes(ctx -> {
             Player target = ctx.onlinePlayerArg(0).orElse(null);
             if (target == null) {
-                ctx.reply("error.no-player", Placeholders.of("player", ctx.arg(0)));
+                ctx.coreMessages().send(ctx.sender(), "general.player-not-online", Placeholders.of("player", ctx.arg(0)));
                 return;
             }
             s.give(target, ctx.arg(1).toLowerCase(Locale.ROOT), 0, 0, 0).thenAccept(r -> ctx.reply("give." + r.name().toLowerCase(), Placeholders.of("player", target.getName())));
@@ -101,7 +101,7 @@ public final class MountCommands {
     private static void trust(dev.nexus.core.command.CommandContext ctx, MountService s, boolean on) {
         OfflinePlayer friend = Bukkit.getOfflinePlayerIfCached(ctx.arg(0));
         if (friend == null) {
-            ctx.reply("error.no-player", Placeholders.of("player", ctx.arg(0)));
+            ctx.coreMessages().send(ctx.sender(), "general.player-not-online", Placeholders.of("player", ctx.arg(0)));
             return;
         }
         ctx.reply(s.setTrust(ctx.player().getUniqueId(), friend.getUniqueId(), on) ? (on ? "trust.added" : "trust.removed") : "trust.self", Placeholders.of("player", friend.getName() == null ? ctx.arg(0) : friend.getName()));

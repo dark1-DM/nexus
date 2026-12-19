@@ -9,8 +9,8 @@ prefix: "<gradient:#7F5AF0:#4F8CFF><bold>PERMS</bold></gradient> <dark_gray>»</
 clear-word: "clear"
 
 word:
-  on: "<#5CE1A0>on"
-  off: "<#FF5C7A>off"
+  "on": "<#5CE1A0>on"
+  "off": "<#FF5C7A>off"
   global: "everywhere"
   never: "never"
   expires-in: "expires in"

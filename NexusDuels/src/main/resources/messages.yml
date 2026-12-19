@@ -45,8 +45,8 @@ match:
   restored: "<prefix><gray>You were put back where you stood."
 
 spectate:
-  on: "<prefix><#5CE1A0>You are watching. <gray>/duel leave to go back."
-  off: "<prefix><gray>You left the arena."
+  "on": "<prefix><#5CE1A0>You are watching. <gray>/duel leave to go back."
+  "off": "<prefix><gray>You left the arena."
   not: "<prefix><#FFB84D>You are not watching a duel."
   none: "<prefix><#FFB84D>That player is not in a running duel."
 

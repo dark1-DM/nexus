@@ -98,7 +98,7 @@ public final class PetCommands {
         cmd.addSub(SubCommand.of("give").permission("nexuspets.admin").minArgs(2).executes(ctx -> {
             Player target = ctx.onlinePlayerArg(0).orElse(null);
             if (target == null) {
-                ctx.reply("error.no-player", Placeholders.of("player", ctx.arg(0)));
+                ctx.coreMessages().send(ctx.sender(), "general.player-not-online", Placeholders.of("player", ctx.arg(0)));
                 return;
             }
             int level = ctx.size() > 2 ? ctx.intArg(2, 1, 100).orElse(1) : 1;
@@ -107,7 +107,7 @@ public final class PetCommands {
         cmd.addSub(SubCommand.of("egg").permission("nexuspets.admin").minArgs(2).executes(ctx -> {
             Player target = ctx.onlinePlayerArg(0).orElse(null);
             if (target == null) {
-                ctx.reply("error.no-player", Placeholders.of("player", ctx.arg(0)));
+                ctx.coreMessages().send(ctx.sender(), "general.player-not-online", Placeholders.of("player", ctx.arg(0)));
                 return;
             }
             ItemStack egg = s.egg(ctx.arg(1).toLowerCase(Locale.ROOT), ctx.size() > 2 ? ctx.intArg(2, 1, 100).orElse(1) : 1);

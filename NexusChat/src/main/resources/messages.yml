@@ -17,8 +17,8 @@ whisper:
   nobody: "<prefix><#FFB84D>Nobody to reply to."
 
 spy:
-  on: "<prefix><gray>You see private messages now."
-  off: "<prefix><gray>You no longer see private messages."
+  "on": "<prefix><gray>You see private messages now."
+  "off": "<prefix><gray>You no longer see private messages."
 
 ignore:
   usage: "<prefix><gray>Use <#5CE1A0>/ignore <player>"

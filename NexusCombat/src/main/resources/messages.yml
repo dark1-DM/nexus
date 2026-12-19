@@ -106,13 +106,13 @@ menus:
         lore:
           - "<gray>You can log out safely."
     pvp-item:
-      on:
+      "on":
         name: "<#FF5C7A><bold>PvP: on"
         lore:
           - "<gray>Players can attack you."
           - ""
           - "<#4F8CFF>Click to turn PvP off"
-      off:
+      "off":
         name: "<#5CE1A0><bold>PvP: off"
         lore:
           - "<gray>Players can't attack you,"
