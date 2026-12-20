@@ -23,6 +23,7 @@ public final class ClaimRepository {
     private final String imports;
     private String subclaims;
     private String subMembers;
+    private String transactions;
 
     public ClaimRepository(DatabaseService db, Logger log) throws SQLException {
         this.db = db;
@@ -81,6 +82,144 @@ public final class ClaimRepository {
                                 + "PRIMARY KEY (sub_id, uuid))"))));
         this.subclaims = db.table("claim_subclaims");
         this.subMembers = db.table("claim_sub_members");
+        this.transactions = db.table("claim_transactions");
+        db.migrate("claims-transactions", List.of(Migration.of(1, "durable transaction ids", db, d -> List.of(
+                "CREATE TABLE IF NOT EXISTS " + transactions + " ("
+                        + "tx_id CHAR(32) NOT NULL PRIMARY KEY, "
+                        + "kind VARCHAR(12) NOT NULL, "
+                        + "player CHAR(36) NOT NULL, "
+                        + "amount DOUBLE NOT NULL, "
+                        + "state VARCHAR(10) NOT NULL, "
+                        + "detail TEXT NOT NULL, "
+                        + "created_at BIGINT NOT NULL, "
+                        + "finished_at BIGINT NOT NULL DEFAULT 0)",
+                "CREATE INDEX " + d.table("idx_claim_tx_state") + " ON " + transactions + " (state)"))));
+    }
+
+    // ------------------------------------------------------------------ durable money transactions
+    // The helpers below take the caller's connection: they run inside the money journal's transactions, so the claim rows and the
+    // transaction row change together with the journal intent.
+
+    /** Records a money transaction (purchase, refund, bought blocks) under its durable id. */
+    public void beginTransaction(java.sql.Connection c, String txId, String kind, UUID player, double amount, String detail) throws SQLException {
+        try (var ps = c.prepareStatement("INSERT INTO " + transactions + " (tx_id, kind, player, amount, state, detail, created_at) VALUES (?,?,?,?,'PENDING',?,?)")) {
+            ps.setString(1, txId);
+            ps.setString(2, kind);
+            ps.setString(3, player.toString());
+            ps.setDouble(4, amount);
+            ps.setString(5, detail);
+            ps.setLong(6, System.currentTimeMillis());
+            ps.executeUpdate();
+        }
+    }
+
+    /** Moves a transaction from PENDING to DONE or CANCELLED; false when it was already settled (so a step is never applied twice). */
+    public boolean settleTransaction(java.sql.Connection c, String txId, String state) throws SQLException {
+        try (var ps = c.prepareStatement("UPDATE " + transactions + " SET state = ?, finished_at = ? WHERE tx_id = ? AND state = 'PENDING'")) {
+            ps.setString(1, state);
+            ps.setLong(2, System.currentTimeMillis());
+            ps.setString(3, txId);
+            return ps.executeUpdate() == 1;
+        }
+    }
+
+    public int pendingTransactions() throws SQLException {
+        return db.selectOne("SELECT COUNT(*) FROM " + transactions + " WHERE state = 'PENDING'", rs -> rs.getInt(1)).orElse(0);
+    }
+
+    public void insertClaim(java.sql.Connection c, Claim claim) throws SQLException {
+        String sql = db.type().upsert(claims, List.of("id"), List.of("id", "owner", "owner_name", "name", "world", "flags", "created_at"));
+        try (var ps = c.prepareStatement(sql)) {
+            DatabaseService.bind(ps, claim.id(), claim.owner(), claim.ownerName(), claim.name(), claim.world(), claim.flagsString(), claim.createdAt());
+            ps.executeUpdate();
+        }
+    }
+
+    /** Plain INSERT: a chunk that is already stored makes the whole purchase fail instead of being taken over. */
+    public void insertChunk(java.sql.Connection c, String claimId, ChunkPos pos) throws SQLException {
+        try (var ps = c.prepareStatement("INSERT INTO " + chunks + " (world, x, z, claim_id) VALUES (?,?,?,?)")) {
+            ps.setString(1, pos.world());
+            ps.setInt(2, pos.x());
+            ps.setInt(3, pos.z());
+            ps.setString(4, claimId);
+            ps.executeUpdate();
+        }
+    }
+
+    public int countChunks(java.sql.Connection c, String claimId, List<ChunkPos> list) throws SQLException {
+        int n = 0;
+        for (ChunkPos pos : list) {
+            try (var ps = c.prepareStatement("SELECT 1 FROM " + chunks + " WHERE world = ? AND x = ? AND z = ? AND claim_id = ?")) {
+                ps.setString(1, pos.world());
+                ps.setInt(2, pos.x());
+                ps.setInt(3, pos.z());
+                ps.setString(4, claimId);
+                try (var rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        n++;
+                    }
+                }
+            }
+        }
+        return n;
+    }
+
+    /** Puts a chunk row back when a refund was cancelled (the claim row is still there). */
+    public void restoreChunk(java.sql.Connection c, String claimId, ChunkPos pos) throws SQLException {
+        String sql = db.type().upsert(chunks, List.of("world", "x", "z"), List.of("world", "x", "z", "claim_id"));
+        try (var ps = c.prepareStatement(sql)) {
+            DatabaseService.bind(ps, pos.world(), pos.x(), pos.z(), claimId);
+            ps.executeUpdate();
+        }
+    }
+
+    /** Deletes the chunk rows of one claim; returns how many existed. */
+    public int deleteChunks(java.sql.Connection c, String claimId, List<ChunkPos> list) throws SQLException {
+        int n = 0;
+        for (ChunkPos pos : list) {
+            try (var ps = c.prepareStatement("DELETE FROM " + chunks + " WHERE world = ? AND x = ? AND z = ? AND claim_id = ?")) {
+                ps.setString(1, pos.world());
+                ps.setInt(2, pos.x());
+                ps.setInt(3, pos.z());
+                ps.setString(4, claimId);
+                n += ps.executeUpdate();
+            }
+        }
+        return n;
+    }
+
+    /** Removes a claim row that has no chunks left (used when a purchase that created it is cancelled). */
+    public void deleteClaimIfEmpty(java.sql.Connection c, String claimId) throws SQLException {
+        try (var ps = c.prepareStatement("DELETE FROM " + claims + " WHERE id = ? AND NOT EXISTS (SELECT 1 FROM " + chunks + " WHERE claim_id = ?)")) {
+            ps.setString(1, claimId);
+            ps.setString(2, claimId);
+            ps.executeUpdate();
+        }
+    }
+
+    /** Claims whose chunks were all refunded but whose row survived a crash. */
+    public int deleteEmptyClaims() throws SQLException {
+        return db.update("DELETE FROM " + claims + " WHERE NOT EXISTS (SELECT 1 FROM " + chunks + " WHERE claim_id = " + claims + ".id)");
+    }
+
+    public void addBought(java.sql.Connection c, UUID uuid, int amount) throws SQLException {
+        try (var ps = c.prepareStatement("SELECT 1 FROM " + players + " WHERE uuid = ?")) {
+            DatabaseService.bind(ps, uuid);
+            boolean exists;
+            try (var rs = ps.executeQuery()) {
+                exists = rs.next();
+            }
+            if (!exists) {
+                try (var ins = c.prepareStatement("INSERT INTO " + players + " (uuid, bonus_chunks, bought_chunks) VALUES (?, 0, 0)")) {
+                    DatabaseService.bind(ins, uuid);
+                    ins.executeUpdate();
+                }
+            }
+        }
+        try (var ps = c.prepareStatement("UPDATE " + players + " SET bought_chunks = CASE WHEN bought_chunks + ? < 0 THEN 0 ELSE bought_chunks + ? END WHERE uuid = ?")) {
+            DatabaseService.bind(ps, amount, amount, uuid);
+            ps.executeUpdate();
+        }
     }
 
     public CompletableFuture<Void> saveSubclaim(SubClaim s) {

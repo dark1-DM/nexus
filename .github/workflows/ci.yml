@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test all modules (Java 25)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      # Compiles every module of the parent pom, runs all unit tests (MockBukkit and the
+      # SQLite-backed ones) and builds and shades every plugin jar.
+      - name: mvn clean verify
+        run: mvn -B -ntp clean verify
+
+      # MockBukkit skips tests it cannot run and Maven still reports BUILD SUCCESS, so the
+      # totals are printed here and a build with no executed tests at all fails.
+      - name: Test summary
+        if: always()
+        run: tools/ci-test-summary.sh
+
+      # Every <module> of the parent pom has to have produced its plugin jar.
+      - name: Check that every module built a jar
+        run: tools/ci-check-modules.sh
+
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: '**/target/surefire-reports/'
+          retention-days: 7
+
+      - name: Upload plugin jars
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexus-plugin-jars
+          path: |
+            Nexus*/target/Nexus*-*.jar
+            !Nexus*/target/*-sources.jar
+            !Nexus*/target/original-*.jar
+          retention-days: 14
+
+  mysql:
+    name: Database tests on MariaDB (Java 25)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: ci-root-password
+          MARIADB_DATABASE: nexus_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      # The tests that talk to a real MySQL/MariaDB server skip themselves on the job above; here they run.
+      # NEXUS_TEST_MYSQL is host:port/database:user:password of a throwaway database.
+      - name: Tests that need a MySQL/MariaDB server
+        env:
+          NEXUS_TEST_MYSQL: 127.0.0.1:3306/nexus_test:root:ci-root-password
+        run: >-
+          mvn -B -ntp verify -pl NexusCore,NexusPermissions -am
+          -Dtest='Mysql*Test,MoneyJournalMysqlTest' -Dsurefire.failIfNoSpecifiedTests=false

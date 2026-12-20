@@ -73,6 +73,17 @@ class NexusClaimsTest {
         MockBukkit.unmock();
     }
 
+    /** Purchases of claim blocks finish on the money journal's own thread: wait (briefly) for the reply to reach the player. */
+    private String waitForMessages(PlayerMock p, String expected) throws Exception {
+        StringBuilder seen = new StringBuilder();
+        for (int i = 0; i < 100 && !seen.toString().contains(expected); i++) {
+            Thread.sleep(20);
+            settle();
+            seen.append(drain(p));
+        }
+        return seen.toString();
+    }
+
     private void settle() throws Exception {
         org.junit.jupiter.api.Assertions.assertTrue(core.database().awaitQueued(5000), "database work did not finish");
         server.getScheduler().performTicks(2);
@@ -670,8 +681,8 @@ class NexusClaimsTest {
         // Buying.
         economy.balances.put(p.getUniqueId(), 1000.0);
         p.performCommand("claim buy 3");
-        settle();
-        assertTrue(drain(p).contains("Bought 3 claim chunk(s)"));
+        String bought = waitForMessages(p, "Bought 3 claim chunk(s)");
+        assertTrue(bought.contains("Bought 3 claim chunk(s)"), bought);
         assertEquals(700.0, economy.balances.get(p.getUniqueId()), 0.001);
         assertEquals(9, plugin.claims().chunkLimit(p));
         p.performCommand("claim buy 2");

@@ -59,7 +59,11 @@ function offlineUuid(name) {
 
 const TAGFILE = '/tmp/s5tag';
 const tagOf = () => fs.readFileSync(TAGFILE, 'utf8').trim();
-const mysql = q => require('child_process').execSync(`mysql -unexus -pnexuspw nexus_live -N -e "${q}"`).toString().trim();
+// The test database password comes from the environment (NEXUS_TEST_DB_PASSWORD) and is handed to the client through MYSQL_PWD,
+// so it is neither stored in this file nor visible in the process list.
+const mysql = q => require('child_process').execFileSync('mysql', ['-unexus', 'nexus_live', '-N', '-e', q], {
+  env: process.env.NEXUS_TEST_DB_PASSWORD ? { ...process.env, MYSQL_PWD: process.env.NEXUS_TEST_DB_PASSWORD } : process.env,
+}).toString().trim();
 const title = b => {
   if (!b.currentWindow) return '';
   const out = [];

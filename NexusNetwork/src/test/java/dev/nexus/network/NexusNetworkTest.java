@@ -37,12 +37,18 @@ class NexusNetworkTest {
     private NetworkStore store;
     private AtomicLong clock;
 
+    static final String STRONG = "q7Vn2xLk9Pw4Zd8Rf3Ty6Hb1Jm5Cs0Ua";
+
     @BeforeEach
     void setUp() throws Exception {
         server = MockBukkit.mock();
         server.addSimpleWorld("world");
         core = MockBukkit.load(NexusCore.class);
         MockBukkit.load(dev.nexus.menus.NexusMenus.class);
+        // the plugin refuses to start without a strong secret, so the test server's config carries one
+        java.io.File dir = new java.io.File(core.getDataFolder().getParentFile(), core.getDataFolder().getName().replace("NexusCore", "NexusNetwork"));
+        assertTrue(dir.mkdirs());
+        java.nio.file.Files.writeString(new java.io.File(dir, "config.yml").toPath(), "security:\n  secret: \"" + STRONG + "\"\n");
         plugin = MockBukkit.load(NexusNetwork.class);
         dev.nexus.menus.NexusMenus.service().configure(0, "");
         store = new NetworkStore(core.database());
