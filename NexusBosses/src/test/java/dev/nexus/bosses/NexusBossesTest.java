@@ -304,7 +304,9 @@ class NexusBossesTest {
 
     @Test
     void recordingTheSameKillTwiceIsRefused() throws Exception {
-        var kill = new BossStore.Kill("dup", "crypt_keeper", "crypt_keeper", clock.get(), 1000, 0, "", "");
+        // Real time, not the test clock: the plugin purges old kills asynchronously on enable, and a kill stamped
+        // 1970 is "old" and can be deleted between the two calls below.
+        var kill = new BossStore.Kill("dup", "crypt_keeper", "crypt_keeper", System.currentTimeMillis(), 1000, 0, "", "");
         assertTrue(service.store().recordKill(kill, List.of()));
         assertFalse(service.store().recordKill(kill, List.of()));
         assertEquals(1, service.store().killCount("crypt_keeper"));
