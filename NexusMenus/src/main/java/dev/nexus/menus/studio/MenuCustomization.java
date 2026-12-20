@@ -259,7 +259,7 @@ public final class MenuCustomization {
         }
         migrate(yaml, schema);
         for (String key : yaml.getKeys(false)) {
-            if (!Set.of("schema", "menu", "title", "rows", "slots").contains(key)) {
+            if (!Set.of("schema", "plugin", "menu", "title", "rows", "slots").contains(key)) {
                 throw new Invalid(key + " is not a supported key");
             }
         }
@@ -312,8 +312,16 @@ public final class MenuCustomization {
     }
 
     public YamlConfiguration toYaml(String menuPath) {
+        return toYaml(null, menuPath);
+    }
+
+    /** As {@link #toYaml(String)}, with the owning plugin named too (export files carry it so they can be imported). */
+    public YamlConfiguration toYaml(String plugin, String menuPath) {
         YamlConfiguration yaml = new YamlConfiguration();
         yaml.set("schema", SCHEMA);
+        if (plugin != null) {
+            yaml.set("plugin", plugin);
+        }
         yaml.set("menu", menuPath);
         if (title != null) {
             yaml.set("title", title);

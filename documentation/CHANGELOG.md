@@ -1,5 +1,9 @@
 # Changelog
 
+## GUI Studio: import, export and backups list
+
+- NexusMenus: `/nexus gui export <plugin> <menu>` and `/nexus gui import <file>` move a customisation between servers as one file. The editor has a Backups button (menus up to five rows) that loads an earlier saved version into the draft.
+
 ## GUI Studio, first slice
 
 - NexusMenus: `/nexus gui` opens an in-game editor for the title, size and buttons of any menu defined in a plugin's `menus.yml`. Customisations are kept in `plugins/NexusMenus/customizations/` apart from the plugin's own files, validated when loaded, backed up on every save (10 kept) and restorable with `/nexus gui restore`. See `GUI-STUDIO.md`.

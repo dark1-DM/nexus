@@ -212,8 +212,18 @@ public class NexusMenus extends JavaPlugin {
             }
             return;
         }
-        boolean restore = ctx.arg(0).equalsIgnoreCase("restore");
-        int offset = restore ? 1 : 0;
+        String verb = ctx.arg(0).toLowerCase(java.util.Locale.ROOT);
+        if (verb.equals("import")) {
+            if (ctx.size() != 2) {
+                messages.send(player, "studio.usage");
+                return;
+            }
+            studioImport(player, ctx.arg(1));
+            return;
+        }
+        boolean restore = verb.equals("restore");
+        boolean export = verb.equals("export");
+        int offset = restore || export ? 1 : 0;
         if (ctx.size() != offset + 2) {
             messages.send(player, "studio.usage");
             return;
@@ -223,6 +233,24 @@ public class NexusMenus extends JavaPlugin {
         var entry = studioRegistry.findLoose(pluginName, menuName);
         if (entry.isEmpty()) {
             messages.send(player, "studio.unknown-menu", dev.nexus.core.message.Placeholders.of("plugin", pluginName, "menu", menuName));
+            return;
+        }
+        if (export) {
+            var source = entry.get();
+            if (!studioStore.isCustomized(source.plugin(), source.path())) {
+                messages.send(player, "studio.not-customised", dev.nexus.core.message.Placeholders.of("menu", source.path()));
+                return;
+            }
+            getServer().getScheduler().runTaskAsynchronously(this, () -> {
+                try {
+                    String file = studioStore.export(source.plugin(), source.path());
+                    getServer().getScheduler().runTask(this, () ->
+                            messages.send(player, "studio.exported", dev.nexus.core.message.Placeholders.of("file", file)));
+                } catch (java.io.IOException | RuntimeException e) {
+                    getServer().getScheduler().runTask(this, () ->
+                            messages.send(player, "studio.export-failed", dev.nexus.core.message.Placeholders.of("reason", String.valueOf(e.getMessage()))));
+                }
+            });
             return;
         }
         if (!restore) {
@@ -244,14 +272,39 @@ public class NexusMenus extends JavaPlugin {
         });
     }
 
+    private void studioImport(Player player, String fileName) {
+        getServer().getScheduler().runTaskAsynchronously(this, () -> {
+            try {
+                var exported = studioStore.readExport(fileName);
+                var target = studioRegistry.find(exported.plugin(), exported.menu());
+                if (target.isEmpty()) {
+                    getServer().getScheduler().runTask(this, () -> messages.send(player, "studio.import-unknown-menu",
+                            dev.nexus.core.message.Placeholders.of("plugin", exported.plugin(), "menu", exported.menu())));
+                    return;
+                }
+                studioStore.save(exported.plugin(), exported.menu(), exported.customization());
+                getServer().getScheduler().runTask(this, () -> {
+                    dropStudioSession(player, target.get());
+                    messages.send(player, "studio.imported", dev.nexus.core.message.Placeholders.of("file", fileName, "menu", exported.menu()));
+                });
+            } catch (java.io.IOException | RuntimeException e) {
+                getServer().getScheduler().runTask(this, () ->
+                        messages.send(player, "studio.import-failed", dev.nexus.core.message.Placeholders.of("reason", String.valueOf(e.getMessage()))));
+            }
+        });
+    }
+
     private List<String> studioComplete(org.bukkit.command.CommandSender sender, String[] args) {
         if (args.length == 1) {
             List<String> out = new java.util.ArrayList<>(studioRegistry.plugins());
-            out.add("restore");
+            out.addAll(List.of("restore", "export", "import"));
             return out;
         }
-        boolean restore = args[0].equalsIgnoreCase("restore");
-        int pluginIndex = restore ? 1 : 0;
+        if (args[0].equalsIgnoreCase("import")) {
+            return args.length == 2 ? studioStore.exportNames() : List.of();
+        }
+        boolean verb = args[0].equalsIgnoreCase("restore") || args[0].equalsIgnoreCase("export");
+        int pluginIndex = verb ? 1 : 0;
         if (args.length == pluginIndex + 1) {
             return studioRegistry.plugins();
         }

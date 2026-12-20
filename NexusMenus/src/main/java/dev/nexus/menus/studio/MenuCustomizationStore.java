@@ -156,6 +156,78 @@ public final class MenuCustomizationStore {
         errors.remove(key(plugin, menu));
     }
 
+    // ---------------------------------------------------------------- export and import
+
+    /** A customisation read from an export file, with the menu it was made for. */
+    public record Exported(String plugin, String menu, MenuCustomization customization) {
+    }
+
+    private static final Pattern EXPORT_FILE = Pattern.compile("[A-Za-z0-9][A-Za-z0-9._-]{0,127}\\.yml");
+
+    private Path exportDir() {
+        return root.resolve("exports");
+    }
+
+    /** Writes the saved customisation of a menu to {@code exports/<Plugin>.<menu>.yml} and returns the file name. */
+    public synchronized String export(String plugin, String menu) throws IOException {
+        MenuCustomization saved = cache.get(key(plugin, menu));
+        if (saved == null) {
+            throw new IOException(plugin + "/" + menu + " has no saved customisation to export");
+        }
+        file(plugin, menu); // checks the names
+        String name = plugin + "." + menu + ".yml";
+        Files.createDirectories(exportDir());
+        Files.writeString(exportDir().resolve(name), saved.toYaml(plugin, menu).saveToString(), StandardCharsets.UTF_8);
+        return name;
+    }
+
+    /** Names of the files in the exports folder, sorted. */
+    public List<String> exportNames() {
+        if (!Files.isDirectory(exportDir())) {
+            return List.of();
+        }
+        try (Stream<Path> s = Files.list(exportDir())) {
+            return s.map(p -> p.getFileName().toString()).filter(n -> EXPORT_FILE.matcher(n).matches()).sorted().toList();
+        } catch (IOException e) {
+            return List.of();
+        }
+    }
+
+    /**
+     * Reads and validates an export file from the exports folder. Nothing is changed; apply the result with
+     * {@link #save}.
+     */
+    public Exported readExport(String fileName) throws IOException {
+        if (!EXPORT_FILE.matcher(fileName).matches() || fileName.contains("..")) {
+            throw new IOException("Not a usable file name: " + fileName);
+        }
+        Path file = exportDir().resolve(fileName);
+        if (!Files.isRegularFile(file)) {
+            throw new IOException("No file " + fileName + " in plugins/NexusMenus/exports");
+        }
+        try {
+            YamlConfiguration yaml = new YamlConfiguration();
+            yaml.loadFromString(Files.readString(file, StandardCharsets.UTF_8));
+            String plugin = yaml.getString("plugin");
+            String menu = yaml.getString("menu");
+            if (!safeName(plugin) || !safeName(menu)) {
+                throw new IOException(fileName + " does not name the plugin and menu it belongs to");
+            }
+            return new Exported(plugin, menu, MenuCustomization.parse(yaml));
+        } catch (InvalidConfigurationException | IllegalArgumentException e) {
+            throw new IOException(fileName + " is not a valid customisation: " + e.getMessage(), e);
+        }
+    }
+
+    /** Reads one backup file without restoring it. */
+    public MenuCustomization readBackup(Path backup) throws IOException {
+        try {
+            return read(backup);
+        } catch (InvalidConfigurationException | IllegalArgumentException e) {
+            throw new IOException("That backup is not a valid customisation: " + e.getMessage(), e);
+        }
+    }
+
     /** Removes the customisation (the previous file is backed up first). */
     public synchronized void reset(String plugin, String menu) throws IOException {
         Path target = file(plugin, menu);

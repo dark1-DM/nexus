@@ -111,6 +111,9 @@ public final class StudioEditorMenu extends Menu {
                 refresh();
             });
         }
+        if (rows <= CANVAS_ROWS) {
+            actions.put("backups", click -> StudioEditor.openBackups(plugin, click.player(), session, this));
+        }
         actions.put("reset", this::confirmReset);
         actions.put("save", this::save);
         template.apply(this, ph, actions);
