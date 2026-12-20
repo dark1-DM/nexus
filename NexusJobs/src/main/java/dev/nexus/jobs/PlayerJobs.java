@@ -35,6 +35,10 @@ public final class PlayerJobs {
     public double moneyToday;
     public double xpToday;
     public boolean dailyDirty;
+    /** Salary earned but not claimed yet (salary.delivery: claim), and how many pay intervals it covers. */
+    public double salaryStored;
+    public int salaryIntervals;
+    public boolean salaryDirty;
 
     public Entry get(String job) {
         return jobs.get(job);

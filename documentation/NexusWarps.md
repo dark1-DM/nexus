@@ -19,6 +19,13 @@ Put `NexusWarps-1.0.0.jar` in `plugins/` next to `NexusCore-1.0.0.jar` and resta
 Warp names are unique and case-insensitive. Players never see warps they can't use, not even by name.
 Each warp has a description, an icon and a visit counter (owners' own visits don't count by default).
 
+## Prices and warp slots
+
+- Creating a player warp costs `player-warps.create-cost` (default 1000). Without an economy nothing is charged.
+- `/warps buy` (or the button in the menu) buys one more warp slot at the next price of `player-warps.slots.prices`
+  (default 5000, 12000, 25000, 50000). Bought slots add to `player-warps.default-limit` and the permission limits.
+- `teleport.cost` (default 15) is the fee for visiting a warp that has no price of its own.
+
 ## Categories and visit prices
 
 - Every warp is in a **category** (`categories` in config.yml: General, Shops, Farms, Builds, Events by default).
@@ -63,6 +70,7 @@ that aren't loaded, or with names that don't fit `warps.name-pattern`, are repor
 |---|---|---|---|
 | `/warps` | `/nwarps`, `/pwarps` | `nexuswarps.use` | Opens the warps menu (console: list). |
 | `/warps menu [filter]` | `gui` | `nexuswarps.use` | Opens the menu with a filter: `all`, `server`, `player`, `mine`. |
+| `/warps buy` | | `nexuswarps.command.buy` | Buys the next warp slot. |
 | `/warps create <name>` | `set` | `nexuswarps.command.create` | Creates a player warp where you stand. |
 | `/warps server <name>` | `setserver` | `nexuswarps.admin.server` | Creates a server warp where you stand. |
 | `/warps delete <warp>` | `del`, `remove` | `nexuswarps.command.delete` | Deletes a warp you manage. Works from the console. |
@@ -126,7 +134,9 @@ player-warps:
   enabled: true
   default-limit: 1
   public-by-default: true
-  create-cost: 0               # needs Vault + an economy plugin when > 0
+  create-cost: 1000            # taken when a warp is created; ignored without an economy
+  slots:
+    prices: [5000, 12000, 25000, 50000]   # price of each extra warp slot, in order ([] = not for sale)
   count-own-visits: false
   disabled-worlds: []
   default-icon: ENDER_PEARL

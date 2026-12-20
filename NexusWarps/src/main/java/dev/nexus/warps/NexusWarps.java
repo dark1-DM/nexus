@@ -23,6 +23,7 @@ public class NexusWarps extends JavaPlugin {
     private ConfigFile menus;
     private MessageBundle messages;
     private WarpService warps;
+    private dev.nexus.core.economy.SlotPurchases slots;
     private dev.nexus.warps.importer.EssentialsWarpsImporter importer;
 
     @Override
@@ -38,6 +39,11 @@ public class NexusWarps extends JavaPlugin {
             }
         }
         nexus = Nexus.api();
+        if (!nexus.versions().require(this, 11)) { // slot purchases (NexusCore API 11)
+            dependenciesMissing = true;
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
         config = nexus.configs().load(this, "config.yml");
         menus = nexus.configs().load(this, "menus.yml");
         messages = nexus.messages().load(this, "messages.yml");
@@ -55,6 +61,28 @@ public class NexusWarps extends JavaPlugin {
         }
         warps = new WarpService(nexus, repository, WarpSettings.from(config, getLogger()), messages);
         warps.ratings(ratings);
+        try {
+            slots = new dev.nexus.core.economy.SlotPurchases(nexus, "warps");
+        } catch (SQLException e) {
+            getLogger().log(Level.SEVERE, "Could not create the slot purchases table; disabling NexusWarps.", e);
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+        warps.attachSlots(slots);
+        getServer().getPluginManager().registerEvents(new org.bukkit.event.Listener() {
+            @org.bukkit.event.EventHandler(priority = org.bukkit.event.EventPriority.MONITOR)
+            public void onJoin(org.bukkit.event.player.PlayerJoinEvent event) {
+                slots.load(event.getPlayer().getUniqueId());
+            }
+
+            @org.bukkit.event.EventHandler
+            public void onQuit(org.bukkit.event.player.PlayerQuitEvent event) {
+                slots.forget(event.getPlayer().getUniqueId());
+            }
+        }, this);
+        for (org.bukkit.entity.Player online : getServer().getOnlinePlayers()) {
+            slots.load(online.getUniqueId());
+        }
         importer = new dev.nexus.warps.importer.EssentialsWarpsImporter(this);
         warps.load(stored);
         getLogger().info("Loaded " + stored.size() + " warps.");

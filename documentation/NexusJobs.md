@@ -18,7 +18,12 @@ Requires **NexusCore** and **NexusMenus**. Payments need an economy (Vault or Ne
   `block-place-cooldown-seconds`; daily money/XP limits (`limits.money`, formulas with `level`).
 - **Money is batched**: earnings are collected and deposited every `payments.batch-ticks` (and on quit/shutdown), so
   the economy plugin gets few, larger deposits.
-- **Salary** every `salary.interval-minutes` per job, optionally only for players active in that interval.
+- **Salary** every `salary.interval-minutes` per job, optionally only for players active in that interval. With
+  `salary.delivery: claim` (default) the salary is stored until the player claims it with `/jobs salary` or in the daily
+  checklist (`/rewards`); `salary.stored-max-intervals` (96) limits how much can wait. `instant` pays it out every
+  interval.
+- **Pay rates** in the default `jobs.yml` are balanced against the shop prices: a job pays at most a third of what the
+  same item sells for. `tools/economy-sim` checks this (see its README).
 - **Perks**: potion effects from a job level. **Rewards** at a level or every N levels.
 - Switching rules: `join-cooldown-seconds`, `leave-cooldown-seconds`, `reset-progress-on-leave`.
 - `/jobs editor` edits jobs in-game (name, icon, permission, max level, income bonus, salary, actions, on/off, delete).
@@ -37,6 +42,7 @@ overwritten. Then remove Jobs Reborn and restart. `mode: force` runs both.
 |---|---|---|
 | `/jobs [job]` | `nexusjobs.use` | Job browser, or one job's details |
 | `/jobs join <job>` / `leave <job>` / `leaveall` | `nexusjobs.use` (+ the job's own permission; `nexusjobs.bypass.cooldown` skips cooldowns) | Join and leave |
+| `/jobs salary` | `nexusjobs.use` | Claim the stored salary |
 | `/jobs info [player]` / `stats [player]` | `nexusjobs.use` (`nexusjobs.stats.others` for others) | Jobs, levels, today's earnings |
 | `/jobs top [job\|earned]` | `nexusjobs.use` | Leaderboards |
 | `/jobs server` | `nexusjobs.admin.stats` | Members per job |

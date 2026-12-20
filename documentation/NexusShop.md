@@ -116,6 +116,14 @@ at 00:00 and `7d` once a week. The stock and per-player counts are kept in the `
 The default file has 5 categories and 49 items. Invalid entries are skipped with a console warning naming
 the path, and a warning is logged when an item's sell price is higher than its buy price.
 
+## Dynamic prices and sell limits
+
+`dynamic-pricing.enabled` is on by default: every unit sold lowers the price of that item by `step` (0.2 %) and every
+unit bought raises it, within `min` and `max` (0.5 to 2.0 times the base price). The price recovers toward the base
+price at `recovery` per hour. Items with `stock.per-player-sell` (diamonds and emeralds by default: 32 a day each) can
+only be sold a limited amount per player per `restock` period, so one player cannot flood the market. Turn the
+pricing off with `dynamic-pricing.enabled: false`.
+
 ## config.yml
 
 ```yaml

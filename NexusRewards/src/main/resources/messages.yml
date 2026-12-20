@@ -15,6 +15,17 @@ daily:
   already-claimed: "<prefix><#FF5C7A>You already claimed today's reward. Next one in <white><next></white>."
   streak-bonus: "<prefix><#FFB86B>Streak bonus: <gray>+<percent>% = <white><money></white> extra."
 
+checklist:
+  claimed: "<prefix><#5CE1A0>You claimed <white><count></white> entries from today's checklist."
+  claimed-bonus:
+    - "<prefix><#5CE1A0>You claimed <white><count></white> entries from today's checklist."
+    - "<prefix><#FFB86B>Streak <white><streak></white> day(s): <gray>+<percent>% = <white><money></white> extra."
+  nothing: "<prefix><#FF5C7A>Nothing on your checklist is ready to claim."
+  daily-ready: "<#5CE1A0>Ready to claim (streak: <streak>)"
+  daily-done: "<gray>Claimed. Next reward in <white><next></white>"
+  weekly-ready: "<#5CE1A0>Ready to claim"
+  weekly-done: "<gray>Claimed. Resets in <white><next></white>"
+
 milestone: "<prefix><#FFB86B>Streak bonus! <gray><streak> days: <reward>"
 reward:
   claimed: "<prefix><#5CE1A0>You claimed <reward><#5CE1A0>!"
@@ -53,6 +64,8 @@ commands:
   rewards:
     help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusRewards</bold></gradient> <dark_gray>- commands"
     menu: {usage: "/<label> menu", description: "open the rewards menu"}
+    today: {usage: "/<label> today", description: "open the daily checklist"}
+    claimall: {usage: "/<label> claimall", description: "claim everything on the checklist"}
     claim: {usage: "/<label> claim", description: "claim today's reward"}
     playtime: {usage: "/<label> playtime", description: "playtime rewards"}
     rank: {usage: "/<label> rank", description: "rank rewards"}
@@ -66,6 +79,23 @@ commands:
 
 # Menu texts (title, item names and lore). Translate them in lang/messages_<code>.yml.
 menus:
+  checklist:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>REWARDS</bold></gradient> <dark_gray>› <gray>Today"
+    items:
+      I:
+        name: "<gradient:#7F5AF0:#4F8CFF><bold>Today</bold></gradient>"
+        lore:
+          - "<gray>Ready to claim: <white><ready>"
+          - "<gray>Checklist streak: <white><streak></white> day(s)"
+          - "<gray>Streak bonus: <white><percent>%</white> <dark_gray>(next day: <next_percent>%, max <max_percent>%)"
+          - "<dark_gray>Claim at least <min> entries a day to keep the streak."
+      A:
+        name: "<#5CE1A0><bold>Claim everything"
+        lore: ["<gray>Collects every entry that is ready.", "", "<#5CE1A0>Click to claim"]
+      K:
+        name: "<#4F8CFF><bold>Daily calendar"
+        lore: ["<gray>The daily reward days and streak.", "", "<#4F8CFF>Click to open"]
+    empty: "<gray>Nothing to show yet."
   rewards:
     title: "<gradient:#7F5AF0:#4F8CFF><bold>REWARDS</bold></gradient> <dark_gray>› <gray>Daily"
     items:
@@ -88,6 +118,9 @@ menus:
       M:
         name: "<#7F5AF0><bold>Monthly rewards"
         lore: ["<gray>Once every month.", "", "<#7F5AF0>Click to open"]
+      T:
+        name: "<#5CE1A0><bold>Today's checklist"
+        lore: ["<gray>Daily, weekly, quests, vote and salary", "<gray>in one list.", "", "<#5CE1A0>Click to open"]
       H:
         name: "<#9D7BFF><bold>History"
         lore: ["<gray>Rewards you claimed.", "", "<#9D7BFF>Click to open"]

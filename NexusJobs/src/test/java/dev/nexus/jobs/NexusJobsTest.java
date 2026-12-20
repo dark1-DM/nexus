@@ -224,14 +224,14 @@ class NexusJobsTest {
         progress(p, ProgressType.BLOCK_BREAK, "DEEPSLATE_DIAMOND_ORE", 1, false);
         progress(p, ProgressType.BLOCK_BREAK, "DIAMOND_ORE", 1, true); // placed by a player
         progress(p, ProgressType.BLOCK_BREAK, "OAK_LOG", 1, false); // not a miner action
-        assertEquals(12, balance(p), 1e-9);
+        assertEquals(3.6, balance(p), 1e-9); // iron ore 0.6 + diamond ore 3
         assertEquals(32, entry(p, "miner").total, 1e-9);
-        assertEquals(12, entry(p, "miner").earned, 1e-9);
+        assertEquals(3.6, entry(p, "miner").earned, 1e-9);
         assertEquals(2, entry(p, "miner").actions);
         // Creative players are not paid.
         p.setGameMode(org.bukkit.GameMode.CREATIVE);
         progress(p, ProgressType.BLOCK_BREAK, "IRON_ORE", 1, false);
-        assertEquals(12, balance(p), 1e-9);
+        assertEquals(3.6, balance(p), 1e-9);
     }
 
     @Test
@@ -257,7 +257,7 @@ class NexusJobsTest {
         assertEquals(500, balance(p), 1e-9); // every-10 reward
         // Level 10 = +9 % money.
         progress(p, ProgressType.BLOCK_BREAK, "IRON_ORE", 1, false);
-        assertEquals(500 + 2 * 1.09, balance(p), 1e-9);
+        assertEquals(500.65, balance(p), 1e-9); // 0.6 + 9 % = 0.654, paid in cents
         // Haste perk from level 15.
         assertNull(p.getPotionEffect(PotionEffectType.HASTE));
         plugin.jobs().setLevel(p, miner, 15);
@@ -306,12 +306,13 @@ class NexusJobsTest {
         hire(p, "hunter");
         progress(p, ProgressType.BLOCK_BREAK, "IRON_ORE", 1, false);
         progress(p, ProgressType.MOB_KILL, "ZOMBIE", 1, false);
-        assertEquals(4, balance(p), 1e-9);
+        assertEquals(1.2, balance(p), 1e-9); // iron ore 0.6, doubled by the listener
         assertEquals(0, entry(p, "hunter").total, 1e-9);
     }
 
     @Test
     void salaryOnlyForActivePlayers() throws Exception {
+        plugin.settingsFile().set("salary.delivery", "instant");
         PlayerMock idle = join("Idle");
         PlayerMock busy = join("Busy");
         hire(idle, "miner");
@@ -322,6 +323,26 @@ class NexusJobsTest {
         assertEquals(before + 6, balance(busy), 1e-9); // 5 + 1 * level 1
         assertEquals(0, balance(idle), 1e-9);
         assertTrue(drain(busy).contains("salary"));
+    }
+
+    @Test
+    void salaryWaitsForTheClaimAndStopsAtTheStoredLimit() throws Exception {
+        PlayerMock p = join("Saver");
+        hire(p, "miner");
+        progress(p, ProgressType.BLOCK_BREAK, "STONE", 1, false);
+        double before = balance(p);
+        plugin.settingsFile().set("salary.stored-max-intervals", 2);
+        plugin.jobs().paySalaries();
+        plugin.jobs().paySalaries();
+        plugin.jobs().paySalaries(); // over the limit: nothing more is added
+        assertEquals(before, balance(p), 1e-9, "nothing is paid until the claim");
+        assertEquals(12, plugin.jobs().storedSalary(p.getUniqueId()), 1e-9);
+        assertEquals(12, plugin.jobs().claimSalary(p, true), 1e-9);
+        assertEquals(before + 12, balance(p), 1e-9);
+        assertEquals(0, plugin.jobs().storedSalary(p.getUniqueId()), 1e-9);
+        assertEquals(0, plugin.jobs().claimSalary(p, true), 1e-9, "a second claim pays nothing");
+        plugin.jobs().paySalaries(); // storage is open again
+        assertEquals(6, plugin.jobs().storedSalary(p.getUniqueId()), 1e-9);
     }
 
     @Test

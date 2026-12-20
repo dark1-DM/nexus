@@ -65,6 +65,12 @@ class NexusClaimsTest {
         economy = new TestEconomy();
         core.economy().setProvider(economy);
         plugin = MockBukkit.load(NexusClaims.class);
+        // The shipped prices and upkeep are tested on their own; these tests are about claiming itself.
+        plugin.settingsFile().set("claims.cost-per-chunk", 0);
+        plugin.settingsFile().set("claim-blocks.buy-price", 0);
+        plugin.settingsFile().set("upkeep.enabled", false);
+        plugin.settingsFile().save();
+        plugin.reload();
         dev.nexus.menus.NexusMenus.service().configure(0, "");
     }
 

@@ -132,7 +132,16 @@ public final class WarpsMenu extends PaginatedMenu {
                 .parsed("category_name", category == null ? label("category.all")
                         : plugin.warps().settings().categories().containsKey(category)
                         ? plugin.warps().settings().categories().get(category).name() : category);
+        double next = plugin.warps().nextSlotPrice(viewer);
+        ph.add("price", next < 0 ? "-" : plugin.nexus().economy().format(next))
+                .add("bought", plugin.warps().slots() == null ? 0 : plugin.warps().slots().bought(viewer.getUniqueId()))
+                .add("max", plugin.warps().settings().slotPrices().max());
         Map<String, Consumer<MenuClick>> actions = Map.of(
+                "buy-slot", click -> plugin.warps().buySlot(click.player()).thenAccept(r -> {
+                    if (click.player().isOnline()) {
+                        refresh();
+                    }
+                }),
                 "cycle-filter", click -> {
                     filter = filter.next();
                     setPage(0);

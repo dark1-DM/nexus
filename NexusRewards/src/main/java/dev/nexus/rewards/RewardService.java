@@ -131,7 +131,7 @@ public final class RewardService implements Listener {
             long delay = Math.max(0, plugin.settingsFile().getLong("notify.join-delay-ticks", 60));
             plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
                 if (p.isOnline() && plugin.settingsFile().getBoolean("notify.on-join", true)) {
-                    int ready = claimableCount(p);
+                    int ready = Math.max(claimableCount(p), plugin.checklist() == null ? 0 : plugin.checklist().ready(p));
                     if (ready > 0) {
                         plugin.messages().send(p, "notify.join", Placeholders.of("count", ready));
                     }
@@ -457,6 +457,41 @@ public final class RewardService implements Listener {
         a.give(nexus, player, RewardBundle.Overflow.DROP, null);
         b.give(nexus, player, RewardBundle.Overflow.DROP, null);
         return true;
+    }
+
+    // ---------------------------------------------------------------- checklist streak
+
+    private static final String CHECKLIST_KEY = "checklist";
+
+    private long calendarDay(long millis) {
+        return LocalDate.ofInstant(Instant.ofEpochMilli(millis), config().zone()).toEpochDay();
+    }
+
+    /**
+     * The checklist streak the player holds today: days in a row on which they used the claim button for enough entries.
+     * Kept in the claim table under the key "checklist" (claim time = last day, times = streak). 0 after a missed day.
+     */
+    public int checklistStreak(PlayerRewards d) {
+        PlayerRewards.Claim c = d.claims.get(CHECKLIST_KEY);
+        if (c == null || c.times() <= 0) {
+            return 0;
+        }
+        return calendarDay(clock.getAsLong()) - calendarDay(c.lastClaim()) <= 1 ? c.times() : 0;
+    }
+
+    /** Counts today for the checklist streak (once per day) and returns the new streak. */
+    public int recordChecklistDay(UUID uuid, PlayerRewards d) {
+        PlayerRewards.Claim c = d.claims.get(CHECKLIST_KEY);
+        long today = calendarDay(clock.getAsLong());
+        int streak;
+        if (c != null && calendarDay(c.lastClaim()) == today) {
+            return Math.max(1, c.times()); // already counted today
+        }
+        streak = checklistStreak(d) + 1;
+        PlayerRewards.Claim next = new PlayerRewards.Claim(clock.getAsLong(), streak);
+        d.claims.put(CHECKLIST_KEY, next);
+        repository.saveClaim(uuid, CHECKLIST_KEY, next).exceptionally(e -> log("save checklist streak", e));
+        return streak;
     }
 
     // ---------------------------------------------------------------- playtime and rank

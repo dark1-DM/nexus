@@ -51,6 +51,14 @@ salary:
   require-activity: true
   # Salaries count toward the daily money limit.
   counts-toward-limit: false
+  # claim = the salary waits until the player claims it (daily checklist in /rewards, or /jobs salary); instant = paid
+  # out every interval like before.
+  delivery: claim
+  # With claim delivery: how many pay intervals a player can leave unclaimed (96 x 15 minutes = one day of play).
+  # Once that many are waiting, no more is added until the salary is claimed.
+  stored-max-intervals: 96
+  # Do not send a chat line for every stored salary.
+  quiet-when-stored: true
 
 switching:
   # Seconds a player must wait after leaving a job before joining another one.

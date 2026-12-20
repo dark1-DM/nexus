@@ -11,7 +11,7 @@ claims:
   # Separate (not touching) claims a player may have. Permission nexusclaims.claims.<n>, meta "nexusclaims-claims".
   default-claim-limit: 3
   # Price of one chunk (needs an economy through Vault). 0 = free.
-  cost-per-chunk: 0
+  cost-per-chunk: 100
   # Percentage of the price paid back when a chunk is unclaimed or a claim is deleted.
   refund-percent: 50
   # Worlds where players can't claim (admins can still make server claims there).
@@ -25,6 +25,16 @@ claims:
   max-name-length: 24
   # After /claim transfer, keep the old owner in the claim as a manager (false = they lose access).
   transfer-keep-old-owner: false
+
+# Upkeep: land costs money every day. Each player pays cost-per-chunk-per-day for every chunk beyond free-chunks,
+# taken from their balance once a day (online or not). A day that can't be paid is added to the next one; when more
+# than grace-days are unpaid, the player's claims are released without a refund. Server and town claims never pay.
+# Without an economy plugin nothing is charged. /claim upkeep shows what you owe.
+upkeep:
+  enabled: true
+  cost-per-chunk-per-day: 3
+  free-chunks: 4
+  grace-days: 7
 
 # /claim selection: claim every chunk touched by your WorldEdit selection (needs WorldEdit or FastAsyncWorldEdit).
 # All or nothing: if one chunk can't be claimed, none are. Costs cost-per-chunk for each new chunk.
@@ -56,7 +66,7 @@ claim-blocks:
   chunks-per-hour: 1
   max-earned: 32
   # Price of one chunk bought with /claim buy <chunks> (needs an economy). 0 = buying is off.
-  buy-price: 0
+  buy-price: 300
   # Most chunks a player may buy in total. 0 = no limit.
   max-bought: 64
   # Claim blocks shop (/claim shop, Stage 5): bundles priced at buy-price per chunk minus the discount.

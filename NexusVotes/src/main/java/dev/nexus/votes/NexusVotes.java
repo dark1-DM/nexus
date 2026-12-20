@@ -38,7 +38,7 @@ public class NexusVotes extends JavaPlugin {
             }
         }
         nexus = Nexus.api();
-        if (!nexus.versions().require(this, 10)) {
+        if (!nexus.versions().require(this, 11)) {
             dependenciesMissing = true;
             getServer().getPluginManager().disablePlugin(this);
             return;
@@ -58,6 +58,8 @@ public class NexusVotes extends JavaPlugin {
         service = new VoteService(this, nexus, store, config, messages, VoteSettings.from(config), System::currentTimeMillis);
         getServer().getPluginManager().registerEvents(new VoteListener(this, service), this);
         getServer().getServicesManager().register(VoteService.class, service, this, ServicePriority.Normal);
+        getServer().getServicesManager().register(dev.nexus.core.checklist.ChecklistProvider.class, new VoteChecklist(this), this,
+                ServicePriority.Normal);
         VoteCommands.registerAll(this);
         startReceiver();
         if (VotifierBridge.register(this, service)) {

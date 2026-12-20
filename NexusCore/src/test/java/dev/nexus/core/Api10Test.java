@@ -49,8 +49,8 @@ class Api10Test {
     }
 
     @Test
-    void apiVersionIsTen() {
-        assertEquals(10, VersionService.API_VERSION);
+    void apiVersionIncludesApi10() {
+        assertTrue(VersionService.API_VERSION >= 10);
     }
 
     @Test

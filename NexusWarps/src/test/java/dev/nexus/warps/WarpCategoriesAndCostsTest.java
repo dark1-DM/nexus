@@ -44,6 +44,11 @@ class WarpCategoriesAndCostsTest {
         economy = new TestEconomy();
         core.economy().setProvider(economy);
         plugin = MockBukkit.load(NexusWarps.class);
+        // These tests are about owner-set prices, not the default creation and teleport costs.
+        plugin.settingsFile().set("player-warps.create-cost", 0.0);
+        plugin.settingsFile().set("teleport.cost", 0.0);
+        plugin.settingsFile().save();
+        plugin.reload();
         dev.nexus.menus.NexusMenus.service().configure(0, "");
     }
 

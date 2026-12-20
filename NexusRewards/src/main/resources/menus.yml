@@ -2,6 +2,42 @@
 #  NexusRewards menus. Same format as NexusCore's gui.yml ('.' = reward slots, presets, actions).
 # ============================================================
 
+# The daily checklist. One '.' per entry. Plugin actions: claim-all, calendar.
+# Placeholders: <ready> <streak> <percent> <next_percent> <min> <max_percent>; on entries: <entry> <money>.
+checklist:
+  layout:
+    - "a###I###b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<#BKA#C#>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+    'I':
+      material: CLOCK
+    'K':
+      material: BOOK
+      action: calendar
+    'A':
+      material: CHEST_MINECART
+      action: claim-all
+  entry:
+    ready: {material: CHEST, name: "<entry>"}
+    waiting: {material: GRAY_STAINED_GLASS_PANE, name: "<entry>"}
+    done: {material: LIME_STAINED_GLASS_PANE, name: "<entry>"}
+  entry-footer:
+    ready: ["", "<#5CE1A0>Ready: use the claim button"]
+    waiting: []
+    done: []
+  empty-item: {material: STRUCTURE_VOID}
+
 # Daily calendar. One '.' per day of the cycle. Plugin actions: playtime, rank, weekly, monthly, history.
 # Placeholders: <streak> <best> <total> <next> <claimable>; on days: <day> <reward> <next>.
 rewards:
@@ -10,7 +46,7 @@ rewards:
     - "#.......#"
     - "#.......#"
     - "b#######a"
-    - "<PWHCMR#>"
+    - "<PWHCMRT>"
   items:
     '#': {preset: filler}
     'a': {preset: accent-purple}
@@ -35,6 +71,9 @@ rewards:
     'H':
       material: WRITABLE_BOOK
       action: history
+    'T':
+      material: CHEST_MINECART
+      action: today
   # Day items by state. TODAY and UPCOMING use the day's icon; the day's lore and the footer are added.
   day:
     claimed: {material: LIME_STAINED_GLASS_PANE}

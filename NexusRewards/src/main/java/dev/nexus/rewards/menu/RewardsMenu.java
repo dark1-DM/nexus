@@ -84,6 +84,7 @@ public final class RewardsMenu extends PaginatedMenu {
             ph.add("streak", "-").add("best", "-").add("total", "-").add("next", "-").add("claimable", 0);
         }
         template.apply(this, ph, Map.of(
+                "today", click -> new ChecklistMenu(plugin, click.player()).parent(this).open(click.player()),
                 "playtime", click -> new RewardListMenu(plugin, click.player(), RewardKind.PLAYTIME).parent(this).open(click.player()),
                 "rank", click -> new RewardListMenu(plugin, click.player(), RewardKind.RANK).parent(this).open(click.player()),
                 "weekly", click -> new RewardListMenu(plugin, click.player(), RewardKind.WEEKLY).parent(this).open(click.player()),

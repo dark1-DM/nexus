@@ -56,6 +56,7 @@ A plugin appears in the menu only for players who have that plugin's own permiss
 | `nexushomes.command.tp` | everyone | Teleport to your homes. |
 | `nexushomes.command.icon` | everyone | Change home icons. |
 | `nexushomes.command.list` | everyone | `/homes list`. |
+| `nexushomes.command.buy` | everyone | `/homes buy`: buy another home slot. |
 | `nexushomes.limit.<n>` / `nexushomes.limit.unlimited` | – | Home limit (meta: `nexushomes-limit`). |
 | `nexushomes.admin` | op | Every admin node below. |
 | `nexushomes.admin.others` | op | View/list/teleport to other players' homes. |
@@ -63,6 +64,7 @@ A plugin appears in the menu only for players who have that plugin's own permiss
 | `nexushomes.admin.reload` | op | `/homes reload`. |
 | `nexushomes.admin.import` | op | `/homes import essentials`. |
 | `nexushomes.bypass.cooldown` / `.delay` / `.disabled-worlds` | op | Skip cooldown, warm-up, disabled worlds. |
+| `nexushomes.bypass.cost` | op | No teleport fee for `/home`. |
 | `nexushomes.bypass.world-limits` | op | Ignore per-world home limits (`homes.world-limits`). |
 | `nexushomes.bypass.blocked-worlds` | op | Use `/home` in `teleport.blocked-from-worlds`. |
 
@@ -87,6 +89,7 @@ A plugin appears in the menu only for players who have that plugin's own permiss
 | `nexuswarps.player` | everyone | Parent of `use`, `command.create`, `command.edit`, `command.delete`. |
 | `nexuswarps.use` | everyone | `/warps`, `/warp`, the warps menu, warps you can see. |
 | `nexuswarps.command.create` | everyone | Create player warps. |
+| `nexuswarps.command.buy` | everyone | `/warps buy`: buy another warp slot. |
 | `nexuswarps.command.edit` | everyone | Edit your own warps. |
 | `nexuswarps.command.delete` | everyone | Delete your own warps. |
 | `nexuswarps.limit.<n>` / `nexuswarps.limit.unlimited` | – | Player warp limit (meta: `nexuswarps-limit`). |

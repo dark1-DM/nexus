@@ -34,6 +34,7 @@ public final class WarpService {
     private final NexusAPI nexus;
     private final WarpRepository repository;
     private final Map<String, Warp> warps = Collections.synchronizedMap(new LinkedHashMap<>());
+    private volatile dev.nexus.core.economy.SlotPurchases slots;
     private volatile WarpSettings settings;
     private volatile MessageBundle messages;
 
@@ -137,7 +138,57 @@ public final class WarpService {
     }
 
     public int limit(Player player) {
-        return nexus.permissions().getLimit(player, "nexuswarps.limit.", "nexuswarps-limit", settings.defaultPlayerLimit());
+        int base = nexus.permissions().getLimit(player, "nexuswarps.limit.", "nexuswarps-limit", settings.defaultPlayerLimit());
+        if (base == PermissionService.UNLIMITED) {
+            return base;
+        }
+        return base + (slots == null ? 0 : slots.bought(player.getUniqueId()));
+    }
+
+    /** Lets players buy extra player-warp slots (player-warps.slots.prices). */
+    public void attachSlots(dev.nexus.core.economy.SlotPurchases slots) {
+        this.slots = slots;
+    }
+
+    public dev.nexus.core.economy.SlotPurchases slots() {
+        return slots;
+    }
+
+    /** What the next bought slot costs, or -1 when nothing is left to buy. */
+    public double nextSlotPrice(Player player) {
+        return slots == null ? -1 : settings.slotPrices().next(slots.bought(player.getUniqueId()));
+    }
+
+    /** Buys the next player-warp slot and tells the player what happened. Completes on the main thread. */
+    public CompletableFuture<dev.nexus.core.economy.SlotPurchases.Result> buySlot(Player player) {
+        if (slots == null) {
+            return CompletableFuture.completedFuture(dev.nexus.core.economy.SlotPurchases.Result.ERROR);
+        }
+        double price = nextSlotPrice(player);
+        CompletableFuture<dev.nexus.core.economy.SlotPurchases.Result> done = new CompletableFuture<>();
+        slots.buy(player, price, settings.slotPrices().max()).whenComplete((result, error) ->
+                org.bukkit.Bukkit.getScheduler().runTask(nexus.plugin(), () -> {
+                    var r = error != null ? dev.nexus.core.economy.SlotPurchases.Result.ERROR : result;
+                    Placeholders ph = Placeholders.create().add("price", nexus.economy().format(Math.max(0, price)))
+                            .add("limit", limitText(player)).add("bought", slots.bought(player.getUniqueId()))
+                            .add("max", settings.slotPrices().max());
+                    switch (r) {
+                        case BOUGHT -> {
+                            messages.send(player, "slot.bought", ph);
+                            nexus.sounds().play(player, "success");
+                        }
+                        case MAX_REACHED -> messages.send(player, "slot.max", ph);
+                        case NOT_ENOUGH_MONEY -> messages.send(player, "slot.cannot-afford", ph);
+                        case ECONOMY_UNAVAILABLE -> nexus.coreMessages().send(player, "general.economy-unavailable");
+                        default -> messages.send(player, "slot.error", ph);
+                    }
+                    if (r != dev.nexus.core.economy.SlotPurchases.Result.BOUGHT
+                            && r != dev.nexus.core.economy.SlotPurchases.Result.ECONOMY_UNAVAILABLE) {
+                        nexus.sounds().play(player, "error");
+                    }
+                    done.complete(r);
+                }));
+        return done;
     }
 
     public String limitText(Player player) {
@@ -167,16 +218,12 @@ public final class WarpService {
                     && !creator.hasPermission("nexuswarps.bypass.disabled-worlds")) {
                 return WarpResult.WORLD_DISABLED;
             }
-            if (!nexus.permissions().withinLimit(creator, "nexuswarps.limit.", "nexuswarps-limit",
-                    settings.defaultPlayerLimit(), owned(creator.getUniqueId()).size())) {
+            if (owned(creator.getUniqueId()).size() >= limit(creator)) {
                 return WarpResult.LIMIT_REACHED;
             }
             double cost = settings.createCost();
-            if (cost > 0 && !creator.hasPermission("nexuswarps.bypass.cost")) {
-                if (!nexus.economy().isAvailable()) {
-                    nexus.coreMessages().send(creator, "general.economy-unavailable");
-                    return WarpResult.NOT_ENOUGH_MONEY;
-                }
+            // Without an economy there is nothing to charge with, so creating stays free.
+            if (cost > 0 && nexus.economy().isAvailable() && !creator.hasPermission("nexuswarps.bypass.cost")) {
                 EconomyResult paid = nexus.economy().withdraw(creator, cost);
                 if (!paid.success()) {
                     return WarpResult.NOT_ENOUGH_MONEY;
@@ -323,7 +370,11 @@ public final class WarpService {
         if (warp.isOwnedBy(player.getUniqueId()) || player.hasPermission("nexuswarps.bypass.cost")) {
             return 0;
         }
-        return warp.cost() > 0 ? warp.cost() : settings.teleportCost();
+        if (warp.cost() > 0) {
+            return warp.cost();
+        }
+        // The default price only applies where there is an economy to pay it with.
+        return nexus.economy().isAvailable() ? settings.teleportCost() : 0;
     }
 
     public WarpResult rename(CommandSender actor, String oldName, String newName) {

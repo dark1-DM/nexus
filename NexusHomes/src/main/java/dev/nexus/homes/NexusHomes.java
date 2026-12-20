@@ -26,6 +26,7 @@ public class NexusHomes extends JavaPlugin {
     private ConfigFile menus;
     private MessageBundle messages;
     private HomeService homes;
+    private dev.nexus.core.economy.SlotPurchases slots;
     private dev.nexus.homes.importer.EssentialsHomesImporter importer;
     private BukkitTask purgeTask;
 
@@ -42,7 +43,7 @@ public class NexusHomes extends JavaPlugin {
             }
         }
         nexus = Nexus.api();
-        if (!nexus.versions().require(this, 6)) { // needs per-player database ordering (NexusCore 2.0)
+        if (!nexus.versions().require(this, 11)) { // slot purchases (NexusCore API 11)
             dependenciesMissing = true;
             getServer().getPluginManager().disablePlugin(this);
             return;
@@ -59,10 +60,19 @@ public class NexusHomes extends JavaPlugin {
             return;
         }
         homes = new HomeService(this, nexus, repository, HomeSettings.from(config, getLogger()), messages);
+        try {
+            slots = new dev.nexus.core.economy.SlotPurchases(nexus, "homes");
+        } catch (SQLException e) {
+            getLogger().log(Level.SEVERE, "Could not create the slot purchases table; disabling NexusHomes.", e);
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+        homes.attachSlots(slots);
         importer = new dev.nexus.homes.importer.EssentialsHomesImporter(this, repository);
         getServer().getPluginManager().registerEvents(homes, this);
         for (Player online : getServer().getOnlinePlayers()) {
             homes.load(online.getUniqueId());
+            slots.load(online.getUniqueId());
             homes.loadShared(online.getUniqueId());
         }
         HomesCommands.registerAll(this);
@@ -97,6 +107,9 @@ public class NexusHomes extends JavaPlugin {
         }
         if (purgeTask != null) {
             purgeTask.cancel();
+        }
+        if (slots != null) {
+            slots.close();
         }
         if (nexus != null) {
             nexus.placeholders().unregister("homes");

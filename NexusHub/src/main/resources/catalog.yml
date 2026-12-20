@@ -136,17 +136,19 @@ entries:
     plugin: NexusRewards
     category: essentials
     icon: SUNFLOWER
-    name: Daily rewards
-    summary: Log in every day for rewards.
+    name: Daily checklist
+    summary: Claim everything for the day with one click.
     command: rewards
     permission: nexusrewards.use
     what:
-    - Daily rewards with streaks, plus rewards for playtime, rank, and weekly and monthly claims.
+    - One checklist for the daily reward, weekly rewards, finished daily and weekly quests, your vote and the job salary you earned. One button claims everything that is ready. Claim on consecutive days for a growing bonus.
+    - The daily reward calendar, playtime, rank, weekly and monthly rewards stay in the menu behind the book.
     how:
-    - "/rewards opens the menu. Click the reward of today to claim it."
-    - "/rewards streak shows how many days in a row you claimed."
+    - "/rewards opens the checklist. Click the chest to claim everything that is ready."
+    - "/rewards claimall claims without opening the menu."
+    - "/rewards menu opens the daily reward calendar."
     tips:
-    - Missing a day breaks the streak.
+    - Missing a day breaks the streak. Claiming at least two entries a day keeps it going.
     needs: []
   economy:
     plugin: NexusEconomy
@@ -518,6 +520,7 @@ entries:
     - "/jobs opens the menu. Click a job and join it."
     - "/jobs info shows your jobs and how much you can still earn today."
     - "/jobs top shows the best players."
+    - "/jobs salary claims the salary you earned. The daily checklist in /rewards claims it too."
     tips: []
     needs: []
   skills:

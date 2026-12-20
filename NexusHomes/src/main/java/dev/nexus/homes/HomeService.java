@@ -1,6 +1,8 @@
 package dev.nexus.homes;
 
 import dev.nexus.core.api.NexusAPI;
+import dev.nexus.core.economy.SlotPurchases;
+import dev.nexus.core.economy.EconomyResult;
 import dev.nexus.core.message.MessageBundle;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.core.permission.PermissionService;
@@ -42,6 +44,7 @@ public final class HomeService implements Listener {
     private final Map<UUID, Long> offlineLoaded = new ConcurrentHashMap<>();
     /** Homes shared with each online player (Stage 5), read from the database on join and after changes. */
     private final Map<UUID, List<Home>> sharedWith = new ConcurrentHashMap<>();
+    private volatile SlotPurchases slots;
     private volatile HomeSettings settings;
     private volatile MessageBundle messages;
 
@@ -67,6 +70,9 @@ public final class HomeService implements Listener {
     @EventHandler(priority = EventPriority.MONITOR)
     public void onJoin(PlayerJoinEvent event) {
         load(event.getPlayer().getUniqueId());
+        if (slots != null) {
+            slots.load(event.getPlayer().getUniqueId());
+        }
         offlineLoaded.remove(event.getPlayer().getUniqueId());
         loadShared(event.getPlayer().getUniqueId());
     }
@@ -74,6 +80,9 @@ public final class HomeService implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         cache.remove(event.getPlayer().getUniqueId());
+        if (slots != null) {
+            slots.forget(event.getPlayer().getUniqueId());
+        }
         sharedWith.remove(event.getPlayer().getUniqueId());
     }
 
@@ -185,7 +194,58 @@ public final class HomeService implements Listener {
     }
 
     public int limit(Player player) {
-        return nexus.permissions().getLimit(player, "nexushomes.limit.", "nexushomes-limit", settings.defaultLimit());
+        int base = nexus.permissions().getLimit(player, "nexushomes.limit.", "nexushomes-limit", settings.defaultLimit());
+        if (base == PermissionService.UNLIMITED) {
+            return base;
+        }
+        return base + (slots == null ? 0 : slots.bought(player.getUniqueId()));
+    }
+
+    /** Lets players buy extra home slots (prices in config.yml slots.prices). */
+    public void attachSlots(SlotPurchases slots) {
+        this.slots = slots;
+    }
+
+    public SlotPurchases slots() {
+        return slots;
+    }
+
+    /** What the next bought slot costs, or -1 when nothing is left to buy. */
+    public double nextSlotPrice(Player player) {
+        return slots == null ? -1 : settings.slotPrices().next(slots.bought(player.getUniqueId()));
+    }
+
+    /**
+     * Buys the next home slot and tells the player what happened. Completes on the main thread.
+     */
+    public CompletableFuture<SlotPurchases.Result> buySlot(Player player) {
+        if (slots == null) {
+            return CompletableFuture.completedFuture(SlotPurchases.Result.ERROR);
+        }
+        double price = nextSlotPrice(player);
+        CompletableFuture<SlotPurchases.Result> done = new CompletableFuture<>();
+        slots.buy(player, price, settings.slotPrices().max()).whenComplete((result, error) ->
+                plugin.getServer().getScheduler().runTask(plugin, () -> {
+                    SlotPurchases.Result r = error != null ? SlotPurchases.Result.ERROR : result;
+                    Placeholders ph = Placeholders.create().add("price", nexus.economy().format(Math.max(0, price)))
+                            .add("limit", limitText(player)).add("bought", slots.bought(player.getUniqueId()))
+                            .add("max", settings.slotPrices().max());
+                    switch (r) {
+                        case BOUGHT -> {
+                            messages.send(player, "slot.bought", ph);
+                            nexus.sounds().play(player, "success");
+                        }
+                        case MAX_REACHED -> messages.send(player, "slot.max", ph);
+                        case NOT_ENOUGH_MONEY -> messages.send(player, "slot.cannot-afford", ph);
+                        case ECONOMY_UNAVAILABLE -> nexus.coreMessages().send(player, "general.economy-unavailable");
+                        default -> messages.send(player, "slot.error", ph);
+                    }
+                    if (r != SlotPurchases.Result.BOUGHT && r != SlotPurchases.Result.ECONOMY_UNAVAILABLE) {
+                        nexus.sounds().play(player, "error");
+                    }
+                    done.complete(r);
+                }));
+        return done;
     }
 
     public String limitText(Player player) {
@@ -225,8 +285,7 @@ public final class HomeService implements Listener {
             repository.save(moved);
             return HomeResult.MOVED;
         }
-        if (limitFor != null && !nexus.permissions().withinLimit(limitFor, "nexushomes.limit.", "nexushomes-limit",
-                settings.defaultLimit(), map.size())) {
+        if (limitFor != null && map.size() >= limit(limitFor)) {
             return HomeResult.LIMIT_REACHED;
         }
         if (!withinWorldLimit(map, location, null, limitFor)) {
@@ -333,6 +392,14 @@ public final class HomeService implements Listener {
 
     // ---- teleport ----
 
+    /** What /home costs this player (0 for free, bypass, or a server without an economy). */
+    public double teleportPrice(Player player) {
+        if (player.hasPermission("nexushomes.bypass.cost") || !nexus.economy().isAvailable()) {
+            return 0;
+        }
+        return settings.teleportCost();
+    }
+
     /** Teleports a player to a home with warm-up and cooldown; sends all messages. */
     public CompletableFuture<TeleportResult> teleport(Player player, Home home) {
         if (settings.isBlockedFrom(player.getWorld().getName())
@@ -351,6 +418,12 @@ public final class HomeService implements Listener {
             messages.send(player, "error.world-missing", Placeholders.of("home", home.name(), "world", home.location().world()));
             return CompletableFuture.completedFuture(TeleportResult.FAILED);
         }
+        double price = teleportPrice(player);
+        if (price > 0 && !nexus.economy().has(player, price)) {
+            messages.send(player, "error.cannot-afford", Placeholders.of("home", home.name(), "price", nexus.economy().format(price)));
+            nexus.sounds().play(player, "error");
+            return CompletableFuture.completedFuture(TeleportResult.BLOCKED);
+        }
         TeleportRequest defaults = nexus.teleports().defaults();
         int delay = player.hasPermission("nexushomes.bypass.delay") ? 0
                 : settings.teleportDelay() >= 0 ? settings.teleportDelay() : defaults.delaySeconds();
@@ -358,6 +431,13 @@ public final class HomeService implements Listener {
                 settings.checkSafe(), defaults.bypassPermission(), "home");
         return nexus.teleports().teleport(player, target, request).thenApply(result -> {
             if (result == TeleportResult.SUCCESS) {
+                // Charged after arriving, so a cancelled warm-up costs nothing.
+                if (price > 0) {
+                    EconomyResult paid = nexus.economy().withdraw(player, price);
+                    if (paid.success()) {
+                        messages.send(player, "home.paid", Placeholders.of("home", home.name(), "price", nexus.economy().format(price)));
+                    }
+                }
                 messages.send(player, "home.teleported", Placeholders.of("home", home.name()));
                 if (settings.cooldownSeconds() > 0) {
                     nexus.cooldowns().set(player.getUniqueId(), COOLDOWN_KEY, settings.cooldownSeconds() * 1000L);

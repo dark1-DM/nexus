@@ -1,5 +1,23 @@
 # Changelog
 
+## Economy sinks and the daily checklist
+
+- NexusCore API 11: `SlotPurchases` (bought slot counters, journaled) and the `ChecklistProvider` service.
+- NexusHomes: `/homes buy` slot prices and a teleport fee. NexusWarps: warp creation fee, `/warps buy` slot prices and a
+  default visit fee. New permissions `nexushomes.command.buy`, `nexushomes.bypass.cost`, `nexuswarps.command.buy`.
+- NexusClaims: daily upkeep per claimed chunk with a grace period (`upkeep:` in config.yml, `/claim upkeep`), and default
+  prices for chunks and claim blocks.
+- NexusShop: dynamic prices are on by default; diamonds and emeralds have a daily sell limit per player.
+- NexusJobs: lower pay for ores, crops and logs so the job money no longer doubles what the shop pays. Salary now waits
+  to be claimed (`salary.delivery`, default `claim`; `instant` restores the old behaviour). Servers with their own
+  `jobs.yml` keep their rates: run `tools/economy-sim/simulate.py --check` to see how they compare.
+- NexusRewards: the daily checklist (`/rewards today`) with one claim button and a streak bonus; NexusQuests, NexusVotes
+  and NexusJobs add entries. `/rewards` now opens the checklist; the calendar is `/rewards menu`
+  (`checklist.default-menu: false` keeps the old behaviour).
+- `tools/economy-sim`: income per hour by level and the first ten purchases, from the real config files.
+- The new default prices only apply when an economy plugin is installed. Existing config.yml files keep their old
+  values: add the new keys to use the prices.
+
 ## Quality sweep: menus and messages
 
 - NexusClaims: the `/claims` menu lost its next-page arrow (the layout row was 10 characters wide and the last was cut off).

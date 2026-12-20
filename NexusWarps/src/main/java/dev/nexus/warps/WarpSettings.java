@@ -4,6 +4,7 @@ import dev.nexus.core.config.ConfigFile;
 import org.bukkit.Material;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
@@ -18,7 +19,8 @@ public record WarpSettings(Pattern namePattern, Set<String> blockedNames, int de
                            int teleportDelay, int cooldownSeconds, boolean cancelOnMove, boolean cancelOnDamage,
                            boolean checkSafe, boolean countOwnVisits, String setwarpType, String warpWithoutName,
                            Map<String, WarpCategory> categories, String defaultCategory, double teleportCost,
-                           double maxVisitCost, Set<String> blockedFromWorlds) {
+                           double maxVisitCost, Set<String> blockedFromWorlds,
+                           dev.nexus.core.economy.SlotPurchases.Prices slotPrices) {
 
     public static WarpSettings from(ConfigFile c, Logger log) {
         Pattern pattern;
@@ -56,7 +58,8 @@ public record WarpSettings(Pattern namePattern, Set<String> blockedNames, int de
                 WarpCategory.load(c.getSection("categories"), defaultCategory), defaultCategory,
                 Math.max(0, c.getDouble("teleport.cost", 0)),
                 Math.max(0, c.getDouble("player-warps.max-visit-cost", 1000)),
-                blockedFrom);
+                blockedFrom,
+                dev.nexus.core.economy.SlotPurchases.Prices.of(c.raw().getList("player-warps.slots.prices", List.of())));
     }
 
     private static Material material(String name, Material def) {

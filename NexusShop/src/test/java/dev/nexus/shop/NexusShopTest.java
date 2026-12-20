@@ -48,6 +48,10 @@ class NexusShopTest {
         core.economy().setProvider(economy);
         core.economy().configure("#,##0.00", "$", true);
         plugin = MockBukkit.load(NexusShop.class);
+        // Prices move with trading by default; these tests are about the listed prices (dynamic pricing has its own tests).
+        plugin.settingsFile().set("dynamic-pricing.enabled", false);
+        plugin.settingsFile().save();
+        plugin.reload();
         dev.nexus.menus.NexusMenus.service().configure(0, "");
     }
 

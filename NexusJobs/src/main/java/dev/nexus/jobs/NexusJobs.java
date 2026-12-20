@@ -48,7 +48,7 @@ public class NexusJobs extends JavaPlugin {
             }
         }
         nexus = Nexus.api();
-        if (!nexus.versions().require(this, 6)) { // needs per-player database ordering (NexusCore 2.0)
+        if (!nexus.versions().require(this, 11)) { // checklist providers (NexusCore API 11)
             dependenciesMissing = true;
             getServer().getPluginManager().disablePlugin(this);
             return;
@@ -71,6 +71,8 @@ public class NexusJobs extends JavaPlugin {
         getLogger().info("Loaded " + catalog.size() + " jobs: " + String.join(", ", catalog.ids()) + ".");
         getServer().getPluginManager().registerEvents(jobs, this);
         getServer().getServicesManager().register(JobService.class, jobs, this, ServicePriority.Normal);
+        getServer().getServicesManager().register(dev.nexus.core.checklist.ChecklistProvider.class, new SalaryChecklist(this), this,
+                ServicePriority.Normal);
         for (Player online : getServer().getOnlinePlayers()) {
             jobs.load(online);
         }

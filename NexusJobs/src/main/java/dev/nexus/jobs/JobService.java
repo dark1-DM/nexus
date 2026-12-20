@@ -178,6 +178,18 @@ public final class JobService implements Listener {
         });
         boolean daily = d.dailyDirty;
         d.dailyDirty = false;
+        boolean salaryDirty = d.salaryDirty;
+        d.salaryDirty = false;
+        if (salaryDirty) {
+            try {
+                repository.saveSalary(uuid, d.salaryStored, d.salaryIntervals).exceptionally(err -> {
+                    plugin.getLogger().warning("Could not save the stored salary of " + uuid + ": " + err);
+                    return null;
+                });
+            } catch (java.util.concurrent.RejectedExecutionException e) {
+                plugin.getLogger().warning("Could not save the stored salary of " + uuid + ": the database is shutting down.");
+            }
+        }
         if (rows.isEmpty() && !daily) {
             return CompletableFuture.completedFuture(null);
         }
@@ -464,7 +476,12 @@ public final class JobService implements Listener {
         }
         lastAction.put(player.getUniqueId(), System.currentTimeMillis());
         if (money > 0) {
-            unpaid.merge(player.getUniqueId(), money, Double::sum);
+            if (salary && salaryOnClaim()) {
+                d.salaryStored += money;
+                d.salaryDirty = true;
+            } else {
+                unpaid.merge(player.getUniqueId(), money, Double::sum);
+            }
             e.earned += money;
         }
         if (!salary) {
@@ -722,6 +739,10 @@ public final class JobService implements Listener {
             return;
         }
         rollDay(d);
+        boolean stored = salaryOnClaim();
+        if (stored && d.salaryIntervals >= Math.max(1, cfg().getInt("salary.stored-max-intervals", 96))) {
+            return; // the salary has been waiting for the whole storage time; nothing more is added until it is claimed
+        }
         double total = 0;
         for (Job job : activeJobs(p.getUniqueId())) {
             double s = job.salaryAt(d.get(job.id()).level);
@@ -730,8 +751,55 @@ public final class JobService implements Listener {
             }
         }
         if (total > 0) {
-            plugin.messages().send(p, "salary.paid", Placeholders.of("money", nexus.economy().format(total)));
+            if (stored) {
+                d.salaryIntervals++;
+                d.salaryDirty = true;
+                if (!cfg().getBoolean("salary.quiet-when-stored", false)) {
+                    plugin.messages().send(p, "salary.stored", Placeholders.of("money", nexus.economy().format(d.salaryStored)));
+                }
+            } else {
+                plugin.messages().send(p, "salary.paid", Placeholders.of("money", nexus.economy().format(total)));
+            }
         }
+    }
+
+    /** True when salaries wait to be claimed (the daily checklist or /jobs salary) instead of being paid out directly. */
+    public boolean salaryOnClaim() {
+        return cfg().getString("salary.delivery", "claim").equalsIgnoreCase("claim");
+    }
+
+    /** Salary waiting to be claimed. */
+    public double storedSalary(UUID uuid) {
+        PlayerJobs d = cache.get(uuid);
+        return d == null ? 0 : Math.floor(d.salaryStored * 100) / 100.0;
+    }
+
+    /** Pays out the stored salary. Returns the amount paid (0 when there was none or the payment failed). */
+    public double claimSalary(Player player, boolean report) {
+        PlayerJobs d = cache.get(player.getUniqueId());
+        if (d == null || handedOver) {
+            return 0;
+        }
+        double amount = Math.floor(d.salaryStored * 100) / 100.0;
+        if (amount <= 0) {
+            if (report) {
+                plugin.messages().send(player, "salary.none");
+            }
+            return 0;
+        }
+        EconomyResult r = nexus.economy().deposit(player, amount);
+        if (!r.success()) {
+            plugin.getLogger().warning("Could not pay the stored salary of " + amount + " to " + player.getUniqueId() + ": " + r.error());
+            return 0;
+        }
+        d.salaryStored = Math.max(0, d.salaryStored - amount);
+        d.salaryIntervals = 0;
+        d.salaryDirty = true;
+        save(player.getUniqueId());
+        if (report) {
+            plugin.messages().send(player, "salary.claimed", Placeholders.of("money", nexus.economy().format(amount)));
+        }
+        return amount;
     }
 
     /** Gives the potion effects of the player's jobs (refreshed by a timer). */

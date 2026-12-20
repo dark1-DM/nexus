@@ -21,6 +21,10 @@
 #    perks:                     potion effects from a level on: { level, effect, amplifier (0 = level I) }
 #    rewards:                   at a level ("10") or every N levels ("every-5"): money, items, commands,
 #                               permissions (LuckPerms), xp, display lines for the menu
+#
+#  Balance rule: the drop of a block sells in NexusShop as well, so the job pays only for the work, about a quarter
+#  of what the drop sells for at most. tools/economy-sim checks this for every action in this file:
+#  python3 tools/economy-sim/simulate.py --check
 # ============================================================
 
 jobs:
@@ -30,12 +34,12 @@ jobs:
     description: ["<gray>Mine stone and ores underground."]
     income-bonus-per-level: 1.0
     actions:
-      - { type: BLOCK_BREAK, targets: [STONE, DEEPSLATE, ANDESITE, DIORITE, GRANITE, TUFF, CALCITE, NETHERRACK, BLACKSTONE, BASALT, END_STONE], money: 0.05, xp: 0.5 }
-      - { type: BLOCK_BREAK, targets: [COAL_ORE, DEEPSLATE_COAL_ORE, COPPER_ORE, DEEPSLATE_COPPER_ORE, NETHER_QUARTZ_ORE], money: 1, xp: 4 }
-      - { type: BLOCK_BREAK, targets: [IRON_ORE, DEEPSLATE_IRON_ORE, NETHER_GOLD_ORE, REDSTONE_ORE, DEEPSLATE_REDSTONE_ORE], money: 2, xp: 7 }
-      - { type: BLOCK_BREAK, targets: [GOLD_ORE, DEEPSLATE_GOLD_ORE, LAPIS_ORE, DEEPSLATE_LAPIS_ORE], money: 3, xp: 10 }
-      - { type: BLOCK_BREAK, targets: [DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE, EMERALD_ORE, DEEPSLATE_EMERALD_ORE], money: 10, xp: 25 }
-      - { type: BLOCK_BREAK, targets: [ANCIENT_DEBRIS], money: 25, xp: 50 }
+      - { type: BLOCK_BREAK, targets: [STONE, DEEPSLATE, ANDESITE, DIORITE, GRANITE, TUFF, CALCITE, NETHERRACK, BLACKSTONE, BASALT, END_STONE], money: 0.03, xp: 0.5 }
+      - { type: BLOCK_BREAK, targets: [COAL_ORE, DEEPSLATE_COAL_ORE, COPPER_ORE, DEEPSLATE_COPPER_ORE, NETHER_QUARTZ_ORE], money: 0.25, xp: 4 }
+      - { type: BLOCK_BREAK, targets: [IRON_ORE, DEEPSLATE_IRON_ORE, NETHER_GOLD_ORE, REDSTONE_ORE, DEEPSLATE_REDSTONE_ORE], money: 0.6, xp: 7 }
+      - { type: BLOCK_BREAK, targets: [GOLD_ORE, DEEPSLATE_GOLD_ORE, LAPIS_ORE, DEEPSLATE_LAPIS_ORE], money: 1, xp: 10 }
+      - { type: BLOCK_BREAK, targets: [DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE, EMERALD_ORE, DEEPSLATE_EMERALD_ORE], money: 3, xp: 25 }
+      - { type: BLOCK_BREAK, targets: [ANCIENT_DEBRIS], money: 8, xp: 50 }
     perks:
       - { level: 15, effect: haste, amplifier: 0 }
       - { level: 40, effect: haste, amplifier: 1 }
@@ -49,10 +53,10 @@ jobs:
     description: ["<gray>Harvest grown crops and breed animals."]
     income-bonus-per-level: 1.0
     actions:
-      - { type: HARVEST, targets: [WHEAT, CARROTS, POTATOES, BEETROOTS], money: 0.4, xp: 2 }
-      - { type: HARVEST, targets: [NETHER_WART, COCOA, SWEET_BERRY_BUSH], money: 0.5, xp: 2 }
-      - { type: BLOCK_BREAK, targets: [MELON, PUMPKIN], money: 0.6, xp: 3 }
-      - { type: BLOCK_BREAK, targets: [SUGAR_CANE, CACTUS, BAMBOO], money: 0.1, xp: 0.5 }
+      - { type: HARVEST, targets: [WHEAT, CARROTS, POTATOES, BEETROOTS], money: 0.15, xp: 2 }
+      - { type: HARVEST, targets: [NETHER_WART, COCOA, SWEET_BERRY_BUSH], money: 0.2, xp: 2 }
+      - { type: BLOCK_BREAK, targets: [MELON, PUMPKIN], money: 0.2, xp: 3 }
+      - { type: BLOCK_BREAK, targets: [SUGAR_CANE, CACTUS, BAMBOO], money: 0.05, xp: 0.5 }
       - { type: BREED, money: 1.5, xp: 5 }
     perks:
       - { level: 20, effect: saturation, amplifier: 0 }
@@ -109,7 +113,7 @@ jobs:
     description: ["<gray>Chop down trees."]
     income-bonus-per-level: 1.0
     actions:
-      - { type: BLOCK_BREAK, targets: ["*_LOG", "*_STEM", "*_WOOD", "*_HYPHAE"], money: 0.4, xp: 2 }
+      - { type: BLOCK_BREAK, targets: ["*_LOG", "*_STEM", "*_WOOD", "*_HYPHAE"], money: 0.15, xp: 2 }
       - { type: BLOCK_BREAK, targets: ["*_LEAVES"], money: 0.02, xp: 0.1 }
     perks:
       - { level: 15, effect: haste, amplifier: 0 }

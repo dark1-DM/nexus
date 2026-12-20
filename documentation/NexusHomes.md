@@ -18,6 +18,17 @@ Put `NexusHomes-1.0.0.jar` in `plugins/` next to `NexusCore-1.0.0.jar` and resta
   single-tap options menu, which has a Teleport button.
 - Teleports use the NexusCore warm-up (don't move or take damage), a safety check and a cooldown.
 
+## Buying more homes and teleport fees
+
+- `/homes buy` (or the emerald button in the menu) buys one more home slot. The prices are the list `slots.prices`
+  (default 2000, 5000, 10000, 20000, 40000, 80000): the first purchase costs the first price, the next one the second, and
+  so on. Once the list is used up no more slots can be bought. Bought slots are added to the limit from permissions and
+  stay with the player. They are paid through the money journal, so a crash can't take the money without giving the slot.
+- `teleport.cost` (default 10) is charged after a successful `/home`. Nothing is taken when the teleport is cancelled.
+  `nexushomes.bypass.cost` teleports for free.
+- Both need an economy. Without one the prices are ignored and nothing is charged. Set the prices to `[]` and `0` to
+  turn them off.
+
 ## Per-world rules
 
 - `homes.world-limits` limits how many homes a player may have **in one world**, on top of the overall limit, e.g.
@@ -46,6 +57,7 @@ All names and aliases can be changed or disabled in `config.yml` under `commands
 | `/homes set [name]` | `create` | `nexushomes.command.set` | Sets a home where you stand (default name `home`). |
 | `/homes delete <home>` | `del`, `remove` | `nexushomes.command.delete` | Deletes a home. |
 | `/homes rename <home> <new>` | | `nexushomes.command.rename` | Renames a home. |
+| `/homes buy` | | `nexushomes.command.buy` | Buys the next home slot. |
 | `/homes tp <home>` | `teleport`, `go` | `nexushomes.command.tp` | Teleports to a home. |
 | `/homes icon <home>` | | `nexushomes.command.icon` | Opens the icon picker for a home. |
 | `/homes list [player]` | | `nexushomes.command.list` (+ `nexushomes.admin.others` for a player) | Lists homes in chat. Works from the console. |
@@ -94,7 +106,11 @@ homes:
   default-icon: RED_BED
   world-limits: {}              # e.g. { world_nether: 1, world_the_end: 1 }
 
+slots:
+  prices: [2000, 5000, 10000, 20000, 40000, 80000]   # price of each extra home slot, in order ([] = not for sale)
+
 teleport:
+  cost: 10                      # charged after a successful /home (0 = free)
   delay-seconds: -1             # -1 = NexusCore's teleport.delay-seconds
   cooldown-seconds: 5
   cancel-on-move: true
