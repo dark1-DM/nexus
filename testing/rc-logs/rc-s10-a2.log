@@ -1,0 +1,5 @@
+PASS [talents respec rules] a normal player buys a rank
+PASS [talents respec rules] the first respec is free
+PASS [talents respec rules] the second respec is held back by cooldown or cost
+PASS [talents respec rules] the points were not refunded by the refused respec
+4/4 passed

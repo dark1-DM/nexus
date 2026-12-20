@@ -1,0 +1,13 @@
+# NexusTalents config. Trees live in trees.yml; points come from commands, rewards or other plugins.
+respec:
+  cost: 500            # money for a respec after the free uses are gone
+  cost-per-point: 0    # added per spent point
+  cooldown-hours: 24   # between paid respecs
+  free-uses: 1         # respecs that cost nothing and ignore the cooldown
+  confirm: true        # ask before resetting from the menu
+
+commands:
+  talents:
+    enabled: true
+    name: talents
+    aliases: [talent, tree]

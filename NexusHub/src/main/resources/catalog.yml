@@ -200,6 +200,24 @@ entries:
     - "/shop search <text> finds an item in every category."
     tips: []
     needs: []
+  store:
+    plugin: NexusStore
+    category: economy
+    icon: SUNFLOWER
+    name: Coin store
+    summary: Spend coins on ranks, keys and more.
+    command: store
+    permission: nexusstore.use
+    what:
+    - The coin store sells ranks, crate keys, items and extras for coins, a premium currency kept apart from normal money.
+    how:
+    - "/store opens the categories. Click a product to see the price, then confirm to buy it."
+    - "/coins shows how many coins you have."
+    - "/store history lists what you bought."
+    - A product with a limit can only be bought that many times. Items are delivered straight to your inventory.
+    tips: []
+    needs:
+    - NexusEconomy
   auction:
     plugin: NexusAuction
     category: economy
@@ -1095,5 +1113,120 @@ entries:
     - Box-shaped portals with permissions, cooldowns and effects.
     how:
     - "/portal opens the editor."
+    tips: []
+    needs: []
+  bosses:
+    plugin: NexusBosses
+    category: combat
+    icon: WITHER_SKELETON_SKULL
+    name: Bosses
+    summary: Fight bosses and share the rewards.
+    command: boss
+    permission: nexusbosses.use
+    what:
+    - Bosses have phases and warn you before their big attacks. Damage you deal counts towards your place in the ranking.
+    how:
+    - "/boss list shows the bosses and when they come back."
+    - "/boss rank shows who did the most damage to the current boss."
+    - Rewards are paid once to everyone who took part enough.
+    tips:
+    - Hitting a boss only to leech a reward does not count; the ranking checks that you really fight.
+    needs: []
+  dungeons:
+    plugin: NexusDungeons
+    category: combat
+    icon: IRON_BARS
+    name: Dungeons
+    summary: Clear a dungeon with your party.
+    command: dungeon
+    permission: nexusdungeons.use
+    what:
+    - Every run builds a new dungeon from rooms, in a world of its own, with a boss at the end.
+    how:
+    - "/dungeon create starts a run. Others join and use /dungeon ready."
+    - "/dungeon records shows the fastest runs."
+    - "/dungeon revive brings back a fallen party member if you have the means."
+    tips:
+    - Some dungeons need a key. /dungeon keys shows what you have.
+    needs: []
+  duels:
+    plugin: NexusDuels
+    category: combat
+    icon: CROSSBOW
+    name: Duels
+    summary: Fight one other player, with a wager if you like.
+    command: duel
+    permission: nexusduels.use
+    what:
+    - Best-of matches in arenas. Wagers are held safely until the match ends.
+    how:
+    - "/duel <player> [wager] [best-of] sends a challenge."
+    - "/duel accept or /duel deny answers one."
+    - "/duel top shows the ladder, /duel spectate <player> lets you watch."
+    tips: []
+    needs: []
+  graves:
+    plugin: NexusGraves
+    category: life
+    icon: MOSSY_COBBLESTONE
+    name: Graves
+    summary: Your items wait for you where you died.
+    command: grave
+    permission: nexusgraves.use
+    what:
+    - When you die, a grave keeps your items and experience. You can loot it first; later others can, and it expires in the end.
+    how:
+    - "/grave list shows your graves."
+    - "/grave track points you to one."
+    - "/grave open opens a grave you can reach."
+    tips: []
+    needs: []
+  mentors:
+    plugin: NexusMentors
+    category: social
+    icon: LANTERN
+    name: Mentors
+    summary: Get help from an experienced player.
+    command: mentor
+    permission: nexusmentors.use
+    what:
+    - New players are paired with a mentor. The mentor is rewarded for what you reach.
+    how:
+    - "/mentor request asks for a mentor, /mentor browse shows who is available."
+    - "/mentor apply is for experienced players who want to help."
+    - "/mentor chat <message> talks in the private pair chat."
+    tips:
+    - Staff can read pair chats, to keep them safe.
+    needs: []
+  relationships:
+    plugin: NexusRelationships
+    category: social
+    icon: PINK_TULIP
+    name: Partners
+    summary: Pair up with a friend.
+    command: partner
+    permission: nexusrelationships.use
+    what:
+    - One partner per player. A couple shares a home, can teleport to each other and earns a small reward for time together.
+    how:
+    - "/partner propose <friend> asks, /partner accept <player> says yes."
+    - "/partner home and /partner tp take you to your partner."
+    - "/partner divorce ends it."
+    tips: []
+    needs: []
+  talents:
+    plugin: NexusTalents
+    category: progress
+    icon: AMETHYST_SHARD
+    name: Talents
+    summary: Spend points on talent trees.
+    command: talents
+    permission: nexustalents.use
+    what:
+    - Points buy ranks of nodes in a tree. The effects stay until you respec.
+    how:
+    - "/talents opens the trees."
+    - "/talents spend <tree> <node> buys a rank."
+    - "/talents respec gives your points back."
     tips: []
     needs: []

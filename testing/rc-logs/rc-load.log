@@ -1,0 +1,76 @@
+idle mspt { avg5: 0.4, max5: 0.9, avg60: 1.6, max60: 54.5 }
+joined 40 of 40
+  mspt {"avg5":23.6,"max5":71.4,"avg60":25.5,"max60":1641.7} tps 19.4 actions 661
+  mspt {"avg5":23.1,"max5":52.2,"avg60":32,"max60":1641.7} tps 19.4 actions 1168
+  mspt {"avg5":24.7,"max5":60.5,"avg60":26.9,"max60":144.5} tps 20 actions 1661
+  mspt {"avg5":22.8,"max5":53.6,"avg60":23.5,"max60":79.7} tps 20 actions 2158
+  mspt {"avg5":20.5,"max5":57.7,"avg60":23,"max60":67.8} tps 20 actions 2642
+  mspt {"avg5":20,"max5":80.6,"avg60":22,"max60":80.6} tps 20 actions 3150
+  mspt {"avg5":19.8,"max5":54.5,"avg60":21.2,"max60":80.6} tps 20 actions 3616
+  mspt {"avg5":17.7,"max5":42.3,"avg60":20.3,"max60":80.6} tps 20 actions 4099
+  mspt {"avg5":17.4,"max5":59.5,"avg60":19.5,"max60":80.6} tps 20 actions 4587
+  mspt {"avg5":14.2,"max5":35.3,"avg60":17.9,"max60":59.5} tps 20 actions 5059
+  mspt {"avg5":12.6,"max5":41.8,"avg60":15.8,"max60":59.5} tps 20 actions 5565
+  mspt {"avg5":11.1,"max5":34.7,"avg60":13.8,"max60":59.5} tps 20 actions 6058
+  mspt {"avg5":11.5,"max5":33.8,"avg60":12.5,"max60":55.6} tps 20 actions 6554
+  mspt {"avg5":12.4,"max5":25.6,"avg60":12,"max60":55.6} tps 20 actions 7042
+  mspt {"avg5":13.3,"max5":38.2,"avg60":11.9,"max60":58.4} tps 20 actions 7539
+  mspt {"avg5":16.1,"max5":66.3,"avg60":12.8,"max60":66.3} tps 20 actions 7993
+{
+ "bots": 40,
+ "seconds": 300,
+ "idle": {
+  "avg5": 0.4,
+  "max5": 0.9,
+  "avg60": 1.6,
+  "max60": 54.5
+ },
+ "owners": {
+  "idle": 439,
+  "server": 130,
+  "nexus": 11
+ },
+ "tpsSeen": [
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20,
+  20
+ ],
+ "samples": 580,
+ "dbOnMain": 0,
+ "nexusOnMain": 11,
+ "stats": {
+  "joined": 40,
+  "joinFail": 0,
+  "kicked": 0,
+  "dropped": 0,
+  "actions": 9198,
+  "actionErrors": 0,
+  "noMenu": 3,
+  "noMenuBy": {
+   "homes": 1,
+   "ah": 1,
+   "shop": 1
+  },
+  "buys": 531,
+  "pays": 506
+ }
+}
+PASS load: all 40 players joined and none were kicked or dropped
+PASS load: players did a lot (actions, shop buys, payments)
+FAIL load: every menu opened (no timeouts)  -- 3
+PASS load: average tick time stays under the 50 ms a tick may take at 20 TPS
+PASS load: TPS (1-minute average, after the join wave) stays at 19.5 or more
+PASS load: main thread sampled often enough
+PASS load: no database or network call ever seen on the main thread
+PASS load: Nexus code is on the main thread in under 10% of samples
+PASS load: no errors or warnings from Nexus
+== performance: 8/9 passed

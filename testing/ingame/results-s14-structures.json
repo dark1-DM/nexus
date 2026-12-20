@@ -1,0 +1,32 @@
+[
+ {
+  "section": "structures",
+  "name": "area is empty before placing",
+  "ok": true,
+  "detail": "{}"
+ },
+ {
+  "section": "structures",
+  "name": "placing old_shrine put blocks in the world",
+  "ok": true,
+  "detail": "683"
+ },
+ {
+  "section": "structures",
+  "name": "nearby lists the placement",
+  "ok": true,
+  "detail": "STRUCTURES » Structures within 50 blocks:\n- #4 old_shrine at 196 -61 196 (0 blocks, placed)"
+ },
+ {
+  "section": "structures",
+  "name": "shrine altar point of interest is indexed",
+  "ok": true,
+  "detail": "- Old Shrine (structure:old_shrine, 0 blocks)\n- Shrine altar (poi:old_shrine:altar, 0 blocks)"
+ },
+ {
+  "section": "structures",
+  "name": "undo restores the area exactly (same block counts as before placing)",
+  "ok": true,
+  "detail": "before {\"dirt\":392,\"grass_block\":196} after {\"dirt\":392,\"grass_block\":196}"
+ }
+]

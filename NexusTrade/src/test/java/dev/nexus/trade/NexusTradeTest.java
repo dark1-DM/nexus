@@ -47,6 +47,7 @@ class NexusTradeTest {
         core.economy().setProvider(economy);
         plugin = MockBukkit.load(NexusTrade.class);
         trade = plugin.trade();
+        trade.settler().saver = p -> { }; // MockBukkit cannot write player data
         dev.nexus.menus.NexusMenus.service().configure(0, "");
         config("trade.request-cooldown-seconds", 0);
     }
@@ -494,10 +495,17 @@ class NexusTradeTest {
         trade.setMoney(bob, 10);
         economy.failDepositsFor = alice.getUniqueId(); // Alice can't receive Bob's 10
         finishTrade(alice, bob);
-        assertEquals(2, countOf(alice, Material.DIAMOND));
+        assertEquals(2, countOf(alice, Material.DIAMOND), "the items go back at once");
         assertEquals(0, countOf(bob, Material.DIAMOND));
-        assertEquals(50.0, economy.getBalance(bob), 0.001, "bob got the money back (the 25 he received were taken again)");
+        // the refund to Alice is refused too, so the money stays in escrow instead of being lost
+        assertEquals(1, trade.settler().unfinishedCount());
         economy.failDepositsFor = null;
+        assertEquals(1, trade.settler().recoverAll(), "the next recovery pass pays everybody back");
+        assertEquals(50.0, economy.getBalance(bob), 0.001);
+        assertEquals(50.0, economy.getBalance(alice), 0.001);
+        assertEquals(0.0, economy.getBalance(org.bukkit.Bukkit.getOfflinePlayer(TradeSettler.ESCROW)), 0.001, "escrow is empty again");
+        assertEquals(0, trade.settler().unfinishedCount());
+        assertEquals(0, trade.completedCount());
     }
 
     @Test

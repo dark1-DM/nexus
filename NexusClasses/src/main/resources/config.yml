@@ -1,0 +1,48 @@
+# NexusClasses config. The classes themselves are in classes.yml.
+disabled-worlds: []
+loadout-slots: 3                 # active abilities a player can carry (1-5)
+swap-lock-seconds: 20            # after choosing a class, abilities stay locked this long (stops class juggling mid-fight)
+switch-cooldown-hours: 24        # wait between class changes; 0 = no wait
+block-switch-in-combat: true     # needs NexusCombat
+spec-change-cost: 500            # money for changing an already chosen specialisation
+save-interval-seconds: 120       # XP between level-ups is kept in memory and written at this interval and on quit
+
+xp:
+  base: 100                      # XP for level 1 -> 2
+  growth: 1.15                   # every next level needs this much more
+  sources:                       # XP per progress event; amounts are multiplied by the event amount
+    MOB_KILL: 4
+    PLAYER_KILL: 20
+    DAMAGE_DEALT: 0.15
+    DAMAGE_TAKEN: 0.05
+    BLOCK_BREAK: 0.1
+    ABILITY_CAST: 2
+  role-bonus:                    # multiplier on a source for one role
+    tank:
+      DAMAGE_TAKEN: 3.0
+    healer:
+      ABILITY_CAST: 2.0
+    damage:
+      DAMAGE_DEALT: 1.3
+
+ability-power-per-level: 0.02    # ability damage and healing grow by this fraction per class level
+
+caps:
+  damage-multiplier: 1.5         # the melee multiplier of a class (with proficiency penalty) never goes above this
+  ability-damage: 14             # health points one ability can deal
+  heal: 12                       # health points one ability can heal
+  attributes:                    # largest absolute value a class can add to an attribute
+    max_health: 14
+    armor: 8
+    movement_speed: 0.04
+    attack_damage: 5
+
+wand:
+  material: BLAZE_ROD
+  name: "<#9d8cff>Ability Focus"
+
+commands:
+  class:
+    enabled: true
+    name: class
+    aliases: [classes]

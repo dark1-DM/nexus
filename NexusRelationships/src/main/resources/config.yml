@@ -1,0 +1,29 @@
+# NexusRelationships settings. Texts are in messages.yml, menus in menus.yml.
+commands:
+  partner:
+    enabled: true
+    name: partner
+    aliases: [marry, couple]
+
+proposal-expire-hours: 24     # an unanswered proposal falls away
+max-pending-per-player: 5     # proposals waiting for one player
+max-pending-sent: 3           # proposals one player can have out
+after-decline-hours: 24       # the sender cannot propose to the same player again for this long
+divorce-cooldown-days: 3      # both can not start a new relationship for this long
+
+teleport:
+  enabled: true
+  cooldown-seconds: 60        # the warm-up and safety of the server teleport settings apply as well
+
+kiss-cooldown-seconds: 300
+
+perks:                        # paid to both while they are really together; alt accounts gain nothing from it
+  enabled: true
+  radius: 24                  # blocks, same world
+  minutes-together: 10        # minutes within the radius for one payment
+  daily-cap: 3                # payments per couple and day
+  min-age-hours: 24           # the relationship has to be this old
+  block-same-address: true    # no payment when both connect from the same address
+  reward:
+    xp: 60
+    money: 100

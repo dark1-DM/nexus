@@ -1,0 +1,22 @@
+name: NexusForge
+version: '${project.version}'
+main: dev.nexus.forge.NexusForge
+api-version: '26.3'
+description: Upgrades, quality, reforging, sockets, set bonuses, salvage and repair for weapons and armour.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus, NexusItems]
+softdepend: [NexusEconomy, NexusEnchants, NexusLoot]
+
+permissions:
+  nexusforge.use:
+    description: Open the forge, socket gems, salvage and repair.
+    default: true
+  nexusforge.upgrade:
+    description: Upgrade items.
+    default: true
+  nexusforge.reforge:
+    description: Reroll modifiers.
+    default: true
+  nexusforge.admin:
+    description: Hand out gems and charms, read the forge log, reload.
+    default: op

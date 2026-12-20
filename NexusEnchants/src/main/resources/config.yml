@@ -1,0 +1,55 @@
+# NexusEnchants config. The enchantments themselves are in enchants.yml.
+disabled-worlds: []
+
+limits:
+  per-item: 4              # custom enchantments one item can carry; vanilla enchantments do not count
+
+anvil:
+  base-cost: 2             # level cost of combining a book with an item: base + per-level * resulting level
+  cost-per-level: 3
+
+grindstone:
+  strip: true              # the grindstone removes custom enchantments like it removes vanilla ones
+
+table:
+  chance: [0.05, 0.15, 0.30]   # chance per enchanting table button (top, middle, bottom) to add one custom enchantment
+
+caps:
+  lifesteal-per-hit: 4     # health points
+  reflect-fraction: 0.5    # all worn pieces together
+  scholar-percent: 200
+
+smelter:
+  sources: [RAW_IRON, RAW_GOLD, RAW_COPPER, SAND, RED_SAND, COBBLESTONE]
+
+worn:
+  interval-ticks: 40
+  effect-ticks: 100
+
+rarities:
+  common:
+    color: "<#9AA4B2>"
+  uncommon:
+    color: "<#5CE1A0>"
+  rare:
+    color: "<#4F8CFF>"
+  epic:
+    color: "<#9d8cff>"
+  legendary:
+    color: "<#FFB84D>"
+
+display:
+  line: "<rarity_color><name> <level>"
+
+book:
+  name: "<rarity_color><name> <level> <gray>Book"
+  lore:
+    - "<gray><description>"
+    - ""
+    - "<dark_gray>Combine with an item on an anvil."
+
+commands:
+  enchants:
+    enabled: true
+    name: enchants
+    aliases: [customenchants]

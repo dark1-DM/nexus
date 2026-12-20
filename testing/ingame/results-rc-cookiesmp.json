@@ -1,0 +1,212 @@
+[
+ {
+  "section": "scoreboard",
+  "name": "the sidebar is drawn on join",
+  "ok": true,
+  "detail": "{\"title\":\"NEXUS\",\"lines\":[\"                    \",\"Player Alice\",\"Rank Member\",\"Balance $100.00\",\"\",\"Kills 0| Deaths 0\",\"Streak 0\",\"Playtime 9s\",\"\",\"Online 2/60\"]}"
+ },
+ {
+  "section": "scoreboard",
+  "name": "the sidebar title is the layout title",
+  "ok": true,
+  "detail": "NEXUS"
+ },
+ {
+  "section": "scoreboard",
+  "name": "the tab header carries the player name",
+  "ok": true,
+  "detail": "NEXUS\nWelcome, Alice"
+ },
+ {
+  "section": "scoreboard",
+  "name": "/sb toggle sidebar removes the sidebar",
+  "ok": true,
+  "detail": "nullBOARD » Sidebar is off."
+ },
+ {
+  "section": "scoreboard",
+  "name": "toggling again brings it back",
+  "ok": true,
+  "detail": "BOARD » Sidebar is off."
+ },
+ {
+  "section": "scoreboard",
+  "name": "/sb which names a layout",
+  "ok": true,
+  "detail": "BOARD » Alice gets the layout default."
+ },
+ {
+  "section": "holograms",
+  "name": "/holo create answers",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "holograms",
+  "name": "a text display appears for the viewer",
+  "ok": true,
+  "detail": "sheep,sheep,sheep,sheep,chicken,chicken,chicken,chicken,player,donkey,donkey,bat,zombie,bat,bat,enderman,enderman,spider,skeleton,skeleton,glow_squid,glow_squid,glow_squid,glow_squid,glow_squid,skeleton,sheep,sheep,sheep,sheep,chicken,chicken,chicken,chicken,chicken,chicken,donkey,donkey,chicken,chi"
+ },
+ {
+  "section": "holograms",
+  "name": "/holo addline adds a second display",
+  "ok": true,
+  "detail": "2"
+ },
+ {
+  "section": "holograms",
+  "name": "both lines are stored",
+  "ok": true,
+  "detail": "2"
+ },
+ {
+  "section": "holograms",
+  "name": "/holo hide takes it away from that player",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "section": "holograms",
+  "name": "/holo show brings it back",
+  "ok": true,
+  "detail": "2"
+ },
+ {
+  "section": "holograms",
+  "name": "/holo delete removes the displays",
+  "ok": true,
+  "detail": "3 -> 2"
+ },
+ {
+  "section": "npc",
+  "name": "a player NPC (mannequin) is spawned",
+  "ok": true,
+  "detail": "sheep,sheep,sheep,sheep,chicken,chicken,chicken,chicken,player,donkey,donkey,bat,zombie,bat,bat,enderman,enderman,spider,skeleton,skeleton,glow_squid,glow_squid,glow_squid,glow_squid,glow_squid,skeleton,sheep,sheep,sheep,sheep,chicken,chicken,chicken,chicken,chicken,chicken,donkey,donkey,chicken,chi"
+ },
+ {
+  "section": "npc",
+  "name": "a right click runs the message action",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "npc",
+  "name": "a left click runs the console action",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "npc",
+  "name": "a mob NPC (villager) is spawned",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "section": "npc",
+  "name": "a mob NPC stands still (AI off)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "npc",
+  "name": "/nexusnpc list shows both NPCs",
+  "ok": true,
+  "detail": "                     guide (player) trader (villager)                                     ✕ Close        "
+ },
+ {
+  "section": "npc",
+  "name": "deleting removes the villager from the world",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "npc",
+  "name": "the client no longer shows the villager",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "section": "portals",
+  "name": "the wand is in the inventory",
+  "ok": true,
+  "detail": "stone_sword,stone_pickaxe,stone_axe,bread,torch,blaze_rod"
+ },
+ {
+  "section": "portals",
+  "name": "the wand sets the first corner with a left click",
+  "ok": true,
+  "detail": "PORTAL » First corner set at 8 119 12.\nPORTAL » Second corner set at 9 121 14."
+ },
+ {
+  "section": "portals",
+  "name": "the wand sets the second corner with a right click",
+  "ok": true,
+  "detail": "PORTAL » First corner set at 8 119 12.\nPORTAL » Second corner set at 9 121 14."
+ },
+ {
+  "section": "portals",
+  "name": "/portal info shows the portal",
+  "ok": true,
+  "detail": "PORTAL » gate in world, 8 119 12 to 9 121 14, to world 0, 120, 12, permission -, cooldown 0s, warm-up "
+ },
+ {
+  "section": "portals",
+  "name": "Alice is no longer an operator, so the cooldown applies to her",
+  "ok": true,
+  "detail": "Unknown or incomplete command. See below for error\nportal reload<--[HERE]"
+ },
+ {
+  "section": "portals",
+  "name": "walking into the box teleports the player to the destination",
+  "ok": true,
+  "detail": "(1.2028027743929637, 120, 15.316703567317594)"
+ },
+ {
+  "section": "portals",
+  "name": "the portal message is shown",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "portals",
+  "name": "the portal command ran once",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "section": "portals",
+  "name": "the cooldown refuses a second use",
+  "ok": true,
+  "detail": "(11.403736307244445, 120, 13.49999997911982) 1 PORTAL » This portal is cooling down for another 26s."
+ },
+ {
+  "section": "leaderboards",
+  "name": "Alice has one kill",
+  "ok": true,
+  "detail": "TOP » Alice: 1 kills, 0 deaths, ratio 1.00, streak \nAB:⚔ In combat » 11s"
+ },
+ {
+  "section": "leaderboards",
+  "name": "Bob has one death",
+  "ok": true,
+  "detail": "TOP » Bob: 0 kills, 1 deaths, ratio 0.00, streak "
+ },
+ {
+  "section": "leaderboards",
+  "name": "/lb kills opens the ranking with Alice on top",
+  "ok": true,
+  "detail": " | | | | | | | | | |#1 Alice| | | | | | | | | | | | | | | | | | |✕ Close| | | | "
+ },
+ {
+  "section": "leaderboards",
+  "name": "the ranking hologram is created",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "leaderboards",
+  "name": "the stats are stored",
+  "ok": true,
+  "detail": "[[\"nexus_lb_stats\"]]"
+ }
+]

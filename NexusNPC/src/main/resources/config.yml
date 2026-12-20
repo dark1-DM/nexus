@@ -1,0 +1,26 @@
+# NexusNPC settings.
+look-range: 6                # NPCs that look at players turn towards the nearest one within this many blocks
+click-cooldown-ms: 400       # minimum time between two clicks of one player on NPCs
+
+# Menus an NPC action can open with "[menu] <name>". A name listed in dialogs.yml opens that dialog; otherwise the
+# command below is run as the player (the Nexus plugins open their menus through their commands).
+menu-commands:
+  shop: shop
+  auction: ah
+  homes: homes
+  warps: warps
+  kits: kit
+  crates: crate
+  quests: quests
+  rewards: rewards
+  skills: skills
+  jobs: jobs
+  cosmetics: cosmetics
+  guild: guild
+  bank: bank
+
+commands:
+  npc:
+    enabled: true
+    name: nexusnpc
+    aliases: [nnpc, npcs]

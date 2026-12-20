@@ -1,0 +1,117 @@
+# NexusPets menus. Never use '.' as an item key.
+stable:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>PETS</bold></gradient> <dark_gray>› <gray>Stable <dark_gray>(<page>/<pages>)"
+  permission: "nexuspets.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<#SMH#C>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'S':
+      action: slot
+      material: CHEST
+      name: "<#FFB84D>Buy a slot"
+      lore:
+        - "<gray>Slots: <white><used>/<limit>"
+        - "<gray>Next one costs <white><cost>"
+    'M':
+      action: mode
+      material: COMPASS
+      name: "<#4F8CFF>Mode: <white><mode>"
+      lore:
+        - "<gray>follow, defend or passive."
+        - "<gray>Click to change."
+    'H':
+      action: home
+      material: RED_BED
+      name: "<#FF6B6B>Send home"
+      lore:
+        - "<gray>Takes your pet in."
+  pet-item:
+    name: "<#9d8cff><bold><name>"
+    lore:
+      - "<gray><species> <dark_gray>(<rarity>)"
+      - "<gray>Level <white><level> <dark_gray>- <gray>XP <white><xp>"
+      - "<gray>Happiness <white><happiness>"
+      - "<state>"
+      - ""
+      - "<#4F8CFF>Left click: call or send home"
+      - "<#4F8CFF>Right click: open"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>You have no pets yet"
+
+pet:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>PET</bold></gradient> <dark_gray>› <gray><name>"
+  permission: "nexuspets.use"
+  layout:
+    - "a#######b"
+    - "#i#c#r#s#"
+    - "#m#x#e#d#"
+    - "b###B###C"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+    'c':
+      action: call
+      material: LIME_DYE
+      name: "<#5CE1A0>Call or send home"
+      lore:
+        - "<gray>State: <state>"
+    'r':
+      action: rename
+      material: NAME_TAG
+      name: "<#4F8CFF>Rename"
+      lore:
+        - "<gray>Type the new name in chat."
+    's':
+      action: skin
+      material: PAINTING
+      name: "<#4F8CFF>Change look"
+      lore:
+        - "<gray>Cycles through the looks you can use."
+    'm':
+      action: mode
+      material: COMPASS
+      name: "<#4F8CFF>Mode"
+      lore:
+        - "<gray>Click to switch between follow,"
+        - "<gray>defend and passive."
+    'e':
+      action: evolve
+      material: NETHER_STAR
+      name: "<#FFB84D>Evolve"
+      lore:
+        - "<gray>Evolution: <evolve>"
+        - "<gray>Costs <white><cost>"
+    'd':
+      action: release
+      material: BARRIER
+      name: "<#FF6B6B>Release"
+      lore:
+        - "<gray>Lets the pet go for good."
+    'x':
+      action: ability
+      material: BLAZE_POWDER
+      name: "<#FFB84D>Use ability"
+      lore:
+        - "<gray>Ability: <ability>"
+  info-item:
+    name: "<#9d8cff><bold><name>"
+    lore:
+      - "<gray><species> <dark_gray>(<rarity>)"
+      - "<gray>Level <white><level> <dark_gray>- <gray>XP <white><xp>"
+      - "<gray>Happiness <white><happiness>"
+      - "<state>"

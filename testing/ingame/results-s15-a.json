@@ -1,0 +1,176 @@
+[
+ {
+  "section": "farming",
+  "name": "seed item is handed out",
+  "ok": true,
+  "detail": "stone_sword,stone_pickaxe,stone_axe,bread,torch,carrot"
+ },
+ {
+  "section": "farming",
+  "name": "planting a tagged seed creates a crop",
+  "ok": true,
+  "detail": "carrots"
+ },
+ {
+  "section": "farming",
+  "name": "the plot is tracked in the database",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "section": "farming",
+  "name": "look shows the crop and its progress",
+  "ok": true,
+  "detail": "FARMING » Sweet carrot - 3% grown, quality 10, speed 100%"
+ },
+ {
+  "section": "farming",
+  "name": "vanilla crops stay untouched by the plugin",
+  "ok": true,
+  "detail": "1 -> 1"
+ },
+ {
+  "section": "farming",
+  "name": "random ticks do not grow a tracked crop beyond its clock",
+  "ok": true,
+  "detail": "age 2"
+ },
+ {
+  "section": "farming",
+  "name": "flowing water does not wash the crop away",
+  "ok": true,
+  "detail": "carrots"
+ },
+ {
+  "section": "farming",
+  "name": "slow crop planted",
+  "ok": true,
+  "detail": "wheat"
+ },
+ {
+  "section": "farming",
+  "name": "bone meal does not push a slow crop forward",
+  "ok": true,
+  "detail": "age 0"
+ },
+ {
+  "section": "farming",
+  "name": "both crops are tracked",
+  "ok": true,
+  "detail": "1 -> 2"
+ },
+ {
+  "section": "farming",
+  "name": "crop is ripe after its growth time",
+  "ok": true,
+  "detail": "age 7"
+ },
+ {
+  "section": "farming",
+  "name": "harvest of a ripe crop gives produce (yield 2-4)",
+  "ok": true,
+  "detail": "got 3"
+ },
+ {
+  "section": "farming",
+  "name": "harvest replants a fresh crop",
+  "ok": true,
+  "detail": "carrots 0"
+ },
+ {
+  "section": "farming",
+  "name": "tracked plot count unchanged after replant",
+  "ok": true,
+  "detail": "2 -> 2"
+ },
+ {
+  "section": "farming",
+  "name": "breaking an unripe crop gives no harvest",
+  "ok": true,
+  "detail": "at most the seed comes back"
+ },
+ {
+  "section": "farming",
+  "name": "breaking an unripe crop drops its database row",
+  "ok": true,
+  "detail": "2 -> 1"
+ },
+ {
+  "section": "farming",
+  "name": "farmland under a tracked crop is not trampled",
+  "ok": true,
+  "detail": "farmland / carrots"
+ },
+ {
+  "section": "mines",
+  "name": "mine can be created from two corners",
+  "ok": true,
+  "detail": "MINES » Corner 1 set.\n[Server: Teleported FarmerA to 309.500000, -55.000000, 309.500000]\nMINES » Corner 2 set.\nMINES » Mine testmine is refilling, so you were moved out.\nMINES » Mine testmine created and filling.\nMINES » Mine testmine is refilling, so you were moved out.\nAB:Discovered: Deep undergro"
+ },
+ {
+  "section": "mines",
+  "name": "new mine is filled with its block table",
+  "ok": true,
+  "detail": "[\"diorite\",\"andesite\",\"stone\",\"andesite\",\"stone\",\"stone\",\"stone\",\"stone\",\"stone\",\"stone\",\"stone\",\"stone\",\"stone\",\"stone\",\"stone\",\"iron_ore\",\"stone\",\"andesite\",\"stone\",\"stone\"]"
+ },
+ {
+  "section": "mines",
+  "name": "/mine info reports size and percent",
+  "ok": true,
+  "detail": "MINES » testmine - world world, table starter, 800 "
+ },
+ {
+  "section": "mines",
+  "name": "/mine list names the mine",
+  "ok": true,
+  "detail": "MINES » testmine - 0% mined, refill in by mining only"
+ },
+ {
+  "section": "mines",
+  "name": "iron_ore with a wooden pickaxe: refused as the tier table says",
+  "ok": true,
+  "detail": "iron_ore MINES » You need a pickaxe of tier 1 for this."
+ },
+ {
+  "section": "mines",
+  "name": "coal ore with the same wooden pickaxe is allowed",
+  "ok": true,
+  "detail": "air"
+ },
+ {
+  "section": "mines",
+  "name": "iron ore with a stone pickaxe is allowed",
+  "ok": true,
+  "detail": "air"
+ },
+ {
+  "section": "mines",
+  "name": "placing blocks in a mine is denied (no admin)",
+  "ok": true,
+  "detail": "air MINES » You cannot place blocks in a mine."
+ },
+ {
+  "section": "mines",
+  "name": "reset warns players inside",
+  "ok": true,
+  "detail": "MINES » Mine testmine is refilling, so you were moved out.\nMINES » Mine testmine is refilling."
+ },
+ {
+  "section": "mines",
+  "name": "player inside is moved out for the reset",
+  "ok": true,
+  "detail": "(305, -54, 305)"
+ },
+ {
+  "section": "mines",
+  "name": "mine is refilled after the reset",
+  "ok": true,
+  "detail": "[\"iron_ore\",\"stone\",\"diorite\",\"stone\",\"stone\",\"iron_ore\",\"stone\",\"stone\",\"stone\",\"stone\"]"
+ },
+ {
+  "section": "mines",
+  "name": "boost command is accepted",
+  "ok": true,
+  "detail": "Missing message: boost.on"
+ }
+]

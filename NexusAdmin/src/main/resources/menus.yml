@@ -36,12 +36,36 @@ menus:
       - "#Q#O#J#L#"
       - "#R#M#I#D#"
       - "##G#X#T##"
-      - "b##N#Z###a"
+      - "bS#Y#N#Za"
     items:
       '#': { preset: filler }
       'a': { preset: accent-purple }
       'b': { preset: accent-blue }
       'Z': { preset: close }
+      'S':
+        material: EMERALD
+        name: "<#FFB86B><bold>Coin store"
+        lore:
+          - "<gray>Products, prices and categories"
+          - "<gray>Edited in game, no files"
+          - ""
+          - "<#4F8CFF>Click to open the editor"
+        permission: "nexusadmin.section.store"
+        locked: { preset: filler }
+        requires: NexusStore
+        action: "run:store editor"
+      'Y':
+        material: GOLDEN_HELMET
+        name: "<#9D7BFF><bold>Roles"
+        lore:
+          - "<gray>Create roles, set permissions"
+          - "<gray>and give them to players"
+          - ""
+          - "<#4F8CFF>Click to open"
+        permission: "nexusadmin.section.roles"
+        locked: { preset: filler }
+        requires: NexusPermissions
+        action: "run:roles"
       'N':
         material: NETHER_STAR
         name: "<#7F5AF0><bold>Extensions"
@@ -390,6 +414,7 @@ menus:
       - "a###I###b"
       - "#G#T#M#L#"
       - "##S#H#R##"
+      - "#K#U#Q#C#"
       - "b##<#Z##a"
     items:
       '#': { preset: filler }
@@ -397,6 +422,34 @@ menus:
       'b': { preset: accent-blue }
       'Z': { preset: close }
       '<': { preset: back, unavailable: { preset: filler } }
+      'K':
+        material: SUNFLOWER
+        name: "<#FFB86B>Give coins"
+        lore: ["<gray>Asks for the player and the amount"]
+        prompts: [player, amount]
+        confirm: true
+        requires: NexusStore
+        action: "run:coins give {1} {2}"
+      'U':
+        material: ORANGE_DYE
+        name: "<#FF5C7A>Take coins"
+        lore: ["<gray>Asks for the player and the amount"]
+        prompts: [player, amount]
+        confirm: true
+        requires: NexusStore
+        action: "run:coins take {1} {2}"
+      'Q':
+        material: EMERALD
+        name: "<#5CE1A0>Coin store editor"
+        lore: ["<gray>Products and prices"]
+        requires: NexusStore
+        action: "run:store editor"
+      'C':
+        material: WRITABLE_BOOK
+        name: "<#7F5AF0>Coin purchases"
+        lore: ["<gray>Latest store purchases"]
+        requires: NexusStore
+        action: "run:store log"
       'I':
         material: GOLD_BLOCK
         name: "<#FFB86B><bold>Economy"

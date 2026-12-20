@@ -1,0 +1,108 @@
+# Catches and bait.
+#
+# fish.<id>:
+#   name, item (what the fish looks like), rarity (common, uncommon, rare, epic, legendary)
+#   weight: how often it is picked against the others that fit the cast
+#   size: {min, max} in centimetres; the weight in kg follows from the size
+#   value: money per fish when sold (scaled by size)
+#   biomes: parts of a biome name (ocean, river, swamp ...); empty = anywhere
+#   water: salt | fresh | any      time: day | night | any      weather: rain | clear | any
+#   seasons: needs NexusSeasons    min-depth: water blocks under the hook (up to 16)
+#   bait: {<bait id>: multiplier}  pick chance multiplier when that bait is in the off hand
+#   loot-table: a NexusLoot table rolled instead of an item (special catch)
+#   mob: an entity type that is pulled out of the water instead (special catch)
+fish:
+  sardine:
+    name: "Sardine"
+    item: COD
+    rarity: common
+    weight: 40
+    size: {min: 10, max: 22}
+    value: 4
+    water: salt
+  pike:
+    name: "Pike"
+    item: SALMON
+    rarity: common
+    weight: 35
+    size: {min: 40, max: 110}
+    value: 9
+    water: fresh
+  river_trout:
+    name: "River trout"
+    item: SALMON
+    rarity: uncommon
+    weight: 22
+    size: {min: 25, max: 60}
+    value: 14
+    biomes: [river]
+    bait: {worm: 2.0}
+  bluefin_tuna:
+    name: "Bluefin tuna"
+    item: COD
+    rarity: rare
+    weight: 8
+    size: {min: 120, max: 250}
+    value: 80
+    biomes: [ocean]
+    min-depth: 3
+    bait: {shrimp: 2.5}
+  moon_carp:
+    name: "Moon carp"
+    item: TROPICAL_FISH
+    rarity: epic
+    weight: 4
+    size: {min: 35, max: 70}
+    value: 150
+    time: night
+    water: fresh
+    bait: {glow_lure: 3.0}
+  storm_eel:
+    name: "Storm eel"
+    item: PUFFERFISH
+    rarity: epic
+    weight: 4
+    size: {min: 60, max: 140}
+    value: 140
+    weather: rain
+  golden_koi:
+    name: "Golden koi"
+    item: TROPICAL_FISH
+    rarity: legendary
+    weight: 1
+    size: {min: 50, max: 90}
+    value: 600
+    time: day
+    water: fresh
+    bait: {glow_lure: 2.0, worm: 1.5}
+  sunken_chest:
+    name: "Sunken chest"
+    item: COD
+    rarity: rare
+    weight: 3
+    loot-table: example-chest
+    min-depth: 4
+  drowned_hand:
+    name: "Drowned fisherman"
+    item: COD
+    rarity: rare
+    weight: 1.5
+    mob: DROWNED
+    time: night
+
+baits:
+  worm:
+    name: "Worm"
+    item: ROTTEN_FLESH
+    luck: 0.5
+    description: "Freshwater fish like it."
+  shrimp:
+    name: "Shrimp"
+    item: GLOW_BERRIES
+    luck: 0.5
+    description: "Good for the open sea."
+  glow_lure:
+    name: "Glow lure"
+    item: GLOWSTONE_DUST
+    luck: 1.5
+    description: "Strange fish are drawn to the light."

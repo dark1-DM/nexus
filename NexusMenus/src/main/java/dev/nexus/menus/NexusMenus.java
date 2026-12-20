@@ -9,9 +9,13 @@ import dev.nexus.core.message.MessageBundle;
 import dev.nexus.menus.bedrock.BedrockForms;
 import dev.nexus.menus.panel.AdminMenu;
 import dev.nexus.menus.panel.ModulesMenu;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * NexusMenus: the shared GUI framework of the Nexus ecosystem. Owns the menu click listener, the theme
@@ -31,6 +35,9 @@ public class NexusMenus extends JavaPlugin {
     private MessageBundle messages;
     private MenuListener listener;
     private BedrockForms forms;
+    private dev.nexus.menus.studio.MenuCustomizationStore studioStore;
+    private final dev.nexus.menus.studio.MenuRegistry studioRegistry = new dev.nexus.menus.studio.MenuRegistry();
+    private final Map<UUID, Map<String, dev.nexus.menus.studio.StudioSession>> studioSessions = new ConcurrentHashMap<>();
 
     /** The click listener and menu registry. Available once NexusMenus is enabled. */
     public static MenuListener service() {
@@ -97,15 +104,18 @@ public class NexusMenus extends JavaPlugin {
         config = nexus.configs().load(this, "config.yml");
         menus = nexus.configs().load(this, "menus.yml");
         messages = nexus.messages().load(this, "messages.yml");
+        studioStore = new dev.nexus.menus.studio.MenuCustomizationStore(getDataFolder().toPath(), getLogger());
+        studioStore.load();
         listener = new MenuListener(this);
         forms = new BedrockForms(this, nexus);
         applySettings();
         getServer().getPluginManager().registerEvents(listener, this);
+        getServer().getPluginManager().registerEvents(new dev.nexus.menus.studio.StudioListener(this), this);
         instance = this;
 
         NexusCommand core = nexus.coreCommand();
         if (core != null) {
-            core.addSub(SubCommand.of("menu").aliases("gui", "panel").permission(nexus.permissions().resolve("nexus.command.menu"))
+            core.addSub(SubCommand.of("menu").aliases("panel").permission(nexus.permissions().resolve("nexus.command.menu"))
                     .playerOnly().executes(ctx -> {
                         if (ctx.size() >= 1 && ctx.arg(0).equalsIgnoreCase("modules")) {
                             new ModulesMenu(this).open(ctx.player());
@@ -113,6 +123,10 @@ public class NexusMenus extends JavaPlugin {
                             new AdminMenu(this).open(ctx.player());
                         }
                     }).completes((sender, args) -> args.length == 1 ? List.of("modules") : List.of()));
+        }
+        if (core != null) {
+            core.addSub(SubCommand.of("gui").permission("nexus.menus.studio").playerOnly()
+                    .executes(this::studioCommand).completes(this::studioComplete));
         }
         nexus.modules().register(this, "menus", this::reload);
     }
@@ -129,6 +143,7 @@ public class NexusMenus extends JavaPlugin {
             NexusCommand core = nexus.coreCommand();
             if (core != null) {
                 core.removeSub("menu");
+                core.removeSub("gui");
             }
             nexus.modules().unregister(this);
         }
@@ -137,6 +152,7 @@ public class NexusMenus extends JavaPlugin {
 
     private void reload() {
         nexus.configs().reloadAll(this);
+        studioStore.load();
         messages.reload();
         applySettings();
         listener.refreshMenus(m -> true);
@@ -150,6 +166,152 @@ public class NexusMenus extends JavaPlugin {
                 menus.getString("sounds.error", "error"));
         GuiContext.layoutPresets(menus.getSection("layout-presets"));
         forms.configure(config.getSection("bedrock"));
+    }
+
+    // ------------------------------------------------------------------ GUI Studio
+
+    /** Server-owner customisations of menus (GUI Studio). */
+    public dev.nexus.menus.studio.MenuCustomizationStore studioStore() {
+        return studioStore;
+    }
+
+    /** The menus GUI Studio can edit. */
+    public dev.nexus.menus.studio.MenuRegistry studioRegistry() {
+        return studioRegistry;
+    }
+
+    /** The player's unsaved work on {@code entry}, or a new session started from the saved customisation. */
+    public dev.nexus.menus.studio.StudioSession studioSession(Player player, dev.nexus.menus.studio.MenuRegistry.Entry entry) {
+        return studioSessions.computeIfAbsent(player.getUniqueId(), id -> new ConcurrentHashMap<>())
+                .computeIfAbsent(entry.id(), id -> new dev.nexus.menus.studio.StudioSession(entry,
+                        studioStore.find(entry.plugin(), entry.path()).orElse(null)));
+    }
+
+    public void dropStudioSession(Player player, dev.nexus.menus.studio.MenuRegistry.Entry entry) {
+        Map<String, dev.nexus.menus.studio.StudioSession> mine = studioSessions.get(player.getUniqueId());
+        if (mine != null) {
+            mine.remove(entry.id());
+        }
+    }
+
+    public void dropStudioSessions(Player player) {
+        studioSessions.remove(player.getUniqueId());
+    }
+
+    private void studioCommand(dev.nexus.core.command.CommandContext ctx) {
+        Player player = ctx.player();
+        if (ctx.size() == 0) {
+            if (studioRegistry.entries().isEmpty()) {
+                messages.send(player, "studio.no-menus");
+                return;
+            }
+            new dev.nexus.menus.studio.StudioPluginsMenu(this).open(player);
+            if (!studioStore.errors().isEmpty()) {
+                messages.send(player, "studio.errors-found", dev.nexus.core.message.Placeholders.of("count", studioStore.errors().size(),
+                        "files", String.join(", ", studioStore.errors().keySet())));
+            }
+            return;
+        }
+        String verb = ctx.arg(0).toLowerCase(java.util.Locale.ROOT);
+        if (verb.equals("import")) {
+            if (ctx.size() != 2) {
+                messages.send(player, "studio.usage");
+                return;
+            }
+            studioImport(player, ctx.arg(1));
+            return;
+        }
+        boolean restore = verb.equals("restore");
+        boolean export = verb.equals("export");
+        int offset = restore || export ? 1 : 0;
+        if (ctx.size() != offset + 2) {
+            messages.send(player, "studio.usage");
+            return;
+        }
+        String pluginName = ctx.arg(offset);
+        String menuName = ctx.arg(offset + 1);
+        var entry = studioRegistry.findLoose(pluginName, menuName);
+        if (entry.isEmpty()) {
+            messages.send(player, "studio.unknown-menu", dev.nexus.core.message.Placeholders.of("plugin", pluginName, "menu", menuName));
+            return;
+        }
+        if (export) {
+            var source = entry.get();
+            if (!studioStore.isCustomized(source.plugin(), source.path())) {
+                messages.send(player, "studio.not-customised", dev.nexus.core.message.Placeholders.of("menu", source.path()));
+                return;
+            }
+            getServer().getScheduler().runTaskAsynchronously(this, () -> {
+                try {
+                    String file = studioStore.export(source.plugin(), source.path());
+                    getServer().getScheduler().runTask(this, () ->
+                            messages.send(player, "studio.exported", dev.nexus.core.message.Placeholders.of("file", file)));
+                } catch (java.io.IOException | RuntimeException e) {
+                    getServer().getScheduler().runTask(this, () ->
+                            messages.send(player, "studio.export-failed", dev.nexus.core.message.Placeholders.of("reason", String.valueOf(e.getMessage()))));
+                }
+            });
+            return;
+        }
+        if (!restore) {
+            dev.nexus.menus.studio.StudioEditorMenu.open(this, player, entry.get(), null);
+            return;
+        }
+        var target = entry.get();
+        getServer().getScheduler().runTaskAsynchronously(this, () -> {
+            try {
+                studioStore.restore(target.plugin(), target.path(), 0);
+                getServer().getScheduler().runTask(this, () -> {
+                    dropStudioSession(player, target);
+                    messages.send(player, "studio.restored", dev.nexus.core.message.Placeholders.of("menu", target.path()));
+                });
+            } catch (java.io.IOException | RuntimeException e) {
+                getServer().getScheduler().runTask(this, () ->
+                        messages.send(player, "studio.restore-failed", dev.nexus.core.message.Placeholders.of("reason", String.valueOf(e.getMessage()))));
+            }
+        });
+    }
+
+    private void studioImport(Player player, String fileName) {
+        getServer().getScheduler().runTaskAsynchronously(this, () -> {
+            try {
+                var exported = studioStore.readExport(fileName);
+                var target = studioRegistry.find(exported.plugin(), exported.menu());
+                if (target.isEmpty()) {
+                    getServer().getScheduler().runTask(this, () -> messages.send(player, "studio.import-unknown-menu",
+                            dev.nexus.core.message.Placeholders.of("plugin", exported.plugin(), "menu", exported.menu())));
+                    return;
+                }
+                studioStore.save(exported.plugin(), exported.menu(), exported.customization());
+                getServer().getScheduler().runTask(this, () -> {
+                    dropStudioSession(player, target.get());
+                    messages.send(player, "studio.imported", dev.nexus.core.message.Placeholders.of("file", fileName, "menu", exported.menu()));
+                });
+            } catch (java.io.IOException | RuntimeException e) {
+                getServer().getScheduler().runTask(this, () ->
+                        messages.send(player, "studio.import-failed", dev.nexus.core.message.Placeholders.of("reason", String.valueOf(e.getMessage()))));
+            }
+        });
+    }
+
+    private List<String> studioComplete(org.bukkit.command.CommandSender sender, String[] args) {
+        if (args.length == 1) {
+            List<String> out = new java.util.ArrayList<>(studioRegistry.plugins());
+            out.addAll(List.of("restore", "export", "import"));
+            return out;
+        }
+        if (args[0].equalsIgnoreCase("import")) {
+            return args.length == 2 ? studioStore.exportNames() : List.of();
+        }
+        boolean verb = args[0].equalsIgnoreCase("restore") || args[0].equalsIgnoreCase("export");
+        int pluginIndex = verb ? 1 : 0;
+        if (args.length == pluginIndex + 1) {
+            return studioRegistry.plugins();
+        }
+        if (args.length == pluginIndex + 2) {
+            return studioRegistry.entries(args[pluginIndex]).stream().map(e -> e.path().substring(e.path().lastIndexOf('.') + 1)).toList();
+        }
+        return List.of();
     }
 
     public NexusAPI nexus() {

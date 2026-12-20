@@ -1,0 +1,124 @@
+# Alchemy content.
+#
+# ingredients.<id>: an item only this plugin makes (give it with /alchemy give <player> ingredient <id>)
+# qualities: in order from worst to best. duration multiplies the effect time, side-chance the chance of side effects.
+# potions.<id>:
+#   color, doses (per flask), sickness (points per dose),
+#   effects: any list of {type, amplifier, seconds}, no vanilla limits except the cap in config.yml
+#   side-effects: same, with a chance (0 to 1) on every dose
+#   aging: {minutes, bonus-ranks}   makes the flask usable in an aging barrel
+# recipes.<id>: ingredients are references:
+#   material:SUGAR      a plain vanilla item
+#   alchemy:moonpetal   an ingredient above
+#   farming:strawberry  a crop from NexusFarming (its quality tier lifts the potion)
+#   fishing:pike        a fish from NexusFishing
+#   The cauldron needs exactly these items, in these amounts.
+ingredients:
+  moonpetal:
+    name: "Moonpetal"
+    item: LILY_OF_THE_VALLEY
+  ember_dust:
+    name: "Ember dust"
+    item: BLAZE_POWDER
+  deep_salt:
+    name: "Deep salt"
+    item: PRISMARINE_CRYSTALS
+
+qualities:
+  poor: {name: "Poor", duration: 0.75, side-chance: 1.5}
+  normal: {name: "Normal", duration: 1.0, side-chance: 1.0}
+  fine: {name: "Fine", duration: 1.25, side-chance: 0.6}
+  superb: {name: "Superb", duration: 1.6, side-chance: 0.25}
+
+potions:
+  swiftness_draught:
+    name: "Swiftness draught"
+    color: "4FD2FF"
+    doses: 3
+    sickness: 1
+    effects:
+      a: {type: speed, amplifier: 3, seconds: 90}
+    side-effects:
+      a: {type: hunger, amplifier: 1, seconds: 20, chance: 0.15}
+  giants_vigour:
+    name: "Giant's vigour"
+    color: "FF8C42"
+    doses: 2
+    sickness: 2
+    effects:
+      a: {type: strength, amplifier: 2, seconds: 60}
+      b: {type: resistance, amplifier: 1, seconds: 60}
+    side-effects:
+      a: {type: slowness, amplifier: 1, seconds: 15, chance: 0.25}
+  night_eye:
+    name: "Night eye"
+    color: "7F5AF0"
+    doses: 4
+    sickness: 1
+    effects:
+      a: {type: night_vision, amplifier: 0, seconds: 240}
+  tide_breath:
+    name: "Tide breath"
+    color: "3DD6C6"
+    doses: 3
+    sickness: 1
+    effects:
+      a: {type: water_breathing, amplifier: 0, seconds: 300}
+      b: {type: dolphins_grace, amplifier: 0, seconds: 120}
+  strawberry_wine:
+    name: "Strawberry wine"
+    color: "B0305A"
+    doses: 3
+    sickness: 1
+    aging: {minutes: 20, bonus-ranks: 1}
+    effects:
+      a: {type: regeneration, amplifier: 1, seconds: 45}
+      b: {type: absorption, amplifier: 1, seconds: 120}
+    side-effects:
+      a: {type: nausea, amplifier: 0, seconds: 10, chance: 0.2}
+
+recipes:
+  swiftness_draught:
+    name: "Swiftness draught"
+    potion: swiftness_draught
+    seconds: 90
+    flasks: 3
+    ingredients:
+      "alchemy:ember_dust": 1
+      "material:SUGAR": 2
+      "material:NETHER_WART": 1
+  giants_vigour:
+    name: "Giant's vigour"
+    potion: giants_vigour
+    seconds: 150
+    flasks: 2
+    ingredients:
+      "alchemy:ember_dust": 2
+      "material:IRON_INGOT": 1
+      "material:GOLDEN_CARROT": 1
+  night_eye:
+    name: "Night eye"
+    potion: night_eye
+    seconds: 100
+    flasks: 3
+    ingredients:
+      "alchemy:moonpetal": 2
+      "material:GLOW_BERRIES": 2
+  tide_breath:
+    name: "Tide breath"
+    potion: tide_breath
+    seconds: 120
+    flasks: 3
+    ingredients:
+      "alchemy:deep_salt": 2
+      "material:KELP": 3
+  strawberry_wine:
+    name: "Strawberry wine"
+    potion: strawberry_wine
+    seconds: 120
+    flasks: 3
+    hidden: true
+    ingredients:
+      "farming:strawberry": 3
+      "material:SUGAR": 1
+      "alchemy:moonpetal": 1

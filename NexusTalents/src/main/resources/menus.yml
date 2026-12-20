@@ -1,0 +1,63 @@
+# NexusTalents menus. Node slots come from row/col in trees.yml, so rows 1-4 stay free.
+trees:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>TALENTS</bold></gradient> <dark_gray>› <gray>Trees <dark_gray>(<page>/<pages>)"
+  permission: "nexustalents.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<###C###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'C': {preset: close}
+  tree-item:
+    material: OAK_SAPLING
+    name: "<#9d8cff><bold><tree>"
+    lore: ["<gray>Points: <white><points> <dark_gray>(<pool>)", "<gray>Bought: <white><owned><dark_gray>/<max>", "", "<#5CE1A0>Click <gray>to open"]
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No talent trees set up"
+
+tree:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>TALENTS</bold></gradient> <dark_gray>› <gray><tree>"
+  permission: "nexustalents.use"
+  layout:
+    - "a#######b"
+    - "#########"
+    - "#########"
+    - "#########"
+    - "#########"
+    - "b#B#R#C#a"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back}
+    'C': {preset: close}
+    'R': {material: LAVA_BUCKET, name: "<#FF5C7A><bold>Respec", lore: ["<gray>Reset this tree and get", "<gray>the points back.", "", "<gray>Points left: <white><points>"], action: respec}
+  available-item:
+    material: PAPER
+    name: "<#5CE1A0><bold><name> <dark_gray>[<rank>/<max>]"
+    lore: ["<gray><description>", "", "<gray>Cost: <white><cost>", "<#5CE1A0>Click <gray>to buy a rank"]
+  unaffordable-item:
+    material: PAPER
+    name: "<#FFB84D><bold><name> <dark_gray>[<rank>/<max>]"
+    lore: ["<gray><description>", "", "<gray>Cost: <white><cost>", "<#FFB84D>Not enough points"]
+  locked-item:
+    material: BARRIER
+    name: "<#FF5C7A><bold><name> <dark_gray>[locked]"
+    lore: ["<gray><description>", "", "<gray>Needs: <white><requires>"]
+  owned-item:
+    material: PAPER
+    name: "<#4F8CFF><bold><name> <dark_gray>[<rank>/<max>]"
+    lore: ["<gray><description>", "", "<gray>Next rank: <white><cost>", "<#5CE1A0>Click <gray>to buy a rank"]
+  maxed-item:
+    material: PAPER
+    name: "<#9d8cff><bold><name> <dark_gray>[max]"
+    lore: ["<gray><description>", "", "<#9d8cff>Fully unlocked"]

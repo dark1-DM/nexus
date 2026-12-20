@@ -23,6 +23,11 @@ public final class NetworkStore {
     private final String presence;
     private final String transfers;
 
+    /** True when other servers can use the same database (anything but SQLite). */
+    public boolean shared() {
+        return db.type() != dev.nexus.core.database.DatabaseType.SQLITE;
+    }
+
     public NetworkStore(DatabaseService db) throws SQLException {
         this.db = db;
         this.servers = db.table("network_servers");

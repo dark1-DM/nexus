@@ -1,0 +1,57 @@
+[
+ {
+  "name": "multi: alpha sees both servers online",
+  "ok": true,
+  "detail": "SUB:Have fun, Alice!\nTITLE:Welcome\nWelcome to the server, Alice! Type /kit starter to get started.\nWELCOME Alice joined for the first time! (#1)\nWelcome! Use /kit to see other kits.\nKITS » Here is your Starter kit. Welcome!\nAB:The arrival » Gather food 5/5\nAB:Bread for the village » Bring 16 bread 16/16\nQUESTS » Quest completed: Bread for the village! Claim your reward in /quests.\nSUB:Bread for th"
+ },
+ {
+  "name": "multi: beta sees both servers online",
+  "ok": true,
+  "detail": "SUB:Have fun, Bob!\nTITLE:Welcome\nWelcome to the server, Bob! Type /kit starter to get started.\nWELCOME Bob joined for the first time! (#1)\nWelcome! Use /kit to see other kits.\nKITS » Here is your Starter kit. Welcome!\nAB:The arrival » Gather food 5/5\nAB:Bread for the village » Bring 16 bread 16/16\nQUESTS » Quest completed: Bread for the village! Claim your reward in /quests.\nSUB:Bread for the vill"
+ },
+ {
+  "name": "multi: alpha finds Bob on beta",
+  "ok": true,
+  "detail": "SPAWN » This is spawn. Type /spawn any time to come back here.\nNETWORK » Bob is on beta."
+ },
+ {
+  "name": "multi: beta finds Alice on alpha",
+  "ok": true,
+  "detail": "NETWORK » Alice is on alpha."
+ },
+ {
+  "name": "multi: a broadcast sent on alpha is shown to the player on beta",
+  "ok": true,
+  "detail": "SPAWN » Found a nice place? /sethome saves it and /home brings you back.\nNETWORK » [alpha] hello-from-alpha"
+ },
+ {
+  "name": "multi: maintenance switched on beta from alpha refuses a login on beta",
+  "ok": true,
+  "detail": "\"{\\\"text\\\":\\\"This server is in maintenance. Please try again later.\\\",\\\"color\\\":\\\"red\\\"}\""
+ },
+ {
+  "name": "multi: both servers see the same starting balances",
+  "ok": true,
+  "detail": "1000 1000"
+ },
+ {
+  "name": "multi: no money created or lost across servers (sum stays 2000)",
+  "ok": true,
+  "detail": "970 + 1030"
+ },
+ {
+  "name": "multi: the balances are exactly what the payments add up to (970 / 1030)",
+  "ok": true,
+  "detail": "970 1030"
+ },
+ {
+  "name": "multi: a guild created on alpha shows up on beta",
+  "ok": true,
+  "detail": "GUILD » Guilds (1):\n  ● Knights [KN] level 1, 1/10 members, leader Alice"
+ },
+ {
+  "name": "multi: no errors from Nexus plugins in either server log",
+  "ok": true,
+  "detail": ""
+ }
+]

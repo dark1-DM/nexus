@@ -1,0 +1,48 @@
+# NexusMagic messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>MAGIC</bold></gradient> <dark_gray>»</dark_gray> "
+
+cast:
+  ok: "<prefix><gray>You cast <white><spell><gray>."
+  not_loaded: "<prefix><#FFB84D>Your magic data is still loading, try again in a moment."
+  unknown: "<prefix><#FFB84D>That slot is empty. Bind a spell in <white>/magic<#FFB84D>."
+  not_known: "<prefix><#FFB84D>You have not learned <white><spell><#FFB84D> yet."
+  world: "<prefix><#FFB84D>Magic does not work in this world."
+  region: "<prefix><#FF5C7A>Magic is suppressed here."
+  cooldown: "<prefix><#FFB84D><spell> is not ready for <time>."
+  no_mana: "<prefix><#FF5C7A>Not enough mana for <white><spell><#FF5C7A> (needs <cost>)."
+  cancelled: "<prefix><#FFB84D>That was not allowed right now."
+  failed: "<prefix><#FF5C7A>The spell fizzled."
+  no_permission: "<prefix><#FF5C7A>You are not allowed to use that school of magic."
+  summon_cap: "<prefix><#FFB84D>You already have as many summoned helpers as you can control."
+
+learn:
+  ok: "<prefix><#5CE1A0>You learned <white><spell><#5CE1A0>."
+  already: "<prefix><#FFB84D>You already know <white><spell><#FFB84D>. The book stays with you."
+  failed: "<prefix><#FF5C7A>Learning <spell> did not work. The book was returned."
+  not_loaded: "<prefix><#FFB84D>Your magic data is still loading, try again in a moment."
+  unknown: "<prefix><#FFB84D>That book describes a spell this server does not have."
+
+craft:
+  ok: "<prefix><#5CE1A0>You made the spellbook for <white><spell><#5CE1A0>."
+  unknown: "<prefix><#FFB84D>There is no such spell."
+  no_recipe: "<prefix><#FFB84D>That book cannot be crafted."
+  locked: "<prefix><#FFB84D>You do not know the spells this recipe builds on."
+  missing: "<prefix><#FF5C7A>You are missing components."
+  no_money: "<prefix><#FF5C7A>You cannot afford that."
+  no_space: "<prefix><#FFB84D>Make some room in your inventory first."
+
+bound: "<prefix><gray>Slot <white><slot><gray> now holds <white><spell><gray>."
+bind-failed: "<prefix><#FFB84D>You can only bind spells you know, to a slot that exists."
+slot-selected: "<prefix><gray>Slot <white><slot> <gray>(<white><spell><gray>) is selected."
+wand-given: "<prefix><gray>Right click casts the selected spell, sneak and right click changes the slot."
+wand-lore:
+  - "<gray>Right click: cast the selected spell"
+  - "<gray>Sneak and right click: next slot"
+book-lore: []
+scroll-lore: []
+mana: "<prefix><gray>Mana <white><mana><gray>/<white><max>"
+bar: "<#4F8CFF>Mana <white><mana><gray>/<white><max>   <dark_gray>[<slot>] <white><spell>"
+unknown-target: "<prefix><#FFB84D>Player or spell not found."
+given: "<prefix><gray>Gave <white><spell><gray> to <white><player><gray>."
+forgot: "<prefix><gray><player> forgot the spell."
+reloaded: "<prefix><#5CE1A0>Magic reloaded."

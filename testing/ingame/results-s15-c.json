@@ -1,0 +1,110 @@
+[
+ {
+  "section": "cooking",
+  "name": "pot station is placed",
+  "ok": true,
+  "detail": "cauldron"
+ },
+ {
+  "section": "cooking",
+  "name": "right clicking a cookbook teaches its recipes",
+  "ok": true,
+  "detail": "COOKING » You learned 2 new recipes."
+ },
+ {
+  "section": "cooking",
+  "name": "last ingredient starts a pot recipe",
+  "ok": true,
+  "detail": "[Server: Replaced 1 slot(s) on CookA with [Sugar]]\nCOOKING » It starts to cook."
+ },
+ {
+  "section": "cooking",
+  "name": "collecting gives the whole yield at once",
+  "ok": true,
+  "detail": "COOKING » You took the dish."
+ },
+ {
+  "section": "cooking",
+  "name": "two portions of the dish reached the inventory (server count)",
+  "ok": true,
+  "detail": "stew 2"
+ },
+ {
+  "section": "cooking",
+  "name": "the pot is empty after collecting (no second helping)",
+  "ok": true,
+  "detail": "[Server: Found 2 matching item(s) on player CookA]\nCOOKING » It holds 0/8 items."
+ },
+ {
+  "section": "cooking",
+  "name": "the dish is in the inventory to eat",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "cooking",
+  "name": "eating a dish gives its buff",
+  "ok": true,
+  "detail": "[01:27:00 INFO]: System chat: Removed effect Regeneration from CookA | "
+ },
+ {
+  "section": "cooking",
+  "name": "a second buffed meal right away is eaten without a buff and says so",
+  "ok": true,
+  "detail": "COOKING » Too soon after the last meal. No bonus this time."
+ },
+ {
+  "section": "cooking",
+  "name": "board station is placed",
+  "ok": true,
+  "detail": "stonecutter"
+ },
+ {
+  "section": "cooking",
+  "name": "board starts with the tool in the off hand",
+  "ok": true,
+  "detail": "COOKING » It starts to cook."
+ },
+ {
+  "section": "cooking",
+  "name": "the tool lost one point of durability",
+  "ok": true,
+  "detail": "[01:27:15 INFO]: System chat: CookA has the following entity data: {id: \"minecraft:iron_axe\", count: 1, components: {\"minecraft:damage\": 1}}"
+ },
+ {
+  "section": "cooking",
+  "name": "grill starts a recipe",
+  "ok": true,
+  "detail": "COOKING » New recipe: Grilled trout.\nCOOKING » It starts to cook."
+ },
+ {
+  "section": "cooking",
+  "name": "feast recipe starts",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "cooking",
+  "name": "players taking turns get two portions each",
+  "ok": true,
+  "detail": "A 2 B 2"
+ },
+ {
+  "section": "cooking",
+  "name": "a fifth click finds the pot spent",
+  "ok": true,
+  "detail": "COOKING » You took a portion. 3 left.\nCOOKING » You took a portion. 1 left.\n[Server: Found 2 matching item(s) on player CookA]\n[Server: Found 2 matching item(s) on player CookB]\nCOOKING » It holds 0/8 items."
+ },
+ {
+  "section": "cooking",
+  "name": "eight simultaneous clicks on a four-portion feast hand out exactly four portions",
+  "ok": true,
+  "detail": "A 2 B 2"
+ },
+ {
+  "section": "cooking",
+  "name": "a campfire station can be removed by the player",
+  "ok": true,
+  "detail": "air"
+ }
+]

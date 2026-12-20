@@ -1,0 +1,16 @@
+name: NexusTowns
+version: '${project.version}'
+main: dev.nexus.towns.NexusTowns
+api-version: '26.3'
+description: 'Towns as governance over claims, with mayors, residents, plots, a treasury and tax.'
+authors: [Nexus]
+depend: [NexusCore, NexusMenus, NexusClaims]
+softdepend: [NexusEconomy, NexusAlliances]
+
+permissions:
+  nexustowns.use:
+    description: Use /town.
+    default: true
+  nexustowns.admin:
+    description: Disband towns and reload.
+    default: op

@@ -1,0 +1,90 @@
+# NexusForge menus. Never use '.' as an item key. 'I' shows the item in your main hand.
+forge:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>FORGE</bold></gradient>"
+  permission: "nexusforge.use"
+  layout:
+    - "a#######b"
+    - "###III###"
+    - "#U#P#R#T#"
+    - "#S#X#V#H#"
+    - "b#######a"
+    - "####C####"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+    'U':
+      material: ANVIL
+      name: "<#FFB84D><bold>Upgrade"
+      action: upgrade
+      requires-handler: true
+      lore:
+        - "<gray>Level <white><level> <dark_gray>-> <white>next"
+        - "<gray>Chance: <#5CE1A0><chance>% <dark_gray>(pity +<pity>%)"
+        - "<gray>Cost: <white><money> <gray>and <white><materials> <material>"
+        - "<gray>On failure: <white><failure>"
+    'P':
+      material: PAPER
+      name: "<#9d8cff><bold>Protected upgrade"
+      action: upgrade-protected
+      requires-handler: true
+      lore:
+        - "<gray>Same as an upgrade, but spends one"
+        - "<gray>protection charm if it would fail badly."
+        - "<gray>Charms you carry: <white><charms>"
+    'R':
+      material: SMITHING_TABLE
+      name: "<#4F8CFF><bold>Reforge"
+      action: reforge
+      requires-handler: true
+      lore:
+        - "<gray>Rerolls the modifiers of the item."
+        - "<gray>Cost: <white><reforge_cost>"
+    'T':
+      material: BOOK
+      name: "<#5CE1A0><bold>Item details"
+      lore:
+        - "<gray>Quality: <white><quality>"
+        - "<gray>Upgrade: <white><level>/<max_level>"
+        - "<gray>Sockets: <white><sockets> <gray>(<free> free)"
+        - "<gray>Failed attempts in a row: <white><fails>"
+    'S':
+      material: AMETHYST_SHARD
+      name: "<#FF5C7A><bold>Socket a gem"
+      action: socket
+      requires-handler: true
+      lore:
+        - "<gray>Hold the gem in your off hand."
+        - "<gray>Cost: <white><socket_cost>"
+    'X':
+      material: GRINDSTONE
+      name: "<#FFB84D><bold>Take out a gem"
+      action: extract
+      requires-handler: true
+      lore:
+        - "<gray>Takes out the last gem."
+        - "<gray>It survives with <white><extract_keep>%<gray>."
+        - "<gray>Cost: <white><extract_cost>"
+    'V':
+      material: TNT
+      name: "<#FF5C7A><bold>Salvage"
+      action: salvage
+      requires-handler: true
+      lore:
+        - "<gray>Breaks the item down into materials."
+        - "<#FF5C7A>The item is destroyed."
+    'H':
+      material: IRON_BLOCK
+      name: "<#5CE1A0><bold>Repair"
+      action: repair
+      requires-handler: true
+      lore:
+        - "<gray>Restores all durability."
+        - "<gray>Cost: <white><repair_cost>"
+  no-item:
+    material: BARRIER
+    name: "<#FFB84D>Nothing to forge"
+    lore:
+      - "<gray>Hold a weapon, armour piece or tool"
+      - "<gray>in your main hand and open this menu again."

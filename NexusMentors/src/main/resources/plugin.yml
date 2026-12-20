@@ -1,0 +1,24 @@
+name: NexusMentors
+version: '${project.version}'
+main: dev.nexus.mentors.NexusMentors
+api-version: '26.3'
+description: 'Experienced players guide new ones: a queue, a pair chat staff can read, reports and capped rewards.'
+authors: [Nexus]
+depend: [NexusCore, NexusMenus, NexusFriends]
+
+permissions:
+  nexusmentors.use:
+    description: Ask for a mentor, apply and use the mentoring commands.
+    default: true
+  nexusmentors.mentor:
+    description: Take new players from the queue (needs an approved mentor profile as well).
+    default: true
+  nexusmentors.spy:
+    description: Read every pair chat.
+    default: op
+  nexusmentors.staff:
+    description: Approve or revoke mentors, get told about applications and reports.
+    default: op
+  nexusmentors.admin:
+    description: Reload.
+    default: op

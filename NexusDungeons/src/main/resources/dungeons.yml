@@ -1,0 +1,44 @@
+# Dungeon definitions. Rooms are NexusStructures templates with connectors; a layout is assembled from the pool for every run.
+dungeons:
+  crypt:
+    display: "<#9d8cff>The Sunken Crypt"
+    icon: DEEPSLATE_BRICKS
+    description: "A crypt that is rebuilt differently for every run."
+    instance: dungeon              # an entry in NexusInstances' templates.yml (a void world without natural mobs)
+    party: {min: 1, max: 5}
+    keys: 0                        # keys spent by every member when the run starts; refunded if the run cannot start or is interrupted
+    lockout: {type: none, clears: 1}   # none, daily or weekly (UTC); counted per player when a run is completed
+    time-limit-minutes: 30         # 0 = unlimited
+    ready-seconds: 60
+    rejoin-seconds: 120            # a disconnected member may come back within this time
+    end-seconds: 20                # time left to loot after the boss or after a failure
+    door: IRON_BARS
+    seal: DEEPSLATE_BRICKS
+    door-height: 2
+    entrance: dungeon_entrance
+    boss-room: dungeon_boss
+    boss: crypt_keeper
+    rooms:
+      min: 3
+      max: 5
+      pool:
+        - {template: dungeon_chamber, weight: 3}
+        - {template: dungeon_hall, weight: 2}
+    room-settings:
+      dungeon_chamber:
+        objective: clear
+        mobs:
+          - {mob: crypt_ghoul, count: 3}
+        chest: {table: dungeon-chest}
+      dungeon_hall:
+        objective: timer
+        seconds: 25
+        wave-seconds: 10
+        mobs:
+          - {mob: crypt_ghoul, count: 2}
+    default-difficulty: normal
+    difficulties:
+      normal: {display: "<#7CE08A>Normal", health: 1.0, damage: 1.0, mobs: 1.0, lives: 3, rooms: 0}
+      hard: {display: "<#FFB84D>Hard", health: 1.6, damage: 1.4, mobs: 1.4, lives: 2, rooms: 1}
+    rewards:
+      table: dungeon-clear

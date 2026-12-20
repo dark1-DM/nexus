@@ -8,7 +8,7 @@ linked: "<prefix><gray>Your Discord account is linked: <white><discord></white>.
 not-linked: "<prefix><gray>Your Discord account is not linked. <white>/discord link</white> (DiscordSRV) links it."
 no-discordsrv: "<prefix><gray>Account linking needs DiscordSRV, which is not installed."
 sync:
-  off: "<prefix><gray>Role sync is not turned on (account-linking.role-sync.enabled)."
+  "off": "<prefix><gray>Role sync is not turned on (account-linking.role-sync.enabled)."
   not-linked: "<prefix><gray>Link your Discord account first (<white>/discord link</white>), then try again."
   done: "<prefix><gray>Discord roles synced: <white><added></white> added, <white><removed></white> removed, <white><failed></white> failed."
   started: "<prefix><gray>Syncing the Discord roles of everyone online."

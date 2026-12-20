@@ -1,0 +1,22 @@
+name: NexusDuels
+version: '${project.version}'
+main: dev.nexus.duels.NexusDuels
+api-version: '26.3'
+description: 1v1 duels in arenas with best-of rounds, wagers held in escrow and a ranked ladder.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusEconomy, NexusCombat]
+
+permissions:
+  nexusduels.use:
+    description: Challenge, accept and look at the ladder.
+    default: true
+  nexusduels.wager:
+    description: Put money on a duel.
+    default: true
+  nexusduels.spectate:
+    description: Watch running duels.
+    default: true
+  nexusduels.admin:
+    description: Manage arenas, reload, and use any command inside a duel.
+    default: op

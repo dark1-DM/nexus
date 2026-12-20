@@ -1,0 +1,92 @@
+# NexusAlliances menus. Never use '.' as an item key.
+main:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>DIPLOMACY</bold></gradient> <dark_gray>› <white><org>"
+  permission: "nexusalliances.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<##N#C##>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'C': {preset: close}
+    'N': {material: EMERALD, name: "<#5CE1A0><bold>New relation", lore: ["<gray>Pick a guild or town"], action: new}
+  ally-item:
+    name: "<#5CE1A0><bold><other>"
+    lore: ["<gray>Ally", "", "<#9d8cff>Click for options"]
+  war-item:
+    name: "<#FF5C7A><bold><other>"
+    lore: ["<gray>At war", "", "<#9d8cff>Click for options"]
+  truce-item:
+    name: "<white><bold><other>"
+    lore: ["<gray>Truce, ends in <white><extra>", "", "<#9d8cff>Click for options"]
+  request-item:
+    name: "<#FFB84D><bold><other>"
+    lore: ["<gray>Asks for an alliance", "", "<#9d8cff>Click to answer"]
+  truce-offer-item:
+    name: "<#FFB84D><bold><other>"
+    lore: ["<gray>Offers a truce", "", "<#9d8cff>Click to answer"]
+  sent-item:
+    name: "<gray><other>"
+    lore: ["<gray>Waiting for their answer", "", "<#9d8cff>Click for options"]
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No relations yet"
+    lore: ["<gray>Use the emerald to start one"]
+
+pick:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>PICK A GUILD OR TOWN</bold></gradient>"
+  permission: "nexusalliances.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<##B#C##>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back}
+    'C': {preset: close}
+  entry-item:
+    name: "<white><bold><other>"
+    lore: ["<gray>Type: <white><kind>", "<gray>Now: <white><state>", "", "<#9d8cff>Click to continue"]
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No other guilds or towns"
+
+relation:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>RELATION</bold></gradient> <dark_gray>› <white><other>"
+  permission: "nexusalliances.use"
+  layout:
+    - "a###i###b"
+    - "#y#A#n#W#"
+    - "#K#w#t#T#"
+    - "b###B#x#a"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'x': {preset: close}
+    'y': {material: LIME_DYE, name: "<#5CE1A0><bold>Ask for an alliance", action: ally, requires-handler: true, unavailable: {preset: filler}}
+    'A': {material: EMERALD, name: "<#5CE1A0><bold>Accept the alliance", action: accept, requires-handler: true, unavailable: {preset: filler}}
+    'n': {material: ORANGE_DYE, name: "<#FFB84D><bold>Say no", action: deny, requires-handler: true, unavailable: {preset: filler}}
+    'W': {material: PAPER, name: "<gray><bold>Take the request back", action: withdraw, requires-handler: true, unavailable: {preset: filler}}
+    'K': {material: BARRIER, name: "<#FF5C7A><bold>End the alliance", action: break, requires-handler: true, unavailable: {preset: filler}}
+    'w': {material: IRON_SWORD, name: "<#FF5C7A><bold>Declare war", action: war, requires-handler: true, unavailable: {preset: filler}}
+    't': {material: WHITE_BANNER, name: "<white><bold>Offer a truce", action: truce, requires-handler: true, unavailable: {preset: filler}}
+    'T': {material: WHITE_BANNER, name: "<#5CE1A0><bold>Accept the truce", action: accept-truce, glow: true, requires-handler: true, unavailable: {preset: filler}}
+  info-item:
+    name: "<white><bold><other>"
+    lore: ["<gray>You: <white><me>", "<gray>Now: <white><state>"]

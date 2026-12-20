@@ -1,0 +1,16 @@
+name: NexusFishing
+version: '${project.version}'
+main: dev.nexus.fishing.NexusFishing
+api-version: '26.3'
+description: Catch tables with size and weight, bait, hotspots, personal records, a collection log and tournaments.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusSeasons, NexusLoot, NexusWorld, NexusEconomy, NexusSkills, NexusJobs, NexusItems]
+
+permissions:
+  nexusfishing.use:
+    description: Catch the custom fish, use bait, open the log and sell fish.
+    default: true
+  nexusfishing.admin:
+    description: Start and stop tournaments, give bait and fish, reload.
+    default: op

@@ -34,9 +34,13 @@ class MoneyJournalTest {
         boolean canAnswer = true;
         boolean failSync;
         volatile Runnable beforeSync;
+        volatile Runnable beforeApply;
 
         @Override
         public synchronized Result apply(String key, String reason, List<Leg> legs) {
+            if (beforeApply != null) {
+                beforeApply.run();
+            }
             for (Leg l : legs) {
                 if (l.amount() < 0 && live.getOrDefault(l.account(), 0.0) < -l.amount()) {
                     return Result.failure("Insufficient funds");
@@ -238,5 +242,197 @@ class MoneyJournalTest {
     void unknownKindIsRefused() {
         assertFalse(journal.runNow("bank", "nope", "x", "t", deposit(1)).ok());
         assertEquals(100.0, ledger.live.get(alice), 1e-9);
+    }
+
+    // ---- two servers sharing one database ----
+
+    /** A second "server": its own connection pool on the same database file, its own journal and in-flight set. */
+    private DatabaseService db2;
+    private MoneyJournal peer;
+    private final java.util.concurrent.atomic.AtomicLong now = new java.util.concurrent.atomic.AtomicLong(1_000_000L);
+    private final List<String> peerCommitted = new java.util.concurrent.CopyOnWriteArrayList<>();
+    private final List<String> peerRolledBack = new java.util.concurrent.CopyOnWriteArrayList<>();
+    private final List<String> committedSafe = new java.util.concurrent.CopyOnWriteArrayList<>();
+    private final List<String> rolledBackSafe = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    private MoneyJournal.Handler countingHandler(List<String> done, List<String> undone) {
+        return new MoneyJournal.Handler() {
+            @Override
+            public void commit(java.sql.Connection c, MoneyJournal.Entry e) {
+                done.add(e.data());
+            }
+
+            @Override
+            public void rollback(MoneyJournal.Entry e) {
+                undone.add(e.data());
+            }
+        };
+    }
+
+    /** Two journals (server A and B) over the same ledger and the same journal table, sharing a controllable clock. */
+    private MoneyJournal[] twoServers() throws Exception {
+        journal.shutdown();
+        db.close();
+        db = new DatabaseService(new DatabaseSettings(DatabaseType.SQLITE, "t_", "j.db", "", 0, "", "", "", "", 1, 5000, 60000), dir,
+                new NexusLogger(Logger.getLogger("test"), true));
+        db2 = new DatabaseService(new DatabaseSettings(DatabaseType.SQLITE, "t_", "j.db", "", 0, "", "", "", "", 1, 5000, 60000), dir,
+                new NexusLogger(Logger.getLogger("test"), true));
+        MoneyJournal a = new MoneyJournal(db, ledger, Logger.getLogger("test"), "serverA", 30_000L, now::get);
+        peer = new MoneyJournal(db2, ledger, Logger.getLogger("test"), "serverB", 30_000L, now::get);
+        a.register("bank", "deposit", countingHandler(committedSafe, rolledBackSafe));
+        peer.register("bank", "deposit", countingHandler(peerCommitted, peerRolledBack));
+        journal = a;
+        return new MoneyJournal[]{a, peer};
+    }
+
+    @org.junit.jupiter.api.AfterEach
+    void closePeer() {
+        if (peer != null) {
+            peer.shutdown();
+        }
+        if (db2 != null) {
+            db2.close();
+        }
+    }
+
+    /** Leaves an intent behind as if server A died after the money was stored but before its commit. */
+    private void strandIntentAfterStoredMove(MoneyJournal a) {
+        a.register("bank", "deposit", new MoneyJournal.Handler() {
+            @Override
+            public void commit(java.sql.Connection c, MoneyJournal.Entry e) throws java.sql.SQLException {
+                throw new java.sql.SQLException("server died");
+            }
+        });
+        ledger.live.put(alice, 100.0);
+        ledger.stored.put(alice, 100.0);
+        ledger.live.remove(vault);
+        ledger.stored.remove(vault);
+        a.runNow("bank", "deposit", "alice:30", "test", deposit(30));
+        a.register("bank", "deposit", countingHandler(committedSafe, rolledBackSafe)); // A is "back up" with a working handler
+    }
+
+    @Test
+    void aLiveLeaseKeepsAnotherServerFromSettlingTheMove() throws Exception {
+        MoneyJournal[] s = twoServers();
+        int[] settledByPeer = {-1};
+        ledger.beforeSync = () -> settledByPeer[0] = s[1].recover("bank");
+        var out = s[0].runNow("bank", "deposit", "alice:20", "test", deposit(20));
+        assertTrue(out.ok());
+        assertEquals(0, settledByPeer[0], "B must not touch a move A is still working on");
+        assertEquals(List.of("alice:20"), committedSafe);
+        assertTrue(peerCommitted.isEmpty() && peerRolledBack.isEmpty());
+    }
+
+    @Test
+    void anExpiredLeaseLetsTheOtherServerCompleteACrashedMove() throws Exception {
+        MoneyJournal[] s = twoServers();
+        strandIntentAfterStoredMove(s[0]);
+        assertEquals(1, s[1].open("bank").size());
+        assertEquals(0, s[1].recover("bank"), "A's lease is still valid, B waits");
+        now.addAndGet(31_000L);
+        assertEquals(1, s[1].recover("bank"));
+        assertEquals(List.of("alice:30"), peerCommitted);
+        assertTrue(s[0].open("bank").isEmpty());
+    }
+
+    @Test
+    void twoServersRecoveringTheSameMoveCommitItExactlyOnce() throws Exception {
+        for (int round = 0; round < 15; round++) {
+            committedSafe.clear();
+            peerCommitted.clear();
+            MoneyJournal[] s = twoServers();
+            strandIntentAfterStoredMove(s[0]);
+            now.addAndGet(31_000L);
+            java.util.concurrent.CyclicBarrier go = new java.util.concurrent.CyclicBarrier(2);
+            Thread[] ts = new Thread[2];
+            for (int i = 0; i < 2; i++) {
+                MoneyJournal j = s[i];
+                ts[i] = new Thread(() -> {
+                    try {
+                        go.await();
+                    } catch (Exception ignored) {
+                    }
+                    j.recover("bank");
+                });
+                ts[i].start();
+            }
+            for (Thread t : ts) {
+                t.join();
+            }
+            assertEquals(1, committedSafe.size() + peerCommitted.size(), "round " + round + ": one commit in total");
+            assertTrue(s[0].open("bank").isEmpty());
+            peer.shutdown();
+            db2.close();
+            peer = null;
+            db2 = null;
+        }
+    }
+
+    @Test
+    void twoServersCancellingTheSameUnstoredMoveRollBackExactlyOnce() throws Exception {
+        for (int round = 0; round < 15; round++) {
+            rolledBackSafe.clear();
+            peerRolledBack.clear();
+            MoneyJournal[] s = twoServers();
+            ledger.failSync = true;
+            s[0].runNow("bank", "deposit", "alice:30", "test", deposit(30));
+            ledger.crash();
+            ledger.failSync = false;
+            now.addAndGet(31_000L);
+            java.util.concurrent.CyclicBarrier go = new java.util.concurrent.CyclicBarrier(2);
+            Thread[] ts = new Thread[2];
+            for (int i = 0; i < 2; i++) {
+                MoneyJournal j = s[i];
+                ts[i] = new Thread(() -> {
+                    try {
+                        go.await();
+                    } catch (Exception ignored) {
+                    }
+                    j.recover("bank");
+                });
+                ts[i].start();
+            }
+            for (Thread t : ts) {
+                t.join();
+            }
+            assertEquals(1, rolledBackSafe.size() + peerRolledBack.size(), "round " + round + ": one rollback in total");
+            assertEquals(100.0, ledger.live.get(alice), 1e-9);
+            peer.shutdown();
+            db2.close();
+            peer = null;
+            db2 = null;
+        }
+    }
+
+    @Test
+    void aServerThatStalledPastItsLeaseUndoesItsMoveWhenRecoveryCancelledTheIntent() throws Exception {
+        MoneyJournal[] s = twoServers();
+        // A stalls right before the ledger call; its lease runs out and B cancels the intent (nothing stored yet)
+        ledger.beforeApply = () -> {
+            ledger.beforeApply = null;
+            now.addAndGet(31_000L);
+            s[1].recover("bank");
+        };
+        var out = s[0].runNow("bank", "deposit", "alice:10", "test", deposit(10));
+        assertFalse(out.ok());
+        assertTrue(committedSafe.isEmpty() && peerCommitted.isEmpty(), "no plugin row for a cancelled intent");
+        assertEquals(1, rolledBackSafe.size() + peerRolledBack.size(), "rolled back once");
+        assertEquals(100.0, ledger.live.get(alice), 1e-9, "the late move was reversed");
+        assertEquals(0.0, ledger.live.getOrDefault(vault, 0.0), 1e-9);
+    }
+
+    @Test
+    void shutdownWaitsForAMoveThatIsAlreadyRunning() throws Exception {
+        ledger.beforeSync = () -> {
+            try {
+                Thread.sleep(300);
+            } catch (InterruptedException ignored) {
+            }
+        };
+        var f = journal.run("bank", "deposit", "alice:5", "test", deposit(5));
+        Thread.sleep(50);
+        journal.shutdown();
+        assertTrue(f.isDone(), "shutdown returned only after the running move finished");
+        assertEquals(List.of("alice:5"), committed);
     }
 }

@@ -1,0 +1,79 @@
+# NexusMentors menus. Actions: request, apply, browse, queue, toggle, stop, report. Never use '.' as an item key.
+main:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>MENTORS</bold></gradient> <dark_gray>› <gray>Guide and be guided"
+  permission: "nexusmentors.use"
+  layout:
+    - "a#######b"
+    - "####i####"
+    - "##r#b#a##"
+    - "##q#t#s##"
+    - "b###x###a"
+    - "####C####"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+    'i':
+      material: PLAYER_HEAD
+      name: "<#9d8cff><bold>You: <role>"
+      lore: ["<gray>Mentor: <white><mentor>", "<gray>Mentees: <white><count>/<max>", "<gray>Status: <white><accepting>"]
+    'r': {action: request, material: WRITABLE_BOOK, name: "<#5CE1A0><bold>Ask for a mentor", lore: ["<gray>For new players."]}
+    'b': {action: browse, material: SPYGLASS, name: "<#4F8CFF><bold>Mentors online", lore: ["<gray>Who is taking new players."]}
+    'a': {action: apply, material: EMERALD, name: "<#5CE1A0><bold>Become a mentor", lore: ["<gray>Needs enough playtime."]}
+    'q': {action: queue, material: HOPPER, name: "<#FFB84D><bold>Waiting players", lore: ["<gray>Mentors take one from here."]}
+    't': {action: toggle, material: LEVER, name: "<#FFB84D><bold>Take new players", lore: ["<gray>Click to switch on or off."]}
+    's': {action: stop, material: BARRIER, name: "<#FF5C7A><bold>End the mentoring", lore: ["<gray>Asks to confirm."]}
+    'x': {action: report, material: REDSTONE_TORCH, name: "<#FF5C7A><bold>Report a problem", lore: ["<gray>Goes straight to the staff."]}
+
+queue:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>MENTORS</bold></gradient> <dark_gray>› <gray>Waiting <dark_gray>(<page>/<pages>)"
+  permission: "nexusmentors.mentor"
+  layout:
+    - "a#######b"
+    - "#########"
+    - "#########"
+    - "b#######a"
+    - "<##C##>##"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+  entry-item:
+    material: PLAYER_HEAD
+    name: "<#9d8cff><bold><player> <dark_gray><status>"
+    lore: ["<gray>Waiting since <white><date>", "", "<#5CE1A0>Click <gray>to take them on"]
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Nobody is waiting"
+
+browser:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>MENTORS</bold></gradient> <dark_gray>› <gray>Mentors online <dark_gray>(<page>/<pages>)"
+  permission: "nexusmentors.use"
+  layout:
+    - "a#######b"
+    - "#########"
+    - "#########"
+    - "b#######a"
+    - "<##C##>##"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+  entry-item:
+    material: LIME_DYE
+    name: "<#5CE1A0><bold><player>"
+    lore: ["<gray>Mentees: <white><count>/<max>", "", "<#5CE1A0>Click <gray>to join the queue"]
+  full-item:
+    material: GRAY_DYE
+    name: "<#9d8cff><bold><player> <dark_gray>full"
+    lore: ["<gray>Mentees: <white><count>/<max>"]
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No mentor is online right now"

@@ -1,0 +1,49 @@
+# NexusFishing messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>FISHING</bold></gradient> <dark_gray>»</dark_gray> "
+
+help:
+  - "<prefix><gray>/fishing <dark_gray>- <white>your collection log"
+  - "<prefix><gray>/fishing records <dark_gray>- <white>your best catches"
+  - "<prefix><gray>/fishing bait <dark_gray>- <white>the bait that exists"
+  - "<prefix><gray>/fishing tournament <dark_gray>- <white>standings"
+  - "<prefix><gray>/fishing sell <dark_gray>- <white>sell every fish you carry"
+
+reloaded: "<prefix><gray>Reloaded."
+error: "<prefix><#FF5C7A>Something went wrong, try again."
+
+catch:
+  fish: "<prefix><gray>You caught a <white><name> <dark_gray>(<rarity><dark_gray>) <gray>- <white><size> cm, <weight> kg"
+  new-species: "<prefix><#5CE1A0>New in your log: <white><name><gray>."
+  new-record: "<prefix><#FFB84D>New personal best for <white><name><gray>: <white><size> cm, <weight> kg"
+  special: "<prefix><gray>Something stirs in the water: <white><name><gray>."
+
+records:
+  none: "<prefix><gray>You have not caught anything yet."
+  line: "<prefix><white><name> <dark_gray>- <gray><count> caught, best <white><size> cm / <weight> kg"
+
+bait:
+  line: "<prefix><white><name> <dark_gray>- <gray>luck <white><luck><gray>. <text>"
+
+sell:
+  no-economy: "<prefix><#FFB84D>There is no economy to pay you."
+  nothing: "<prefix><#FFB84D>You carry no fish to sell."
+  failed: "<prefix><#FFB84D>The payment failed, your fish are back in your inventory."
+  done: "<prefix><gray>Sold <white><count> <gray>fish for <white><money><gray>."
+
+collection:
+  milestone: "<prefix><#5CE1A0>You have caught <white><species> <#5CE1A0>kinds of fish. Reward given."
+
+tournament:
+  none: "<prefix><gray>No tournament is running."
+  running: "<prefix><#FFB84D>A tournament is already running."
+  bad-scoring: "<prefix><#FFB84D>Use count, weight, biggest or points."
+  started: "<prefix><gray>A fishing tournament has begun: <white><scoring> <gray>for <white><minutes> <gray>minutes."
+  status: "<prefix><gray>Scoring <white><scoring><gray>, <white><seconds>s <gray>left."
+  line: "<prefix><white>#<rank> <player> <dark_gray>- <gray><score> (<catches> catches)"
+  ended: "<prefix><gray>The tournament is over. Winner: <white><winner><gray>."
+  stopped: "<prefix><gray>Tournament ended."
+  prize: "<prefix><#5CE1A0>Tournament prize for place <white><rank><#5CE1A0> collected."
+
+give:
+  ok: "<prefix><gray>Gave <white><player> <gray>the item."
+  unknown: "<prefix><#FFB84D>Unknown kind or id."

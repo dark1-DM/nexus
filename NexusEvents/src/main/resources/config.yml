@@ -1,0 +1,35 @@
+# NexusEvents config. Scores count NexusProgressEvents; blocks placed by players, creative and spectator players never count.
+events:
+  mob-hunt:
+    name: "Mob Hunt"
+    icon: IRON_SWORD
+    type: MOB_KILL
+    keys: []                 # empty = every mob; or e.g. [ZOMBIE, SKELETON]
+    duration-minutes: 30
+    every-minutes: 240       # starts every 4 hours (0 = only by hand or daily-at)
+    daily-at: []             # e.g. ["18:00"]
+    min-score: 5             # a prize needs at least this score
+    max-score-per-minute: 120
+    prizes:
+      1: {money: 500, commands: []}
+      2: {money: 250, commands: []}
+      3: {money: 100, commands: []}
+  lumberjack:
+    name: "Lumberjack Cup"
+    icon: IRON_AXE
+    type: BLOCK_BREAK
+    keys: [OAK_LOG, BIRCH_LOG, SPRUCE_LOG, JUNGLE_LOG, ACACIA_LOG, DARK_OAK_LOG, CHERRY_LOG, MANGROVE_LOG]
+    duration-minutes: 30
+    every-minutes: 0
+    daily-at: ["18:00"]
+    min-score: 20
+    max-score-per-minute: 300
+    prizes:
+      1: {money: 500, commands: []}
+      2: {money: 250, commands: []}
+
+commands:
+  event:
+    enabled: true
+    name: event
+    aliases: [events, comp]

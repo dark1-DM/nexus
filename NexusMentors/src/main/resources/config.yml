@@ -1,0 +1,47 @@
+# NexusMentors settings. Texts are in messages.yml, menus in menus.yml.
+commands:
+  mentor:
+    enabled: true
+    name: mentor
+    aliases: [mentors, mc]
+
+mentor:
+  auto-approve: true         # false: applications wait for /mentor approve
+  min-playtime-hours: 20
+  max-mentees: 3
+  daily-reward-cap: 5        # milestones a mentor is paid for per day
+
+mentee:
+  max-playtime-hours: 5      # only players below this can ask for a mentor
+  graduate-after-hours: 10   # the mentoring ends when the new player reaches this much playtime
+  max-queue: 50
+  request-expire-hours: 48
+
+auto-match: false            # true: a new player is paired at once with an online mentor who has room
+block-same-address: true     # two accounts on one address are never paired
+log-chat: true               # pair chat lines are written to the console
+chat-max-length: 200
+
+# Rewards are paid once per new player and milestone, even if their mentor changes.
+# type: playtime-minutes (time since the pairing), progress (a progress type and key counted since the pairing), graduate.
+milestones:
+  first-hour:
+    name: "One hour together"
+    type: playtime-minutes
+    amount: 60
+    mentee: {money: 200}
+    mentor: {money: 300}
+  zombies:
+    name: "25 zombies"
+    type: progress
+    progress: MOB_KILL
+    key: zombie
+    amount: 25
+    mentee: {xp: 100}
+    mentor: {xp: 100}
+  graduate:
+    name: "Graduated"
+    type: graduate
+    amount: 1
+    mentee: {money: 500}
+    mentor: {money: 1000}

@@ -1,0 +1,43 @@
+# NexusForge messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>FORGE</bold></gradient> <dark_gray>»</dark_gray> "
+
+failure:
+  none: "nothing is lost"
+  downgrade: "the item loses a level"
+  break: "the item can break"
+
+result:
+  success: "<prefix><#5CE1A0>It worked. <gray>Upgrade level is now <white><level><gray>."
+  kept: "<prefix><#FFB84D>It failed, but the item is unchanged."
+  downgraded: "<prefix><#FF5C7A>It failed and the item dropped to level <white><level><#FF5C7A>."
+  broken: "<prefix><#FF5C7A>It failed and the item is gone."
+  saved: "<prefix><#FFB84D>It failed, but your protection charm saved the item."
+  not_forgeable: "<prefix><#FFB84D>Hold one weapon, armour piece or tool (not a stack) to use the forge."
+  max_level: "<prefix><#FFB84D>This item is at the highest upgrade level."
+  no_money: "<prefix><#FF5C7A>You cannot afford that."
+  no_material: "<prefix><#FF5C7A>You are missing the materials."
+  no_economy: "<prefix><#FF5C7A>This costs money, but no economy is running."
+  no_station: "<prefix><#FFB84D>Stand near a smithing table to use the forge."
+  stale: "<prefix><#FFB84D>The item changed since this menu was drawn. Check it and try again."
+  no_gem: "<prefix><#FFB84D>Hold a gem in your off hand."
+  wrong_gem: "<prefix><#FFB84D>That gem does not fit this kind of gear."
+  no_socket: "<prefix><#FFB84D>The item has no free socket."
+  no_charm: "<prefix><#FFB84D>You have no protection charm."
+  nothing_to_do: "<prefix><#FFB84D>There is nothing to do here."
+  empty_sockets: "<prefix><#FFB84D>The item has no gems."
+
+confirm:
+  salvage: "<#FF5C7A>Salvage this item? It is gone for good."
+
+salvage-confirm: "<prefix><#FFB84D>This destroys the item in your hand. Type <white>/forge salvage confirm <#FFB84D>to do it."
+info-unappraised: "<prefix><gray>This item has not been looked at by the forge yet. Open <white>/forge<gray>."
+info: "<prefix><gray>Quality <white><quality> <dark_gray>| <gray>Upgrade <white><level>/<max> <dark_gray>| <gray>Sockets <white><sockets> <gray>(<free> free) <dark_gray>| <gray>Bonus <white><bonus>"
+done:
+  gem: "<prefix><gray>Gave <white><gem> <gray>to <white><player><gray>."
+  charm: "<prefix><gray>Gave a protection charm to <white><player><gray>."
+error:
+  unknown-gem: "<prefix><#FFB84D>No such player or gem: <white><id>"
+  no-player: "<prefix><#FFB84D>Player <white><player> <#FFB84D>is not online."
+log-empty: "<prefix><gray>No forge history for <white><player><gray>."
+log-line: "<gray><action> <white><item> <dark_gray>| <gray><from> to <to> <dark_gray>| <gray><outcome> (<chance>%)"
+reloaded: "<prefix><gray>Reloaded."

@@ -1,0 +1,46 @@
+# NexusExploration config. Codex pages are in codex.yml and relics in relics.yml.
+
+commands:
+  explore:
+    enabled: true
+    name: explore
+    aliases: [codex, atlas]
+
+disabled-worlds: []
+
+# Players are looked at this often; a player who has moved less than min-move-blocks since the last look is skipped.
+check-interval-ticks: 40
+min-move-blocks: 4
+
+discover:
+  biomes: true
+  # Biome ids (without minecraft:) nobody gets credit for.
+  ignored-biomes: [the_void]
+  # "cave:deep": at or below this height with no sky light.
+  caves: true
+  cave-depth: 0
+  # "structure:<template>" and "poi:<template>:<id>" from NexusStructures.
+  structures: true
+
+announce:
+  enabled: true
+  sound: success
+
+relics:
+  broadcast: true
+  # Players within this many blocks see a faint glimmer on an unclaimed relic. 0 = none.
+  shimmer-radius: 12
+
+treasure:
+  # How close (blocks, flat distance) the player has to get for the map to pay out.
+  radius: 6
+  reward:
+    items:
+      - { material: GOLD_INGOT, amount: 6 }
+      - { material: EMERALD, amount: 2 }
+    xp-levels: 3
+
+bluemap:
+  enabled: true
+  label: Relics
+  default-hidden: true

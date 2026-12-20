@@ -36,6 +36,13 @@ An import never lowers money earned since: accounts that already hold a NexusEco
 starting balance are skipped unless you add `overwrite`. Every import is written to the admin log and to each
 player's history ("imported from EssentialsX"). The Essentials files are only read, never changed.
 
+## Coins
+
+`currencies:` in `config.yml` defines extra currencies next to the main money. The default file defines `coins`, the
+premium currency [NexusStore](NexusStore.md) sells for. Balances are kept in the same database; staff change them with
+`/eco currency coins give|take|set <player> <amount>` or `/coins give|take|set` from NexusStore. Servers that already
+had a `config.yml` keep their `currencies: {}`: add the `coins` block from the new default file by hand.
+
 ## For players
 
 - `/balance` (`/bal`, `/money`) shows your balance; `/balance <player>` someone else's (permission).

@@ -1,0 +1,91 @@
+# NexusExploration menus. Never use '.' as an item key.
+codex:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>CODEX</bold></gradient> <dark_gray>› <gray>Pages <dark_gray>(<page>/<pages>)"
+  permission: "nexusexploration.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<##AR###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'A':
+      action: atlas
+      material: FILLED_MAP
+      name: "<#4F8CFF>Atlas"
+      lore:
+        - "<gray>Places you have discovered,"
+        - "<gray>with coordinates."
+    'R':
+      action: relics
+      material: AMETHYST_SHARD
+      name: "<#FFB84D>Relics"
+      lore:
+        - "<gray>One-of-a-kind items and who holds them."
+  page-item:
+    name: "<#9d8cff><bold><name>"
+    lore:
+      - "<gray><description>"
+      - ""
+      - "<gray>Found: <white><found>/<total> <dark_gray>(<percent>%)"
+      - "<bar>"
+      - "<state>"
+      - ""
+      - "<#4F8CFF>Click to open"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>The codex is empty"
+
+page:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>CODEX</bold></gradient> <dark_gray>› <gray><name> <dark_gray>(<page>/<pages>)"
+  permission: "nexusexploration.use"
+  layout-preset: list
+  found-item:
+    name: "<#5CE1A0><bold><name>"
+    lore:
+      - "<gray><description>"
+      - ""
+      - "<gray>Discovered <white><when>"
+  missing-item:
+    name: "<dark_gray><bold>???"
+    lore:
+      - "<gray>You have not found this yet."
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Nothing on this page"
+
+atlas:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>ATLAS</bold></gradient> <dark_gray>› <gray>Places <dark_gray>(<page>/<pages>)"
+  permission: "nexusexploration.use"
+  layout-preset: list
+  place-item:
+    name: "<#4F8CFF><bold><name>"
+    lore:
+      - "<gray><category>"
+      - "<gray>World: <white><world>"
+      - "<gray>At: <white><x> <y> <z> <dark_gray>(<distance>)"
+      - ""
+      - "<#4F8CFF>Click to point your compass here"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No places discovered yet"
+
+relics:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>RELICS</bold></gradient> <dark_gray>› <gray>Unique items <dark_gray>(<page>/<pages>)"
+  permission: "nexusexploration.use"
+  layout-preset: list
+  relic-item:
+    name: "<#FFB84D><bold><name>"
+    lore:
+      - "<gray><hint>"
+      - ""
+      - "<state>"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>There are no relics"

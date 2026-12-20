@@ -40,4 +40,9 @@ public interface RegionProvider {
 
     /** Creates a cuboid region if no region has that id yet (used by migrations). Returns true when it was created. */
     boolean define(RegionSpec spec);
+
+    /** Deletes a region this plugin defined earlier; false when there is no such region or the provider cannot delete. */
+    default boolean remove(String world, String id) {
+        return false;
+    }
 }

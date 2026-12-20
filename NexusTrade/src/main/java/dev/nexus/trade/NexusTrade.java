@@ -23,6 +23,8 @@ public class NexusTrade extends JavaPlugin {
     private TradeService trade;
     private BukkitTask tickTask;
     private BukkitTask purgeTask;
+    private BukkitTask recoveryTask;
+    private TradeSettler settler;
 
     @Override
     public void onEnable() {
@@ -35,7 +37,7 @@ public class NexusTrade extends JavaPlugin {
             }
         }
         nexus = Nexus.api();
-        if (!nexus.versions().require(this, 9)) { // InventoryUtil slot helpers, menu bottom clicks
+        if (!nexus.versions().require(this, 10)) { // InventoryUtil slot helpers, menu bottom clicks, MoneyJournal
             dependenciesMissing = true;
             getServer().getPluginManager().disablePlugin(this);
             return;
@@ -53,6 +55,19 @@ public class NexusTrade extends JavaPlugin {
             return;
         }
         trade = new TradeService(this, nexus, repository, TradeSettings.from(config), messages);
+        try {
+            settler = new TradeSettler(this, nexus, new TradeEscrowStore(nexus.database(), System::currentTimeMillis), repository);
+        } catch (SQLException e) {
+            getLogger().log(Level.SEVERE, "Could not create the trade escrow table; disabling NexusTrade.", e);
+            dependenciesMissing = true;
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+        settler.register();
+        trade.settler(settler);
+        if (!nexus.journal().durable()) {
+            getLogger().warning("No atomic economy (NexusEconomy) is running: a crash in the middle of a trade with money can leave the money move unresolved. Items are protected either way.");
+        }
         getServer().getPluginManager().registerEvents(trade, this);
         for (Player online : getServer().getOnlinePlayers()) {
             nexus.players().getData(online.getUniqueId(), "trade", "requests-off").thenAccept(value -> {
@@ -79,6 +94,13 @@ public class NexusTrade extends JavaPlugin {
             out.put("trade_completed_since_start", String.valueOf(trade.completedCount()));
         });
         tickTask = getServer().getScheduler().runTaskTimer(this, trade::tick, 20L, 20L);
+        // the economy registers its ledger a little after the plugins start, so the first pass waits a few seconds
+        recoveryTask = getServer().getScheduler().runTaskTimer(this, () -> {
+            int n = settler.recoverAll();
+            if (n > 0) {
+                getLogger().info("Settled " + n + " unfinished trade(s).");
+            }
+        }, 100L, 600L);
         purgeTask = getServer().getScheduler().runTaskTimer(this, trade::purgeHistory, 600L, 20L * 60 * 60 * 6);
     }
 
@@ -92,6 +114,12 @@ public class NexusTrade extends JavaPlugin {
         }
         if (purgeTask != null) {
             purgeTask.cancel();
+        }
+        if (recoveryTask != null) {
+            recoveryTask.cancel();
+        }
+        if (settler != null) {
+            settler.unregister();
         }
         if (trade != null) {
             trade.cancelAll("trade.cancelled-shutdown");

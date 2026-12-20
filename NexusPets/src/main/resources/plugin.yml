@@ -1,0 +1,16 @@
+name: NexusPets
+version: '${project.version}'
+main: dev.nexus.pets.NexusPets
+api-version: '26.3'
+description: Pets that follow, defend and level up, with a stable, eggs, evolutions and one ability each.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusCombat, NexusEconomy, NexusItems, NexusQuests, NexusJobs, NexusWorld]
+
+permissions:
+  nexuspets.use:
+    description: Own pets, call them and use the stable.
+    default: true
+  nexuspets.admin:
+    description: Give pets and eggs, set levels, reload.
+    default: op

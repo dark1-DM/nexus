@@ -1,0 +1,32 @@
+[
+ {
+  "section": "crash-pets-mounts",
+  "name": "no pet or mount entity survives the kill -9 once its chunk loads",
+  "ok": true,
+  "detail": "foxes 0 horses 0"
+ },
+ {
+  "section": "crash-pets-mounts",
+  "name": "the pet that was out comes back on join (resummon-on-join)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "crash-pets-mounts",
+  "name": "the mount does not come back by itself",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "crash-pets-mounts",
+  "name": "both pets are still in the stable",
+  "ok": true,
+  "detail": "slots 2"
+ },
+ {
+  "section": "crash-pets-mounts",
+  "name": "the mount is still in the garage",
+  "ok": true,
+  "detail": "slots 1"
+ }
+]

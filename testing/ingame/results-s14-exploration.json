@@ -1,0 +1,62 @@
+[
+ {
+  "section": "exploration",
+  "name": "relic is bound and waiting",
+  "ok": true,
+  "detail": "- shrine_lantern (waiting at 184 -58 312)"
+ },
+ {
+  "section": "exploration",
+  "name": "the relic is bound to the altar block",
+  "ok": true,
+  "detail": "enchanting_table"
+ },
+ {
+  "section": "exploration",
+  "name": "exactly one of two players got the relic",
+  "ok": true,
+  "detail": "A false B true"
+ },
+ {
+  "section": "exploration",
+  "name": "only one lantern exists across both inventories",
+  "ok": true,
+  "detail": "0,1"
+ },
+ {
+  "section": "exploration",
+  "name": "the loser gets no lantern and hears who won",
+  "ok": true,
+  "detail": "EXPLORE » RelicB found Lantern of the Old Shrine.\nSPAWN » Visit shops, farms and builds with /warps."
+ },
+ {
+  "section": "exploration",
+  "name": "list shows it claimed",
+  "ok": true,
+  "detail": "- shrine_lantern (found by RelicB)"
+ },
+ {
+  "section": "exploration",
+  "name": "codex opens",
+  "ok": true,
+  "detail": "CODEX › Pages "
+ },
+ {
+  "section": "exploration",
+  "name": "atlas opens",
+  "ok": true,
+  "detail": "ATLAS › Places "
+ },
+ {
+  "section": "exploration",
+  "name": "treasure map handed out",
+  "ok": true,
+  "detail": "SPAWN » Check your money with /balance and pay friends with /pay. stone_sword,stone_pickaxe,stone_axe,bread,torch,paper"
+ },
+ {
+  "section": "exploration",
+  "name": "using the map points the compass",
+  "ok": true,
+  "detail": "EXPLORE » Your compass points to Old Shrine.\nAB:Treasure: Old Shrine - 48 blocks east"
+ }
+]

@@ -1,0 +1,124 @@
+# NexusBusinesses menus. Never use '.' as an item key. Buttons with requires-handler only appear when the viewer's role allows them.
+business:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>BUSINESS</bold></gradient> <dark_gray>› <white><business>"
+  permission: "nexusbusinesses.use"
+  layout:
+    - "a###i###b"
+    - "#e#f#h#l#"
+    - "#c#v#####"
+    - "b###x###a"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'x': {preset: close}
+    'e': {material: PLAYER_HEAD, name: "<#4F8CFF><bold>Employees", lore: ["<gray><employees> of <max>", "", "<#4F8CFF>Click to open"], action: employees, requires-handler: true}
+    'f': {material: GOLD_INGOT, name: "<#FFB84D><bold>Business account", lore: ["<gray>Holds <white><balance>", "", "<#FFB84D>Click to open"], action: funds, requires-handler: true}
+    'l': {material: BELL, name: "<white><bold>All businesses", action: list, requires-handler: true}
+    'h': {material: LEVER, name: "<white><bold>Hiring", lore: ["<gray>Now: <white><hiring>", "", "<#9d8cff>Click to switch"], action: toggle-hiring, requires-handler: true, unavailable: {preset: filler}}
+    'c': {material: TNT, name: "<#FF5C7A><bold>Close the business", lore: ["<gray>The account is paid to you"], action: close-business, requires-handler: true, unavailable: {preset: filler}}
+    'v': {material: OAK_DOOR, name: "<#FF5C7A><bold>Leave the business", action: leave, requires-handler: true, unavailable: {preset: filler}}
+  info-item:
+    material: EMERALD_BLOCK
+    name: "<white><bold><business>"
+    lore: ["<gray>Owner: <white><owner>", "<gray>Employees: <white><employees>/<max>", "<gray>Account: <white><balance>", "<gray>Sales: <white><turnover>"]
+
+employees:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>EMPLOYEES</bold></gradient>"
+  permission: "nexusbusinesses.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<##B#C##>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back}
+    'C': {preset: close}
+  owner-item:
+    name: "<#FFB84D><bold><player>"
+    lore: ["<gray>Owner"]
+  employee-item:
+    name: "<white><bold><player>"
+    lore: ["<gray>Salary: <white><salary>"]
+  employee-item-owner:
+    name: "<white><bold><player>"
+    lore: ["<gray>Salary: <white><salary>", "", "<#9d8cff>Click for options"]
+
+employee:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>EMPLOYEE</bold></gradient> <dark_gray>› <white><player>"
+  permission: "nexusbusinesses.use"
+  layout:
+    - "a###i###b"
+    - "#s#####f#"
+    - "b###B#x#a"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'x': {preset: close}
+    's': {material: CLOCK, name: "<#FFB84D><bold>Set the salary", lore: ["<gray>Now: <white><salary><gray> per period", "<gray>Type it in chat, 0 for none"], action: salary, requires-handler: true, unavailable: {preset: filler}}
+    'f': {material: BARRIER, name: "<#FF5C7A><bold>Fire", action: fire, requires-handler: true, unavailable: {preset: filler}}
+  info-item:
+    material: PLAYER_HEAD
+    name: "<white><bold><player>"
+    lore: ["<gray>Salary: <white><salary>"]
+
+funds:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>ACCOUNT</bold></gradient> <dark_gray>› <white><business>"
+  permission: "nexusbusinesses.use"
+  layout:
+    - "a###i###b"
+    - "#D#E#F#c#"
+    - "#W#X#Y###"
+    - "b###B#x#a"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'x': {preset: close}
+    'D': {material: LIME_DYE, name: "<#5CE1A0><bold>Put in <a1>", lore: ["<gray>From your Bank balance"], action: in1, requires-handler: true}
+    'E': {material: LIME_DYE, name: "<#5CE1A0><bold>Put in <a2>", lore: ["<gray>From your Bank balance"], action: in2, requires-handler: true}
+    'F': {material: LIME_DYE, name: "<#5CE1A0><bold>Put in <a3>", lore: ["<gray>From your Bank balance"], action: in3, requires-handler: true}
+    'c': {material: WRITABLE_BOOK, name: "<#5CE1A0><bold>Put in another amount", lore: ["<gray>Type it in chat"], action: in-custom, requires-handler: true}
+    'W': {material: ORANGE_DYE, name: "<#FFB84D><bold>Take out <a1>", lore: ["<gray>To your Bank balance"], action: out1, requires-handler: true, unavailable: {preset: filler}}
+    'X': {material: ORANGE_DYE, name: "<#FFB84D><bold>Take out <a2>", lore: ["<gray>To your Bank balance"], action: out2, requires-handler: true, unavailable: {preset: filler}}
+    'Y': {material: ORANGE_DYE, name: "<#FFB84D><bold>Take out <a3>", lore: ["<gray>To your Bank balance"], action: out3, requires-handler: true, unavailable: {preset: filler}}
+  info-item:
+    material: GOLD_BLOCK
+    name: "<#FFB84D><bold>Account: <balance>"
+    lore: ["<gray>Your Bank balance: <white><own>", "<gray>Salaries are paid from this account"]
+
+businesses:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>BUSINESSES</bold></gradient>"
+  permission: "nexusbusinesses.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<##BFC##>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+    'F': {material: EMERALD, name: "<#5CE1A0><bold>Found a business", lore: ["<gray>Costs <white><cost>", "<gray>Type a name in chat"], action: found, requires-handler: true, unavailable: {preset: filler}}
+  entry-item:
+    name: "<white><bold><business>"
+    lore: ["<gray>Owner: <white><owner>", "<gray>Employees: <white><employees>", "<gray>Hiring: <white><hiring>", "", "<#9d8cff>Click to join"]
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No businesses yet"

@@ -1,0 +1,164 @@
+[
+ {
+  "section": "relationships",
+  "name": "only friends can propose",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "relationships",
+  "name": "a proposal reaches the friend",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "relationships",
+  "name": "/partner proposals opens a menu",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "relationships",
+  "name": "accepting creates one link with two members",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "relationships",
+  "name": "a taken player cannot be proposed to",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "relationships",
+  "name": "and a player with a partner cannot propose either",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "relationships",
+  "name": "/partner tp brings Alice to Bob",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "section": "relationships",
+  "name": "with teleports switched off Alice stays where she is",
+  "ok": true,
+  "detail": "56.568542494923804"
+ },
+ {
+  "section": "relationships",
+  "name": "a home can be shared with the partner",
+  "ok": true,
+  "detail": "PARTNER » Your partner turned teleports off.\nHOMES » Home base set! (limit ∞)\nPARTNER » Your shared home is base.\nGRAVES » Your grave at 0 75 0 is open to everyone now."
+ },
+ {
+  "section": "relationships",
+  "name": "/partner home takes Bob to it",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "section": "relationships",
+  "name": "/partner opens the menu",
+  "ok": true,
+  "detail": " | | | | | | | | | | | | |Bob| | | | | | |Teleport to partner| |Shared home| |Kiss| | | | |Teleports to you| |Proposals| |End the relationship| | | | | | | | | | | | | | | |✕ Close| | | | "
+ },
+ {
+  "section": "relationships",
+  "name": "/partner divorce asks for a confirmation",
+  "ok": true,
+  "detail": " | | | | | | | | | |✔ Confirm|✔ Confirm|✔ Confirm|End the relationship with Bob?|✕ Cancel|✕ Cancel|✕ Cancel| | | | | | | | | | "
+ },
+ {
+  "section": "relationships",
+  "name": "divorce removes the link",
+  "ok": true,
+  "detail": "PARTNER » The relationship is over."
+ },
+ {
+  "section": "relationships",
+  "name": "the shared home is no longer shared",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "relationships",
+  "name": "a new proposal is held back by the divorce cooldown",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "mentors",
+  "name": "a player applies and is active at once (auto-approve)",
+  "ok": true,
+  "detail": "10920508-d5d8-3eed-93d2-92f193afe7d7,Alice,ACTIVE,1797277723744,1"
+ },
+ {
+  "section": "mentors",
+  "name": "a new player enters the queue",
+  "ok": true,
+  "detail": "SUB:Have fun, Eli!\nTITLE:Welcome\nWelcome to the server, Eli! Type /kit starter to get started.\nWELCOME Eli joined for the first time! (#4)\nWelcome! Use /kit to see other kits.\nKITS » Here is your Starter kit. Welcome!\nAB:The arrival » Gather food 5/5\nAB:Bread for the village » Bring 16 bread 16/16\nQ"
+ },
+ {
+  "section": "mentors",
+  "name": "the mentor sees the queue in a menu",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "mentors",
+  "name": "accepting makes a pair and empties the queue",
+  "ok": true,
+  "detail": "MENTORS » Done.\nMENTORS » Eli is looking for a mentor. /mentor accept Eli\nMENTORS » You mentor Eli now. Write with /mentor chat <message>.\nMENTORS » Done."
+ },
+ {
+  "section": "mentors",
+  "name": "the new player gets the pair chat",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "mentors",
+  "name": "an outsider does not",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "mentors",
+  "name": "staff with the spy permission do",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "mentors",
+  "name": "the answer goes back",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "mentors",
+  "name": "a report is stored",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "mentors",
+  "name": "/mentor opens the menu",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "mentors",
+  "name": "stopping ends the pair",
+  "ok": true,
+  "detail": "MENTORS » Eli sent a mentor report. Check the console log.\nMENTORS » Cy is looking for a mentor. /mentor accept Cy\nMENTORS » The mentoring is over."
+ },
+ {
+  "section": "mentors",
+  "name": "the chat no longer reaches anyone",
+  "ok": true,
+  "detail": ""
+ }
+]

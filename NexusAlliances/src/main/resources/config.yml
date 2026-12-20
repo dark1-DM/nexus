@@ -1,0 +1,15 @@
+# NexusAlliances
+# Most allies one organisation may have.
+max-allies: 3
+# Hours an alliance or truce request stays open.
+request-expire-hours: 48
+# How long a truce lasts before the two sides are neutral again.
+truce-hours: 24
+# A truce can only be offered after the war has lasted this many minutes (stops declare-and-undo abuse).
+min-war-minutes: 10
+# Allies cannot damage each other.
+protect-allies: true
+
+commands:
+  alliance:
+    aliases: [ally, diplomacy]

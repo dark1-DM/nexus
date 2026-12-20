@@ -1,0 +1,64 @@
+# NexusPets settings. Species live in pets.yml, texts in messages.yml, menus in menus.yml.
+commands:
+  pets:
+    enabled: true
+    name: pets
+    aliases: [pet]
+
+stable:
+  base: 5                 # pets everybody can own
+  max-extra-slots: 10     # slots a player can buy on top
+  slot-cost: 500          # first slot costs this, each next one costs more (cost x number)
+  # nexuspets.limit.<n> sets a higher base for a rank
+
+limits:
+  active-total: 200       # pets out on the whole server
+
+summon:
+  block-in-combat: true   # needs NexusCombat
+  resummon-on-join: true
+# Region flag "pets-summon" set to deny keeps pets out of a region.
+disabled-worlds: []
+
+follow:
+  distance: 4             # the pet walks to you when further away than this
+  teleport-distance: 24   # and is put next to you beyond this
+
+defend:
+  radius: 10
+  attack-cooldown-seconds: 1.0
+
+happiness:
+  start: 70
+  decay-minutes: 5        # one point every this many minutes while the pet is out
+  sulk-below: 20          # a sulking pet gives no buffs and does not fight
+
+feed:
+  xp: 25
+  happiness: 15
+  cooldown-seconds: 20
+
+downed:
+  seconds: 120            # how long a pet that lost a fight needs before it can come back
+
+xp:
+  max-level: 30
+  base: 60                # experience for level n to n+1 is base * n ^ growth
+  growth: 1.35
+  max-per-minute: 150     # activity experience cap, so nobody levels by farming a spawner
+  sources:                # per unit of NexusProgressEvent while the pet is out
+    MOB_KILL: 6
+    BLOCK_BREAK: 0.3
+    FISH: 8
+    HARVEST: 0.5
+
+names:
+  min: 2
+  max: 16
+  blocked: []             # lower-case words that may not appear in a name
+
+rarities:
+  common: {color: "#AAAAAA"}
+  uncommon: {color: "#5CE1A0"}
+  rare: {color: "#4F8CFF"}
+  epic: {color: "#9d8cff"}

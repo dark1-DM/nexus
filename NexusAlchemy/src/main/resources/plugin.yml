@@ -1,0 +1,16 @@
+name: NexusAlchemy
+version: '${project.version}'
+main: dev.nexus.alchemy.NexusAlchemy
+api-version: '26.3'
+description: Cauldron recipes, multi-dose flasks with quality, aging barrels and potion sickness.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusCombat, NexusFarming, NexusFishing, NexusSkills, NexusItems]
+
+permissions:
+  nexusalchemy.use:
+    description: Use cauldrons and barrels, drink flasks, open the recipe book.
+    default: true
+  nexusalchemy.admin:
+    description: Give alchemy items, force discoveries, ignore station limits, reload.
+    default: op

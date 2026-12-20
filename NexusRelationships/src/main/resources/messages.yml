@@ -1,0 +1,68 @@
+# NexusRelationships messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>PARTNER</bold></gradient> <dark_gray>»</dark_gray> "
+
+result:
+  ok: "<prefix><#5CE1A0>Done."
+  accepted: "<prefix><#5CE1A0>You and <white><player> <#5CE1A0>are partners now."
+  self: "<prefix><#FF5C7A>That is you."
+  not-friends: "<prefix><#FFB84D>You can only propose to a friend. <#4F8CFF>/friends add"
+  blocked: "<prefix><#FF5C7A>You cannot propose to that player."
+  you-paired: "<prefix><#FFB84D>You already have a partner."
+  they-paired: "<prefix><#FFB84D><player> already has a partner."
+  divorce-cooldown: "<prefix><#FFB84D>You have to wait a few days after a breakup."
+  they-divorce-cooldown: "<prefix><#FFB84D><player> cannot start a relationship yet."
+  recent-decline: "<prefix><#FFB84D>You asked <player> not long ago. Give it some time."
+  too-many-sent: "<prefix><#FFB84D>You have too many open proposals."
+  too-many-to-them: "<prefix><#FFB84D><player> has too many open proposals."
+  already-proposed: "<prefix><#FFB84D>You already asked <player>."
+  not-online: "<prefix><#FFB84D><player> has to be online."
+  not-found: "<prefix><#FFB84D>There is no proposal from <player>."
+  no-homes: "<prefix><#FFB84D>Shared homes need NexusHomes."
+  no-home: "<prefix><#FFB84D>There is no shared home. Use /partner sethome <home>."
+  no-partner: "<prefix><#FFB84D>You have no partner."
+  partner-offline: "<prefix><#FFB84D>Your partner is not online."
+  partner-forbids: "<prefix><#FFB84D>Your partner turned teleports off."
+  cooldown: "<prefix><#FFB84D>Not yet, wait a bit."
+  disabled: "<prefix><#FFB84D>That is turned off on this server."
+  too-far: "<prefix><#FFB84D>You have to stand next to each other."
+  failed: "<prefix><#FF5C7A>That did not work."
+
+info:
+  proposal-received: "<prefix><white><player> <gray>asks you to be partners. <#5CE1A0>/partner accept <player> <dark_gray>or <#FF5C7A>/partner deny <player>"
+  pending: "<prefix><gray>You have <white><count> <gray>open proposal(s). <#5CE1A0>/partner proposals"
+  partnered: "<prefix><#5CE1A0><player> accepted. You are partners now."
+  announce: "<prefix><white><a> <gray>and <white><b> <gray>are partners now."
+  ended: "<prefix><#FF5C7A><player> ended the relationship."
+  you-ended: "<prefix><gray>The relationship is over."
+  denied: "<prefix><gray>Proposal of <player> declined."
+  partner-joined: "<prefix><#5CE1A0><player> <gray>is online."
+  home-set: "<prefix><#5CE1A0>Your shared home is <white><home><#5CE1A0>."
+  tp-on: "<prefix><gray>Your partner may teleport to you."
+  tp-off: "<prefix><gray>Your partner may not teleport to you."
+  kissed: "<prefix><#FF5C7A>❤ <white><player> <gray>kissed you."
+  perk: "<prefix><gray>Time with <white><player> <gray>paid off."
+  info: "<prefix><gray>Partner: <white><player> <gray>Home: <white><home>"
+  reloaded: "<prefix><#5CE1A0>NexusRelationships reloaded."
+
+confirm:
+  divorce: "End the relationship with <player>?"
+
+command:
+  reloaded:
+    - "<prefix><#5CE1A0>NexusRelationships reloaded in <ms>ms."
+
+commands:
+  partner:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusRelationships</bold></gradient> <dark_gray>- commands"
+    propose: {usage: "/<label> propose <friend>", description: "ask a friend to be your partner"}
+    accept: {usage: "/<label> accept <player>", description: "accept a proposal"}
+    deny: {usage: "/<label> deny <player>", description: "decline a proposal"}
+    divorce: {usage: "/<label> divorce", description: "end the relationship"}
+    home: {usage: "/<label> home", description: "go to your shared home"}
+    sethome: {usage: "/<label> sethome <home>", description: "share one of your homes with your partner"}
+    tp: {usage: "/<label> tp", description: "teleport to your partner"}
+    kiss: {usage: "/<label> kiss", description: "a kiss, when you stand close"}
+    toggle: {usage: "/<label> toggle", description: "allow or stop teleports to you"}
+    info: {usage: "/<label> info", description: "your relationship"}
+    proposals: {usage: "/<label> proposals", description: "open proposals to you"}
+    reload: {usage: "/<label> reload", description: "reload the config"}

@@ -6,7 +6,7 @@ category, and every plugin has a short guide that says what it does and how to s
 
 ## Installing
 
-Put `NexusHub-2.0.0-SNAPSHOT.jar` in `plugins/` next to the Nexus plugins and restart. NexusHub creates `config.yml`,
+Put `NexusHub-2.0.0.jar` in `plugins/` next to the Nexus plugins and restart. NexusHub creates `config.yml`,
 `messages.yml`, `menus.yml` and `catalog.yml` in `plugins/NexusHub/`. It stores nothing in the database.
 
 ## For players
@@ -41,7 +41,7 @@ player command: make a click run `menu`.
 
 ## The catalog
 
-`catalog.yml` is the list of plugins. It has 65 entries for the Nexus plugins up to Stage 8 plus NexusNPC, Holograms,
+`catalog.yml` is the list of plugins. It has 73 entries for the Nexus plugins up to Stage 10 plus NexusNPC, Holograms,
 Portals, Leaderboards and Scoreboard. The file is copied once and never merged back, so you can edit or delete entries
 and your changes stay. When a new plugin is released, add an entry like this:
 

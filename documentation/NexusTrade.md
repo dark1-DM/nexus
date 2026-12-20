@@ -5,7 +5,7 @@ full GUI. Requires **NexusCore** and **NexusMenus** (API version 9); money uses 
 
 ## Installing
 
-Put `NexusTrade-2.0.0-SNAPSHOT.jar` in `plugins/` next to NexusCore and NexusMenus and restart. NexusTrade creates
+Put `NexusTrade-2.0.0.jar` in `plugins/` next to NexusCore and NexusMenus and restart. NexusTrade creates
 `plugins/NexusTrade/config.yml`, `messages.yml` and `menus.yml`. Running trades live in memory only; finished trades are
 written to the shared Nexus database (table `nexus_trade_log`; SQLite or MySQL as configured in NexusCore) and
 removed after `history.retention-days`.
@@ -23,11 +23,18 @@ removed after `history.retention-days`.
 5. When the countdown ends everything changes hands in one step. Closing the window, `/trade cancel`, quitting, dying,
    moving too far apart (`trade.max-distance`) or doing nothing for `trade.session-timeout-seconds` cancels the trade.
 
-**Nothing is taken from anyone until the very last step**, so a cancelled trade or a crash can't lose anything. At the
-end both inventories and wallets are checked again; money is taken first, then items; if anything fails on the way
-(not enough room, the economy refuses a payment, an item moved) every step is undone and the trade is cancelled with
-a message. Offered items or money that are no longer available are removed from the offer and both players have to
-accept again.
+**Nothing is taken from anyone until the very last step.** At the end both inventories and wallets are checked again.
+From there the trade runs through a stored escrow row (table `trade_escrow`, one row per trade): the money of both players
+goes to an escrow account through the money journal, the offered items are taken and both players' data is saved, and only
+then is the outcome decided. Completing pays out and hands over the items; if anything fails on the way (not enough room,
+the economy refuses a payment, an item moved) everybody gets their own money and items back and the trade is cancelled with
+a message. Each step is written down as it happens, so after a crash or restart the next start finishes or undoes exactly
+the steps that were still open: nothing is given twice and nothing is lost. A player who is offline gets their items when
+they join; items that do not fit stay in escrow until there is room (they are never dropped on the floor).
+Offered items or money that are no longer available are removed from the offer and both players have to accept again.
+
+Needs NexusEconomy for the money part to be crash-safe (the same rule as the bank); with another economy the items stay
+protected but a crash in the middle of a money move has to be checked by hand, and the console says so at start-up.
 
 Items offered must stay in the same inventory slot with at least the offered amount; the window shows what is on
 offer and what the other player offers, and clicking the partner's items does nothing.

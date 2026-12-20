@@ -1,0 +1,42 @@
+# NexusAlliances messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>ALLIANCES</bold></gradient> <dark_gray>»</dark_gray> "
+
+done:
+  request-sent: "<prefix><gray>Alliance request sent."
+  allied: "<prefix><#5CE1A0>You are now allies."
+  alliance-ended: "<prefix><gray>The alliance is over."
+  war: "<prefix><#FF5C7A>You declared war."
+  truce-offered: "<prefix><gray>Truce offered."
+  truce: "<prefix><#5CE1A0>Truce signed."
+  denied: "<prefix><gray>Request removed."
+notice:
+  alliance-request: "<prefix><white><other> <gray>asks for an alliance. <white>/alliance"
+  allied: "<prefix><#5CE1A0>You are now allied with <white><other><#5CE1A0>."
+  alliance-ended: "<prefix><gray><white><other> <gray>ended the alliance."
+  war: "<prefix><#FF5C7A><white><other> <#FF5C7A>declared war on you!"
+  truce-offer: "<prefix><white><other> <gray>offers a truce. <white>/alliance"
+  truce: "<prefix><#5CE1A0>Truce with <white><other><#5CE1A0>."
+  truce-over: "<prefix><gray>The truce with <white><other> <gray>is over."
+error:
+  no-permission: "<prefix><#FF5C7A>Only leaders and officers can do that."
+  same-org: "<prefix><#FF5C7A>That is you."
+  not-neutral: "<prefix><#FFB84D>You are not neutral with them."
+  already-allied: "<prefix><#FFB84D>You are already allies."
+  not-allied: "<prefix><#FFB84D>You are not allies."
+  not-at-war: "<prefix><#FFB84D>You are not at war."
+  under-truce: "<prefix><#FFB84D>There is a truce."
+  already-at-war: "<prefix><#FFB84D>You are already at war."
+  too-many-allies: "<prefix><#FFB84D>Too many allies."
+  already-sent: "<prefix><#FFB84D>A request is already open."
+  no-request: "<prefix><#FFB84D>There is no such request."
+  war-cooldown: "<prefix><#FFB84D>The war must last a little longer before a truce can be offered."
+  unknown-org: "<prefix><#FF5C7A>No such guild or town."
+  no-org: "<prefix><#FF5C7A>You are not in a guild or town."
+  ally-protected: "<prefix><#FFB84D>You cannot hurt an ally."
+info:
+  list-header: "<prefix><gray>Your relations:"
+  list-line: "<prefix><white><other> <dark_gray>- <state>"
+  reloaded: "<prefix><gray>Reloaded."
+confirm:
+  war: "Declare war on <other>?"
+  break: "End the alliance with <other>?"

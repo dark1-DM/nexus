@@ -1,0 +1,16 @@
+# NexusBusinesses. Money in your currency units.
+create-cost: 1000
+max-employees: 10
+# Employees are paid their salary from the business Bank account once per period. New employees are paid from the next period.
+payroll-period-hours: 24
+max-salary: 5000
+min-name-length: 3
+max-name-length: 20
+invite-expire-minutes: 10
+# Menu buttons for quick funding of the business account.
+menu-amounts: [100, 500, 2500]
+require-atomic-economy: true
+
+commands:
+  business:
+    aliases: [biz, company]

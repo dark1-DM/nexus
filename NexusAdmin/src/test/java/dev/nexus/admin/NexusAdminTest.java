@@ -283,8 +283,8 @@ class NexusAdminTest {
     @Test
     void pluginsIntegrationsDatabaseAndLogMenus() throws Exception {
         PlayerMock a = admin("Admin");
-        core.audit().record(a, plugin, "eco.give", "Steve", "100");
-        core.audit().record(a, plugin, "warp.delete", "spawn", "");
+        core.audit().record(a, plugin, "eco.give", "Steve", "100").join();
+        core.audit().record(a, plugin, "warp.delete", "spawn", "").join();
         settle();
         a.performCommand("nexus admin");
         Menu dash = menu(a);
@@ -328,6 +328,8 @@ class NexusAdminTest {
             }
         }
         assertTrue(log.loaded(), "the log finished loading");
+        // the menu draws the rows in a task scheduled when the list arrives, so give that task its tick
+        settle();
         assertTrue(slotOf(log, "eco.give") >= 0);
         assertTrue(slotOf(log, "warp.delete") >= 0);
         LogMenu eco = new LogMenu(plugin, "eco", true);

@@ -9,8 +9,8 @@ prefix: "<gradient:#7F5AF0:#4F8CFF><bold>PERMS</bold></gradient> <dark_gray>»</
 clear-word: "clear"
 
 word:
-  on: "<#5CE1A0>on"
-  off: "<#FF5C7A>off"
+  "on": "<#5CE1A0>on"
+  "off": "<#FF5C7A>off"
   global: "everywhere"
   never: "never"
   expires-in: "expires in"
@@ -145,6 +145,13 @@ confirm:
   delete-group: "Delete the group <group>?"
 
 commands:
+  roles:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>Roles</bold></gradient> <dark_gray>- commands"
+    edit: {usage: "/<label> edit <role>", description: "open a role in the editor"}
+    create: {usage: "/<label> create <name> [template]", description: "create a role, optionally from a template"}
+    templates: {usage: "/<label> templates", description: "list the role templates"}
+    give: {usage: "/<label> give <player> <role>", description: "give a player a role"}
+    remove: {usage: "/<label> remove <player> <role>", description: "take a role from a player"}
   perms:
     help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusPermissions</bold></gradient> <dark_gray>- commands"
     info: {usage: "/<label> info", description: "server name, storage and sync status"}
@@ -376,3 +383,29 @@ menus:
       name: "<gray>No own permissions"
       lore:
         - "<dark_gray>Everything comes from groups."
+
+roles:
+  created: "<prefix><#5CE1A0>Created the role <white><role></white><template>."
+  template-suffix: " from the template <white><name></white>"
+  unknown-template: "<prefix><#FF5C7A>There is no template called <white><template></white>. Templates: <white><templates></white>."
+  prompt-name: "<prefix><gray>Type a name for the new role (letters, digits, <white>-</white> and <white>_</white>). Type <white>cancel</white> to stop."
+  prompt-hex: "<prefix><gray>Type a hex color like <white>#FF5C7A</white>. Type <white>cancel</white> to stop."
+  prompt-member: "<prefix><gray>Type the name of the player. Type <white>cancel</white> to stop."
+  bad-hex: "<prefix><#FF5C7A>That isn't a hex color. Use six digits like <white>#FF5C7A</white>."
+  hold-item: "<prefix><#FF5C7A>Hold an item first, it becomes the role's icon."
+  icon-set: "<prefix><#5CE1A0>Icon changed."
+  color-set: "<prefix><#5CE1A0>The prefix color is now <white><color></white>."
+  member-added: "<prefix><#5CE1A0><white><player></white> now has the role <white><role></white>."
+  member-removed: "<prefix><gray><white><player></white> no longer has the role <white><role></white>."
+  unknown-player: "<prefix><#FF5C7A>No player called <white><player></white> has joined this server."
+  list-header: "<prefix><gray>Templates:"
+  list-entry: "<gray>  <#4F8CFF>●</#4F8CFF> <white><id></white> <dark_gray>- <name>, weight <weight>, <count> permissions"
+  none-online: "<prefix><#FF5C7A>That player isn't online."
+  state-unset: "not set"
+  state-allow: "allowed"
+  state-deny: "denied"
+  no-prefix-text: "<prefix><#FF5C7A>This role has no prefix text yet. Set a prefix first."
+
+confirm-roles:
+  delete: "Delete the role <role>?"
+  remove-member: "Remove <player> from <role>?"

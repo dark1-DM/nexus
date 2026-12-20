@@ -1,0 +1,20 @@
+[
+ {
+  "section": "crash-3",
+  "name": "area is back to the state before the placement (6286 blocks had been placed)",
+  "ok": true,
+  "detail": "delta 6286; now {\"grass_block\":1296} vs {\"grass_block\":1296}"
+ },
+ {
+  "section": "crash-3",
+  "name": "nothing is left queued or half placed",
+  "ok": true,
+  "detail": "STRUCTURES » Queued jobs: 0 | Standing: 3 | Blocks placed this run: 6478 "
+ },
+ {
+  "section": "crash-3",
+  "name": "the server logged the recovery",
+  "ok": true,
+  "detail": ""
+ }
+]

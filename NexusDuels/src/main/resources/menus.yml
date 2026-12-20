@@ -1,0 +1,64 @@
+# NexusDuels menus. Actions: ladder, accept, deny
+main:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>DUELS</bold></gradient> <dark_gray>› <gray>Overview"
+  permission: "nexusduels.use"
+  layout:
+    - "a#######b"
+    - "#########"
+    - "#..r.l.o#"
+    - "#########"
+    - "b##A#D##a"
+    - "####C####"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+    'r':
+      material: NETHERITE_SWORD
+      name: "<#9d8cff><bold>Your rating <white><rating>"
+      lore: ["<gray>Wins: <white><wins> <dark_gray>| <gray>Losses: <white><losses>", "<gray>Streak: <white><streak> <dark_gray>(best <best>)"]
+    'l':
+      material: GOLDEN_HELMET
+      name: "<#FFB84D><bold>Ladder"
+      lore: ["<gray>The best players by rating.", "", "<#5CE1A0>Click <gray>to open"]
+      action: ladder
+    'o':
+      material: IRON_DOOR
+      name: "<#4F8CFF><bold>Arenas"
+      lore: ["<gray>Free: <white><free><dark_gray>/<white><arenas>", "<gray>Running matches: <white><running>"]
+    'A':
+      material: LIME_DYE
+      name: "<#5CE1A0><bold>Accept challenge"
+      lore: ["<gray>From: <white><from>", "<gray>Wager: <white><wager>", "<gray>Best of: <white><bestof>"]
+      action: accept
+    'D':
+      material: RED_DYE
+      name: "<#FF5C7A><bold>Deny challenge"
+      action: deny
+
+ladder:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>DUELS</bold></gradient> <dark_gray>› <gray>Ladder <dark_gray>(<page>/<pages>)"
+  permission: "nexusduels.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<##B#C##>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back}
+    'C': {preset: close}
+  entry-item:
+    material: PAPER
+    name: "<#9d8cff><bold>#<place> <white><player>"
+    lore: ["<gray>Rating: <white><rating>", "<gray>Wins: <white><wins> <dark_gray>| <gray>Losses: <white><losses>", "<gray>Streak: <white><streak>"]
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No ranked matches yet"

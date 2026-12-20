@@ -1,0 +1,241 @@
+# Classes. Each has attributes (base + per-level), abilities, specialisations and the weapons it is trained in.
+# Ability actions use the shared types: DASH, LEAP, HEAL, EFFECTS, FIREBALL, BLINK, SHOCKWAVE, LIGHTNING, TARGET_EFFECTS, COMMAND.
+classes:
+  warrior:
+    name: "Warrior"
+    icon: IRON_SWORD
+    role: DAMAGE
+    description: "Fights up close and hits hard."
+    price: 0
+    max-level: 30
+    damage-multiplier: 1.1
+    proficiency:
+      weapons: [SWORD, AXE]
+      off-weapon-multiplier: 0.7
+    attributes:
+      - {attribute: max_health, base: 2, per-level: 0.15}
+      - {attribute: attack_damage, base: 0.5, per-level: 0.05}
+    abilities:
+      charge:
+        name: "Charge"
+        description: "Rush forward in the direction you look."
+        unlock-level: 1
+        cooldown: 8
+        action: {type: DASH, strength: 1.8, lift: 0.25}
+      cleave:
+        name: "Cleave"
+        description: "Hit everything around you."
+        unlock-level: 5
+        cooldown: 12
+        action: {type: SHOCKWAVE, radius: 3.5, damage: 5, knockback: 0.8}
+      second_wind:
+        name: "Second Wind"
+        description: "Recover some health."
+        unlock-level: 12
+        cooldown: 40
+        action: {type: HEAL, amount: 6}
+    spec-level: 10
+    specs:
+      berserker:
+        name: "Berserker"
+        description: "More damage, less defence."
+        attributes:
+          - {attribute: attack_damage, base: 1.0, per-level: 0.05}
+          - {attribute: max_health, base: -2, per-level: 0}
+        abilities:
+          rage:
+            name: "Rage"
+            description: "Strength and speed for a short time."
+            unlock-level: 10
+            cooldown: 45
+            action:
+              type: EFFECTS
+              effects:
+                - {effect: strength, amplifier: 0, seconds: 8}
+                - {effect: speed, amplifier: 0, seconds: 8}
+      duelist:
+        name: "Duelist"
+        description: "Quick on the feet."
+        attributes:
+          - {attribute: movement_speed, base: 0.005, per-level: 0.0003}
+        abilities:
+          riposte:
+            name: "Riposte"
+            description: "Blink a few blocks ahead."
+            unlock-level: 10
+            cooldown: 10
+            action: {type: BLINK, distance: 7}
+  guardian:
+    name: "Guardian"
+    icon: SHIELD
+    role: TANK
+    description: "Stands in front and soaks up damage."
+    price: 250
+    max-level: 30
+    damage-multiplier: 0.85
+    proficiency:
+      weapons: [SWORD, AXE, MACE]
+      off-weapon-multiplier: 0.7
+    attributes:
+      - {attribute: max_health, base: 4, per-level: 0.3}
+      - {attribute: armor, base: 1, per-level: 0.1}
+      - {attribute: knockback_resistance, base: 0.1, per-level: 0.005}
+    abilities:
+      bulwark:
+        name: "Bulwark"
+        description: "Take less damage for a while."
+        unlock-level: 1
+        cooldown: 30
+        action:
+          type: EFFECTS
+          effects:
+            - {effect: resistance, amplifier: 1, seconds: 6}
+      shield_slam:
+        name: "Shield Slam"
+        description: "Knock enemies back."
+        unlock-level: 4
+        cooldown: 14
+        action: {type: SHOCKWAVE, radius: 3, damage: 3, knockback: 1.4}
+      taunting_roar:
+        name: "Taunting Roar"
+        description: "Push everything nearby away."
+        unlock-level: 10
+        cooldown: 25
+        action: {type: SHOCKWAVE, radius: 6, damage: 0, knockback: 0.3}
+    spec-level: 10
+    specs:
+      bastion:
+        name: "Bastion"
+        description: "Even more armour."
+        attributes:
+          - {attribute: armor, base: 2, per-level: 0.1}
+        abilities: {}
+      vanguard:
+        name: "Vanguard"
+        description: "Faster and more aggressive."
+        attributes:
+          - {attribute: movement_speed, base: 0.004, per-level: 0.0002}
+          - {attribute: attack_damage, base: 0.5, per-level: 0.03}
+        abilities:
+          advance:
+            name: "Advance"
+            description: "Leap forward."
+            unlock-level: 10
+            cooldown: 12
+            action: {type: LEAP, strength: 1.0, forward: 0.8}
+  cleric:
+    name: "Cleric"
+    icon: GOLDEN_APPLE
+    role: HEALER
+    description: "Keeps the group alive."
+    price: 250
+    max-level: 30
+    damage-multiplier: 0.8
+    heal-multiplier: 1.15
+    proficiency:
+      weapons: [MACE, FIST]
+      off-weapon-multiplier: 0.6
+    attributes:
+      - {attribute: max_health, base: 2, per-level: 0.2}
+    abilities:
+      mend:
+        name: "Mend"
+        description: "Heal yourself."
+        unlock-level: 1
+        cooldown: 10
+        action: {type: HEAL, amount: 5}
+      blessing:
+        name: "Blessing"
+        description: "Regeneration and speed for a short time."
+        unlock-level: 6
+        cooldown: 35
+        action:
+          type: EFFECTS
+          effects:
+            - {effect: regeneration, amplifier: 1, seconds: 8}
+            - {effect: speed, amplifier: 0, seconds: 8}
+      smite:
+        name: "Smite"
+        description: "Strike what you look at."
+        unlock-level: 8
+        cooldown: 15
+        action: {type: LIGHTNING, damage: 4, range: 16}
+    spec-level: 10
+    specs:
+      lightbringer:
+        name: "Lightbringer"
+        description: "Smites hit harder."
+        attributes:
+          - {attribute: attack_damage, base: 0.5, per-level: 0.05}
+        abilities: {}
+      mender:
+        name: "Mender"
+        description: "A stronger heal."
+        attributes:
+          - {attribute: max_health, base: 2, per-level: 0.1}
+        abilities:
+          renew:
+            name: "Renew"
+            description: "A big heal."
+            unlock-level: 10
+            cooldown: 30
+            action: {type: HEAL, amount: 10}
+  ranger:
+    name: "Ranger"
+    icon: BOW
+    role: DAMAGE
+    description: "Strikes from a distance and moves fast."
+    price: 250
+    max-level: 30
+    damage-multiplier: 1.0
+    proficiency:
+      weapons: [BOW, CROSSBOW, SWORD]
+      off-weapon-multiplier: 0.75
+    attributes:
+      - {attribute: movement_speed, base: 0.003, per-level: 0.0001}
+      - {attribute: max_health, base: 0, per-level: 0.1}
+    abilities:
+      sprint:
+        name: "Sprint"
+        description: "A burst of speed."
+        unlock-level: 1
+        cooldown: 20
+        action:
+          type: EFFECTS
+          effects:
+            - {effect: speed, amplifier: 2, seconds: 5}
+      backstep:
+        name: "Backstep"
+        description: "Jump up and away."
+        unlock-level: 5
+        cooldown: 10
+        action: {type: LEAP, strength: 1.1, forward: -0.6}
+      fire_arrow:
+        name: "Fire Bolt"
+        description: "Shoot a small fireball."
+        unlock-level: 9
+        cooldown: 12
+        action: {type: FIREBALL, speed: 1.6, incendiary: 0}
+    spec-level: 10
+    specs:
+      marksman:
+        name: "Marksman"
+        description: "Damage at range."
+        attributes:
+          - {attribute: attack_damage, base: 0.5, per-level: 0.04}
+        abilities: {}
+      scout:
+        name: "Scout"
+        description: "Faster still."
+        attributes:
+          - {attribute: movement_speed, base: 0.004, per-level: 0.0002}
+        abilities:
+          vanish:
+            name: "Vanish"
+            description: "Become invisible for a moment."
+            unlock-level: 10
+            cooldown: 40
+            action:
+              type: EFFECTS
+              effects:
+                - {effect: invisibility, amplifier: 0, seconds: 6}
