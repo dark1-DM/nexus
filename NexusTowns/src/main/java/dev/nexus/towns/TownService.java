@@ -228,13 +228,27 @@ public final class TownService implements ClaimService.AccessProvider {
 
     /** Reads towns from the database into the live objects (existing Town objects are updated in place, so references stay valid). */
     public void load() throws SQLException {
-        Map<UUID, Town> fresh = new ConcurrentHashMap<>();
-        store.load(fresh);
+        // Rows are read only after the saves already made, or the cache would be set back to older values.
+        Map<UUID, Town> read;
+        long before;
+        int attempt = 0;
+        do {
+            flushWrites();
+            before = saved;
+            read = new ConcurrentHashMap<>();
+            store.load(read);
+        } while (before != saved && ++attempt < 5); // a save was queued during the read: the rows may already be out of date
+        Map<UUID, Town> fresh = read;
+        // A money move that is still running has changed the cache but not (all of) the database yet: those values stay as they are.
+        boolean moving = !inFlight.isEmpty();
         towns.keySet().removeIf(id -> !fresh.containsKey(id));
         for (Town f : fresh.values()) {
             Town cur = towns.get(f.id());
             if (cur == null) {
                 towns.put(f.id(), f);
+                continue;
+            }
+            if (moving) {
                 continue;
             }
             cur.name(f.name());
@@ -381,18 +395,50 @@ public final class TownService implements ClaimService.AccessProvider {
             return done(Result.BUSY);
         }
         try {
-            return work.get().whenComplete((r, t) -> busy.remove(who));
+            return track(work.get().whenComplete((r, t) -> busy.remove(who)));
         } catch (RuntimeException e) {
             busy.remove(who);
             throw e;
         }
     }
 
-    private void async(String what, dev.nexus.core.database.SqlConsumer<Connection> work) {
-        store.db().runAsync(work).exceptionally(e -> {
-            plugin.getLogger().log(Level.SEVERE, "Towns: could not save " + what, e);
-            return null;
-        });
+    /** Tail of the chain of plain saves (residents, roles, plots, settings); they reach the database in the order they were made. */
+    private CompletableFuture<Void> writes = CompletableFuture.completedFuture(null);
+    /** Money moves that changed the cached treasury or plots and have not finished yet. */
+    private final java.util.Set<CompletableFuture<?>> inFlight = ConcurrentHashMap.newKeySet();
+
+    /** Counts the saves queued so far; a read of the database is only trusted when no save was queued while it ran. */
+    private volatile long saved;
+
+    private synchronized void async(String what, dev.nexus.core.database.SqlConsumer<Connection> work) {
+        saved++;
+        writes = writes.handle((v, t) -> (Void) null)
+                .thenCompose(v -> store.db().runAsync(work))
+                .exceptionally(e -> {
+                    plugin.getLogger().log(Level.SEVERE, "Towns: could not save " + what, e);
+                    return null;
+                });
+    }
+
+    private <T> CompletableFuture<T> track(CompletableFuture<T> f) {
+        inFlight.add(f);
+        f.whenComplete((v, t) -> inFlight.remove(f));
+        return f;
+    }
+
+    /** Waits until every plain save made so far has been written. Money moves are not waited for: their completion may need the main thread. */
+    private void flushWrites() {
+        CompletableFuture<Void> tail;
+        synchronized (this) {
+            tail = writes;
+        }
+        try {
+            tail.get(10, java.util.concurrent.TimeUnit.SECONDS);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        } catch (java.util.concurrent.ExecutionException | java.util.concurrent.TimeoutException e) {
+            plugin.getLogger().warning("Towns: pending saves did not finish before a reload: " + e);
+        }
     }
 
     private static Result failure(MoneyJournal.Outcome o, Result refused) {
@@ -730,14 +776,14 @@ public final class TownService implements ClaimService.AccessProvider {
         }
         UUID mayor = t.mayor();
         String data = t.id() + "|" + mayor + "|" + amount;
-        return nexus.journal().run(SCOPE, "disband", data, "town disbanded", List.of(new Leg(TREASURY, -amount / 100.0), new Leg(mayor, amount / 100.0)),
+        return track(nexus.journal().run(SCOPE, "disband", data, "town disbanded", List.of(new Leg(TREASURY, -amount / 100.0), new Leg(mayor, amount / 100.0)),
                 c -> TownStore.exec(c, "UPDATE " + store.towns + " SET treasury = 0 WHERE id = ? AND treasury = ?", t.id().toString(), amount) == 1).thenApply(o -> {
             if (!o.ok()) {
                 return failure(o, Result.FAILED);
             }
             onMain(() -> removeTown(t, false, 0, null));
             return Result.OK;
-        });
+        }));
     }
 
     // ------------------------------------------------------------------ claiming
@@ -789,7 +835,7 @@ public final class TownService implements ClaimService.AccessProvider {
         if (cost > 0) {
             t.treasuryCents(t.treasuryCents() - cost);
             String data = t.id() + "|" + actor + "|" + cost;
-            nexus.journal().run(SCOPE, "spend", data, "town claim", List.of(new Leg(TREASURY, -cost / 100.0)),
+            track(nexus.journal().run(SCOPE, "spend", data, "town claim", List.of(new Leg(TREASURY, -cost / 100.0)),
                     c -> TownStore.exec(c, "UPDATE " + store.towns + " SET treasury = treasury - ? WHERE id = ? AND treasury >= ?", cost, t.id().toString(), cost) == 1).thenAccept(o -> {
                 if (!o.ok()) {
                     onMain(() -> {
@@ -797,7 +843,7 @@ public final class TownService implements ClaimService.AccessProvider {
                         refresh(t);
                     });
                 }
-            });
+            }));
         }
         return Result.OK;
     }
