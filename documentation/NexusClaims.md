@@ -156,6 +156,7 @@ Monsters can always be hurt. Wilderness is not protected.
 | `/claim untrust <player>`, `/untrust` | `nexusclaims.command.trust` | Remove a trusted player |
 | `/claim flag [flag] [true\|false]` | `nexusclaims.command.flags` | No arguments: flags menu. With a flag and no value: toggle it |
 | `/claim show` | `nexusclaims.command.show` | Show claim borders with particles |
+| `/claim upkeep` | everyone | Daily upkeep, what is overdue and when the next charge is due |
 | `/claim blocks [player]` (`chunks`, `limit`) | everyone (`nexusclaims.admin.others` for others) | Chunk limit: base, playtime, bonus, bought |
 | `/claim buy <chunks>` | `nexusclaims.command.buy` | Buy extra chunks |
 | `/claim transfer <player> [claim]` (`give`) | `nexusclaims.command.transfer` | Give a claim to another player (with confirmation) |
@@ -223,6 +224,19 @@ next start keeps the rows when the money move was stored and puts them back (pur
 | `%nexus_claims_chunks_left%` | Chunks the player can still claim |
 | `%nexus_claims_earned_chunks%` / `bonus_chunks` / `bought_chunks` | The playtime, bonus and bought parts of the limit |
 
+## Upkeep
+
+Claims cost a daily fee, charged once a day per player from their balance:
+`(claimed chunks - upkeep.free-chunks) x upkeep.cost-per-chunk-per-day` (defaults 4 free chunks, 3 per chunk). The first
+charge happens a day after the player's first claim is seen. If the balance does not cover it the player is marked
+overdue, the fee of the next day is added on top (a second missed day is charged twice) and `/claim upkeep` and the join
+message tell them what they owe. After `upkeep.grace-days` (default 7) overdue days all the player's claims are released
+without a refund. Server claims and players who have never been online are skipped. With no economy, or
+`upkeep.enabled: false`, nothing is charged and nothing is released. `/claim upkeep` shows the daily cost and when
+the next charge is due.
+
+The default `claims.cost-per-chunk` is 100 and `claim-blocks.buy-price` is 300.
+
 ## Configuration
 
 See the comments in `config.yml`. The main sections:
@@ -231,7 +245,7 @@ See the comments in `config.yml`. The main sections:
 claims:
   default-chunk-limit: 64
   default-claim-limit: 3
-  cost-per-chunk: 0
+  cost-per-chunk: 100
   refund-percent: 50
   disabled-worlds: []
   buffer-chunks: 1

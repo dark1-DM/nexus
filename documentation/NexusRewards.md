@@ -15,6 +15,20 @@ Requires **NexusCore** (it tracks playtime). Money rewards need an economy throu
   **Rank rewards** (bonuses for players with a permission, once per cooldown).
 - On join, players with something to claim get a clickable reminder.
 
+## Daily checklist
+
+`/rewards` opens the checklist: the daily reward, the weekly rewards you can claim and entries other plugins add (finished
+daily and weekly quests from NexusQuests, your vote of the day from NexusVotes, the stored job salary from NexusJobs).
+The chest button claims everything that is ready; `/rewards claimall` does the same without the menu, and the book opens
+the daily calendar (`/rewards menu`).
+
+Claiming at least `checklist.streak-bonus.min-claimed` entries (default 2) on consecutive days builds a checklist streak.
+From the second day the money of the claimed entries (not the daily reward, which has its own bonus) is raised by
+`percent-per-day` for every streak day after the first, up to `max-percent` (defaults 5 % and 50 %). Missing a day resets
+the streak. `checklist.default-menu: false` makes `/rewards` open the calendar again.
+
+Other plugins add entries by registering a `dev.nexus.core.checklist.ChecklistProvider` service (NexusCore API 11).
+
 ## Daily rewards and streaks
 
 - `daily.reset: calendar` gives a new reward every calendar day (midnight in `daily.timezone`); `rolling` gives
@@ -49,7 +63,10 @@ shows how long until the next one.
 
 | Command | Permission | Description |
 |---|---|---|
-| `/rewards` | `nexusrewards.use` | Daily calendar |
+| `/rewards` | `nexusrewards.use` | Daily checklist |
+| `/rewards today` | `nexusrewards.use` | Daily checklist (aliases `checklist`, `todo`) |
+| `/rewards claimall` | `nexusrewards.use` | Claim everything that is ready (alias `all`) |
+| `/rewards menu` | `nexusrewards.use` | Daily calendar |
 | `/rewards claim` | `nexusrewards.daily` | Claim today's reward |
 | `/rewards weekly` / `monthly` / `playtime` / `rank` | `nexusrewards.use` | Weekly / monthly / playtime / rank rewards menu |
 | `/rewards history [player]` | `nexusrewards.use` (`nexusrewards.admin.others` for others) | Claim history menu |
