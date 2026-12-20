@@ -1,5 +1,9 @@
 # Changelog
 
+## GUI Studio: conditions and sounds
+
+- NexusMenus: every menu button accepts `visible-if` (permission and placeholder rules) and `sound` (own click sound). The button editor sets both. See `GUI-STUDIO.md`. Menus that do not use the options behave as before.
+
 ## GUI Studio: import, export and backups list
 
 - NexusMenus: `/nexus gui export <plugin> <menu>` and `/nexus gui import <file>` move a customisation between servers as one file. The editor has a Backups button (menus up to five rows) that loads an earlier saved version into the draft.
