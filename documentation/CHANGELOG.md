@@ -1,5 +1,11 @@
 # Changelog
 
+## GUI Studio, first slice
+
+- NexusMenus: `/nexus gui` opens an in-game editor for the title, size and buttons of any menu defined in a plugin's `menus.yml`. Customisations are kept in `plugins/NexusMenus/customizations/` apart from the plugin's own files, validated when loaded, backed up on every save (10 kept) and restorable with `/nexus gui restore`. See `GUI-STUDIO.md`.
+- NexusMenus: `/nexus gui` was an alias of `/nexus menu`; the alias is gone. `/nexus menu` and `/nexus panel` are unchanged. New permission `nexus.menus.studio`.
+- `ROADMAP-3.0.md`: audit findings and the plan for the next phases.
+
 ## Control panels: coin store and roles panel
 
 New module: NexusStore (see its page). Changes to existing modules:

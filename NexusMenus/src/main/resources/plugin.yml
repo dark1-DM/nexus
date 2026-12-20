@@ -8,8 +8,11 @@ depend: [NexusCore]
 softdepend: [floodgate]
 folia-supported: false
 
-# NexusMenus adds /nexus menu (permission nexus.command.menu, defined by NexusCore).
+# NexusMenus adds /nexus menu (permission nexus.command.menu, defined by NexusCore) and /nexus gui (nexus.menus.studio).
 permissions:
+  nexus.menus.studio:
+    description: Use GUI Studio (/nexus gui) to change how Nexus menus look.
+    default: op
   nexus.menus.bedrock-chest:
     description: Bedrock players with this permission always get chest menus instead of forms.
     default: false
