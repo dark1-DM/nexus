@@ -17,7 +17,7 @@ homes:
     - "#.......#"
     - "#.......#"
     - "b#######a"
-    - "<#BHSFC#>"
+    - "<KBHSFC#>"
   items:
     '#': {preset: filler}
     'a': {preset: accent-purple}
@@ -28,6 +28,9 @@ homes:
     'C': {preset: close}
     'I':
       material: RED_BED
+    'K':
+      material: EMERALD
+      action: buy-slot       # plugin action
     'S':
       material: LIME_DYE
       action: set-home       # plugin action

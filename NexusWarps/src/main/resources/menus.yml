@@ -12,7 +12,7 @@ warps:
     - "#.......#"
     - "#.......#"
     - "b#######a"
-    - "<#B#NQC#>"
+    - "<#BPNQC#>"
   items:
     '#': {preset: filler}
     'a': {preset: accent-purple}
@@ -36,6 +36,9 @@ warps:
     'K':
       material: BOOKSHELF
       action: categories
+    'P':
+      material: EMERALD
+      action: buy-slot
   # Material is replaced by the warp's icon.
   # Placeholders: <warp> <owner> <description> <visits> <world> <x> <y> <z> <type> <visibility> <permission>
   #               <category> <category_name> <cost> <click_hint>

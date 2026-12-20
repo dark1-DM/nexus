@@ -144,6 +144,19 @@ public final class ClaimCommands {
                     ClaimResult r = claims.claimForServer(p, pos);
                     report(plugin, p, r, claims.claimAt(pos), Placeholders.create());
                 }));
+        cmd.addSub(SubCommand.of("upkeep").playerOnly().executes(ctx -> {
+            var up = plugin.upkeep();
+            var id = ctx.player().getUniqueId();
+            if (!up.settings().active() || up.billableChunks(id) == 0) {
+                plugin.messages().send(ctx.player(), "upkeep.none", Placeholders.of("free", up.settings().freeChunks()));
+                return;
+            }
+            plugin.messages().send(ctx.player(), "upkeep.info", Placeholders.create()
+                    .add("cost", plugin.nexus().economy().format(up.dailyCost(id))).add("billable", up.billableChunks(id))
+                    .add("free", up.settings().freeChunks())
+                    .add("due", plugin.nexus().time().formatMillis(Math.max(0, up.untilDue(id, System.currentTimeMillis()))))
+                    .add("overdue", up.overdueDays(id)));
+        }));
         cmd.addSub(SubCommand.of("blocks").aliases("chunks", "limit").executes(ctx -> {
             if (ctx.size() >= 1) {
                 if (!plugin.nexus().permissions().has(ctx.sender(), "nexusclaims.admin.others")) {

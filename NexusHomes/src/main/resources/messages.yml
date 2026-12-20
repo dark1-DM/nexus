@@ -16,12 +16,20 @@ home:
   renamed: "<prefix><#5CE1A0>Home <white><home></white> renamed to <white><value></white>."
   icon-changed: "<prefix><#5CE1A0>Icon of <white><home></white> changed to <white><value></white>."
   teleported: "<prefix><gray>Welcome home to <#4F8CFF><home></#4F8CFF>."
+  paid: "<prefix><gray>The trip to <white><home></white> cost <#FFB86B><price></#FFB86B>."
+
+slot:
+  bought: "<prefix><#5CE1A0>Home slot bought for <white><price></white>. Your limit is now <white><limit></white>."
+  max: "<prefix><#FF5C7A>You bought every home slot that is on offer (<white><max></white>)."
+  cannot-afford: "<prefix><#FF5C7A>The next home slot costs <white><price></white>."
+  error: "<prefix><#FF5C7A>The slot could not be bought. Nothing was charged. Try again in a moment."
 
 error:
   invalid-name: "<prefix><#FF5C7A>That name isn't allowed. Use letters, numbers, - and _ (max 16)."
   already-exists: "<prefix><#FF5C7A>You already have a home called <white><home></white>."
   not-found: "<prefix><#FF5C7A>No home called <white><home></white>."
-  limit-reached: "<prefix><#FF5C7A>You reached your home limit of <white><limit></white>."
+  limit-reached: "<prefix><#FF5C7A>You reached your home limit of <white><limit></white>. Buy more with <white>/homes buy</white>."
+  cannot-afford: "<prefix><#FF5C7A>Teleporting to <white><home></white> costs <white><price></white>."
   world-disabled: "<prefix><#FF5C7A>You can't set homes in this world."
   world-limit-reached: "<prefix><#FF5C7A>You can only have <white><world_limit></white> home(s) in <white><world></white>."
   teleport-blocked: "<prefix><#FF5C7A>You can't teleport home from <white><world></white>."
@@ -61,6 +69,9 @@ commands:
     set:
       usage: "/<label> set [name]"
       description: "set a home where you stand"
+    buy:
+      usage: "/<label> buy"
+      description: "buy an extra home slot"
     delete:
       usage: "/<label> delete <home>"
       description: "delete a home"
@@ -121,6 +132,13 @@ menus:
           - "<gray>you are standing."
           - ""
           - "<#5CE1A0>Click and type a name in chat"
+      K:
+        name: "<#FFB86B><bold>Buy a home slot"
+        lore:
+          - "<gray>Bought: <white><bought></white><dark_gray>/</dark_gray><white><max>"
+          - "<gray>Next slot: <white><price>"
+          - ""
+          - "<#FFB86B>Click <gray>to buy it"
       H:
         name: "<#4F8CFF><bold>Shared with you"
         lore:

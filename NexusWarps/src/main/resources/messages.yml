@@ -49,6 +49,12 @@ warp:
   cost-changed: "<prefix><#5CE1A0>A visit to <white><warp></white> now costs <white><value></white>."
   paid: "<prefix><gray>Paid <white><price></white> for the warp."
 
+slot:
+  bought: "<prefix><#5CE1A0>Warp slot bought for <white><price></white>. You can now own <white><limit></white> player warps."
+  max: "<prefix><#FF5C7A>You bought every warp slot that is on offer (<white><max></white>)."
+  cannot-afford: "<prefix><#FF5C7A>The next warp slot costs <white><price></white>."
+  error: "<prefix><#FF5C7A>The slot could not be bought. Nothing was charged. Try again in a moment."
+
 error:
   invalid-name: "<prefix><#FF5C7A>That name isn't allowed. Use letters, numbers, - and _ (max 16)."
   already-exists: "<prefix><#FF5C7A>A warp called <white><warp></white> already exists."
@@ -102,6 +108,9 @@ commands:
     menu:
       usage: "/<label> menu [all|server|player|mine]"
       description: "open the warps menu"
+    buy:
+      usage: "/<label> buy"
+      description: "buy an extra player-warp slot"
     create:
       usage: "/<label> create <name>"
       description: "create a player warp where you stand"
@@ -203,6 +212,13 @@ menus:
           - "<gray>Your player warps: <white><owned></white><dark_gray>/</dark_gray><white><limit>"
           - ""
           - "<#5CE1A0>Click and type a name in chat"
+      P:
+        name: "<#FFB86B><bold>Buy a warp slot"
+        lore:
+          - "<gray>Bought: <white><bought></white><dark_gray>/</dark_gray><white><max>"
+          - "<gray>Next slot: <white><price>"
+          - ""
+          - "<#FFB86B>Click <gray>to buy it"
       K:
         name: "<#FFB86B>Category: <white><category_name>"
         lore:

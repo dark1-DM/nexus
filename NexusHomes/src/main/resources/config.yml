@@ -27,11 +27,19 @@ homes:
   # Menu icon of a new home.
   default-icon: RED_BED
 
+# Extra home slots players buy with /homes buy or the menu button, on top of their limit (default-limit or the
+# nexushomes.limit.<n> permission). Every entry is the price of one purchase, in order; the number of entries is
+# the most slots one player can buy. An empty list turns buying off. Needs an economy.
+slots:
+  prices: [1000, 2500, 5000, 10000, 20000, 40000]
+
 teleport:
   # Warm-up in seconds. -1 uses NexusCore's teleport.delay-seconds.
   delay-seconds: -1
   # Seconds before a player can teleport home again.
   cooldown-seconds: 5
+  # Money taken after a successful /home teleport (0 = free). nexushomes.bypass.cost skips it. Needs an economy.
+  cost: 10
   cancel-on-move: true
   cancel-on-damage: true
   check-safe-destination: true

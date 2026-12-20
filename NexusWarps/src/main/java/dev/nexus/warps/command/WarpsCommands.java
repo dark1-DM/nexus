@@ -60,6 +60,8 @@ public final class WarpsCommands {
         cmd.addSub(SubCommand.of("menu").aliases("gui").playerOnly()
                 .executes(ctx -> openMenu(plugin, ctx.player(), WarpFilter.parse(ctx.arg(0, "all"), WarpFilter.ALL)))
                 .completes(filters()));
+        cmd.addSub(SubCommand.of("buy").aliases("slot").permission("nexuswarps.command.buy").playerOnly()
+                .executes(ctx -> warps.buySlot(ctx.player())));
         cmd.addSub(SubCommand.of("create").aliases("set").permission("nexuswarps.command.create").playerOnly().minArgs(1)
                 .executes(ctx -> create(plugin, ctx.player(), ctx.arg(0), false)));
         cmd.addSub(SubCommand.of("server").aliases("setserver").permission("nexuswarps.admin.server").playerOnly().minArgs(1)

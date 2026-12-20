@@ -15,7 +15,8 @@ public record HomeSettings(int defaultLimit, String defaultName, Pattern namePat
                            boolean allowOverwrite, Set<String> disabledWorlds, Material defaultIcon,
                            int teleportDelay, int cooldownSeconds, boolean cancelOnMove, boolean cancelOnDamage,
                            boolean checkSafe, boolean quickTeleport, String homeWithoutName,
-                           java.util.Map<String, Integer> worldLimits, Set<String> blockedFromWorlds) {
+                           java.util.Map<String, Integer> worldLimits, Set<String> blockedFromWorlds,
+                           dev.nexus.core.economy.SlotPurchases.Prices slotPrices, double teleportCost) {
 
     public static HomeSettings from(ConfigFile c, java.util.logging.Logger log) {
         Pattern pattern;
@@ -59,7 +60,9 @@ public record HomeSettings(int defaultLimit, String defaultName, Pattern namePat
                 c.getBoolean("teleport.check-safe-destination", true),
                 c.getBoolean("menu.quick-teleport", false),
                 c.getString("commands-behaviour.home-without-name", "menu").toLowerCase(Locale.ROOT),
-                java.util.Map.copyOf(worldLimits), Set.copyOf(blockedFrom));
+                java.util.Map.copyOf(worldLimits), Set.copyOf(blockedFrom),
+                dev.nexus.core.economy.SlotPurchases.Prices.of(c.raw().getList("slots.prices", List.of())),
+                Math.max(0, c.getDouble("teleport.cost", 0)));
     }
 
     public boolean isValidName(String name) {

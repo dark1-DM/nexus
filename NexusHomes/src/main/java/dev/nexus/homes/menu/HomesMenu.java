@@ -120,9 +120,27 @@ public final class HomesMenu extends PaginatedMenu {
                 : plugin.messages().file().getString("unknown-limit", "?");
         Placeholders ph = Placeholders.create().add("player", ownerName).add("count", count).add("limit", limit)
                 .add("shared_count", plugin.homes().shared(owner).size());
+        Player viewer = plugin.getServer().getPlayer(owner);
+        double next = viewer == null ? -1 : plugin.homes().nextSlotPrice(viewer);
+        ph.add("price", next < 0 ? "-" : plugin.nexus().economy().format(next))
+                .add("bought", plugin.homes().slots() == null ? 0 : plugin.homes().slots().bought(owner))
+                .add("max", plugin.homes().settings().slotPrices().max());
         Map<String, Consumer<MenuClick>> actions = Map.of("set-home", this::promptNewHome,
+                "buy-slot", this::buySlot,
                 "shared-homes", click -> new SharedHomesMenu(plugin).parent(this).open(click.player()));
         template.apply(this, ph, actions);
+    }
+
+    private void buySlot(MenuClick click) {
+        Player player = click.player();
+        if (isOther(player)) {
+            return;
+        }
+        plugin.homes().buySlot(player).thenAccept(r -> {
+            if (player.isOnline()) {
+                refresh();
+            }
+        });
     }
 
     private void promptNewHome(MenuClick click) {

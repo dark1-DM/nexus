@@ -59,6 +59,8 @@ public final class HomesCommands {
         cmd.addSub(SubCommand.of("menu").aliases("gui").playerOnly().executes(ctx -> openMenu(plugin, ctx.player())));
         cmd.addSub(SubCommand.of("set").aliases("create").permission("nexushomes.command.set").playerOnly()
                 .executes(ctx -> setHome(plugin, ctx.player(), ctx.arg(0, homes.settings().defaultName()))));
+        cmd.addSub(SubCommand.of("buy").aliases("slot").permission("nexushomes.command.buy").playerOnly()
+                .executes(ctx -> homes.buySlot(ctx.player())));
         cmd.addSub(SubCommand.of("delete").aliases("del", "remove").permission("nexushomes.command.delete").playerOnly()
                 .minArgs(1).executes(ctx -> deleteHome(plugin, ctx.player(), ctx.arg(0)))
                 .completes(ownHomes(plugin)));

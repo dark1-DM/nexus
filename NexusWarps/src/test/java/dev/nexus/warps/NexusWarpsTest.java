@@ -253,15 +253,20 @@ class NexusWarpsTest {
         String info = drain(p);
         assertTrue(info.contains("Base") && info.contains("Owner: Ed") && info.contains("No description"), info);
 
-        // Cost without an economy plugin: creation fails and nothing is created.
+        // A cost with an economy that has no money: creation fails and nothing is created.
         plugin.settingsFile().set("player-warps.create-cost", 100.0);
         plugin.settingsFile().set("player-warps.default-limit", 5);
         plugin.settingsFile().save();
         plugin.reload();
+        core.economy().setProvider(new TestEconomy());
         p.performCommand("warps create paid");
         String out = drain(p);
-        assertTrue(out.contains("economy is not available") && out.contains("costs"), out);
+        assertTrue(out.contains("costs"), out);
         assertTrue(plugin.warps().get("paid").isEmpty());
+        // Without an economy there is nothing to charge with, so creating stays free.
+        core.economy().setProvider(null);
+        p.performCommand("warps create free");
+        assertTrue(plugin.warps().get("free").isPresent());
     }
 
     @Test

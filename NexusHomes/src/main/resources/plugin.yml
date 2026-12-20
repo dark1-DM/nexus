@@ -22,6 +22,10 @@ permissions:
       nexushomes.command.icon: true
       nexushomes.command.list: true
       nexushomes.command.share: true
+      nexushomes.command.buy: true
+  nexushomes.command.buy:
+    description: Buy extra home slots (/homes buy, menu button).
+    default: true
   nexushomes.command.share:
     description: Share your homes with other players (/homes share, unshare). Stage 5.
     default: true
@@ -60,6 +64,7 @@ permissions:
       nexushomes.bypass.disabled-worlds: true
       nexushomes.bypass.world-limits: true
       nexushomes.bypass.blocked-worlds: true
+      nexushomes.bypass.cost: true
       nexushomes.limit.unlimited: true
   nexushomes.admin.others:
     description: View, list and teleport to other players' homes (/homes others <player>).
@@ -78,6 +83,9 @@ permissions:
     default: op
   nexushomes.bypass.delay:
     description: Teleport to homes without the warm-up.
+    default: op
+  nexushomes.bypass.cost:
+    description: Teleport to homes without paying teleport.cost.
     default: op
   nexushomes.bypass.disabled-worlds:
     description: Set homes in worlds listed under homes.disabled-worlds.

@@ -98,6 +98,15 @@ error:
   database: "<prefix><#FF5C7A>The database didn't answer. Nothing changed; try again or tell an admin."
 
 # Claim blocks: how many chunks a player may claim.
+upkeep:
+  paid: "<prefix><gray>Land upkeep paid: <white><cost></white> for <white><chunks></white> chunk(s)."
+  unpaid: "<prefix><#FF5C7A>You can't pay your land upkeep (<white><cost></white>). Your claims are released in <white><left></white> day(s) unless you have the money by then."
+  released: "<prefix><#FF5C7A>Your upkeep stayed unpaid for more than <white><grace></white> days, so <white><claims></white> claim(s) were released."
+  info:
+    - "<prefix><gray>Upkeep: <white><cost></white> a day for <white><billable></white> chunk(s) <dark_gray>(<free> free)"
+    - "<gray>  Next charge in <white><due></white> <dark_gray>|</dark_gray> Unpaid days: <white><overdue></white>"
+  none: "<prefix><gray>You don't pay upkeep: no claimed chunks beyond the <white><free></white> free ones, or upkeep is off."
+
 blocks:
   info:
     - "<prefix><gray>Claim chunks of <white><player></white>: <white><used></white> used of <white><limit></white> <dark_gray>(<left> left)"
@@ -247,6 +256,9 @@ commands:
     admin:
       usage: "/<label> admin"
       description: "claim this chunk for the server"
+    upkeep:
+      usage: "/<label> upkeep"
+      description: "what your land costs per day"
     blocks:
       usage: "/<label> blocks [player]"
       description: "how many chunks you can claim"

@@ -19,6 +19,8 @@ public class NexusClaims extends JavaPlugin {
 
     /** True when a required plugin was not running at start-up; nothing was set up, so nothing is shut down. */
     private org.bukkit.scheduler.BukkitTask moneyTask;
+    private org.bukkit.scheduler.BukkitTask upkeepTask;
+    private ClaimUpkeep upkeep;
     private boolean dependenciesMissing;
 
     private NexusAPI nexus;
@@ -63,6 +65,14 @@ public class NexusClaims extends JavaPlugin {
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
+        try {
+            upkeep = new ClaimUpkeep(this, nexus);
+        } catch (SQLException e) {
+            getLogger().log(Level.SEVERE, "Could not create the upkeep table; disabling NexusClaims.", e);
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+        upkeep.configure(config);
         getLogger().info("Loaded " + claims.all().size() + " claims.");
         visualizer = new BorderVisualizer(this);
         getServer().getPluginManager().registerEvents(new ProtectionListener(this), this);
@@ -75,8 +85,15 @@ public class NexusClaims extends JavaPlugin {
             @org.bukkit.event.EventHandler
             public void onJoin(org.bukkit.event.player.PlayerJoinEvent event) {
                 claims.loadPlayer(event.getPlayer().getUniqueId());
+                getServer().getScheduler().runTaskLater(NexusClaims.this, () -> {
+                    if (event.getPlayer().isOnline()) {
+                        upkeep.remind(event.getPlayer());
+                    }
+                }, 100L);
             }
         }, this);
+        // once a minute is plenty: charges are due once a day, the check only looks for owners whose day is up
+        upkeepTask = getServer().getScheduler().runTaskTimer(this, () -> upkeep.run(System.currentTimeMillis()), 1200L, 1200L);
         ClaimCommands.registerAll(this);
         nexus.placeholders().register("claims", (player, params) -> {
             if (player == null) {
@@ -150,6 +167,9 @@ public class NexusClaims extends JavaPlugin {
         if (moneyTask != null) {
             moneyTask.cancel();
         }
+        if (upkeepTask != null) {
+            upkeepTask.cancel();
+        }
         if (claims != null) {
             claims.money().unregister();
         }
@@ -172,6 +192,7 @@ public class NexusClaims extends JavaPlugin {
         messages.reload();
         rules = ProtectionRules.from(config, getLogger());
         claims.update(ClaimSettings.from(config));
+        upkeep.configure(config);
         registerHooks();
         nexus.commands().unregisterAll(this);
         ClaimCommands.registerAll(this);
@@ -245,6 +266,10 @@ public class NexusClaims extends JavaPlugin {
 
     public ConfigFile menus() {
         return menus;
+    }
+
+    public ClaimUpkeep upkeep() {
+        return upkeep;
     }
 
     public MessageBundle messages() {
