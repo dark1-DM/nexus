@@ -9,6 +9,9 @@ payment:
   chat: "<prefix><#5CE1A0>+<money> <gray>and <#9D7BFF><xp> XP <gray>as <job>"
 
 salary:
+  stored: "<prefix><gray>Salary waiting: <#5CE1A0><money></#5CE1A0>. Claim it in <white>/rewards</white> or with <white>/jobs salary</white>."
+  claimed: "<prefix><gray>You claimed <#5CE1A0><money></#5CE1A0> salary."
+  none: "<prefix><gray>No salary is waiting for you."
   paid: "<prefix><gray>You received <#5CE1A0><money></#5CE1A0> salary."
 
 limit:
@@ -147,6 +150,7 @@ commands:
     leaveall: {usage: "/<label> leaveall", description: "leave all your jobs"}
     info: {usage: "/<label> info [player]", description: "jobs, levels and today's limits in chat"}
     top: {usage: "/<label> top [job|earned]", description: "leaderboards"}
+    salary: {usage: "/<label> salary", description: "claim the salary you have earned"}
     stats: {usage: "/<label> stats [player]", description: "job statistics"}
     server: {usage: "/<label> server", description: "server-wide job statistics"}
     xp: {usage: "/<label> xp <give|take> <player> <job> <amount>", description: "change job XP"}

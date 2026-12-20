@@ -312,6 +312,7 @@ class NexusJobsTest {
 
     @Test
     void salaryOnlyForActivePlayers() throws Exception {
+        plugin.settingsFile().set("salary.delivery", "instant");
         PlayerMock idle = join("Idle");
         PlayerMock busy = join("Busy");
         hire(idle, "miner");
@@ -322,6 +323,26 @@ class NexusJobsTest {
         assertEquals(before + 6, balance(busy), 1e-9); // 5 + 1 * level 1
         assertEquals(0, balance(idle), 1e-9);
         assertTrue(drain(busy).contains("salary"));
+    }
+
+    @Test
+    void salaryWaitsForTheClaimAndStopsAtTheStoredLimit() throws Exception {
+        PlayerMock p = join("Saver");
+        hire(p, "miner");
+        progress(p, ProgressType.BLOCK_BREAK, "STONE", 1, false);
+        double before = balance(p);
+        plugin.settingsFile().set("salary.stored-max-intervals", 2);
+        plugin.jobs().paySalaries();
+        plugin.jobs().paySalaries();
+        plugin.jobs().paySalaries(); // over the limit: nothing more is added
+        assertEquals(before, balance(p), 1e-9, "nothing is paid until the claim");
+        assertEquals(12, plugin.jobs().storedSalary(p.getUniqueId()), 1e-9);
+        assertEquals(12, plugin.jobs().claimSalary(p, true), 1e-9);
+        assertEquals(before + 12, balance(p), 1e-9);
+        assertEquals(0, plugin.jobs().storedSalary(p.getUniqueId()), 1e-9);
+        assertEquals(0, plugin.jobs().claimSalary(p, true), 1e-9, "a second claim pays nothing");
+        plugin.jobs().paySalaries(); // storage is open again
+        assertEquals(6, plugin.jobs().storedSalary(p.getUniqueId()), 1e-9);
     }
 
     @Test

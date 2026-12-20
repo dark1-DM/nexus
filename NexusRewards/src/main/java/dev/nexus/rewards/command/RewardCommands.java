@@ -8,6 +8,7 @@ import dev.nexus.rewards.PlayerRewards;
 import dev.nexus.rewards.RewardConfig;
 import dev.nexus.rewards.RewardResult;
 import dev.nexus.rewards.RewardKind;
+import dev.nexus.rewards.menu.ChecklistMenu;
 import dev.nexus.rewards.menu.HistoryMenu;
 import dev.nexus.rewards.menu.RewardListMenu;
 import dev.nexus.rewards.menu.RewardsMenu;
@@ -37,13 +38,21 @@ public final class RewardCommands {
         }
         cmd.defaultAction(ctx -> {
             if (ctx.isPlayer()) {
-                new RewardsMenu(plugin, ctx.player()).open(ctx.player());
+                if (plugin.settingsFile().getBoolean("checklist.default-menu", true)) {
+                    new ChecklistMenu(plugin, ctx.player()).open(ctx.player());
+                } else {
+                    new RewardsMenu(plugin, ctx.player()).open(ctx.player());
+                }
             } else {
                 cmd.execute(ctx.sender(), ctx.label(), new String[]{"help"});
             }
         });
-        cmd.addSub(SubCommand.of("menu").aliases("gui").playerOnly()
+        cmd.addSub(SubCommand.of("menu").aliases("gui", "calendar").playerOnly()
                 .executes(ctx -> new RewardsMenu(plugin, ctx.player()).open(ctx.player())));
+        cmd.addSub(SubCommand.of("today").aliases("checklist", "todo").playerOnly()
+                .executes(ctx -> new ChecklistMenu(plugin, ctx.player()).open(ctx.player())));
+        cmd.addSub(SubCommand.of("claimall").aliases("all").playerOnly()
+                .executes(ctx -> plugin.checklist().claimAll(ctx.player())));
         cmd.addSub(SubCommand.of("claim").playerOnly().executes(ctx -> claimDaily(plugin, ctx.player())));
         for (RewardKind kind : RewardKind.values()) {
             cmd.addSub(SubCommand.of(kind.id()).playerOnly()

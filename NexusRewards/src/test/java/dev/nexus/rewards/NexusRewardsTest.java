@@ -228,7 +228,7 @@ class NexusRewardsTest {
     void menusClaimDailyPlaytimeAndRank() throws Exception {
         PlayerMock p = join("Alice");
         playtimeSeconds.set(61 * 60);
-        run(p, "rewards");
+        run(p, "rewards menu");
         assertInstanceOf(RewardsMenu.class, holder(p));
         click(p, "Day 1");
         assertEquals(16, count(p, Material.BREAD));
@@ -319,7 +319,7 @@ class NexusRewardsTest {
 
         // Menu: weekly button, claim by clicking.
         now.addAndGet(7 * DAY);
-        run(p, "rewards");
+        run(p, "rewards menu");
         click(p, "Weekly rewards");
         assertInstanceOf(RewardListMenu.class, holder(p));
         click(p, "Weekly supplies");

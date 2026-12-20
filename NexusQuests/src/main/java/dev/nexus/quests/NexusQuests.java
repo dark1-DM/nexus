@@ -42,7 +42,7 @@ public class NexusQuests extends JavaPlugin {
             }
         }
         nexus = Nexus.api();
-        if (!nexus.versions().require(this, 6)) { // needs per-player database ordering (NexusCore 2.0)
+        if (!nexus.versions().require(this, 11)) { // checklist providers (NexusCore API 11)
             dependenciesMissing = true;
             getServer().getPluginManager().disablePlugin(this);
             return;
@@ -70,6 +70,8 @@ public class NexusQuests extends JavaPlugin {
         long every = Math.max(5, config.getInt("tracking.save-every-seconds", 30)) * 20L;
         saveTask = dev.nexus.core.util.StaggeredTask.start(this, every, 20L, 20L + dev.nexus.core.util.StaggeredTask.offset("quests", every), quests::loadedPlayers, quests::flush);
         QuestCommands.registerAll(this);
+        getServer().getServicesManager().register(dev.nexus.core.checklist.ChecklistProvider.class, new QuestChecklist(this), this,
+                org.bukkit.plugin.ServicePriority.Normal);
         nexus.placeholders().register("quests", (player, params) -> {
             Player online = player == null ? null : player.getPlayer();
             if (online == null || quests.data(online.getUniqueId()) == null) {

@@ -34,6 +34,20 @@ anti-exploit:
   # Minutes a new player must play (NexusCore playtime) before claiming any reward; 0 = right away.
   min-playtime-minutes: 0
 
+# The daily checklist (/rewards today): the daily and weekly rewards plus whatever other plugins add (quests, votes,
+# job salary), with one button that claims everything that is ready.
+checklist:
+  # /rewards (and /daily) open the checklist (true) or the daily calendar (false). The calendar stays one click away.
+  default-menu: true
+  # Using the claim button on consecutive days builds a streak. A day counts when the button handed out at least
+  # min-claimed entries. The bonus is a percentage of the money the other plugins paid out with it (quests, salary,
+  # weekly rewards): percent-per-day for every streak day after the first, up to max-percent. The daily reward has
+  # its own streak bonus (daily.streak-bonus in rewards.yml) and is not boosted twice. percent-per-day: 0 turns it off.
+  streak-bonus:
+    min-claimed: 2
+    percent-per-day: 5
+    max-percent: 50
+
 history:
   # Claims shown in the history menu (/rewards history).
   size: 90

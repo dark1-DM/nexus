@@ -267,6 +267,12 @@ public final class VoteService {
         return s == null || !s.monthKey().equals(currentMonth()) ? 0 : s.monthCount();
     }
 
+    /** True when the player's last counted vote was today (server's vote time zone). */
+    public boolean votedToday(UUID id) {
+        VoteStore.Stats s = cache.get(id);
+        return s != null && s.lastVote() > 0 && day(s.lastVote(), settings.zone()) == day(now(), settings.zone());
+    }
+
     public int streak(UUID id) {
         return streaks.getOrDefault(id, 0);
     }

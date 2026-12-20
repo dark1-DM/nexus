@@ -148,6 +148,8 @@ public final class JobCommands {
             out.add(JobService.EARNED);
             return out;
         }));
+        cmd.addSub(SubCommand.of("salary").aliases("claim").playerOnly()
+                .executes(ctx -> plugin.jobs().claimSalary(ctx.player(), true)));
         cmd.addSub(SubCommand.of("stats").aliases("statistics").playerOnly().executes(ctx -> {
             Player viewer = ctx.player();
             if (ctx.size() == 0) {

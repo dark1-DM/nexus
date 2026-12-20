@@ -24,6 +24,8 @@ public class NexusRewards extends JavaPlugin {
     private MessageBundle messages;
     private RewardConfig rewardConfig;
     private RewardService rewards;
+    private dev.nexus.rewards.checklist.DailyChecklist checklist;
+    private dev.nexus.rewards.checklist.RewardsProvider checklistProvider;
 
     @Override
     public void onEnable() {
@@ -38,7 +40,7 @@ public class NexusRewards extends JavaPlugin {
             }
         }
         nexus = Nexus.api();
-        if (!nexus.versions().require(this, 6)) { // needs per-player database ordering (NexusCore 2.0)
+        if (!nexus.versions().require(this, 11)) { // checklist providers (NexusCore API 11)
             dependenciesMissing = true;
             getServer().getPluginManager().disablePlugin(this);
             return;
@@ -59,6 +61,10 @@ public class NexusRewards extends JavaPlugin {
                 + " playtime, " + rewardConfig.rank().size() + " rank, " + rewardConfig.weekly().size() + " weekly and "
                 + rewardConfig.monthly().size() + " monthly rewards.");
         getServer().getPluginManager().registerEvents(rewards, this);
+        checklist = new dev.nexus.rewards.checklist.DailyChecklist(this);
+        checklistProvider = new dev.nexus.rewards.checklist.RewardsProvider(this);
+        getServer().getServicesManager().register(dev.nexus.core.checklist.ChecklistProvider.class, checklistProvider, this,
+                org.bukkit.plugin.ServicePriority.Normal);
         for (Player online : getServer().getOnlinePlayers()) {
             rewards.load(online.getUniqueId());
             rewards.loadIp(online);
@@ -99,6 +105,7 @@ public class NexusRewards extends JavaPlugin {
         if (dependenciesMissing) {
             return;
         }
+        getServer().getServicesManager().unregisterAll(this);
         if (rewards != null) {
             rewards.saveAll();
         }
@@ -119,6 +126,10 @@ public class NexusRewards extends JavaPlugin {
         nexus.commands().unregisterAll(this);
         RewardCommands.registerAll(this);
         dev.nexus.menus.NexusMenus.closeMenusOf(this);
+    }
+
+    public dev.nexus.rewards.checklist.DailyChecklist checklist() {
+        return checklist;
     }
 
     public NexusAPI nexus() {

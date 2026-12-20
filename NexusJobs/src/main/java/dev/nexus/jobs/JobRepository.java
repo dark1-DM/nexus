@@ -69,7 +69,13 @@ public final class JobRepository {
                         + "cx INT NOT NULL, "
                         + "cz INT NOT NULL, "
                         + "uuid CHAR(36) NOT NULL, "
-                        + "PRIMARY KEY (world, cx, cz, uuid))"))));
+                        + "PRIMARY KEY (world, cx, cz, uuid))")),
+                Migration.of(2, "create job salary store", db, d -> List.of(
+                "CREATE TABLE IF NOT EXISTS " + db.table("job_salary") + " ("
+                        + "uuid CHAR(36) NOT NULL, "
+                        + "amount DOUBLE NOT NULL, "
+                        + "intervals INT NOT NULL, "
+                        + "PRIMARY KEY (uuid))"))));
     }
 
     /** A player's jobs and today's counters. */
@@ -96,7 +102,28 @@ public final class JobRepository {
                     }
                 }
             }
+            try (var ps = conn.prepareStatement("SELECT amount, intervals FROM " + db.table("job_salary") + " WHERE uuid = ?")) {
+                DatabaseService.bind(ps, uuid.toString());
+                try (var rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        data.salaryStored = rs.getDouble(1);
+                        data.salaryIntervals = rs.getInt(2);
+                    }
+                }
+            }
             return data;
+        });
+    }
+
+    /** Writes the salary waiting to be claimed. */
+    public CompletableFuture<Void> saveSalary(UUID uuid, double amount, int intervals) {
+        String up = db.type().upsert(db.table("job_salary"), List.of("uuid"), List.of("uuid", "amount", "intervals"));
+        return db.forPlayer(uuid).transactionAsync(conn -> {
+            try (var ps = conn.prepareStatement(up)) {
+                DatabaseService.bind(ps, uuid.toString(), amount, intervals);
+                ps.executeUpdate();
+            }
+            return null;
         });
     }
 

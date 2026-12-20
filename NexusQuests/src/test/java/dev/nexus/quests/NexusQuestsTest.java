@@ -181,6 +181,28 @@ class NexusQuestsTest {
     }
 
     @Test
+    void checklistListsDailyAndWeeklyQuestsAndClaimsFinishedOnes() throws Exception {
+        allQuests();
+        PlayerMock p = join("Alice");
+        var provider = server.getServicesManager().load(dev.nexus.core.checklist.ChecklistProvider.class);
+        assertEquals("quests", provider.id());
+        var before = provider.entries(p);
+        assertFalse(before.isEmpty());
+        assertTrue(before.stream().noneMatch(e -> e.state() == dev.nexus.core.checklist.ChecklistEntry.State.READY));
+        for (int i = 0; i < 15; i++) {
+            kill(p, EntityType.ZOMBIE);
+        }
+        assertTrue(provider.entries(p).stream().anyMatch(e -> e.id().equals("zombie-hunter")
+                && e.state() == dev.nexus.core.checklist.ChecklistEntry.State.READY));
+        var claim = provider.claimAll(p);
+        assertTrue(claim.claimed() >= 1);
+        assertTrue(claim.money() >= 150.0);
+        assertEquals(0, provider.claimAll(p).claimed(), "nothing is claimed twice");
+        assertTrue(provider.entries(p).stream().anyMatch(e -> e.id().equals("zombie-hunter")
+                && e.state() == dev.nexus.core.checklist.ChecklistEntry.State.DONE));
+    }
+
+    @Test
     void killProgressCompletionAndClaim() throws Exception {
         allQuests();
         PlayerMock p = join("Alice");
