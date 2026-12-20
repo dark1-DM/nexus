@@ -64,8 +64,8 @@ categories:
       lapis: { material: LAPIS_LAZULI, amount: 16, buy: 64, sell: 16 }
       quartz: { material: QUARTZ, amount: 16, buy: 64, sell: 16 }
       amethyst: { material: AMETHYST_SHARD, amount: 8, buy: 64, sell: 16 }
-      emerald: { material: EMERALD, amount: 1, buy: 100, sell: 25 }
-      diamond: { material: DIAMOND, amount: 1, buy: 250, sell: 60 }
+      emerald: { material: EMERALD, amount: 1, buy: 100, sell: 25, stock: { per-player-sell: 32, restock: 1d } }
+      diamond: { material: DIAMOND, amount: 1, buy: 250, sell: 60, stock: { per-player-sell: 32, restock: 1d } }
       netherite: { material: NETHERITE_INGOT, amount: 1, sell: 900, stock: { per-player-sell: 16, restock: 1d } }
 
   farming:

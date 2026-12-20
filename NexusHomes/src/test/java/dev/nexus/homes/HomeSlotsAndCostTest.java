@@ -85,23 +85,23 @@ class HomeSlotsAndCostTest {
     @Test
     void boughtSlotRaisesTheLimitAndTakesTheListedPrice() throws Exception {
         PlayerMock p = join("Alex");
-        economy.balances.put(p.getUniqueId(), 5000.0);
+        economy.balances.put(p.getUniqueId(), 10000.0);
         int before = plugin.homes().limit(p);
         p.performCommand("homes buy");
         assertTrue(waitFor(p, "Home slot bought").contains("Home slot bought"));
         assertEquals(before + 1, plugin.homes().limit(p));
-        assertEquals(4000.0, economy.balances.get(p.getUniqueId()), 0.001, "first slot costs 1000");
+        assertEquals(8000.0, economy.balances.get(p.getUniqueId()), 0.001, "first slot costs 2000");
 
         p.performCommand("homes buy");
         waitFor(p, "Home slot bought");
-        assertEquals(1500.0, economy.balances.get(p.getUniqueId()), 0.001, "second slot costs 2500");
+        assertEquals(3000.0, economy.balances.get(p.getUniqueId()), 0.001, "second slot costs 5000");
         assertEquals(before + 2, plugin.homes().limit(p));
     }
 
     @Test
     void slotsSurviveRejoinAndArePerPlayer() throws Exception {
         PlayerMock p = join("Alex");
-        economy.balances.put(p.getUniqueId(), 1000.0);
+        economy.balances.put(p.getUniqueId(), 2000.0);
         p.performCommand("homes buy");
         waitFor(p, "Home slot bought");
         int limit = plugin.homes().limit(p);
@@ -122,19 +122,19 @@ class HomeSlotsAndCostTest {
     @Test
     void poorPlayerPaysNothingAndGetsNothing() throws Exception {
         PlayerMock p = join("Alex");
-        economy.balances.put(p.getUniqueId(), 999.0);
+        economy.balances.put(p.getUniqueId(), 1999.0);
         int before = plugin.homes().limit(p);
         p.performCommand("homes buy");
         String text = waitFor(p, "costs");
         assertTrue(text.contains("costs"), text);
-        assertEquals(999.0, economy.balances.get(p.getUniqueId()), 0.001);
+        assertEquals(1999.0, economy.balances.get(p.getUniqueId()), 0.001);
         assertEquals(before, plugin.homes().limit(p));
     }
 
     @Test
     void stopsAtTheLastListedPrice() throws Exception {
         PlayerMock p = join("Alex");
-        economy.balances.put(p.getUniqueId(), 1_000_000.0);
+        economy.balances.put(p.getUniqueId(), 100_000_000.0);
         int max = plugin.homes().settings().slotPrices().max();
         for (int i = 0; i < max; i++) {
             p.performCommand("homes buy");
@@ -149,7 +149,7 @@ class HomeSlotsAndCostTest {
     @Test
     void newSlotLetsThePlayerSetAnotherHome() throws Exception {
         PlayerMock p = join("Alex");
-        economy.balances.put(p.getUniqueId(), 1000.0);
+        economy.balances.put(p.getUniqueId(), 2000.0);
         p.setLocation(ground(5.5, 5.5));
         for (String n : new String[]{"a", "b", "c"}) {
             p.performCommand("sethome " + n);

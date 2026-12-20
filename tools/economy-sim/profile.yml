@@ -1,0 +1,89 @@
+# Assumptions of the economy simulation (simulate.py). Everything about the plugins is read from their real config
+# files; this file only says how a player behaves. Change the numbers and run the script again.
+
+player:
+  hours-per-day: 3           # play time per day
+  sell-everything: true      # every drop goes to /sell
+  does-daily-reward: true
+  daily-quests-done: 2       # of the 3 daily quests a day
+  weekly-quests-done: 1      # of the 2 weekly quests a week
+  homes-teleports-per-day: 12
+  warp-teleports-per-day: 4
+
+# What one hour of normal play looks like for each job: how many of each target the player breaks, kills or catches.
+jobs:
+  miner:
+    STONE: 500
+    DEEPSLATE: 300
+    COAL_ORE: 40
+    COPPER_ORE: 20
+    IRON_ORE: 30
+    REDSTONE_ORE: 10
+    GOLD_ORE: 6
+    LAPIS_ORE: 5
+    DIAMOND_ORE: 1.5
+    ANCIENT_DEBRIS: 0.15
+  farmer:
+    WHEAT: 300
+    CARROTS: 200
+    POTATOES: 200
+    MELON: 60
+    SUGAR_CANE: 200
+    BREED: 10
+  hunter:
+    ZOMBIE: 60
+    SKELETON: 30
+    CREEPER: 15
+    ENDERMAN: 6
+    COW: 15
+  woodcutter:
+    OAK_LOG: 400
+    OAK_LEAVES: 300
+  fisherman:
+    COD: 60
+    SALMON: 30
+    NAME_TAG: 3
+
+# What the shop sees when a target is mined or harvested: items that drop on average (fortune and looting left out).
+drops:
+  STONE: {COBBLESTONE: 1}
+  DEEPSLATE: {COBBLED_DEEPSLATE: 1}
+  COAL_ORE: {COAL: 1}
+  DEEPSLATE_COAL_ORE: {COAL: 1}
+  COPPER_ORE: {COPPER_INGOT: 3.5}
+  DEEPSLATE_COPPER_ORE: {COPPER_INGOT: 3.5}
+  NETHER_QUARTZ_ORE: {QUARTZ: 1}
+  IRON_ORE: {IRON_INGOT: 1}
+  DEEPSLATE_IRON_ORE: {IRON_INGOT: 1}
+  NETHER_GOLD_ORE: {GOLD_INGOT: 0.55}
+  REDSTONE_ORE: {REDSTONE: 4.5}
+  DEEPSLATE_REDSTONE_ORE: {REDSTONE: 4.5}
+  GOLD_ORE: {GOLD_INGOT: 1}
+  DEEPSLATE_GOLD_ORE: {GOLD_INGOT: 1}
+  LAPIS_ORE: {LAPIS_LAZULI: 6.5}
+  DEEPSLATE_LAPIS_ORE: {LAPIS_LAZULI: 6.5}
+  DIAMOND_ORE: {DIAMOND: 1}
+  DEEPSLATE_DIAMOND_ORE: {DIAMOND: 1}
+  EMERALD_ORE: {EMERALD: 1}
+  DEEPSLATE_EMERALD_ORE: {EMERALD: 1}
+  ANCIENT_DEBRIS: {NETHERITE_INGOT: 0.25}   # one scrap is a quarter of an ingot
+  WHEAT: {WHEAT: 1}
+  CARROTS: {CARROT: 3.5}
+  POTATOES: {POTATO: 3.5}
+  BEETROOTS: {BEETROOT: 1}
+  MELON: {MELON_SLICE: 5}
+  PUMPKIN: {PUMPKIN: 1}
+  SUGAR_CANE: {SUGAR_CANE: 1}
+  CACTUS: {CACTUS: 1}
+  OAK_LOG: {OAK_LOG: 1}
+  SPRUCE_LOG: {SPRUCE_LOG: 1}
+  BIRCH_LOG: {BIRCH_LOG: 1}
+  DARK_OAK_LOG: {DARK_OAK_LOG: 1}
+  CHERRY_LOG: {CHERRY_LOG: 1}
+  ZOMBIE: {ROTTEN_FLESH: 1}
+  SKELETON: {BONE: 1}
+  CREEPER: {GUNPOWDER: 1}
+  ENDERMAN: {ENDER_PEARL: 0.5}
+
+# How much of a drop's shop price a job action may pay on top (simulate.py --check fails above this).
+max-job-share-of-drop: 0.35

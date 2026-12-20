@@ -11,7 +11,7 @@ claims:
   # Separate (not touching) claims a player may have. Permission nexusclaims.claims.<n>, meta "nexusclaims-claims".
   default-claim-limit: 3
   # Price of one chunk (needs an economy through Vault). 0 = free.
-  cost-per-chunk: 50
+  cost-per-chunk: 100
   # Percentage of the price paid back when a chunk is unclaimed or a claim is deleted.
   refund-percent: 50
   # Worlds where players can't claim (admins can still make server claims there).
@@ -32,7 +32,7 @@ claims:
 # Without an economy plugin nothing is charged. /claim upkeep shows what you owe.
 upkeep:
   enabled: true
-  cost-per-chunk-per-day: 2
+  cost-per-chunk-per-day: 3
   free-chunks: 4
   grace-days: 7
 
@@ -66,7 +66,7 @@ claim-blocks:
   chunks-per-hour: 1
   max-earned: 32
   # Price of one chunk bought with /claim buy <chunks> (needs an economy). 0 = buying is off.
-  buy-price: 150
+  buy-price: 300
   # Most chunks a player may buy in total. 0 = no limit.
   max-bought: 64
   # Claim blocks shop (/claim shop, Stage 5): bundles priced at buy-price per chunk minus the discount.

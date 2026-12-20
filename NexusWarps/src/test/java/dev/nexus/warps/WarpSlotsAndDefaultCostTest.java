@@ -87,7 +87,7 @@ class WarpSlotsAndDefaultCostTest {
     @Test
     void creatingAWarpCostsTheConfiguredPrice() throws Exception {
         PlayerMock p = join("Alex");
-        economy.balances.put(p.getUniqueId(), 600.0);
+        economy.balances.put(p.getUniqueId(), 1100.0);
         p.setLocation(ground(5.5, 5.5));
         p.performCommand("setwarp first");
         assertTrue(drain(p).contains("created"));
@@ -97,7 +97,7 @@ class WarpSlotsAndDefaultCostTest {
     @Test
     void boughtSlotAllowsASecondWarp() throws Exception {
         PlayerMock p = join("Alex");
-        economy.balances.put(p.getUniqueId(), 10_000.0);
+        economy.balances.put(p.getUniqueId(), 100_000.0);
         p.setLocation(ground(5.5, 5.5));
         p.performCommand("setwarp first");
         p.performCommand("setwarp second");
@@ -107,7 +107,7 @@ class WarpSlotsAndDefaultCostTest {
         double before = economy.balances.get(p.getUniqueId());
         p.performCommand("warps buy");
         assertTrue(waitFor(p, "Warp slot bought").contains("Warp slot bought"));
-        assertEquals(before - 2000.0, economy.balances.get(p.getUniqueId()), 0.001);
+        assertEquals(before - 5000.0, economy.balances.get(p.getUniqueId()), 0.001);
         p.performCommand("setwarp second");
         assertTrue(plugin.warps().get("second").isPresent());
     }
@@ -115,11 +115,11 @@ class WarpSlotsAndDefaultCostTest {
     @Test
     void notEnoughMoneyBuysNothing() throws Exception {
         PlayerMock p = join("Alex");
-        economy.balances.put(p.getUniqueId(), 1999.0);
+        economy.balances.put(p.getUniqueId(), 4999.0);
         int before = plugin.warps().limit(p);
         p.performCommand("warps buy");
         assertTrue(waitFor(p, "costs").contains("costs"));
-        assertEquals(1999.0, economy.balances.get(p.getUniqueId()), 0.001);
+        assertEquals(4999.0, economy.balances.get(p.getUniqueId()), 0.001);
         assertEquals(before, plugin.warps().limit(p));
     }
 

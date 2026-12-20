@@ -31,7 +31,7 @@ homes:
 # nexushomes.limit.<n> permission). Every entry is the price of one purchase, in order; the number of entries is
 # the most slots one player can buy. An empty list turns buying off. Needs an economy.
 slots:
-  prices: [1000, 2500, 5000, 10000, 20000, 40000]
+  prices: [2000, 5000, 10000, 20000, 40000, 80000]
 
 teleport:
   # Warm-up in seconds. -1 uses NexusCore's teleport.delay-seconds.
