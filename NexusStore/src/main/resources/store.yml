@@ -1,0 +1,60 @@
+# ============================================================
+#  NexusStore catalogue
+#
+#  categories:
+#    <id>:
+#      name: "<#4F8CFF>Ranks"      # MiniMessage
+#      icon: NETHER_STAR
+#      slot: 11                    # slot in the main menu (leave out to use the next free '.' slot)
+#      permission: ""              # optional permission to see the category
+#      description: ["<gray>..."]  # extra lines on the category button
+#      products:
+#        <id>:
+#          name: "<#FFB86B>VIP"
+#          icon: GOLD_INGOT        # shown in the menu (defaults to the given item, else PAPER)
+#          price: 500              # coins
+#          description: ["<gray>..."]
+#          permission: ""          # optional, needed to see and buy it
+#          limit: 1                # purchases per player, 0 = unlimited
+#          item: <base64>          # optional, an item given on purchase (set with /store editor)
+#          amount: 1               # number of those items
+#          commands:               # optional, run by the console after payment: {player} {uuid}
+#            - "perms user {player} parent add vip"
+#          message: "<gray>..."    # optional, sent to the buyer
+#
+#  Everything here is only an example; delete it or change it. The editor writes this file for you.
+# ============================================================
+
+categories:
+  ranks:
+    name: "<#FFB86B>Ranks"
+    icon: NETHER_STAR
+    slot: 20
+    description:
+      - "<gray>Permanent and timed ranks"
+    products:
+      vip:
+        name: "<#FFB86B><bold>VIP</bold>"
+        icon: GOLD_INGOT
+        price: 500
+        limit: 1
+        description:
+          - "<gray>A VIP prefix and extra perks"
+        commands:
+          - "perms user {player} parent add vip"
+        message: "<gray>You are now <#FFB86B>VIP</#FFB86B>. Thank you for supporting the server."
+  keys:
+    name: "<#9D7BFF>Crate keys"
+    icon: TRIPWIRE_HOOK
+    slot: 22
+    description:
+      - "<gray>Keys for the server crates"
+    products:
+      starter-key:
+        name: "<#9D7BFF>Starter key"
+        icon: TRIPWIRE_HOOK
+        price: 25
+        description:
+          - "<gray>One key for the starter crate"
+        commands:
+          - "crate givekey {player} starter 1"

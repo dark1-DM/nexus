@@ -32,3 +32,7 @@ commands:
     enabled: true
     name: perms
     aliases: [nperms, np]
+  roles:
+    enabled: true
+    name: roles
+    aliases: [nroles, ranks]

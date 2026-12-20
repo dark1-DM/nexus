@@ -28,7 +28,9 @@ Sections: `economy warps crates quests origins jobs claims rewards debug players
   (all configurable), with: teleport to, bring here, inventory, ender chest, heal, kick (with reason), economy account,
   set origin, set job level, reset quests, reset rewards, list claims.
 - **Economy, Warps, Crates, Quests, Origins, Jobs, Claims, Rewards**: statistics and that plugin's admin tools
-  (editors, server totals, give money or keys, reset players, reload...).
+  (editors, server totals, give money or keys, reset players, reload...). The economy section also gives and takes
+  coins and opens the coin store editor and the purchase log when NexusStore is installed.
+- **Coin store** and **Roles** (bottom row): open the NexusStore editor and the NexusPermissions roles panel.
 - **Plugins**: every Nexus plugin, running or disabled, with version; click to reload one.
 - **Integrations**: every integration with its state (active, disabled in config, too old, missing), version and mode.
 - **Database**: type, response time, admin log size and the schema version of every plugin.

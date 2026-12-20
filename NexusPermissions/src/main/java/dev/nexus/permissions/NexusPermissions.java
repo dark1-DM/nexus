@@ -27,6 +27,8 @@ public class NexusPermissions extends JavaPlugin {
     private NexusAPI nexus;
     private ConfigFile config;
     private ConfigFile menus;
+    private ConfigFile rolesFile;
+    private dev.nexus.permissions.roles.RoleTemplates roleTemplates;
     private MessageBundle messages;
     private PermissionStore store;
     private PermissionsManager manager;
@@ -51,6 +53,8 @@ public class NexusPermissions extends JavaPlugin {
         }
         config = nexus.configs().load(this, "config.yml");
         menus = nexus.configs().load(this, "menus.yml");
+        rolesFile = nexus.configs().loadContent(this, "roles.yml");
+        roleTemplates = dev.nexus.permissions.roles.RoleTemplates.parse(rolesFile.raw(), getLogger());
         messages = nexus.messages().load(this, "messages.yml");
         if (getServer().getPluginManager().getPlugin("LuckPerms") != null) {
             getLogger().warning("LuckPerms is installed too. Two permission plugins give unpredictable results: remove one "
@@ -80,6 +84,10 @@ public class NexusPermissions extends JavaPlugin {
         nexus.permissions().setMetaSource((player, key) -> manager.result(player.getUniqueId())
                 .map(r -> r.meta().get(key.toLowerCase(java.util.Locale.ROOT))).orElse(null));
         PermsCommand.registerAll(this);
+        dev.nexus.permissions.command.RolesCommand.registerAll(this);
+        nexus.adminSections().register(new dev.nexus.core.admin.AdminSection("roles", getName(), "Roles",
+                "Create roles, set permissions and assign players", org.bukkit.Material.GOLDEN_HELMET, "nexusperms.command.roles",
+                p -> p.performCommand("roles")));
         startTimers();
         nexus.modules().register(this, "permissions", this::reload);
         getLogger().info("Loaded " + manager.groups().size() + " groups and " + manager.tracks().size() + " tracks"
@@ -123,6 +131,7 @@ public class NexusPermissions extends JavaPlugin {
             vault.unregister();
         }
         if (nexus != null) {
+            nexus.adminSections().unregisterAll(getName());
             nexus.permissions().setMetaSource(null);
             nexus.placeholders().unregister("perms");
             nexus.modules().unregister(this);
@@ -138,11 +147,14 @@ public class NexusPermissions extends JavaPlugin {
     public void reload() {
         config.reload();
         menus.reload();
+        rolesFile.reload();
+        roleTemplates = dev.nexus.permissions.roles.RoleTemplates.parse(rolesFile.raw(), getLogger());
         messages.reload();
         manager.update(settings());
         startTimers();
         nexus.commands().unregisterAll(this);
         PermsCommand.registerAll(this);
+        dev.nexus.permissions.command.RolesCommand.registerAll(this);
         dev.nexus.menus.NexusMenus.closeMenusOf(this);
         manager.applyAll();
     }
@@ -161,6 +173,10 @@ public class NexusPermissions extends JavaPlugin {
 
     public MessageBundle messages() {
         return messages;
+    }
+
+    public dev.nexus.permissions.roles.RoleTemplates roleTemplates() {
+        return roleTemplates;
     }
 
     public PermissionsManager manager() {

@@ -1,0 +1,60 @@
+name: NexusStore
+version: '${project.version}'
+main: dev.nexus.store.NexusStore
+api-version: '26.3'
+description: Coin store for ranks, keys, items and commands, paid in a premium currency. Part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+# NexusEconomy provides the coins currency; NexusAdmin shows the store in its dashboard.
+softdepend: [NexusEconomy, NexusAdmin]
+
+# /store and /coins are registered at runtime so their names and aliases can be changed in config.yml.
+
+permissions:
+  nexusstore.player:
+    description: Everything a normal player needs.
+    default: true
+    children:
+      nexusstore.use: true
+      nexusstore.buy: true
+      nexusstore.history: true
+      nexusstore.coins: true
+  nexusstore.use:
+    description: Open the store (/store).
+    default: true
+  nexusstore.buy:
+    description: Buy products with coins.
+    default: true
+  nexusstore.history:
+    description: See your own purchases (/store history).
+    default: true
+  nexusstore.coins:
+    description: Check your coin balance (/coins).
+    default: true
+  nexusstore.admin:
+    description: Every NexusStore admin permission.
+    default: op
+    children:
+      nexusstore.player: true
+      nexusstore.admin.edit: true
+      nexusstore.admin.reload: true
+      nexusstore.admin.log: true
+      nexusstore.admin.coins: true
+  nexusstore.admin.edit:
+    description: Edit categories and products in game (/store editor and the add, remove and set subcommands).
+    default: op
+  nexusstore.admin.reload:
+    description: Reload config, store.yml, menus and messages (/store reload).
+    default: op
+  nexusstore.admin.log:
+    description: Read everyone's purchases (/store log).
+    default: op
+  nexusstore.admin.coins:
+    description: Give, take and set coins (/coins give, take, set).
+    default: op
+  nexusstore.bypass.limit:
+    description: Ignore the per-player purchase limit of products.
+    default: false
+  nexusstore.bypass.permission:
+    description: Buy products whose permission requirement you do not meet.
+    default: false

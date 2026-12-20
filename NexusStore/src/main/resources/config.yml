@@ -1,0 +1,32 @@
+# ============================================================
+#  NexusStore configuration
+#  Categories and products are in store.yml (or edit them in game with /store editor),
+#  menus in menus.yml, texts in messages.yml.
+#  Reload with /store reload or /nexus reload store.
+# ============================================================
+
+# Id of the currency products are paid in. NexusEconomy defines `coins` in its config.yml
+# (currencies: section); any currency registered through NexusCore works.
+currency: coins
+
+# Purchases of this many coins or more ask for confirmation first. 0 asks every time, -1 never asks.
+confirm-above: 0
+
+# Keep a record of every purchase (needed for /store history and /store log).
+log-purchases: true
+
+# How many of a player's latest purchases /store history shows.
+history-size: 45
+
+# Give the coins back when a product's item does not fit in the inventory (otherwise the purchase is refused first).
+refund-on-failure: true
+
+commands:
+  store:
+    enabled: true
+    name: "store"
+    aliases: ["coinstore", "cstore"]
+  coins:
+    enabled: true
+    name: "coins"
+    aliases: ["coin"]

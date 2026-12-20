@@ -1,0 +1,81 @@
+# ============================================================
+#  Role templates for /roles create and the "New role" button of the roles menu.
+#
+#  templates:
+#    <id>:
+#      name: "Moderator"            # shown in the menu; the new role is named by the person creating it
+#      icon: IRON_SWORD
+#      weight: 500                  # higher wins when two roles clash
+#      prefix: "<#4F8CFF>Mod "      # chat prefix (MiniMessage), leave out for none
+#      description: ["<gray>..."]
+#      permissions:                 # nodes to allow; prefix a node with - to deny it
+#        - nexuschat.staff
+#        - "@admin"                 # every <plugin>.admin permission of the installed Nexus plugins
+#
+#  Edit or delete the examples, or add your own. This file is read again by /perms reload.
+# ============================================================
+
+templates:
+  owner:
+    name: "Owner"
+    icon: NETHER_STAR
+    weight: 1000
+    prefix: "<#FF5C7A><bold>Owner</bold> "
+    description:
+      - "<gray>Full control over every Nexus plugin."
+      - "<#FF5C7A>Gives every <plugin>.admin permission."
+    permissions:
+      - "@admin"
+      - nexuschat.color
+      - nexuschat.staff
+  admin:
+    name: "Admin"
+    icon: DIAMOND_SWORD
+    weight: 800
+    prefix: "<#FFB86B><bold>Admin</bold> "
+    description:
+      - "<gray>Runs the server day to day."
+    permissions:
+      - nexusadmin.admin
+      - nexusmoderation.admin
+      - nexusstore.admin
+      - nexuschat.color
+      - nexuschat.staff
+  moderator:
+    name: "Moderator"
+    icon: IRON_SWORD
+    weight: 500
+    prefix: "<#4F8CFF>Mod "
+    description:
+      - "<gray>Keeps the chat and the players in line."
+    permissions:
+      - nexusmoderation.admin
+      - nexuschat.color
+      - nexuschat.staff
+  helper:
+    name: "Helper"
+    icon: SHIELD
+    weight: 300
+    prefix: "<#5CE1A0>Helper "
+    description:
+      - "<gray>Answers questions, sees staff chat."
+    permissions:
+      - nexuschat.color
+      - nexuschat.staff
+  vip:
+    name: "VIP"
+    icon: GOLD_INGOT
+    weight: 100
+    prefix: "<#FFB86B>VIP "
+    description:
+      - "<gray>A supporter rank with a prefix and chat colors."
+    permissions:
+      - nexuschat.color
+  member:
+    name: "Member"
+    icon: PAPER
+    weight: 10
+    prefix: "<gray>"
+    description:
+      - "<gray>A plain role without extra permissions."
+    permissions: []

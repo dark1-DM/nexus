@@ -136,3 +136,435 @@ user:
     material: COMPARATOR
   empty-item:
     material: STRUCTURE_VOID
+
+# ============================================================
+#  Roles panel (/roles). Owner-friendly editing of groups: templates, prefix color, a permission picker
+#  grouped by plugin, inheritance and members. Texts are in this file; every text can be overridden per
+#  language in messages.yml / lang files under menus.<menu>.items.<key>.name.
+# ============================================================
+
+# Plugin actions: new-role, find-player. Placeholders: <roles>
+roles:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>ROLES</bold></gradient>"
+  layout:
+    - "a###I###b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<#N#P#C#>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'C': {preset: close}
+    'I':
+      material: WRITABLE_BOOK
+      name: "<#7F5AF0><bold>Roles"
+      lore:
+        - "<gray><roles> roles, strongest first"
+        - "<gray>Click a role to edit it"
+    'N':
+      material: LIME_DYE
+      name: "<#5CE1A0><bold>New role"
+      lore:
+        - "<gray>Start from a template or a blank role"
+      action: new-role
+      permission: nexusperms.command.group
+      locked: {preset: filler}
+    'P':
+      material: PLAYER_HEAD
+      name: "<#4F8CFF><bold>Find a player"
+      lore:
+        - "<gray>Open one player's own permissions"
+      action: find-player
+      permission: nexusperms.command.user
+      locked: {preset: filler}
+  # Placeholders: <role> <display> <weight> <prefix> <parents> <permissions> <members> <default>
+  role-item:
+    material: NAME_TAG
+    name: "<#FFB86B><bold><display>"
+    lore:
+      - "<gray>Weight: <white><weight>"
+      - "<gray>Prefix: <white><prefix>"
+      - "<gray>Inherits: <white><parents>"
+      - "<gray>Permissions: <white><permissions>"
+      - "<gray>Online members: <white><members>"
+      - ""
+      - "<#4F8CFF>Click <gray>to edit"
+  default-lines:
+    - "<#5CE1A0>Default role: everyone starts here"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No roles yet"
+
+# Placeholders: <id> <name> <weight> <prefix> <count> (permissions). Plugin action: pick (the template buttons).
+role-templates:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>NEW ROLE</bold></gradient>"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<#B#C#>##"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+  template-item:
+    material: NAME_TAG
+    name: "<#FFB86B><bold><name>"
+    lore:
+      - "<gray>Weight: <white><weight>"
+      - "<gray>Prefix: <white><prefix>"
+      - "<gray>Permissions: <white><count>"
+      - ""
+      - "<#4F8CFF>Click <gray>to create a role like this"
+  blank-item:
+    material: PAPER
+    name: "<#4F8CFF><bold>Blank role"
+    lore:
+      - "<gray>No permissions, no prefix"
+      - ""
+      - "<#4F8CFF>Click <gray>to create it"
+
+# One role. Actions: permissions, prefix, color, inherits, members, weight, display, icon, delete.
+# Placeholders: <role> <display> <weight> <prefix> <parents> <permissions> <members>. 'i' is the role's icon.
+role:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>ROLE</bold></gradient> <dark_gray>› <white><role>"
+  layout:
+    - "a###i###b"
+    - "#P#F#K#I#"
+    - "#M#W#D#O#"
+    - "#########"
+    - "B###Z###C"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+    'P':
+      material: LIME_STAINED_GLASS_PANE
+      name: "<#5CE1A0><bold>Permissions"
+      lore:
+        - "<gray>Allow or deny what this role can do"
+        - "<gray>Now: <white><permissions>"
+        - ""
+        - "<#4F8CFF>Click <gray>to browse by plugin"
+      action: permissions
+    'F':
+      material: OAK_SIGN
+      name: "<#4F8CFF><bold>Prefix"
+      lore:
+        - "<gray>Now: <white><prefix>"
+        - ""
+        - "<#4F8CFF>Click <gray>to type a new prefix"
+      action: prefix
+    'K':
+      material: RED_DYE
+      name: "<#FF5C7A><bold>Prefix color"
+      lore:
+        - "<gray>Pick a color for the prefix"
+      action: color
+    'I':
+      material: CHAIN_COMMAND_BLOCK
+      name: "<#9D7BFF><bold>Inherits"
+      lore:
+        - "<gray>Gets everything from: <white><parents>"
+        - ""
+        - "<#4F8CFF>Click <gray>to choose roles"
+      action: inherits
+    'M':
+      material: PLAYER_HEAD
+      name: "<#4F8CFF><bold>Members"
+      lore:
+        - "<gray>Online with this role: <white><members>"
+        - ""
+        - "<#4F8CFF>Click <gray>to add or remove players"
+      action: members
+    'W':
+      material: ANVIL
+      name: "<#FFB86B><bold>Weight"
+      lore:
+        - "<gray>Now: <white><weight>"
+        - "<gray>The higher role wins a clash"
+        - ""
+        - "<#4F8CFF>Click <gray>to type a number"
+      action: weight
+    'D':
+      material: NAME_TAG
+      name: "<#4F8CFF><bold>Display name"
+      lore:
+        - "<gray>Now: <white><display>"
+        - ""
+        - "<#4F8CFF>Click <gray>to change"
+      action: display
+    'O':
+      material: ITEM_FRAME
+      name: "<#4F8CFF><bold>Icon"
+      lore:
+        - "<gray>Click with an item in your hand"
+        - "<gray>to use it as this role's icon"
+      action: icon
+    'Z':
+      material: BARRIER
+      name: "<#FF5C7A><bold>Delete role"
+      lore:
+        - "<gray>Removes it from every player"
+      action: delete
+      permission: nexusperms.command.group
+      locked: {preset: filler}
+  header-lore:
+    - ""
+    - "<gray>Weight: <white><weight>"
+    - "<gray>Prefix: <white><prefix>"
+    - "<gray>Inherits: <white><parents>"
+
+# Prefix colors. Each entry is a button: material, name color. Plugin action: pick-color, custom-color.
+role-colors:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>PREFIX COLOR</bold></gradient> <dark_gray>› <white><role>"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "B###H###C"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+    'H':
+      material: PAINTING
+      name: "<#4F8CFF><bold>Custom color"
+      lore:
+        - "<gray>Type a hex color like <white>#FF5C7A"
+      action: custom-color
+  # id, material, hex. The text is shown in that color.
+  palette:
+    - {name: "Red", material: RED_DYE, color: "#FF5C7A"}
+    - {name: "Orange", material: ORANGE_DYE, color: "#FFB86B"}
+    - {name: "Yellow", material: YELLOW_DYE, color: "#FFE066"}
+    - {name: "Green", material: LIME_DYE, color: "#5CE1A0"}
+    - {name: "Aqua", material: CYAN_DYE, color: "#4FD8EB"}
+    - {name: "Blue", material: LIGHT_BLUE_DYE, color: "#4F8CFF"}
+    - {name: "Purple", material: PURPLE_DYE, color: "#7F5AF0"}
+    - {name: "Pink", material: PINK_DYE, color: "#FF8FD6"}
+    - {name: "White", material: WHITE_DYE, color: "#F5F5F5"}
+    - {name: "Gray", material: GRAY_DYE, color: "#9AA0A6"}
+    - {name: "Gold", material: GLOWSTONE_DUST, color: "#FFD24C"}
+    - {name: "Black", material: BLACK_DYE, color: "#3A3F47"}
+
+# Which plugins' permissions to edit. Placeholders: <namespace> <total> <allowed> <denied> <role>
+role-plugins:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>PERMISSIONS</bold></gradient> <dark_gray>› <white><role>"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "<#BFS#C#>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'F': {preset: search, unavailable: {preset: filler}}
+    'S':
+      material: BOOK
+      name: "<#4F8CFF><bold>How this works"
+      lore:
+        - "<gray>Pick a plugin, then click a permission"
+        - "<gray>to cycle it: <#5CE1A0>allow</#5CE1A0> → <#FF5C7A>deny</#FF5C7A> → unset"
+    'C': {preset: close}
+  namespace-item:
+    material: CHEST
+    name: "<#FFB86B><bold><namespace>"
+    lore:
+      - "<gray>Permissions: <white><total>"
+      - "<gray>Allowed: <#5CE1A0><allowed></#5CE1A0> <dark_gray>·</dark_gray> <gray>Denied: <#FF5C7A><denied>"
+      - ""
+      - "<#4F8CFF>Click <gray>to open"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No permissions found"
+
+# One plugin's permissions. Placeholders: <namespace> <role>. Plugin action: toggle-all
+role-permissions:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold><namespace></bold></gradient> <dark_gray>› <white><role>"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "<#BFA#C#>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'F': {preset: search, unavailable: {preset: filler}}
+    'A':
+      material: NETHER_STAR
+      name: "<#9D7BFF><bold>Everything of <namespace>"
+      lore:
+        - "<gray>Wildcard <white><namespace>.*</white>"
+        - "<gray>Now: <white><wildcard>"
+        - ""
+        - "<#4F8CFF>Click <gray>to cycle allow / deny / unset"
+      action: toggle-all
+    'C': {preset: close}
+  # Placeholders: <node> <description> <state>
+  allow-item:
+    material: LIME_STAINED_GLASS_PANE
+    name: "<#5CE1A0><node>"
+    lore:
+      - "<gray><description>"
+      - "<gray>State: <#5CE1A0>allowed"
+      - ""
+      - "<#4F8CFF>Click <gray>to deny"
+  deny-item:
+    material: RED_STAINED_GLASS_PANE
+    name: "<#FF5C7A><node>"
+    lore:
+      - "<gray><description>"
+      - "<gray>State: <#FF5C7A>denied"
+      - ""
+      - "<#4F8CFF>Click <gray>to unset"
+  unset-item:
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "<white><node>"
+    lore:
+      - "<gray><description>"
+      - "<gray>State: <dark_gray>not set"
+      - ""
+      - "<#4F8CFF>Click <gray>to allow"
+  inherited-lines:
+    - "<gray>Through inheritance: <white><via>"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No permissions found"
+
+# Which roles this role inherits. Placeholders: <role> <target> <display> <weight> <state>
+role-inherits:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>INHERITS</bold></gradient> <dark_gray>› <white><role>"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "<#B#C#>##"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+  on-item:
+    material: LIME_STAINED_GLASS_PANE
+    name: "<#5CE1A0><bold><display>"
+    lore:
+      - "<gray>Weight: <white><weight>"
+      - "<#5CE1A0>Inherited"
+      - ""
+      - "<#4F8CFF>Click <gray>to stop inheriting"
+  off-item:
+    material: GRAY_STAINED_GLASS_PANE
+    name: "<white><display>"
+    lore:
+      - "<gray>Weight: <white><weight>"
+      - "<dark_gray>Not inherited"
+      - ""
+      - "<#4F8CFF>Click <gray>to inherit"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No other roles"
+
+# Members. Placeholders: <role> <player>. Plugin actions: add-member, type-member
+role-members:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>MEMBERS</bold></gradient> <dark_gray>› <white><role>"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "<#BAT#C#>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'A':
+      material: LIME_DYE
+      name: "<#5CE1A0><bold>Add an online player"
+      lore:
+        - "<gray>Pick from the players on the server"
+      action: add-member
+    'T':
+      material: NAME_TAG
+      name: "<#4F8CFF><bold>Add by name"
+      lore:
+        - "<gray>Works for players who are offline"
+      action: type-member
+    'C': {preset: close}
+  member-item:
+    material: PLAYER_HEAD
+    name: "<white><player>"
+    lore:
+      - "<gray>Has this role directly"
+      - ""
+      - "<#FF5C7A>Click <gray>to remove"
+  note-lines:
+    - "<dark_gray>Only online players are listed."
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Nobody online has this role"
+    lore:
+      - "<dark_gray>Offline members are not listed"
+
+# Online players who do not have the role yet. Placeholders: <role> <player>
+role-player-picker:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>ADD PLAYER</bold></gradient> <dark_gray>› <white><role>"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "<#B#C#>##"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+  player-item:
+    material: PLAYER_HEAD
+    name: "<white><player>"
+    lore:
+      - "<gray>Roles: <white><roles>"
+      - ""
+      - "<#4F8CFF>Click <gray>to give them this role"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Everyone online has it already"
