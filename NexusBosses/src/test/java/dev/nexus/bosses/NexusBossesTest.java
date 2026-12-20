@@ -40,7 +40,8 @@ class NexusBossesTest {
     private LootService loot;
     private BossService service;
     private World world;
-    private final AtomicLong clock = new AtomicLong(1_000_000);
+    // Starts at real time: the plugin purges kills older than keepKillsDays on enable, and a 1970 timestamp would be purged mid-test.
+    private final AtomicLong clock = new AtomicLong(System.currentTimeMillis());
 
     @BeforeEach
     void setUp() {
