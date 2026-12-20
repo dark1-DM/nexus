@@ -16,7 +16,7 @@ claims:
     - "#.......#"
     - "#.......#"
     - "b#######a"
-    - "<#H#M#S#T>"
+    - "<H#M#S#T>"
   items:
     '#': {preset: filler}
     'a': {preset: accent-purple}
