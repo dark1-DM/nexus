@@ -1,0 +1,84 @@
+# Changelog
+
+All notable changes to Nexus are listed here, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the versions follow [Semantic Versioning](https://semver.org/).
+
+This file is the summary. The per-stage notes with every detail, test result and known flaky test are in [documentation/CHANGELOG.md](documentation/CHANGELOG.md), and what was and was not tested for the candidate is in [documentation/RELEASE.md](documentation/RELEASE.md).
+
+## [2.0.0] - unreleased (release candidate built 2026-12-14)
+
+76 modules: NexusCore, NexusMenus and 74 plugins, all versioned 2.0.0 (no `-SNAPSHOT`). NexusCore API version 10.
+
+### Added
+
+- Platform plugins: NexusNetwork (multi-server layer: signed message bus, locks, presence, transfers), NexusPermissions, NexusWorld, NexusLoot, NexusMobs, NexusInstances, NexusSeasons, NexusNotifications, NexusPluginManager.
+- Social: NexusParty, NexusGuilds, NexusMail, NexusTrade, NexusFriends, NexusChat, NexusAchievements, NexusProfiles, NexusRelationships, NexusMentors.
+- Economy: NexusBank, NexusPlayerShops, NexusReputation, NexusContracts, NexusBusinesses.
+- Land and governance: NexusTowns, NexusAlliances, NexusEvents.
+- Progression: NexusClasses, NexusTalents, NexusEnchants, NexusForge, NexusMagic.
+- World and professions: NexusStructures, NexusExploration, NexusPets, NexusMounts, NexusFarming, NexusFishing, NexusMines, NexusAlchemy, NexusCooking.
+- Combat and endgame: NexusBosses, NexusDungeons, NexusDuels, NexusGraves.
+- Servers and display: NexusNPC, NexusHolograms, NexusPortals, NexusLeaderboards, NexusScoreboard, NexusHub.
+- Operations: NexusModeration, NexusAntiExploit, NexusAnalytics, NexusVotes.
+- NexusCore: crash-safe money journal (`journal()`), atomic multi-account transfers (`ledger()`), exactly-once claims (`once()`), `capabilities()`, `flags()`, `adminSections()`, `SystemAccounts.provision(...)`, `TextPlaceholders.apply`, `RegionService.remove`, and the `BlockList` interface for blocked players.
+- NexusMobs: `registerExtra` and `unregisterExtra` for mob definitions from other plugins.
+- NexusStructures: `forgetWorld(world)`.
+- NexusMenus: `requires-handler`, per-viewer title placeholders.
+- GitHub Actions workflow `ci.yml`: build and test all modules on Java 25, plus the MariaDB tests.
+- Guides in `documentation/` for every module.
+
+### Changed
+
+- NexusTrade runs every trade through a persistent escrow (`trade_escrow`). A crash at any step is finished or undone at the next start.
+- NexusClaims runs paid claims, area claims, claim blocks and refunds through the money journal with durable transaction ids (`claim_transactions`). Refunds cannot be paid twice.
+- NexusBank checks the receiver's `max-balance` atomically in the database.
+- NexusMenus builds the entry list of a paginated menu once per frame. With 40 busy players on the origin menu the average tick went from about 45 ms to about 19 ms.
+- NexusCombat, NexusClaims, NexusMail, NexusDiscord and others gained hooks for the new platform plugins; see the stage notes.
+- JAR names no longer end in `-SNAPSHOT`.
+
+### Fixed
+
+- NexusNPC: a left click on an NPC did nothing on a real server because the NPC is invulnerable and no damage event is built. The click now comes from `PrePlayerAttackEntityEvent`.
+- NexusCore: system accounts of Bank, Contracts, Towns and Duels were cleaned up on a balance read that is not reliable for an account that does not exist yet. The cleanup now runs once and is recorded in `once_guard`.
+- NexusCore money journal: leases and conditional state changes, so several servers on one database cannot settle the same intent twice.
+- Cookbooks did nothing on a right click in the air (NexusCooking); dungeon rooms never woke up in a shifted instance layout; a killed boss could return after a crash (NexusDungeons, NexusBosses).
+- `keep_inventory` game rule in the `void` instance template is now spelled the way Paper 26 reads it.
+
+### Security
+
+- NexusNetwork signs every message with HMAC-SHA256 and drops unsigned, forged, replayed and out-of-date messages.
+- NexusNetwork refuses to start without `security.secret` of 32 or more characters. See the upgrade notes.
+- Test scripts no longer carry a database password.
+- See [SECURITY.md](SECURITY.md) for how to report a problem.
+
+### Upgrade notes
+
+- Set `security.secret` (32 or more characters, identical on every server) before the first start of NexusNetwork. A single server on SQLite may set `security.authentication: false`.
+- NexusTrade and NexusClaims need Core API 10. Take all JARs from the same release; mixing JARs from earlier stages is not supported.
+- Migrations create `trade_escrow`, `claim_transactions`, `bank_accounts.reserved` and the journal lease columns on first start. There is no automatic downgrade; back up the database first.
+- Remove old `*-2.0.0-SNAPSHOT.jar` files from `plugins/` before copying the new JARs.
+- NexusScoreboard uses `/sb`, NexusHub uses `/menu` and `/guide`, because vanilla and NexusSpawn already own `/scoreboard` and `/hub`.
+
+### Known issues
+
+- Three tests are timing dependent and failed once in full builds without a found cause: `NexusTownsTest.theMenuFlowResidentsAndKicking`, `NexusBusinessesTest.aFiredEmployeeIsNotPaid`, `NexusLeaderboardsTest.rankingsAreSortedAndTiesBreakByName`.
+- In the 40-player load run 3 of about 9,000 menu opens timed out; the cause was not investigated.
+- Not tested: real Java and Bedrock clients against this build, third-party plugins against this build, MySQL 8, more than two servers. See RELEASE.md.
+
+## [1.0.0] - 2026-11-29 to 2026-12-02
+
+First release line, built in stages and phases.
+
+### Added
+
+- NexusCore with storage (SQLite, MySQL, MariaDB), messages, menus, teleports, placeholders and integrations; NexusMenus with Bedrock forms.
+- NexusHomes, NexusWarps, NexusShop, NexusAuction, NexusClaims, NexusKits, NexusRewards, NexusQuests, NexusCombat, NexusCrates, NexusSpawn, NexusEconomy.
+- NexusOrigins, NexusSkills, NexusJobs, NexusItems, NexusCosmetics, NexusDiscord, NexusAdmin.
+- Integrations: Vault, PlaceholderAPI, LuckPerms, WorldGuard, GriefPrevention, WorldEdit, BlueMap, DecentHolograms, Multiverse, Floodgate and Geyser, and more (31 in total).
+
+### Fixed
+
+- Bedrock forms received Java hex colours and showed the wrong colour; they now use the nearest of Bedrock's 16 colours.
+- A YAML typo during a reload reset a plugin to its defaults; the previous settings are now kept and the error names file, line and column.
+- A negative shop price other than -1 silently disabled buying or selling for the item; it is now reported.
+
+[2.0.0]: https://github.com/dark1-DM/nexus/compare/v1.0.0...HEAD

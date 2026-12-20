@@ -1,0 +1,147 @@
+# NexusTowns menus. Never use '.' as an item key. Buttons with requires-handler only appear when the viewer's role allows them.
+town:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>TOWN</bold></gradient> <dark_gray>› <white><town>"
+  permission: "nexustowns.use"
+  layout:
+    - "a###i###b"
+    - "#r#t#p#l#"
+    - "#c#u#o#e#"
+    - "b###X#x#a"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'x': {preset: close}
+    'r': {material: PLAYER_HEAD, name: "<#4F8CFF><bold>Residents", lore: ["<gray><residents> in the town", "", "<#4F8CFF>Click to open"], action: residents, requires-handler: true}
+    't': {material: GOLD_INGOT, name: "<#FFB84D><bold>Treasury", lore: ["<gray>Holds <white><treasury>", "<gray>Tax per period: <white><tax>", "", "<#FFB84D>Click to open"], action: treasury, requires-handler: true}
+    'p': {material: OAK_FENCE_GATE, name: "<#5CE1A0><bold>Plots", lore: ["<gray>The plot you stand in", "", "<#5CE1A0>Click to open"], action: plots, requires-handler: true}
+    'l': {material: BELL, name: "<white><bold>All towns", lore: ["<gray>See every town"], action: towns, requires-handler: true}
+    'c': {material: GRASS_BLOCK, name: "<#5CE1A0><bold>Claim this chunk", lore: ["<gray>Costs <white><claimcost><gray> from the treasury", "<gray>Chunks: <white><chunks>/<limit>"], action: claim, requires-handler: true, unavailable: {preset: filler}}
+    'u': {material: DIRT, name: "<#FF5C7A><bold>Unclaim this chunk", lore: ["<gray>Gives the chunk up (no refund)"], action: unclaim, requires-handler: true, unavailable: {preset: filler}}
+    'o': {material: LEVER, name: "<white><bold>Who may join", lore: ["<gray>Now: <white><state>", "", "<#9d8cff>Click to switch"], action: toggle-open, requires-handler: true, unavailable: {preset: filler}}
+    'e': {material: BARRIER, name: "<#FF5C7A><bold>Leave the town", action: leave, requires-handler: true, unavailable: {preset: filler}}
+    'X': {material: TNT, name: "<#FF5C7A><bold>Disband the town", lore: ["<gray>The treasury is paid to you"], action: disband, requires-handler: true, unavailable: {preset: filler}}
+  info-item:
+    material: BELL
+    name: "<white><bold><town>"
+    lore: ["<gray>Mayor: <white><mayor>", "<gray>Your role: <white><role>", "<gray>Residents: <white><residents>", "<gray>Chunks: <white><chunks>/<limit>", "<gray>Treasury: <white><treasury>"]
+
+residents:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>RESIDENTS</bold></gradient>"
+  permission: "nexustowns.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<##B#C##>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back}
+    'C': {preset: close}
+  entry-item:
+    name: "<white><bold><player>"
+    lore: ["<gray>Role: <white><role>"]
+    lore-manage: ["<gray>Role: <white><role>", "", "<#9d8cff>Click for options"]
+
+resident:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>RESIDENT</bold></gradient> <dark_gray>› <white><player>"
+  permission: "nexustowns.use"
+  layout:
+    - "a###i###b"
+    - "#p#d#k#t#"
+    - "b###B#x#a"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'x': {preset: close}
+    'p': {material: GOLDEN_HELMET, name: "<#5CE1A0><bold>Make assistant", action: promote, requires-handler: true, unavailable: {preset: filler}}
+    'd': {material: LEATHER_HELMET, name: "<#FFB84D><bold>Make resident again", action: demote, requires-handler: true, unavailable: {preset: filler}}
+    'k': {material: BARRIER, name: "<#FF5C7A><bold>Remove from town", action: kick, requires-handler: true, unavailable: {preset: filler}}
+    't': {material: NETHER_STAR, name: "<#FFB84D><bold>Make mayor", lore: ["<gray>You become an assistant"], action: transfer, requires-handler: true, unavailable: {preset: filler}}
+  info-item:
+    material: PLAYER_HEAD
+    name: "<white><bold><player>"
+    lore: ["<gray>Role: <white><role>"]
+
+treasury:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>TREASURY</bold></gradient>"
+  permission: "nexustowns.use"
+  layout:
+    - "a###i###b"
+    - "#D#E#F#c#"
+    - "#W#X#Y#z#"
+    - "b###B#x#a"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'x': {preset: close}
+    'D': {material: LIME_DYE, name: "<#5CE1A0><bold>Deposit <a1>", action: dep1, requires-handler: true}
+    'E': {material: LIME_DYE, name: "<#5CE1A0><bold>Deposit <a2>", action: dep2, requires-handler: true}
+    'F': {material: LIME_DYE, name: "<#5CE1A0><bold>Deposit <a3>", action: dep3, requires-handler: true}
+    'c': {material: WRITABLE_BOOK, name: "<#5CE1A0><bold>Deposit other amount", lore: ["<gray>Type it in chat"], action: dep-custom, requires-handler: true}
+    'W': {material: ORANGE_DYE, name: "<#FFB84D><bold>Withdraw <a1>", action: wd1, requires-handler: true, unavailable: {preset: filler}}
+    'X': {material: ORANGE_DYE, name: "<#FFB84D><bold>Withdraw <a2>", action: wd2, requires-handler: true, unavailable: {preset: filler}}
+    'Y': {material: ORANGE_DYE, name: "<#FFB84D><bold>Withdraw <a3>", action: wd3, requires-handler: true, unavailable: {preset: filler}}
+    'z': {material: CLOCK, name: "<white><bold>Set the tax", lore: ["<gray>Now: <white><tax><gray> (max <max>)", "<gray>Type it in chat, 0 for none"], action: tax, requires-handler: true, unavailable: {preset: filler}}
+  info-item:
+    material: GOLD_BLOCK
+    name: "<#FFB84D><bold>Treasury: <treasury>"
+    lore: ["<gray>Tax per period: <white><tax>", "<gray>Paid by every resident except the mayor"]
+
+plot:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>PLOT</bold></gradient> <dark_gray>› <white><chunk>"
+  permission: "nexustowns.use"
+  layout:
+    - "a###i###b"
+    - "#y#s#p#c#"
+    - "b###B#x#a"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'x': {preset: close}
+    'y': {material: EMERALD, name: "<#5CE1A0><bold>Buy this plot", lore: ["<gray>Price: <white><price>"], action: buy, requires-handler: true, unavailable: {preset: filler}}
+    's': {material: BARRIER, name: "<#FF5C7A><bold>Give the plot back", action: sell, requires-handler: true, unavailable: {preset: filler}}
+    'p': {material: NAME_TAG, name: "<#FFB84D><bold>Set the price", lore: ["<gray>Puts the plot on sale"], action: price, requires-handler: true, unavailable: {preset: filler}}
+    'c': {material: SPONGE, name: "<gray><bold>Clear the plot", lore: ["<gray>No owner, not for sale"], action: clear, requires-handler: true, unavailable: {preset: filler}}
+  info-item:
+    material: OAK_FENCE_GATE
+    name: "<white><bold><chunk>"
+    lore: ["<gray>Owner: <white><owner>", "<gray>Price: <white><price>"]
+
+towns:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>TOWNS</bold></gradient>"
+  permission: "nexustowns.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<##BFC##>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+    'F': {material: EMERALD, name: "<#5CE1A0><bold>Found a town", lore: ["<gray>Costs <white><cost>", "<gray>Stand where you want it, then type a name"], action: found, requires-handler: true, unavailable: {preset: filler}}
+  entry-item:
+    name: "<white><bold><town>"
+    lore: ["<gray>Mayor: <white><mayor>", "<gray>Residents: <white><residents>", "<gray>Chunks: <white><chunks>", "<gray>Joining: <white><state>", "", "<#9d8cff>Click to join"]
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No towns yet"

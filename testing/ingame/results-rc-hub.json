@@ -1,0 +1,134 @@
+[
+ {
+  "section": "player menu",
+  "name": "/menu opens the server menu",
+  "ok": true,
+  "detail": "Server menu"
+ },
+ {
+  "section": "player menu",
+  "name": "Essentials category is listed",
+  "ok": true,
+  "detail": " , , , ,Server menu, , , , , ,Essentials,Money and trade,Social,Land and communities,Progression,Combat and magic,Life skills, , ,Events and fun, , , , , ,Getting started, , , ,All plugins, , , , , ,✕ Close, , , , "
+ },
+ {
+  "section": "player menu",
+  "name": "Staff tools are hidden from a normal player",
+  "ok": true,
+  "detail": " , , , ,Server menu, , , , , ,Essentials,Money and trade,Social,Land and communities,Progression,Combat and magic,Life skills, , ,Events and fun, , , , , ,Getting started, , , ,All plugins, , , , , ,✕ Close, , , , "
+ },
+ {
+  "section": "player menu",
+  "name": "Getting started and All plugins buttons exist",
+  "ok": true,
+  "detail": " , , , ,Server menu, , , , , ,Essentials,Money and trade,Social,Land and communities,Progression,Combat and magic,Life skills, , ,Events and fun, , , , , ,Getting started, , , ,All plugins, , , , , ,✕ Close, , , , "
+ },
+ {
+  "section": "player menu",
+  "name": "category button counts plugins",
+  "ok": true,
+  "detail": "Travel, kits and the daily basics.,,5plugins,,Click to browse"
+ },
+ {
+  "section": "player menu",
+  "name": "category list shows the installed plugins",
+  "ok": true,
+  "detail": " , , , ,Essentials, , , , , ,Daily rewards,Homes,Kits,Spawn,Warps, , , , , , , , , ,← Back,Search,✕ Close, , , , "
+ },
+ {
+  "section": "player menu",
+  "name": "plugins that are not installed are not listed",
+  "ok": true,
+  "detail": " , , , ,Essentials, , , , , ,Daily rewards,Homes,Kits,Spawn,Warps, , , , , , , , , ,← Back,Search,✕ Close, , , , "
+ },
+ {
+  "section": "player menu",
+  "name": "left click opens the guide page",
+  "ok": true,
+  "detail": "Homes"
+ },
+ {
+  "section": "player menu",
+  "name": "guide text keeps <angle brackets>",
+  "ok": true,
+  "detail": "/sethome <name> saves a home where you,stand.,,/home <name> teleports there after a,short warm-up; stand still until it,ends.,,/homes opens the menu with all your,homes."
+ },
+ {
+  "section": "player menu",
+  "name": "Open button runs the plugin command and opens its menu",
+  "ok": true,
+  "detail": "HOMES › PlayerA"
+ },
+ {
+  "section": "player menu",
+  "name": "right click opens the plugin directly (not the guide)",
+  "ok": true,
+  "detail": "WARPS › Browse"
+ },
+ {
+  "section": "player menu",
+  "name": "Commands button lists the plugin commands in chat",
+  "ok": true,
+  "detail": "SPAWN » Found a nice place? /sethome saves it and /home brings you back.\nNexusKits - commands\n/kits menu - open the kits menu\n/kits <kit> - claim a kit\n/kits preview <kit> - see what a kit gives\n/kits list - list kits in chat"
+ },
+ {
+  "section": "player menu",
+  "name": "/guide chat prints the guide",
+  "ok": true,
+  "detail": "MENU » Homes - Save places and come back to them.\nWhat it does\n  Set named homes where you stand and teleport back to any of them. Each home has its own menu icon.\nHow to use it\n  /sethome <name> saves a home where you stand.\n  /home <name> teleports there after a short warm-up; stand still until it"
+ },
+ {
+  "section": "player menu",
+  "name": "a guide of a plugin that is not installed is \"not found\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "player menu",
+  "name": "/guide opens Getting started",
+  "ok": true,
+  "detail": "Getting started"
+ },
+ {
+  "section": "player menu",
+  "name": "/menu npc is refused without permission",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "admin",
+  "name": "staff see the Staff tools category",
+  "ok": true,
+  "detail": " , , , ,Server menu, , , , , ,Essentials,Money and trade,Social,Land and communities,Progression,Combat and magic,Life skills, , ,Events and fun,Staff tools, , , , , ,Getting started, , , ,All plugins, , , , , ,✕ Close, , , , "
+ },
+ {
+  "section": "admin",
+  "name": "NPC plugin is listed under staff tools",
+  "ok": true,
+  "detail": " , , , ,Staff tools, , , , , ,Admin dashboard,Analytics,Anti-exploit,Custom mobs,Holograms,Loot tables,Moderation, , ,Network,NPCs,Permissions,Plugin manager,Portals,Regions, , , , , , , ,← Back,Search,✕ Close, , , , "
+ },
+ {
+  "section": "admin",
+  "name": "/menu npc creates the NPC",
+  "ok": true,
+  "detail": "[AdminB] x\nMENU » NPC menu created where you stand. Clicking it runs /menu.\nNPC » Created NPC menu where you stand. Give it actions with /nexusnpc addaction menu <action>.\nNPC » Saved menu.\nNPC » Saved menu.\nNPC » Saved menu."
+ },
+ {
+  "section": "admin",
+  "name": "the NPC has the click action",
+  "ok": true,
+  "detail": "[20:36:44 INFO]: NPC ? menu (player) named <gradient:#7F5AF0:#4F8CFF>Server guide in world at 40, -60, 40, skin -, permission -, looks true, animation none, Citizens -\n[20:36:44 INFO]:   1. [player] menu\n"
+ },
+ {
+  "section": "admin",
+  "name": "the NPC is visible to a player",
+  "ok": true,
+  "detail": "none found"
+ },
+ {
+  "section": "admin",
+  "name": "clicking the NPC opens the server menu",
+  "ok": true,
+  "detail": "Server menu"
+ }
+]

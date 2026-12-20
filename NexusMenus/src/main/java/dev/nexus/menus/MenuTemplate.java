@@ -65,6 +65,7 @@ public final class MenuTemplate {
     private final String textBase;
     private Menu boundMenu;
     private Placeholders titlePlaceholders;
+    private java.util.function.Function<Player, Placeholders> titleSource;
 
     private MenuTemplate(ConfigurationSection root) {
         this.root = root;
@@ -140,16 +141,23 @@ public final class MenuTemplate {
     }
 
     private Component titleFor(Player viewer, Placeholders placeholders) {
-        String raw = text("title", title, viewer);
+        // An inventory title is fixed when the menu opens, so page numbers cannot live in it: drop the tokens.
+        String raw = text("title", title, viewer).replaceAll("\\s*[(\\[]?<page>\\s*/\\s*<pages>[)\\]]?", "");
         String text = placeholders == null ? raw : placeholders.applyBraces(raw);
         return TextFormatter.parse(text, placeholders == null ? new TagResolver[0] : placeholders.toResolvers());
+    }
+
+    /** For titles that name something only known per viewer (a town, a player): called each time the menu opens. */
+    public MenuTemplate titleWith(java.util.function.Function<Player, Placeholders> source) {
+        this.titleSource = source;
+        return this;
     }
 
     /** Applies the menu-level settings (permission, open sound, per-player title) to a menu. */
     public <M extends Menu> M configure(M menu) {
         bind(menu);
         Placeholders ph = titlePlaceholders;
-        menu.titleResolver(player -> titleFor(player, ph));
+        menu.titleResolver(player -> titleFor(player, titleSource == null ? ph : titleSource.apply(player)));
         String perm = root.getString("permission", "");
         if (!perm.isBlank()) {
             menu.permission(perm);
@@ -382,8 +390,9 @@ public final class MenuTemplate {
                 continue;
             }
             // A plugin's own handler for an action name (e.g. its own "search") replaces the built-in rules.
-            boolean available = handlers != null && action != null
-                    && handlers.containsKey(action.toLowerCase(Locale.ROOT)) || isAvailable(menu, action);
+            boolean hasHandler = handlers != null && action != null && handlers.containsKey(action.toLowerCase(Locale.ROOT));
+            // 'requires-handler: true' marks a plugin-specific button that exists only while the plugin supplies its action.
+            boolean available = hasHandler || (!effective.getBoolean("requires-handler", false) && isAvailable(menu, action));
             ItemStack stack = null;
             Consumer<MenuClick> handler = null;
             if (available || effective.getBoolean("show-when-unavailable", false)) {

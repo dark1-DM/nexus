@@ -1,0 +1,29 @@
+# NexusEnchants menus. Never use '.' as an item key.
+browse:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>ENCHANTMENTS</bold></gradient> <dark_gray>› <gray>Browser <dark_gray>(<page>/<pages>)"
+  permission: "nexusenchants.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<###C###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'C': {preset: close}
+  entry-item:
+    name: "<rarity_color><bold><name>"
+    lore:
+      - "<gray><description>"
+      - ""
+      - "<gray>Maximum level: <white><max> <dark_gray>(<rarity>)"
+      - "<gray>Fits: <white><targets>"
+      - "<gray>Clashes with: <white><conflicts>"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No enchantments are set up"

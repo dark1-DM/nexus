@@ -1,0 +1,38 @@
+# NexusFishing menus. Never use '.' as an item key.
+log:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>FISHING</bold></gradient> <dark_gray>› <gray>Log <dark_gray>(<page>/<pages>)"
+  permission: "nexusfishing.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<###C###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+  fish-item:
+    name: "<#9d8cff><bold><name>"
+    lore:
+      - "<gray>Rarity <rarity>"
+      - "<gray>Caught <white><count> <gray>times"
+      - "<gray>Best <white><size> cm<gray>, <white><weight> kg"
+      - "<gray>Worth up to <white><value>"
+  special-item:
+    name: "<#FFB84D><bold><name>"
+    lore:
+      - "<gray>Rarity <rarity>"
+      - "<gray>Found <white><count> <gray>times"
+  unknown-item:
+    material: GRAY_DYE
+    name: "<dark_gray>???"
+    lore:
+      - "<gray>Not caught yet."
+      - "<gray>Rarity <white><rarity>"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No fish are set up"

@@ -1,0 +1,44 @@
+# NexusBusinesses messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>BUSINESS</bold></gradient> <dark_gray>»</dark_gray> "
+
+done:
+  ok: "<prefix><gray>Done."
+  created: "<prefix><#5CE1A0>Your business is founded! <gray>/business"
+info:
+  invited: "<prefix><gray>You are invited to work for <white><business><gray>. <white>/business join"
+  list-line: "<prefix><white><business> <dark_gray>- <gray><employees> employees, owner <white><owner>"
+  business: "<prefix><white><business> <gray>owner <white><owner><gray>, <white><employees> <gray>employees, account <white><balance><gray>, sales <white><turnover>"
+  payroll: "<prefix><gray>Paid <white><count> <gray>salaries."
+confirm:
+  disband-command: "<prefix><#FFB84D>This ends the business and pays its account to you. Type <white>/business disband confirm"
+  disband: "Close <business>?"
+  leave: "Leave <business>?"
+  fire: "Fire <player>?"
+prompt:
+  amount: "<prefix><gray>Type an amount in chat (or cancel)."
+  salary: "<prefix><gray>Type the salary per period in chat, 0 for none."
+  name: "<prefix><gray>Type a name for your business in chat."
+editor:
+  saved: "<prefix><gray>Done."
+  bad-value: "<prefix><#FF5C7A>That did not work."
+error:
+  invalid-name: "<prefix><#FF5C7A>Use 3 to 20 letters, numbers, spaces or _."
+  name-taken: "<prefix><#FF5C7A>That name is taken."
+  in-business: "<prefix><#FFB84D>Already in a business."
+  not-in-business: "<prefix><#FFB84D>You are not in a business."
+  no-permission: "<prefix><#FF5C7A>Only the owner can do that."
+  no-funds: "<prefix><#FF5C7A>You do not have enough money. Business money is paid from your Bank balance: /bank deposit"
+  no-business-funds: "<prefix><#FF5C7A>The business account does not have enough."
+  not-safe: "<prefix><#FF5C7A>Money moves are paused: the economy cannot make them crash-safe."
+  busy: "<prefix><#FFB84D>Wait for your last action to finish."
+  full: "<prefix><#FFB84D>The business has no room for more employees."
+  not-invited: "<prefix><#FFB84D>You have no invite."
+  not-hiring: "<prefix><#FFB84D>That business is not hiring."
+  owner-cannot-leave: "<prefix><#FFB84D>The owner cannot leave: close the business instead."
+  not-an-employee: "<prefix><#FF5C7A>That player does not work for you."
+  self: "<prefix><#FFB84D>Not you."
+  salary-too-high: "<prefix><#FF5C7A>That is more than the allowed salary."
+  bad-amount: "<prefix><#FF5C7A>Use an amount like 500, 12.50 or 2k."
+  bank-cap: "<prefix><#FF5C7A>The account is at its limit."
+  failed: "<prefix><#FF5C7A>That did not work."
+  no-player: "<prefix><#FF5C7A>That player is not online."

@@ -1,0 +1,50 @@
+[
+ {
+  "section": "structures-2",
+  "name": "watchtower has directional blocks to compare",
+  "ok": true,
+  "detail": "{\"north\":1,\"east\":1}"
+ },
+ {
+  "section": "structures-2",
+  "name": "turning by 90 turns every facing clockwise",
+  "ok": true,
+  "detail": "{\"east\":1,\"south\":1}"
+ },
+ {
+  "section": "structures-2",
+  "name": "turning by 180",
+  "ok": true,
+  "detail": "{\"west\":1,\"south\":1}"
+ },
+ {
+  "section": "structures-2",
+  "name": "turning by 270",
+  "ok": true,
+  "detail": "{\"north\":1,\"west\":1}"
+ },
+ {
+  "section": "structures-2",
+  "name": "same block counts after every turn",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "structures-2",
+  "name": "mirrored placement keeps block counts",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "structures-2",
+  "name": "camp has a chest",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "structures-2",
+  "name": "chest was filled from the loot table",
+  "ok": true,
+  "detail": "2"
+ }
+]

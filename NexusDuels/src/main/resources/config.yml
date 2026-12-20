@@ -1,0 +1,29 @@
+# NexusDuels config. Arenas are set in game with /duel arena (stored in arenas.yml).
+match:
+  countdown-seconds: 5          # players are frozen before each round
+  request-expire-seconds: 60
+  request-gap-seconds: 10       # between two challenges from one player
+  default-best-of: 1            # rounds: 1, 3 or 5
+  max-best-of: 5
+  time-limit-seconds: 600       # a match that runs this long is a draw, wagers go back
+  heal-between-rounds: true     # also clears potion effects
+  blocked-commands: ["*"]       # "*" blocks everything except /duel; or list names like home, tpa, spawn
+
+wager:
+  enabled: true
+  min: 10
+  max: 100000
+  tax-percent: 5                # taken from the pot before the winner is paid
+
+ranked:
+  start-rating: 1000
+  k-factor: 32
+  pair-cap-per-day: 3           # ranked matches between the same two players per day, more count as friendly
+  require-different-address: true
+  placement-games: 0            # games needed before someone shows on the ladder
+
+commands:
+  duel:
+    enabled: true
+    name: duel
+    aliases: [duels]

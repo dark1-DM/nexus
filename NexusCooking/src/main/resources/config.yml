@@ -1,0 +1,25 @@
+# NexusCooking settings. Dishes, recipes and cookbooks are in recipes.yml, texts in messages.yml, menus in menus.yml.
+commands:
+  cooking:
+    enabled: true
+    name: cooking
+    aliases: [cook]
+
+stations:
+  pot: CAULDRON
+  grill: CAMPFIRE
+  board: STONECUTTER
+  max-items: 8
+
+buffs:
+  cap: 2                  # different dish buffs that can run at once
+  cooldown-seconds: 30    # least time between two buffed meals (the food is still eaten)
+
+limits:
+  stations-per-player: 6
+
+quality:
+  noise: 0.6              # random spread added to the average quality of the ingredients
+
+recipes:
+  show-hidden-hints: true

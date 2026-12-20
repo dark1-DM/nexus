@@ -1,0 +1,47 @@
+# NexusGraves messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>GRAVES</bold></gradient> <dark_gray>»</dark_gray> "
+
+label:
+  owner: "<#9d8cff><player><gray>'s grave"
+  public: "<#FFB84D><player><gray>'s grave <dark_gray>(open)"
+
+state:
+  owner: "owner only"
+  public: "open to everyone"
+
+info:
+  created: "<prefix><gray>Your things are safe in a grave at <white><x> <y> <z> <dark_gray>(<world>)<gray>. <#4F8CFF>/grave track"
+  public: "<prefix><#FFB84D>Your grave at <white><x> <y> <z> <#FFB84D>is open to everyone now."
+  expired: "<prefix><#FF5C7A>Your grave at <white><x> <y> <z> <#FF5C7A>is gone."
+  removed: "<prefix><gray>Grave <white><ref> <gray>removed."
+  reloaded: "<prefix><#5CE1A0>NexusGraves reloaded."
+
+take:
+  ok: "<prefix><#5CE1A0>You took everything."
+  partial: "<prefix><#FFB84D>Your inventory is full. The rest stays in the grave."
+  nothing-fit: "<prefix><#FF5C7A>Nothing fits in your inventory."
+  gone: "<prefix><#FF5C7A>That grave is gone."
+
+track:
+  ok: "<prefix><gray>Your compass points to <white><coords> <dark_gray>(<distance> blocks)<gray>."
+  other-world: "<prefix><#FFB84D>That grave is in <white><world><#FFB84D>."
+
+error:
+  not-yours: "<prefix><#FF5C7A>This is the grave of <player>. You cannot open it yet."
+  no-break: "<prefix><#FF5C7A>Graves cannot be broken. Right click to open."
+  none: "<prefix><#FFB84D>No such grave."
+  too-far: "<prefix><#FFB84D>Go within <distance> blocks of the grave first. Your compass is set."
+
+command:
+  reloaded:
+    - "<prefix><#5CE1A0>NexusGraves reloaded in <ms>ms."
+
+commands:
+  grave:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusGraves</bold></gradient> <dark_gray>- commands"
+    list: {usage: "/<label> list", description: "your graves"}
+    track: {usage: "/<label> track [id]", description: "point the compass at a grave"}
+    open: {usage: "/<label> open [id]", description: "open a grave you stand next to"}
+    view: {usage: "/<label> view <player>", description: "see the graves of a player"}
+    remove: {usage: "/<label> remove <id>", description: "remove a grave, its items drop"}
+    reload: {usage: "/<label> reload", description: "reload the config"}

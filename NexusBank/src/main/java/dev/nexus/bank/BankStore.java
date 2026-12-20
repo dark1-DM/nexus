@@ -223,6 +223,15 @@ public final class BankStore {
      * guarded UPDATEs inside that transaction. Completes exceptionally with {@link Refused} when either check fails.
      */
     public CompletableFuture<Boolean> transfer(UUID from, UUID to, long cents, long cap, String fromName, String toName, long now) {
+        return transfer(from, to, cents, cap, fromName, toName, now, null);
+    }
+
+    /**
+     * Like {@link #transfer(UUID, UUID, long, long, String, String, long)} with extra rows written in the same transaction (for example a
+     * payroll row that must exist exactly when the money moved). If {@code also} throws, nothing is moved.
+     */
+    public CompletableFuture<Boolean> transfer(UUID from, UUID to, long cents, long cap, String fromName, String toName, long now,
+                                               dev.nexus.core.database.SqlConsumer<Connection> also) {
         return db.transactionAsync(c -> {
             if (!debit(c, from, cents, now)) {
                 throw new Refused(false);
@@ -232,6 +241,9 @@ public final class BankStore {
             }
             entry(c, from, "SEND", -cents, toName, "", now);
             entry(c, to, "RECEIVE", cents, fromName, "", now);
+            if (also != null) {
+                also.accept(c);
+            }
             return true;
         });
     }

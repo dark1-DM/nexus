@@ -1,0 +1,57 @@
+# NexusScoreboard layouts. The layout with the highest priority whose world list and permission fit the player is used.
+#
+# Tokens: <player> <online> <max> <world> <ping> <rank> <playtime>, any %placeholder% (PlaceholderAPI or %nexus_...%)
+# and {anim:name} for an animation from the list below. Text uses MiniMessage, legacy & codes and hex colours.
+#
+# title, header and footer are one text or a list. A list in title is read as animation frames (title-interval ticks each);
+# header and footer lists are read as lines.
+
+animations:
+  shine:
+    interval: 10              # ticks per frame, rounded to the update-ticks of config.yml
+    frames:
+      - "<#7F5AF0>"
+      - "<#6B6CF3>"
+      - "<#4F8CFF>"
+      - "<#6B6CF3>"
+
+layouts:
+  default:
+    priority: 0
+    title-interval: 20
+    title:
+      - "<gradient:#7F5AF0:#4F8CFF><bold>NEXUS</bold></gradient>"
+      - "<gradient:#4F8CFF:#7F5AF0><bold>NEXUS</bold></gradient>"
+    lines:
+      - "<dark_gray><strikethrough>                    "
+      - "<gray>Player <white><player>"
+      - "<gray>Rank <white><rank>"
+      - "<gray>Balance <#FFB84D>%nexus_economy_balance_formatted%"
+      - ""
+      - "<gray>Kills <white>%nexus_stats_kills% <dark_gray>| <gray>Deaths <white>%nexus_stats_deaths%"
+      - "<gray>Streak <white>%nexus_stats_killstreak%"
+      - "<gray>Playtime <white><playtime>"
+      - ""
+      - "<gray>Online <white><online><dark_gray>/<white><max>"
+    header:
+      - "{anim:shine}<bold>NEXUS</bold>"
+      - "<gray>Welcome, <white><player>"
+    footer:
+      - "<gray>Ping <white><ping>ms <dark_gray>| <gray>Online <white><online>"
+
+  # Example for another world: copy and uncomment.
+  # nether:
+  #   priority: 10
+  #   worlds: [world_nether]
+  #   title: "<red><bold>NETHER"
+  #   lines:
+  #     - "<gray>Be careful, <white><player>"
+  #     - "<gray>Online <white><online>"
+  #
+  # Example for a permission: players with nexusscoreboard.layout.staff get this one everywhere.
+  # staff:
+  #   priority: 50
+  #   permission: nexusscoreboard.layout.staff
+  #   title: "<#5CE1A0><bold>STAFF"
+  #   lines:
+  #     - "<gray>Online <white><online>"

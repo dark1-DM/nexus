@@ -1,0 +1,63 @@
+# NexusMounts messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>MOUNTS</bold></gradient> <dark_gray>»</dark_gray> "
+
+help:
+  - "<prefix><gray>/mount <dark_gray>- <white>open your garage"
+  - "<prefix><gray>/mount call [name] <dark_gray>- <white>bring a mount out"
+  - "<prefix><gray>/mount away <dark_gray>- <white>send it home"
+  - "<prefix><gray>/mount lock, /mount unlock <dark_gray>- <white>the horse you are looking at"
+  - "<prefix><gray>/mount trust <player>, /mount untrust <player>"
+  - "<prefix><gray>Press F while riding to dash."
+
+no-such-mount: "<prefix><#FFB84D>You have no mount like that."
+none-out: "<prefix><#FFB84D>You have no mount out."
+away: "<prefix><gray>Your mount went home."
+locked: "<prefix><#FFB84D>This horse is locked."
+combat-dismount: "<prefix><#FFB84D>You cannot ride while in combat."
+downed: "<prefix><#FF6B6B><name> lost the fight and needs <seconds> seconds to recover."
+released: "<prefix><gray>You said goodbye to <white><name><gray>."
+reloaded: "<prefix><gray>Reloaded."
+
+summon:
+  ok: "<prefix><gray><name> is here."
+  not_loaded: "<prefix><#FFB84D>Your mounts are still loading."
+  not_yours: "<prefix><#FFB84D>That mount is not yours."
+  downed: "<prefix><#FFB84D>That mount is still recovering."
+  combat: "<prefix><#FFB84D>You cannot call a mount while in combat."
+  region: "<prefix><#FFB84D>You cannot ride here."
+  cap: "<prefix><#FFB84D>Too many mounts are out on the server right now."
+  world: "<prefix><#FFB84D>Mounts are not allowed in this world."
+  error: "<prefix><#FFB84D>That mount could not be called."
+
+dash:
+  tired: "<prefix><#FFB84D>Not enough stamina (<stamina>)."
+rename:
+  prompt: "<prefix><gray>Type the new name in chat."
+  ok: "<prefix><gray>Renamed to <white><name><gray>."
+  bad: "<prefix><#FFB84D>That name is not allowed."
+upgrade:
+  ok: "<prefix><gray>Upgraded."
+  maxed: "<prefix><#FFB84D>Already at the highest level."
+  no_money: "<prefix><#FFB84D>You cannot pay for that."
+  error: "<prefix><#FFB84D>The upgrade failed."
+lock:
+  look: "<prefix><#FFB84D>Look at a horse first."
+  ok: "<prefix><gray>Locked. Only you and people you trust can ride it."
+  already: "<prefix><#FFB84D>It is already locked."
+  not_horse: "<prefix><#FFB84D>That is not a horse you can lock."
+  not_tamed: "<prefix><#FFB84D>You can only lock a horse you tamed."
+  disabled: "<prefix><#FFB84D>Locks are off on this server."
+  removed: "<prefix><gray>Unlocked."
+  not_yours: "<prefix><#FFB84D>That horse is not locked by you."
+trust:
+  added: "<prefix><white><player> <gray>may use your locked horses."
+  removed: "<prefix><white><player> <gray>may no longer use your locked horses."
+  self: "<prefix><#FFB84D>That would be you."
+give:
+  ok: "<prefix><gray>Gave <white><player> <gray>a mount."
+  garage_full: "<prefix><#FFB84D><player>'s garage is full."
+  unknown_kind: "<prefix><#FFB84D>No such mount kind."
+  not_loaded: "<prefix><#FFB84D><player>'s mounts are still loading."
+
+confirm:
+  release: "Release <name> for good?"

@@ -1,0 +1,51 @@
+# NexusEvents menus. Never use '.' as an item key.
+events:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>EVENTS</bold></gradient> <dark_gray>(<page>/<pages>)"
+  permission: "nexusevents.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<###C###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'C': {preset: close}
+  running-item:
+    name: "<#5CE1A0><bold><event>"
+    lore: ["<gray>Counts: <white><type>", "<gray>Time left: <white><left>", "<gray>Players: <white><players>", "<gray>Your score: <white><score>", "", "<#5CE1A0>Click for the leaderboard"]
+  idle-item:
+    name: "<gray><event>"
+    lore: ["<gray>Counts: <white><type>", "<gray>Not running now", "", "<#9d8cff>Click for the last results"]
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No events are set up"
+
+board:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>LEADERBOARD</bold></gradient> <dark_gray>› <white><event> <dark_gray>(<page>/<pages>)"
+  permission: "nexusevents.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<##B#C##>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back}
+    'C': {preset: close}
+  entry-item:
+    name: "<#FFB84D><bold>#<position> <white><player>"
+    lore: ["<gray>Score: <white><score>"]
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Nobody has scored yet"

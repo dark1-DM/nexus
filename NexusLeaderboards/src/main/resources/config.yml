@@ -1,0 +1,35 @@
+# NexusLeaderboards settings.
+update-interval-seconds: 60   # how often each ranking is recomputed (min 5)
+board-size: 10                # entries kept per ranking (1-100)
+kdr-min-games: 5              # kills + deaths needed before a player shows in the kill/death ranking
+
+anti-farm:
+  # A repeat kill of the same victim by the same killer inside this time does not count (deaths still do).
+  same-victim-seconds: 120
+
+placeholders:
+  empty: "-"                  # shown for ranks nobody holds
+
+# Per ranking: enabled, name, icon, size, interval-seconds. Only the keys you set are used.
+metrics:
+  kills: {enabled: true, name: "Kills"}
+  deaths: {enabled: true, name: "Deaths"}
+  killstreak: {enabled: true, name: "Best killstreak"}
+  kdr: {enabled: true, name: "Kill/death ratio"}
+  playtime: {enabled: true, name: "Playtime", interval-seconds: 300}
+  balance: {enabled: true, name: "Balance", interval-seconds: 120}
+  auctionsales: {enabled: true, name: "Auction sales", interval-seconds: 120}
+  auctionearned: {enabled: true, name: "Auction earnings", interval-seconds: 120}
+  guildlevel: {enabled: true, name: "Guild level"}
+
+# Ranking holograms made with /lb hologram (needs NexusHolograms)
+hologram:
+  interval-ticks: 100
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>TOP <metric></bold></gradient>"
+  line: "<#FFB84D>#<rank> <white>%nexus_lb_<metric>_<rank>_name% <dark_gray>- <gray>%nexus_lb_<metric>_<rank>_value%"
+
+commands:
+  leaderboard:
+    enabled: true
+    name: lb
+    aliases: [leaderboards, top, baltop]

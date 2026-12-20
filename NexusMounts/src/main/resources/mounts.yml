@@ -1,0 +1,59 @@
+# Mount kinds. entity must be a horse-like mob. speed is the movement attribute (vanilla horses roll 0.1125 to 0.3375).
+mounts:
+  horse:
+    name: "Horse"
+    entity: HORSE
+    icon: SADDLE
+    description: "A steady all-rounder."
+    speed: 0.225
+    jump: 0.7
+    health: 24
+    speed-per-level: 0.025
+    jump-per-level: 0.06
+    health-per-level: 2
+    variant: BROWN
+  white_horse:
+    name: "White Horse"
+    entity: HORSE
+    icon: WHITE_WOOL
+    description: "Fast on open ground."
+    speed: 0.25
+    jump: 0.65
+    health: 22
+    speed-per-level: 0.025
+    jump-per-level: 0.05
+    health-per-level: 2
+    variant: WHITE
+  donkey:
+    name: "Donkey"
+    entity: DONKEY
+    icon: HAY_BLOCK
+    description: "Slow, sturdy and not picky."
+    speed: 0.175
+    jump: 0.5
+    health: 28
+    speed-per-level: 0.02
+    jump-per-level: 0.05
+    health-per-level: 3
+  camel:
+    name: "Camel"
+    entity: CAMEL
+    icon: CACTUS
+    description: "Carries on through the desert."
+    speed: 0.09
+    jump: 0.42
+    health: 32
+    speed-per-level: 0.012
+    jump-per-level: 0.03
+    health-per-level: 3
+  skeleton_horse:
+    name: "Skeleton Horse"
+    entity: SKELETON_HORSE
+    icon: BONE
+    description: "Does not mind water."
+    speed: 0.2
+    jump: 0.6
+    health: 15
+    speed-per-level: 0.025
+    jump-per-level: 0.05
+    health-per-level: 2

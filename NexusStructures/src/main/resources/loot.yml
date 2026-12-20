@@ -1,0 +1,59 @@
+# Loot tables NexusStructures registers with NexusLoot (when it is installed). Same format as NexusLoot's tables.yml.
+tables:
+  structures-common:
+    rolls: 2-3
+    entries:
+      bread:
+        weight: 30
+        count: 2-4
+        reward:
+          items: [ { material: BREAD } ]
+      torch:
+        weight: 30
+        count: 4-10
+        reward:
+          items: [ { material: TORCH } ]
+      iron:
+        weight: 18
+        count: 1-4
+        reward:
+          items: [ { material: IRON_INGOT } ]
+      arrows:
+        weight: 14
+        count: 4-12
+        reward:
+          items: [ { material: ARROW } ]
+      gold:
+        weight: 8
+        count: 1-3
+        reward:
+          items: [ { material: GOLD_INGOT } ]
+      emerald:
+        weight: 4
+        reward:
+          items: [ { material: EMERALD } ]
+  structures-shrine:
+    rolls: 2-3
+    guaranteed:
+      candle:
+        reward:
+          items: [ { material: CANDLE, amount: 2 } ]
+    entries:
+      lapis:
+        weight: 30
+        count: 3-8
+        reward:
+          items: [ { material: LAPIS_LAZULI } ]
+      gold:
+        weight: 20
+        count: 2-4
+        reward:
+          items: [ { material: GOLD_INGOT } ]
+      diamond:
+        weight: 6
+        reward:
+          items: [ { material: DIAMOND } ]
+      book:
+        weight: 10
+        reward:
+          items: [ { material: BOOK } ]

@@ -1,0 +1,38 @@
+[
+ {
+  "section": "after restart",
+  "name": "holograms are back after a restart",
+  "ok": true,
+  "detail": "6"
+ },
+ {
+  "section": "after restart",
+  "name": "the NPC is back after a restart",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "section": "after restart",
+  "name": "the portal is still stored",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "after restart",
+  "name": "kills survive a restart",
+  "ok": true,
+  "detail": "TOP » Alice: 1 kills, 1 deaths, ratio 1.00, streak "
+ },
+ {
+  "section": "after restart",
+  "name": "the sidebar is drawn again",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "after restart",
+  "name": "no Nexus error in the server log of this run",
+  "ok": true,
+  "detail": ""
+ }
+]

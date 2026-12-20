@@ -1,0 +1,30 @@
+# NexusAlchemy settings. Potions, recipes and ingredients are in recipes.yml, texts in messages.yml, menus in menus.yml.
+commands:
+  alchemy:
+    enabled: true
+    name: alchemy
+    aliases: [brew]
+
+cauldron:
+  max-items: 8            # items a cauldron takes before it is full
+
+effects:
+  max-amplifier: 10       # highest effect level a recipe can reach (level shown = amplifier + 1)
+
+sickness:
+  limit: 4                # sickness points a player can carry; a drink that would go past this is refused
+  decay-seconds: 90       # one point wears off this often
+
+combat:
+  block-drinking: true    # needs NexusCombat
+
+limits:
+  stations-per-player: 6
+
+quality:
+  noise: 0.6              # random spread added to the average quality of the ingredients
+
+recipes:
+  show-hidden-hints: true # undiscovered hidden recipes show as a question mark
+
+save-seconds: 30

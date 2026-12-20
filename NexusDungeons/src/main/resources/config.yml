@@ -1,0 +1,27 @@
+# NexusDungeons settings. Dungeons are in dungeons.yml, loot tables in loot.yml, texts in messages.yml, menus in menus.yml.
+# Per-dungeon entry permission: nexusdungeons.enter.<dungeon id> (granted by default).
+commands:
+  dungeon:
+    enabled: true
+    name: dungeon
+    aliases: [dungeons, dg]
+
+runs:
+  max-active: 4                  # runs at the same time on this server
+  tick-ticks: 10                 # how often objectives, the time limit and absent players are checked
+  scale-per-extra-player: 0.25   # mob count and boss health grow by this much for every player beyond the first
+  prepare-timeout-seconds: 90    # a run that is still being built after this long is ended and the keys are returned
+
+death:
+  heal-at-checkpoint: true
+  protection-seconds: 4          # no damage after returning to the checkpoint or being revived
+
+revive:
+  material: AMETHYST_SHARD
+  name: "<#9d8cff>Revive Shard"
+
+records:
+  keep-failed-days: 30
+
+announce:
+  broadcast-clears: false

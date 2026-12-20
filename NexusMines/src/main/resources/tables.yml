@@ -1,0 +1,39 @@
+# Block tables for mines.
+#
+# tables.<id>:
+#   blocks: material -> weight (what the area is filled with)
+#   veins:  id -> {block, chance (per block in the area), size: {min, max}} rich clusters laid over the fill
+#   tiers:  material -> pickaxe tier needed (0 wood/gold, 1 stone, 2 iron, 3 diamond, 4 netherite).
+#           nexusmines.tier.<n> counts as a pickaxe of that tier.
+tables:
+  starter:
+    blocks:
+      STONE: 70
+      ANDESITE: 8
+      DIORITE: 6
+      COAL_ORE: 9
+      IRON_ORE: 5
+      COPPER_ORE: 2
+    veins:
+      rich_iron: {block: IRON_ORE, chance: 0.002, size: {min: 4, max: 8}}
+      gold: {block: GOLD_ORE, chance: 0.0008, size: {min: 2, max: 4}}
+    tiers:
+      IRON_ORE: 1
+      GOLD_ORE: 2
+  deep:
+    blocks:
+      DEEPSLATE: 70
+      TUFF: 8
+      DEEPSLATE_COAL_ORE: 6
+      DEEPSLATE_IRON_ORE: 6
+      DEEPSLATE_REDSTONE_ORE: 4
+      DEEPSLATE_LAPIS_ORE: 3
+    veins:
+      diamond: {block: DEEPSLATE_DIAMOND_ORE, chance: 0.0006, size: {min: 2, max: 5}}
+      emerald: {block: DEEPSLATE_EMERALD_ORE, chance: 0.0002, size: {min: 1, max: 2}}
+    tiers:
+      DEEPSLATE_IRON_ORE: 1
+      DEEPSLATE_REDSTONE_ORE: 2
+      DEEPSLATE_LAPIS_ORE: 2
+      DEEPSLATE_DIAMOND_ORE: 3
+      DEEPSLATE_EMERALD_ORE: 3

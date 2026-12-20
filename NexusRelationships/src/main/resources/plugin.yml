@@ -1,0 +1,22 @@
+name: NexusRelationships
+version: '${project.version}'
+main: dev.nexus.relationships.NexusRelationships
+api-version: '26.3'
+description: 'Partners who agreed to it, with a shared home, teleport and small capped perks.'
+authors: [Nexus]
+depend: [NexusCore, NexusMenus, NexusFriends]
+softdepend: [NexusHomes]
+
+permissions:
+  nexusrelationships.use:
+    description: Use /partner.
+    default: true
+  nexusrelationships.bypass.cooldown:
+    description: No cooldown on /partner tp.
+    default: op
+  nexusrelationships.bypass.delay:
+    description: No warm-up on /partner tp.
+    default: op
+  nexusrelationships.admin:
+    description: Reload.
+    default: op

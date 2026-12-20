@@ -1,0 +1,32 @@
+# NexusAlchemy menus. Never use '.' as an item key.
+book:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>ALCHEMY</bold></gradient> <dark_gray>› <gray>Recipes <dark_gray>(<page>/<pages>)"
+  permission: "nexusalchemy.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<###C###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+  recipe-item:
+    name: "<#9d8cff><bold><name>"
+    lore:
+      - "<gray>Needs <white><ingredients>"
+      - "<gray>Brews in <white><seconds>s <gray>into <white><flasks> <gray>flasks"
+      - "<gray>Doses per flask <white><doses>"
+      - "<state>"
+  hidden-item:
+    material: GRAY_DYE
+    name: "<dark_gray>???"
+    lore:
+      - "<gray>A recipe you have not found yet."
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No recipes are set up"

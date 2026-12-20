@@ -1,0 +1,18 @@
+# NexusGraves settings. Texts are in messages.yml, menus in menus.yml.
+commands:
+  grave:
+    enabled: true
+    name: grave
+    aliases: [graves]
+
+owner-only-seconds: 300      # only the owner (and staff) can open the grave
+expire-seconds: 1800         # counted from the death; after this the grave is gone
+on-expire: drop              # drop = the rest falls out at the grave, delete = it is discarded
+max-graves: 5                # per player; the oldest one gives way
+pvp-graves: true             # false: deaths with a player killer drop like normal
+killer-access: false         # true: the killer may also open the grave during the owner window
+marker: MOSSY_STONE_BRICK_WALL
+label: true                  # floating text over the grave
+search-radius: 4             # how far from the death a free spot is looked for
+open-distance: 6             # blocks; /grave open and the list menu need this much closeness
+disabled-worlds: []

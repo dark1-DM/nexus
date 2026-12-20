@@ -1,0 +1,90 @@
+# NexusHolograms menus. Never use '.' as an item key.
+list:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>HOLOGRAMS</bold></gradient> <dark_gray>› <gray>(<page>/<pages>)"
+  permission: "nexusholograms.admin"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<###C###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'C': {preset: close}
+  entry-item:
+    name: "<white><name>"
+    lore:
+      - "<gray><world> <coordinates>"
+      - "<gray>Lines: <white><lines> <dark_gray>| <gray>Refresh: <white><interval>t"
+      - ""
+      - "<#4F8CFF>Click to edit"
+      - "<#4F8CFF>Shift-click to teleport"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No holograms yet"
+    lore: ["<gray>Create one with /holo create <name>"]
+
+editor:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>HOLOGRAM</bold></gradient> <dark_gray>› <gray><name>"
+  permission: "nexusholograms.admin.edit"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "#T#I#M#P#"
+    - "B#E#X#V#C"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+    'T':
+      material: WRITABLE_BOOK
+      action: add-text
+      name: "<#4F8CFF>Add a text line"
+      lore: ["<gray>Click and type the line"]
+    'I':
+      material: ITEM_FRAME
+      action: add-item
+      name: "<#4F8CFF>Add the item in your hand"
+      lore: ["<gray>Shows as a floating item"]
+    'M':
+      material: COMPASS
+      action: move-here
+      name: "<#4F8CFF>Move here"
+      lore: ["<gray>Puts the hologram at your feet"]
+    'P':
+      material: PLAYER_HEAD
+      action: personal
+      name: "<#4F8CFF>Per-player text: <white><personal>"
+      lore: ["<gray>Each viewer gets their own copy,", "<gray>so their placeholders show.", "", "<#4F8CFF>Click to switch"]
+    'E':
+      material: LEVER
+      action: enabled
+      name: "<#4F8CFF>Enabled: <white><enabled>"
+      lore: ["<#4F8CFF>Click to switch"]
+    'X':
+      material: CLOCK
+      action: interval
+      name: "<#4F8CFF>Refresh: <white><interval> ticks"
+      lore: ["<gray>0 means the text never refreshes", "", "<#4F8CFF>Click to change"]
+    'V':
+      material: IRON_BARS
+      action: permission
+      name: "<#4F8CFF>Permission: <white><permission>"
+      lore: ["<gray>Only players with it see the hologram", "", "<#4F8CFF>Click and type a permission", "<#4F8CFF>or none"]
+  line-item:
+    name: "<white>Line <n>"
+    lore:
+      - "<gray><content>"
+      - ""
+      - "<#4F8CFF>Left-click: change the text"
+      - "<#4F8CFF>Right-click: remove"
+      - "<#4F8CFF>Shift-left / shift-right: move up / down"

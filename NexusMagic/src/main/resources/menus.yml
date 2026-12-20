@@ -1,0 +1,62 @@
+# NexusMagic menus.
+
+book:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>SPELL BOOK</bold></gradient> <dark_gray>› <gray><mana>/<max> mana <dark_gray>(<page>/<pages>)"
+  permission: "nexusmagic.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<##BC###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back}
+    'C': {preset: close}
+  entry-item:
+    name: "<#4F8CFF><bold><spell>"
+    lore:
+      - "<gray><description>"
+      - ""
+      - "<gray>School: <white><school> <dark_gray>| <gray>Mana: <white><cost> <dark_gray>| <gray>Cooldown: <white><cooldown>s"
+      - "<gray>Mastery <white><level> <dark_gray>(<casts> casts)"
+      - ""
+      - "<#5CE1A0>Left click: cast"
+      - "<#FFB84D>Right click: put in the selected wand slot"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>You have not learned any spells yet"
+
+craft:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>SPELLBOOK STATION</bold></gradient> <dark_gray>(<page>/<pages>)"
+  permission: "nexusmagic.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<##BC###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back}
+    'C': {preset: close}
+  entry-item:
+    name: "<#FFB84D><bold><spell>"
+    lore:
+      - "<gray><description>"
+      - ""
+      - "<gray>Needs: <white><components>"
+      - "<gray>Price: <white><price>"
+      - ""
+      - "<#5CE1A0>Click to make the book"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No recipes unlocked yet"

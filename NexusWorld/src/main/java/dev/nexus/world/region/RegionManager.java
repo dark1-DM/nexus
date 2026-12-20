@@ -380,6 +380,11 @@ public final class RegionManager implements RegionProvider {
         return true;
     }
 
+    @Override
+    public boolean remove(String world, String id) {
+        return get(world, id).map(r -> remove(r) == Result.OK).orElse(false);
+    }
+
     /** Worlds that have regions. */
     public Collection<String> worlds() {
         return List.copyOf(worlds.keySet());

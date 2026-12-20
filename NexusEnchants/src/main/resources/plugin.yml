@@ -1,0 +1,19 @@
+name: NexusEnchants
+version: '${project.version}'
+main: dev.nexus.enchants.NexusEnchants
+api-version: '26.3'
+description: Custom enchantments with levels, conflicts, caps, books, anvil and enchanting table rules.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus, NexusItems]
+softdepend: [NexusLoot, NexusShop, NexusCrates]
+
+permissions:
+  nexusenchants.use:
+    description: Benefit from custom enchantments and open the browser.
+    default: true
+  nexusenchants.apply:
+    description: Apply or remove enchantments on the held item with /enchants apply.
+    default: op
+  nexusenchants.admin:
+    description: Give books, ignore item and conflict rules in /enchants apply, reload.
+    default: op

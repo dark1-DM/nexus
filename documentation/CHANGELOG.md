@@ -1,5 +1,56 @@
 # Changelog
 
+## CookieSMP expansion: NPC, Holograms, Portals, Leaderboards, Scoreboard
+
+New modules: NexusNPC, NexusHolograms, NexusPortals, NexusLeaderboards, NexusScoreboard. See their pages.
+- NexusCore: `TextPlaceholders.apply` expands `%nexus_...%` without PlaceholderAPI plus PlaceholderAPI text, for plugins that draw text outside the chat.
+- Merged into the 2.0.0 release candidate on top of Stage 11; built on Core API 10.
+- NexusNPC: a left click on an NPC did nothing on a real server. The NPC entity is invulnerable and the server does not build a damage event for an attack on an invulnerable entity, so the action never ran (the unit test called the damage event by hand). The click now comes from `PrePlayerAttackEntityEvent`. Found by the live run of the release candidate.
+- NexusHub (own page) is part of the release. Its catalog has entries for NexusBosses, Dungeons, Duels, Graves, Mentors, Relationships and Talents.
+- Versions: every module is now `2.0.0` (no `-SNAPSHOT`).
+
+## Stage 11 - Hardening and release candidate (2026-12-14)
+
+No new plugins. All 70 modules built from one tree, the hardening branch merged in, and the whole set run together on Paper 26.3 with MariaDB. Details and test status: `RELEASE.md`.
+- NexusCore: `SystemAccounts.provision(...)` prepares accounts that hold plugin money. NexusBank (vault), NexusContracts (escrow), NexusTowns (treasury) and NexusDuels (escrow) used the same start-up routine, which decided from a balance read whether an account was empty. A read of an account that does not exist yet is not reliable: it could leave an economy's starting balance on the account as money from nowhere, or, if the read showed zero for an account that held money, empty it. The cleanup now runs once and is recorded in the shared once-guard. Additive, API stays 10.
+- NexusMenus: `PaginatedMenu` built the full entry list again for every page-count and next-page question while drawing one frame. It builds it once per frame now. With 40 busy players on the origin selection menu the average tick went from about 45 ms to about 19 ms.
+- Merged the hardening branch (journal leases, trade escrow, claim transactions, bank limit in the database, network authentication, CI). In NexusBank the payroll hook of NexusBusinesses now takes the receiver limit as well, and a refused transfer is reported as CAP or NO_BANK_FUNDS like a player transfer.
+- Documentation: guides for NexusClasses, NexusEnchants, NexusForge, NexusMagic, NexusDuels, NexusGraves, NexusMentors, NexusRelationships, NexusTalents, NexusVotes and NexusPluginManager were missing from the repository and are added. README rewritten for the current module list.
+- Upgrade note: NexusNetwork refuses to start without a shared secret of at least 32 characters (see the hardening entry below).
+- Known flaky test: NexusTowns `theTreasuryMenuDepositsAndOnlyTheMayorWithdraws` failed once in a full build and passed on the rerun.
+
+## Stage 9 - Bosses and Dungeons (2026-12-14)
+
+New modules: NexusBosses, NexusDungeons. See their pages.
+- NexusMobs: `MobService.registerExtra` and `unregisterExtra` let another plugin add mob definitions that `mobs.yml` can still override.
+- NexusStructures: `StructureService.forgetWorld(world)` drops the placements and journals of a world that is going away (used when a dungeon instance closes). Covered by a test.
+- NexusInstances: the default `templates.yml` gets a `dungeon` template. The game rule in the `void` template is now written `keep_inventory`; the old camel-case name was ignored by Paper 26 with a warning.
+- Found by the live runs and fixed before release: dungeon rooms never woke up because the position check ignored the origin of the instance layout (unit test added); a boss that was killed came back after a crash when the chunk saved before the kill still held its entity (unit test added).
+- Not built: see the "Not built" list on each page.
+
+## Stage 8 - Professions: Farming, Fishing, Mines, Alchemy, Cooking (2026-12-14)
+
+New modules: NexusFarming, NexusFishing, NexusMines, NexusAlchemy, NexusCooking. See their pages.
+- No change to NexusCore; all five depend on Core and Menus only. Seasons, Loot, Combat, Economy, Skills and World are soft dependencies.
+- Found by the live run and fixed before release: cookbooks did nothing on a right click in the air (Bukkit reports such clicks with the block side denied), and a station row left behind by a missing block made the next placement there fail.
+- Fishing prizes, Cooking feast portions, Alchemy flasks, Farming harvests and the Mines reset flag are written before the item or block change, and were checked with kill -9 on a live server.
+- Not built: see the "Not built" list on each page.
+
+## Stage 7 - World: Structures, Exploration, Pets, Mounts (2026-12-13)
+
+New modules: NexusStructures, NexusExploration, NexusPets, NexusMounts. See their pages.
+- NexusCore: `RegionProvider.remove(world, id)` and `RegionService.remove(world, id)` (default method, returns false, so existing providers keep working; API stays 10). NexusWorld implements it.
+- Structures uses its own template format (.nxs) and not NBT, so templates cannot carry chest contents or command text. NBT and schematic import are not built.
+- Known flaky test: NexusAuction `historyAndRecentSales` compares rows by timestamp and failed once in a full build (same millisecond); it passes alone. Not changed in this stage.
+
+## Stage 5 - Governance and events: Events, Alliances, Towns, Businesses (2026-12-13)
+
+New modules: NexusEvents, NexusAlliances, NexusTowns, NexusBusinesses. See their pages.
+- NexusClaims: `ClaimService.AccessProvider`, so another plugin can say who may do what on a claim (Towns uses it). Also claim, unclaim and delete for an owner id that is not a player.
+- NexusBank: `transfer` can write extra rows in the same transaction (payroll uses it).
+- NexusMenus: menu items accept `requires-handler: true` (the button only shows when the plugin handles its action), titles can use per-viewer placeholders (`titleWith`), and page tokens `(<page>/<pages>)` in titles are dropped because an inventory title cannot change after opening.
+- NexusFriends: one flaky test fixed.
+
 ## Hardening pass (2026-12-13)
 
 Money and trade safety fixes. Every item has regression tests; see the pull request for the list of files.

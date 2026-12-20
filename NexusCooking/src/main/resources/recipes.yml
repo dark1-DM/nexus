@@ -1,0 +1,104 @@
+# Cooking content.
+#
+# qualities: from worst to best; buff multiplies the buff time.
+# dishes.<id>: item must be edible. buffs: list of {type, amplifier, seconds}.
+# recipes.<id>: station (pot, grill, board), ingredients (same references as NexusAlchemy: material:X, farming:crop, fishing:fish),
+#   seconds, dish, yield (portions), tool (optional item held in the off hand when the last ingredient goes in; it loses 1 durability),
+#   feast: true lets everybody take one portion per click, hidden: true keeps it out of the book until found.
+# cookbooks.<id>: right click to learn the listed recipes (the book is used up when it taught something new).
+qualities:
+  plain: {name: "Plain", buff: 0.8}
+  tasty: {name: "Tasty", buff: 1.0}
+  delicious: {name: "Delicious", buff: 1.3}
+  gourmet: {name: "Gourmet", buff: 1.7}
+
+dishes:
+  berry_porridge:
+    name: "Berry porridge"
+    item: MUSHROOM_STEW
+    buffs:
+      a: {type: regeneration, amplifier: 0, seconds: 40}
+      b: {type: saturation, amplifier: 0, seconds: 5}
+  grilled_trout:
+    name: "Grilled trout"
+    item: COOKED_SALMON
+    buffs:
+      a: {type: water_breathing, amplifier: 0, seconds: 180}
+  hearty_stew:
+    name: "Hearty stew"
+    item: RABBIT_STEW
+    buffs:
+      a: {type: resistance, amplifier: 0, seconds: 120}
+      b: {type: strength, amplifier: 0, seconds: 120}
+  sliced_roots:
+    name: "Sliced roots"
+    item: BAKED_POTATO
+    buffs:
+      a: {type: speed, amplifier: 0, seconds: 90}
+  harvest_pie:
+    name: "Harvest pie"
+    item: PUMPKIN_PIE
+    buffs:
+      a: {type: absorption, amplifier: 1, seconds: 120}
+      b: {type: regeneration, amplifier: 0, seconds: 20}
+
+recipes:
+  berry_porridge:
+    name: "Berry porridge"
+    station: pot
+    dish: berry_porridge
+    seconds: 45
+    yield: 2
+    ingredients:
+      "material:SWEET_BERRIES": 2
+      "material:WHEAT": 1
+      "material:SUGAR": 1
+  grilled_trout:
+    name: "Grilled trout"
+    station: grill
+    dish: grilled_trout
+    seconds: 40
+    yield: 1
+    ingredients:
+      "material:SALMON": 1
+      "material:KELP": 1
+  hearty_stew:
+    name: "Hearty stew"
+    station: pot
+    dish: hearty_stew
+    seconds: 90
+    yield: 4
+    feast: true
+    ingredients:
+      "material:CARROT": 2
+      "material:POTATO": 2
+      "material:COOKED_BEEF": 1
+  sliced_roots:
+    name: "Sliced roots"
+    station: board
+    dish: sliced_roots
+    seconds: 15
+    yield: 2
+    tool: IRON_AXE
+    ingredients:
+      "material:POTATO": 2
+      "material:CARROT": 1
+  harvest_pie:
+    name: "Harvest pie"
+    station: pot
+    dish: harvest_pie
+    seconds: 70
+    yield: 2
+    hidden: true
+    ingredients:
+      "material:PUMPKIN": 1
+      "material:SUGAR": 1
+      "material:EGG": 1
+
+cookbooks:
+  farmers_primer:
+    name: "Farmer's primer"
+    recipes: [berry_porridge, sliced_roots]
+  autumn_pages:
+    name: "Autumn pages"
+    recipes: [harvest_pie, hearty_stew]

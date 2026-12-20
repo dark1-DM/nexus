@@ -1,0 +1,21 @@
+name: NexusTalents
+version: '${project.version}'
+main: dev.nexus.talents.NexusTalents
+api-version: '26.3'
+description: Talent trees with points, prerequisites, respec and effects that other plugins can extend.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+
+permissions:
+  nexustalents.use:
+    description: Use /talents and spend points.
+    default: true
+  nexustalents.respec:
+    description: Reset a tree and get the points back.
+    default: true
+  nexustalents.bypass.respec:
+    description: Respec without cost or cooldown.
+    default: op
+  nexustalents.admin:
+    description: Grant, take and reset points, reload.
+    default: op

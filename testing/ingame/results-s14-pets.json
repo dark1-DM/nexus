@@ -1,0 +1,104 @@
+[
+ {
+  "section": "pets",
+  "name": "stable menu opens with the pet",
+  "ok": true,
+  "detail": "PETS › Stable   , , , , , , , , , ,Fox, , , , , , , , , , , , , , , , ,Buy a slot,Mode: follow,Send home, ,✕ Close, "
+ },
+ {
+  "section": "pets",
+  "name": "call brings the pet out",
+  "ok": true,
+  "detail": "PETS » Fox is with you."
+ },
+ {
+  "section": "pets",
+  "name": "exactly one fox exists on the server",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "pets",
+  "name": "pet follows to the new place",
+  "ok": true,
+  "detail": "[{\"x\":1030.5,\"y\":-60,\"z\":999}]"
+ },
+ {
+  "section": "pets",
+  "name": "damage from commands and the owner does not kill the pet",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "pets",
+  "name": "feeding with berries works",
+  "ok": true,
+  "detail": "PETS » Fox enjoyed it. Happiness 85."
+ },
+ {
+  "section": "pets",
+  "name": "a second feed right away has to wait",
+  "ok": true,
+  "detail": "PETS » It is not hungry yet. Wait 19s."
+ },
+ {
+  "section": "pets",
+  "name": "rename changes the name over the pet",
+  "ok": true,
+  "detail": "[21:15:13 INFO]: System chat: Biscuit [1] has the following entity data: {color: \"gray\", extra: [{color: \"dark_gray\", text: \" [1]\"}], text: \"Biscuit\"}\n"
+ },
+ {
+  "section": "pets",
+  "name": "markup in names is refused",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "pets",
+  "name": "ability heals the owner",
+  "ok": true,
+  "detail": "11.5 -> 17.233333587646484 PETS » Done."
+ },
+ {
+  "section": "pets",
+  "name": "ability has a cooldown",
+  "ok": true,
+  "detail": "PETS » Not ready yet."
+ },
+ {
+  "section": "pets",
+  "name": "in passive mode the pet leaves the zombie alone",
+  "ok": true,
+  "detail": "zombies 1"
+ },
+ {
+  "section": "pets",
+  "name": "in defend mode the pet kills a hostile mob that goes for its owner",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "pets",
+  "name": "pet survives the fight or was sent home safely",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "section": "pets",
+  "name": "evolving costs money and is refused without it",
+  "ok": true,
+  "detail": "PETS » You cannot pay for that."
+ },
+ {
+  "section": "pets",
+  "name": "stable stops at the limit (5)",
+  "ok": true,
+  "detail": "slots 5"
+ },
+ {
+  "section": "pets",
+  "name": "quitting takes the pet entity away",
+  "ok": true,
+  "detail": ""
+ }
+]

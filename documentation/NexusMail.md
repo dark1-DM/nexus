@@ -5,7 +5,7 @@ Requires **NexusCore** and **NexusMenus** (API version 9); money and postage use
 
 ## Installing
 
-Put `NexusMail-2.0.0-SNAPSHOT.jar` in `plugins/` next to NexusCore and NexusMenus and restart. NexusMail creates
+Put `NexusMail-2.0.0.jar` in `plugins/` next to NexusCore and NexusMenus and restart. NexusMail creates
 `plugins/NexusMail/config.yml`, `messages.yml` and `menus.yml` and stores mail in the shared Nexus database (tables
 `nexus_mail` and `nexus_mail_blocks`; SQLite or MySQL as configured in NexusCore). Players' mailboxes are cached while
 they are online and reloaded from the database when they join and when they open the mailbox menu (so mail written

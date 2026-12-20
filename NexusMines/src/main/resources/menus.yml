@@ -1,0 +1,28 @@
+# NexusMines menus. Never use '.' as an item key.
+list:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>MINES</bold></gradient> <dark_gray>› <gray>Areas <dark_gray>(<page>/<pages>)"
+  permission: "nexusmines.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<###C###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'C': {preset: close}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+  mine-item:
+    name: "<#9d8cff><bold><id>"
+    lore:
+      - "<gray>World <white><world>"
+      - "<gray>Mined <white><percent>%"
+      - "<gray>Next refill <white><eta>"
+      - ""
+      - "<#4F8CFF>Click to teleport"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No mines yet"

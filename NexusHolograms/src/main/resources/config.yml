@@ -1,0 +1,12 @@
+# NexusHolograms settings.
+update:
+  # How often the plugin looks at its holograms (ticks). Each hologram's own interval is a multiple of this.
+  resolution-ticks: 10
+  # Refresh interval given to new holograms (ticks, 0 = never refresh the text).
+  default-interval-ticks: 20
+
+commands:
+  holo:
+    enabled: true
+    name: holo
+    aliases: [hologram, holograms]

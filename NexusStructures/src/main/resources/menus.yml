@@ -1,0 +1,80 @@
+# NexusStructures menus. Never use '.' as an item key.
+browser:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>STRUCTURES</bold></gradient> <dark_gray>› <gray>Templates <dark_gray>(<page>/<pages>)"
+  permission: "nexusstructures.use"
+  layout-preset: list
+  entry-item:
+    name: "<#9d8cff><bold><name>"
+    lore:
+      - "<gray><description>"
+      - ""
+      - "<gray>Size: <white><size> <dark_gray>| <gray>Blocks: <white><blocks>"
+      - "<gray>Category: <white><category>"
+      - "<gray>Chests: <white><loot> <dark_gray>| <gray>Mobs: <white><mobs>"
+      - ""
+      - "<#4F8CFF>Click to open"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>No templates yet"
+
+template:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>STRUCTURES</bold></gradient> <dark_gray>› <gray><name>"
+  permission: "nexusstructures.use"
+  layout:
+    - "a#######b"
+    - "#i#r#m#p#"
+    - "###d###o#"
+    - "b###B###C"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+    'r':
+      action: rotate
+      material: COMPASS
+      name: "<#4F8CFF>Turn: <white><rotation> degrees"
+      lore:
+        - "<gray>Click to turn the structure by 90 degrees."
+    'm':
+      action: mirror
+      material: SHEARS
+      name: "<#4F8CFF>Mirror: <white><mirror>"
+      lore:
+        - "<gray>Click to cycle: none, east-west, north-south, both."
+    'p':
+      action: preview
+      material: SPYGLASS
+      name: "<#4F8CFF>Show footprint"
+      lore:
+        - "<gray>Outlines the area with particles"
+        - "<gray>at your feet for <seconds> seconds."
+    'o':
+      action: place
+      material: LIME_DYE
+      name: "<#5CE1A0>Place here"
+      permission: nexusstructures.place
+      lore:
+        - "<gray>Places the structure centred on you."
+        - "<gray>Turn: <white><rotation> <dark_gray>| <gray>Mirror: <white><mirror>"
+    'd':
+      action: delete
+      material: BARRIER
+      name: "<#FF5C7A>Delete template"
+      permission: nexusstructures.admin
+      lore:
+        - "<gray>Removes the template files. Placed"
+        - "<gray>structures stay where they are."
+  info-item:
+    name: "<#9d8cff><bold><name>"
+    lore:
+      - "<gray><description>"
+      - ""
+      - "<gray>Size: <white><size>"
+      - "<gray>Blocks: <white><blocks>"
+      - "<gray>Category: <white><category>"
+      - "<gray>Chests: <white><loot> <dark_gray>| <gray>Mobs: <white><mobs>"
+      - "<gray>Points of interest: <white><pois>"
+  confirm:
+    delete: "Delete template <id>?"

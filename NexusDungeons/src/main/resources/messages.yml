@@ -1,0 +1,134 @@
+# NexusDungeons messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>DUNGEONS</bold></gradient> <dark_gray>»</dark_gray> "
+
+help:
+  - "<prefix><gray>/dungeon <dark_gray>- <white>list of dungeons"
+  - "<prefix><gray>/dungeon create <id> [difficulty] <dark_gray>- <white>open a lobby for your party"
+  - "<prefix><gray>/dungeon ready | unready <dark_gray>- <white>answer the ready check"
+  - "<prefix><gray>/dungeon cancel <dark_gray>- <white>the leader cancels the lobby"
+  - "<prefix><gray>/dungeon leave <dark_gray>- <white>leave your run or lobby"
+  - "<prefix><gray>/dungeon revive <player> <dark_gray>- <white>stand up a fallen member (uses a revive shard)"
+  - "<prefix><gray>/dungeon info <id> <dark_gray>- <white>details, keys and lockout"
+  - "<prefix><gray>/dungeon records <id> [difficulty] <dark_gray>- <white>fastest clears"
+  - "<prefix><gray>/dungeon keys [id] <dark_gray>- <white>your keys"
+help-admin:
+  - "<prefix><gray>/dungeon key give|take <player> <id> <amount> <dark_gray>- <white>change a player's keys"
+  - "<prefix><gray>/dungeon shard <player> [amount] <dark_gray>- <white>give revive shards"
+  - "<prefix><gray>/dungeon runs <dark_gray>- <white>runs on this server"
+  - "<prefix><gray>/dungeon abort <run> <dark_gray>- <white>end a run, keys come back"
+  - "<prefix><gray>/dungeon goto <room> <dark_gray>- <white>move to a room of your run"
+  - "<prefix><gray>/dungeon check <id> <dark_gray>- <white>test a dungeon definition"
+  - "<prefix><gray>/dungeon reload"
+
+no-permission: "<prefix><#FFB84D>You may not enter this dungeon."
+no-such-dungeon: "<prefix><#FFB84D>There is no dungeon with that id."
+no-such-difficulty: "<prefix><#FFB84D>That dungeon has no such difficulty."
+reloaded: "<prefix><gray>Reloaded <white><count> <gray>dungeons."
+reload-problems: "<prefix><#FFB84D>Problem in dungeons.yml: <white><problem>"
+not-in-run: "<prefix><#FFB84D>You are not in a dungeon run."
+player-not-found: "<prefix><#FFB84D>That player is not online."
+
+create:
+  UNKNOWN: "<prefix><#FFB84D>There is no dungeon with that id."
+  NO_DIFFICULTY: "<prefix><#FFB84D>That dungeon has no difficulty called <white><detail>."
+  NO_PERMISSION: "<prefix><#FFB84D>You may not open dungeons."
+  NOT_LEADER: "<prefix><#FFB84D>Only the party leader can open a dungeon."
+  TOO_FEW: "<prefix><#FFB84D>This dungeon needs at least <white><detail> <#FFB84D>players."
+  TOO_MANY: "<prefix><#FFB84D>This dungeon takes at most <white><detail> <#FFB84D>players."
+  BUSY: "<prefix><#FFB84D><white><detail> <#FFB84D>is already in a lobby or a run."
+  LOCKED: "<prefix><#FFB84D><white><detail> <#FFB84D>has no clears left in this period."
+  NO_KEYS: "<prefix><#FFB84D><white><detail> <#FFB84D>does not have the key."
+  LIMIT: "<prefix><#FFB84D>This server is running <white><detail> <#FFB84D>dungeons already. Try again shortly."
+  BROKEN: "<prefix><#FFB84D>This dungeon is not set up correctly: <white><detail>"
+  NOT_ENTITLED: "<prefix><#FFB84D><white><detail> <#FFB84D>may not enter this dungeon."
+
+ready:
+  invited: "<prefix><white><leader> <gray>opened <dungeon> <dark_gray>(<white><difficulty><dark_gray>)<gray>. Type <white>/dungeon ready <gray>or use the menu."
+  is-ready: "<prefix><white><player> <gray>is ready <dark_gray>(<white><ready>/<total><dark_gray>)"
+  not-ready: "<prefix><white><player> <gray>is not ready."
+  cancelled: "<prefix><gray>The lobby for <dungeon> <gray>was closed."
+  expired: "<prefix><gray>The lobby for <dungeon> <gray>timed out."
+  none: "<prefix><#FFB84D>You are not in a lobby."
+
+start:
+  preparing: "<prefix><gray>Building <dungeon><gray>..."
+  member-gone: "<prefix><#FFB84D><player> is no longer available, the run was not started."
+  locked: "<prefix><#FFB84D><player> has no clears left, the run was not started."
+  limit: "<prefix><#FFB84D>Too many dungeons are running (<white><max><#FFB84D>), the run was not started."
+  no-key: "<prefix><#FFB84D><player> does not have the key, the run was not started."
+  entered: "<prefix><gray>You enter <dungeon> <dark_gray>(<white><difficulty><dark_gray>)<gray>. Lives: <white><lives>"
+
+objective:
+  NONE: "walk on"
+  CLEAR: "defeat everything"
+  KEY: "defeat the glowing keeper"
+  TIMER: "hold out"
+  SWITCHES: "press every switch"
+room:
+  entered: "<prefix><gray>Room <white><n><dark_gray>/<white><total><gray>: <goal>."
+  cleared: "<prefix><#7CE08A>Room <n> cleared. The way on is open."
+  boss: "<prefix><boss> <gray>awakens."
+  boss-down: "<prefix><#7CE08A>The boss is down."
+  switch: "<prefix><gray>Switches <white><pressed><dark_gray>/<white><total>"
+  switches-reset: "<prefix><#FFB84D>The switches in room <n> reset."
+chest:
+  already: "<prefix><gray>You already took your share from this chest."
+
+death:
+  lost-life: "<prefix><#FF5C7A>You fell. Lives left: <white><lives>"
+  mate-fell: "<prefix><white><player> <gray>fell. Lives left: <white><lives>"
+  fallen: "<prefix><#FF5C7A>You are out. A revive shard can bring you back."
+  mate-fallen: "<prefix><white><player> <gray>is out."
+  revived: "<prefix><#7CE08A><player> stood you up."
+  revived-all: "<prefix><white><player> <gray>was revived by <white><by><gray>."
+  revive:
+    OK: "<prefix><gray>Revived."
+    NOT_IN_RUN: "<prefix><#FFB84D>You are not in a run."
+    NO_TARGET: "<prefix><#FFB84D>That player is not in your run."
+    NOT_FALLEN: "<prefix><#FFB84D>That player is not out."
+    NO_ITEM: "<prefix><#FFB84D>You need a revive shard."
+    SELF: "<prefix><#FFB84D>You cannot revive yourself."
+
+leave:
+  you: "<prefix><gray>You left the dungeon."
+  removed: "<prefix><gray>You are no longer part of the run."
+  mate: "<prefix><white><player> <gray>left the run."
+
+end:
+  completed: "<prefix><#7CE08A>Cleared <dungeon> <#7CE08A>in <white><time><#7CE08A>."
+  broadcast: "<prefix><white><players> <gray>cleared <dungeon> <gray>in <white><time><gray>."
+  leaving: "<prefix><gray>You are taken out in <white><seconds> <gray>seconds. Loot your chests."
+  failed:
+    time: "<prefix><#FF5C7A>Time is up."
+    wiped: "<prefix><#FF5C7A>Everyone has fallen."
+    abandoned: "<prefix><#FF5C7A>Everyone left."
+    boss: "<prefix><#FF5C7A>The boss could not be spawned."
+  aborted: "<prefix><#FFB84D>The run was ended."
+  aborted-refund: "<prefix><#FFB84D>The run was ended. Your <white><keys> <#FFB84D>key(s) were returned."
+
+reward:
+  final: "<prefix><gray>Reward for the clear: <white><table>"
+  chest: "<prefix><gray>Chest: <white><table>"
+
+info:
+  head: "<prefix><dungeon> <dark_gray>- <gray>party <white><min>-<max><gray>, keys <white><keys><gray>, limit <white><limit>"
+  lockout: "<prefix><gray>Lockout: <white><lockout>"
+keys:
+  line: "<prefix><dungeon> <dark_gray>- <white><keys> <gray>key(s)"
+  changed: "<prefix><gray><player> now has <white><keys> <gray>key(s) for <white><dungeon>"
+shard: "<prefix><gray>Gave <white><amount> <gray>revive shard(s) to <white><player>"
+check:
+  ok: "<prefix><#7CE08A>The dungeon is ready to run."
+  problem: "<prefix><#FFB84D><problem>"
+runs:
+  none: "<prefix><gray>No runs on this server."
+  line: "<prefix><white><id> <dark_gray>- <dungeon> <dark_gray>- <white><phase> <gray>room <white><room><gray>/<white><total><gray>, players <white><players>"
+goto:
+  ok: "<prefix><gray>Moved to the room."
+  none: "<prefix><#FFB84D>You are not in a running dungeon, or that room does not exist."
+abort:
+  ok: "<prefix><gray>Run ended."
+  none: "<prefix><#FFB84D>No run with that id."
+records:
+  none: "<prefix><gray>No clears recorded yet."
+  line: "<prefix><white>#<rank> <player> <dark_gray>- <white><time> <gray>(<clears> clears)"

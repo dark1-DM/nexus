@@ -1,0 +1,38 @@
+[
+ {
+  "section": "soak",
+  "name": "100 placements all reported a structure number",
+  "ok": true,
+  "detail": "got 100"
+ },
+ {
+  "section": "soak",
+  "name": "all 100 are standing",
+  "ok": true,
+  "detail": "[21:55:00 INFO]: STRUCTURES ? Queued jobs: 0 | Standing: 100 | Blocks placed this run: 17600 | Natural: 0 placed, 0 refused"
+ },
+ {
+  "section": "soak",
+  "name": "server memory grew by less than 600 MB over the soak",
+  "ok": true,
+  "detail": "1276 -> 1394 MB"
+ },
+ {
+  "section": "soak",
+  "name": "the server is still at full tick rate",
+  "ok": true,
+  "detail": "[21:55:01 INFO]: TPS from last 1m, 5m, 15m: 20.0, 20.0, 20.0"
+ },
+ {
+  "section": "soak",
+  "name": "all 100 were undone",
+  "ok": true,
+  "detail": "100"
+ },
+ {
+  "section": "soak",
+  "name": "the sampled sites are back to their ground",
+  "ok": true,
+  "detail": "5/5"
+ }
+]

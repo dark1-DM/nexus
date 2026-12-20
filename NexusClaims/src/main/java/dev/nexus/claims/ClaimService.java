@@ -349,6 +349,12 @@ public final class ClaimService {
     public boolean canDo(Player player, Claim claim, TrustLevel level, Location at) {
         SubClaim sub = at == null || claim.subclaims().isEmpty() ? null : claim.subclaimAt(at);
         if (sub == null) {
+            if (at != null && !accessProviders.isEmpty()) {
+                TrustLevel given = providedLevel(claim, player.getUniqueId(), ChunkPos.of(at));
+                if (given != null && given.includes(level)) {
+                    return true;
+                }
+            }
             return canDo(player, claim, level);
         }
         if (claim.isOwnedBy(player.getUniqueId()) || isBypassing(player)) {
@@ -372,6 +378,10 @@ public final class ClaimService {
         if (has != null && has.includes(level)) {
             return true;
         }
+        TrustLevel given = providedLevel(claim, player.getUniqueId(), null);
+        if (given != null && given.includes(level)) {
+            return true;
+        }
         return (level == TrustLevel.ACCESS && (claim.flag(ClaimFlag.PUBLIC_ACCESS) || claim.flag(ClaimFlag.PUBLIC_CONTAINERS)))
                 || (level == TrustLevel.CONTAINER && claim.flag(ClaimFlag.PUBLIC_CONTAINERS));
     }
@@ -386,7 +396,111 @@ public final class ClaimService {
 
     /** May change members and flags: owner, admin or a MANAGER member. */
     public boolean canManage(Player player, Claim claim) {
-        return isOwnerOrAdmin(player, claim) || claim.levelOf(player.getUniqueId()) == TrustLevel.MANAGER;
+        return isOwnerOrAdmin(player, claim) || claim.levelOf(player.getUniqueId()) == TrustLevel.MANAGER
+                || providedLevel(claim, player.getUniqueId(), null) == TrustLevel.MANAGER;
+    }
+
+    // ------------------------------------------------------------------ extension for other plugins (Towns)
+
+    /**
+     * Lets another plugin grant trust in claims it owns (a claim whose owner is a system id, not a player). {@code chunk}
+     * is the chunk the action happens in, or null when only the claim is known (then answer with the level that holds
+     * everywhere in the claim).
+     */
+    public interface AccessProvider {
+        TrustLevel levelAt(Claim claim, UUID player, ChunkPos chunk);
+    }
+
+    private final java.util.concurrent.CopyOnWriteArrayList<AccessProvider> accessProviders = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    public void addAccessProvider(AccessProvider provider) {
+        accessProviders.addIfAbsent(provider);
+    }
+
+    public void removeAccessProvider(AccessProvider provider) {
+        accessProviders.remove(provider);
+    }
+
+    /** The highest level any provider grants, or null. */
+    public TrustLevel providedLevel(Claim claim, UUID player, ChunkPos chunk) {
+        TrustLevel best = null;
+        for (AccessProvider p : accessProviders) {
+            TrustLevel l = p.levelAt(claim, player, chunk);
+            if (l != null && (best == null || l.ordinal() > best.ordinal())) {
+                best = l;
+            }
+        }
+        return best;
+    }
+
+    /**
+     * Claims a chunk for an owner that is not a player (a town). No player limits or cost; the chunk joins an adjacent
+     * claim of the same owner. Runs on the main thread.
+     */
+    public ClaimResult claimFor(UUID owner, String ownerName, ChunkPos pos) {
+        if (settings.isWorldDisabled(pos.world())) {
+            return ClaimResult.WORLD_DISABLED;
+        }
+        Claim existing = index.get(pos);
+        if (existing != null) {
+            return existing.isOwnedBy(owner) ? ClaimResult.ALREADY_YOURS : ClaimResult.ALREADY_CLAIMED;
+        }
+        String overlap = externalOverlap(pos);
+        if (overlap != null) {
+            lastOverlap = overlap;
+            return ClaimResult.PROTECTED_AREA;
+        }
+        Claim target = null;
+        for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+            Claim near = index.get(pos.offset(d[0], d[1]));
+            if (near != null && near.isOwnedBy(owner)) {
+                target = near;
+                break;
+            }
+        }
+        boolean created = target == null;
+        if (created) {
+            target = new Claim(UUID.randomUUID().toString(), owner, ownerName, ownerName, pos.world(), System.currentTimeMillis());
+            target.parseFlags(null, settings.defaultFlags());
+            byId.put(target.id(), target);
+            save(target);
+        }
+        target.addChunk(pos);
+        index.put(pos, target);
+        Claim finalTarget = target;
+        repository.addChunk(target, pos).exceptionally(e -> logError("save chunk of claim " + finalTarget.shortId(), e));
+        return created ? ClaimResult.CLAIMED : ClaimResult.EXTENDED;
+    }
+
+    /** Releases one chunk of a non-player owner's claim. */
+    public ClaimResult unclaimFor(UUID owner, ChunkPos pos) {
+        Claim c = index.get(pos);
+        if (c == null) {
+            return ClaimResult.NOT_CLAIMED;
+        }
+        if (!c.isOwnedBy(owner)) {
+            return ClaimResult.NO_PERMISSION;
+        }
+        c.removeChunk(pos);
+        index.remove(pos);
+        repository.removeChunk(pos).exceptionally(e -> logError("remove chunk " + pos, e));
+        if (c.chunks().isEmpty()) {
+            removeClaim(c);
+            return ClaimResult.DELETED;
+        }
+        return ClaimResult.UNCLAIMED;
+    }
+
+    /** Deletes every claim of a non-player owner (a town that was disbanded). */
+    public int deleteAllFor(UUID owner) {
+        int n = 0;
+        for (Claim c : List.copyOf(byId.values())) {
+            if (c.isOwnedBy(owner)) {
+                removeClaim(c);
+                n++;
+            }
+        }
+        return n;
     }
 
     // ------------------------------------------------------------------ claiming

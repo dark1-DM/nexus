@@ -1,0 +1,48 @@
+# NexusFarming messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>FARMING</bold></gradient> <dark_gray>»</dark_gray> "
+
+help:
+  - "<prefix><gray>/farming <dark_gray>- <white>crop guide"
+  - "<prefix><gray>/farming crops <dark_gray>- <white>list crops in chat"
+  - "<prefix><gray>/farming season <dark_gray>- <white>what likes the current season"
+  - "<prefix><gray>/farming look <dark_gray>- <white>growth of the crop you look at"
+  - "<prefix><gray>/farming stats <dark_gray>- <white>your harvests"
+
+reloaded: "<prefix><gray>Reloaded."
+error: "<prefix><#FF5C7A>Something went wrong, try again."
+sweep: "<prefix><gray>Updated <white><count> <gray>crops."
+
+plant:
+  taken: "<prefix><#FFB84D>There is already a crop here."
+  wrong_block: "<prefix><#FFB84D>That seed cannot be planted here."
+  error: "<prefix><#FFB84D>The crop could not be saved."
+  disabled: "<prefix><#FFB84D>Planting is off here."
+
+harvest: "<prefix><gray>Harvested <white><amount>x <name> <dark_gray>(<#9d8cff><quality><dark_gray>)"
+
+fertiliser:
+  applied: "<prefix><gray>Used <white><name><gray> on the crop."
+  maxed: "<prefix><#FFB84D>This crop cannot take more of that."
+  no-crop: "<prefix><#FFB84D>Right click a growing crop."
+
+device:
+  limit: "<prefix><#FFB84D>You have placed as many devices as you may."
+
+crops:
+  line: "<prefix><white><name> <dark_gray>- <gray><minutes> min, likes <seasons>"
+
+season:
+  none: "<prefix><gray>No season is running in this world."
+  now: "<prefix><gray>It is <white><season><gray>. In season: <white><crops>"
+
+stats:
+  none: "<prefix><gray>You have not harvested anything yet."
+  line: "<prefix><white><name> <dark_gray>- <gray><count> harvested, best <#9d8cff><best>"
+
+look:
+  none: "<prefix><#FFB84D>Look at one of your crops."
+  crop: "<prefix><white><name> <dark_gray>- <gray><percent>% grown, quality <white><quality><gray>, speed <white><speed>%"
+
+give:
+  ok: "<prefix><gray>Gave <white><player> <gray>the item."
+  unknown: "<prefix><#FFB84D>Unknown kind or id."

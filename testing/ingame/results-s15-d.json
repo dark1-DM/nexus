@@ -1,0 +1,50 @@
+[
+ {
+  "section": "fishing",
+  "name": "/fishing sell pays for caught fish and says how much",
+  "ok": true,
+  "detail": "FISHING » Sold 2 fish for $14.74."
+ },
+ {
+  "section": "fishing",
+  "name": "selling again finds nothing to sell",
+  "ok": true,
+  "detail": "FISHING » You carry no fish to sell."
+ },
+ {
+  "section": "fishing",
+  "name": "/fishing log opens the catch log menu",
+  "ok": true,
+  "detail": "FISHING › Log "
+ },
+ {
+  "section": "fishing",
+  "name": "rod is in the inventory",
+  "ok": true,
+  "detail": "fishing_rod,rotten_flesh,cod"
+ },
+ {
+  "section": "fishing",
+  "name": "real casts catch something",
+  "ok": true,
+  "detail": "caught 6"
+ },
+ {
+  "section": "fishing",
+  "name": "catches are written to the records and collection tables",
+  "ok": true,
+  "detail": "records 2, collection 2"
+ },
+ {
+  "section": "fishing",
+  "name": "a tournament is stored in the database",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "section": "fishing",
+  "name": "/fishing tournament shows the standing",
+  "ok": true,
+  "detail": "FISHING » Scoring count, 59s left."
+ }
+]

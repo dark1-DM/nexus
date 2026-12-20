@@ -1,0 +1,16 @@
+name: NexusMounts
+version: '${project.version}'
+main: dev.nexus.mounts.NexusMounts
+api-version: '26.3'
+description: Summonable mounts with upgrades and a dash, plus locks and trust for vanilla horses.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusCombat, NexusEconomy, NexusItems, NexusWorld]
+
+permissions:
+  nexusmounts.use:
+    description: Own mounts, call them and lock horses.
+    default: true
+  nexusmounts.admin:
+    description: Give mounts, use any locked horse, reload.
+    default: op

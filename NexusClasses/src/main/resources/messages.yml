@@ -1,0 +1,55 @@
+# NexusClasses messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>CLASS</bold></gradient> <dark_gray>»</dark_gray> "
+
+result:
+  ok: "<prefix><#5CE1A0>Done: <white><class><#5CE1A0>."
+  unknown: "<prefix><#FFB84D>There is no such class."
+  already: "<prefix><#FFB84D>You already have that."
+  cooldown: "<prefix><#FFB84D>You changed class recently. You can switch again in <hours> hour(s) at most."
+  in_combat: "<prefix><#FF5C7A>You cannot change class while in combat."
+  no_money: "<prefix><#FF5C7A>You cannot afford that."
+  no_economy: "<prefix><#FF5C7A>This costs money, but no economy is running."
+  origin: "<prefix><#FFB84D>Your origin cannot take this class."
+  cancelled: "<prefix><#FFB84D>That was not allowed right now."
+  not_loaded: "<prefix><#FFB84D>Your class data is still loading, try again in a moment."
+  low_level: "<prefix><#FFB84D>Specialisations unlock at class level <spec_level>."
+  no_spec: "<prefix><#FFB84D>This class has no such specialisation."
+  no_class: "<prefix><#FFB84D>Take a class first with <white>/class<#FFB84D>."
+  no_ability: "<prefix><#FFB84D>This class has no such ability."
+  no_permission: "<prefix><#FF5C7A>You are not allowed to take that class."
+  locked: "<prefix><#FFB84D>That ability is not unlocked yet."
+  no_slot: "<prefix><#FFB84D>That loadout slot does not exist."
+  failed: "<prefix><#FF5C7A>That did not work."
+  spec_taken: "<prefix><#FFB84D>Specialisation already chosen."
+
+cast:
+  ok: "<prefix><gray>Cast <white><ability><gray>."
+  no_class: "<prefix><#FFB84D>Take a class first with <white>/class<#FFB84D>."
+  no_ability: "<prefix><#FFB84D>That slot is empty. Pick an ability in <white>/class<#FFB84D>."
+  locked: "<prefix><#FFB84D><ability> unlocks at level <level>."
+  swap_lock: "<prefix><#FFB84D>Your abilities are still settling after the class change (<time>)."
+  ability_cooldown: "<prefix><#FFB84D><ability> is ready in <time>."
+  world: "<prefix><#FFB84D>Abilities do not work in this world."
+  region: "<prefix><#FFB84D>Abilities do not work here."
+  failed: "<prefix><#FFB84D><ability> found nothing to do."
+  cancelled: "<prefix><#FFB84D>Something stopped that ability."
+
+slot-selected: "<prefix><gray>Slot <white><slot> <gray>(<white><ability><gray>) is now used by sneak and swap hands."
+wand-given: "<prefix><gray>Right click casts the selected ability, sneak and right click changes the slot."
+wand-lore:
+  - "<gray>Right click: cast the selected slot"
+  - "<gray>Sneak and right click: next slot"
+info: "<prefix><gray>Class <white><class> <dark_gray>(<role>) <gray>level <white><level>/<max_level> <dark_gray>| <gray>XP <white><xp>/<xp_needed> <dark_gray>| <gray>Spec <white><spec>"
+done:
+  set: "<prefix><gray><player> is now a <white><class><gray>."
+  reset: "<prefix><gray>Reset the class data of <white><player><gray>."
+  xp: "<prefix><gray>Gave class XP to <white><player><gray>."
+error:
+  unknown-class: "<prefix><#FFB84D>Unknown class or player: <white><class>"
+  no-player: "<prefix><#FFB84D>Player <white><player> <#FFB84D>is not online."
+  failed: "<prefix><#FF5C7A>That did not work."
+reloaded: "<prefix><gray>Reloaded."
+
+confirm:
+  choose: "<white>Become <class>? <gray>Cost: <price>"
+  spec: "<white>Take the <spec> specialisation? <gray>Cost: <cost>"

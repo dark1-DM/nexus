@@ -1,0 +1,60 @@
+PASS [] economy balances are set up for the wagers
+PASS [arenas] an arena built with commands is stored with three points
+PASS [arenas] /duel arenas lists it as free
+PASS [wagered match] a challenge is sent
+PASS [wagered match] the target is told how to answer
+PASS [wagered match] accepting starts a match row (ACTIVE)
+PASS [wagered match] both stakes left the wallets
+PASS [wagered match] the escrow account holds exactly the pot
+PASS [wagered match] both are in the arena
+PASS [wagered match] during the countdown Bob cannot walk
+PASS [wagered match] commands are blocked inside the arena
+PASS [wagered match] an outsider cannot hurt a duelist
+FAIL [wagered match] and a duelist cannot hurt an outsider :: 6.4999995
+PASS [wagered match] a normal hit between the duelists hurts
+PASS [wagered match] a lethal hit ends the match: row is DONE with Alice as winner
+PASS [wagered match] Bob is alive and was put back
+PASS [wagered match] Alice is back where she stood
+PASS [wagered match] the winner got the pot minus 5% tax
+PASS [wagered match] escrow is empty again
+PASS [wagered match] ratings moved by +16/-16
+PASS [wagered match] /duel top shows the ladder
+PASS [wagered match] /duel opens the overview menu
+PASS [best of three with a spectator] a spectator is moved into the arena in spectator mode
+PASS [best of three with a spectator] one round does not end a best-of-three
+PASS [best of three with a spectator] the second round win ends it
+PASS [best of three with a spectator] the spectator is put back in survival
+PASS [best of three with a spectator] score is stored as 0-2
+PASS [forfeit] a player who logs out loses, the opponent is paid 95
+PASS [forfeit] the match row is DONE
+PASS [forfeit] Alice was put back after the forfeit
+PASS [kill -9 with a stake in escrow] stakes are in escrow before the crash
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:216:20) {
+  errno: -104,
+  code: 'ECONNRESET',
+  syscall: 'read'
+}
+ERR Cy: read ECONNRESET
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:216:20) {
+  errno: -104,
+  code: 'ECONNRESET',
+  syscall: 'read'
+}
+ERR Bob: read ECONNRESET
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:216:20) {
+  errno: -104,
+  code: 'ECONNRESET',
+  syscall: 'read'
+}
+ERR Alice: read ECONNRESET
+PASS [kill -9 with a stake in escrow] after the restart the open match was voided
+PASS [kill -9 with a stake in escrow] both stakes were refunded
+PASS [kill -9 with a stake in escrow] escrow is back to zero
+PASS [kill -9 with a stake in escrow] no match is left ACTIVE
+PASS [kill -9 with a stake in escrow] on the next join Alice is sent back to where she stood before the match
+PASS [kill -9 with a stake in escrow] the return point is used up
+PASS [kill -9 with a stake in escrow] no errors from NexusDuels in the log
+37/38 passed

@@ -31,6 +31,19 @@ permission-overrides:
 
 The admin panel itself uses `nexus.command.menu` (and the matching `nexus.command.*` node per button).
 
+## NexusHub
+
+| Permission | Default | Description |
+|---|---|---|
+| `nexushub.player` | everyone | Parent of `nexushub.use` and `nexushub.guide`. |
+| `nexushub.use` | everyone | `/menu`, the main menu. |
+| `nexushub.guide` | everyone | `/guide` and the guide pages. |
+| `nexushub.admin` | op | Parent of the admin nodes below. |
+| `nexushub.admin.reload` | op | `/menu reload`. |
+| `nexushub.admin.npc` | op | `/menu npc`. |
+
+A plugin appears in the menu only for players who have that plugin's own permission (from `catalog.yml`).
+
 ## NexusHomes
 
 | Permission | Default | Description |
@@ -231,6 +244,52 @@ A quest's own `permission:` in quests.yml is needed to get or see it.
 | `nexusspawn.bypass.onboarding` | nobody | Skip the new-player onboarding. |
 | `nexusspawn.admin` | op | `admin.set` (`/setspawn`, `/delspawn`, `/spawns world(s)`), `admin.send` (`/spawn send`), `admin.reload`, `admin.onboarding`, `admin.import`. |
 | `group.<name>` | – | Group spawns imported from EssentialsSpawn require the group (LuckPerms grants it to members). |
+
+## NexusNPC
+
+| Permission | Default | Description |
+|---|---|---|
+| `nexusnpc.admin` | op | List and info; grants all admin permissions below. |
+| `nexusnpc.admin.create` / `.edit` / `.delete` | op | Create, change (and use the editor), delete NPCs. |
+| `nexusnpc.admin.actions` | op | Add click actions. Console actions run with full power. |
+| `nexusnpc.admin.import` / `.reload` | op | Citizens import, reload. |
+| `permission:` on an NPC | – | Needed to use that NPC. |
+
+## NexusHolograms
+
+| Permission | Default | Description |
+|---|---|---|
+| `nexusholograms.admin` | op | List and info; grants the admin permissions below. |
+| `nexusholograms.admin.create` / `.edit` / `.delete` / `.teleport` | op | Create, change (and use the editor), delete, teleport to holograms. |
+| `nexusholograms.admin.import` / `.reload` | op | DecentHolograms import, reload. |
+| `permission:` on a hologram | – | Needed to see that hologram. |
+
+## NexusPortals
+
+| Permission | Default | Description |
+|---|---|---|
+| `nexusportals.use` | everyone | Walk through portals. |
+| `nexusportals.bypass.cooldown` / `.bypass.warmup` | op | Ignore portal cooldowns and warm-ups. |
+| `nexusportals.admin` | op | List and info; grants the admin permissions below. |
+| `nexusportals.admin.create` / `.edit` / `.delete` / `.teleport` | op | Wand and create, change (and editor), delete, teleport to portals. |
+| `nexusportals.admin.commands` | op | Add portal commands (run as the console). |
+| `nexusportals.admin.reload` | op | Reload. |
+| `permission:` on a portal | – | Needed to use that portal. |
+
+## NexusLeaderboards
+
+| Permission | Default | Description |
+|---|---|---|
+| `nexusleaderboards.use` | everyone | `/lb`, rankings, stats. |
+| `nexusleaderboards.admin` | op | Grants `admin.refresh`, `admin.reset`, `admin.hologram`, `admin.reload`. |
+
+## NexusScoreboard
+
+| Permission | Default | Description |
+|---|---|---|
+| `nexusscoreboard.use` | everyone | `/sb`, switch your own sidebar and tab text. |
+| `nexusscoreboard.admin` | op | Grants `admin.reload`, `admin.layouts`, `admin.others` (switch for other players). |
+| permission of a layout | – | Whatever node a layout names in layouts.yml. |
 
 ## NexusOrigins
 

@@ -1,5 +1,6 @@
 package dev.nexus.contracts;
 
+import dev.nexus.core.ledger.SystemAccounts;
 import dev.nexus.core.api.NexusAPI;
 import dev.nexus.core.event.DealCompletedEvent;
 import dev.nexus.core.ledger.LedgerService.Leg;
@@ -123,20 +124,10 @@ public final class ContractService {
     }
 
     private void provisionEscrow() {
-        if (!nexus.economy().isAvailable()) {
-            return;
-        }
-        OfflinePlayer escrow = plugin.getServer().getOfflinePlayer(ESCROW);
-        if (nexus.economy().getBalance(escrow) != 0) {
-            return;
-        }
-        if (!nexus.ledger().apply(null, "contract escrow", List.of(new Leg(ESCROW, 0.01))).ok()) {
-            return;
-        }
-        double now = nexus.economy().getBalance(escrow);
-        if (now > 0) {
-            nexus.ledger().apply(null, "contract escrow", List.of(new Leg(ESCROW, -now)));
-            nexus.ledger().sync();
+        try {
+            SystemAccounts.provision(nexus, ESCROW, SCOPE, "escrow-provisioned", "contract escrow");
+        } catch (SQLException e) {
+            plugin.getLogger().log(Level.SEVERE, "Could not prepare the contract escrow account", e);
         }
     }
 

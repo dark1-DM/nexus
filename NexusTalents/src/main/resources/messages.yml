@@ -1,0 +1,50 @@
+# NexusTalents messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>TALENTS</bold></gradient> <dark_gray>»</dark_gray> "
+
+spend:
+  ok: "<prefix><#5CE1A0>Bought <white><name><#5CE1A0>."
+  no-tree: "<prefix><#FFB84D>That tree does not exist."
+  no-node: "<prefix><#FFB84D>That talent does not exist."
+  maxed: "<prefix><#FFB84D><name> is already at its highest rank."
+  locked: "<prefix><#FF5C7A><name> is still locked."
+  no-points: "<prefix><#FF5C7A>You need <white><cost> <#FF5C7A>point(s) for <name>."
+  not-loaded: "<prefix><#FFB84D>Your talents are still loading, try again in a moment."
+  busy: "<prefix><#FFB84D>Wait for your last purchase to finish."
+  failed: "<prefix><#FF5C7A>That purchase did not go through."
+
+respec:
+  ok: "<prefix><#5CE1A0>Reset <white><tree><#5CE1A0>. Your points are back."
+  no-tree: "<prefix><#FFB84D>That tree does not exist."
+  nothing: "<prefix><#FFB84D>There is nothing to reset in <tree>."
+  cooldown: "<prefix><#FFB84D>You can respec again later."
+  no-funds: "<prefix><#FF5C7A>You cannot afford a respec."
+  not-loaded: "<prefix><#FFB84D>Your talents are still loading, try again in a moment."
+  busy: "<prefix><#FFB84D>Wait for your last change to finish."
+  failed: "<prefix><#FF5C7A>The respec did not go through."
+
+confirm:
+  respec: "Reset <tree>? Cost: <cost>"
+free: "free"
+
+points:
+  line: "<prefix><gray><tree> <dark_gray>(<pool>)<gray>: <white><points>"
+  granted: "<prefix><#5CE1A0><player> now has <white><points> <#5CE1A0>point(s) in <pool>."
+  reset: "<prefix><gray>Reset for <player>: <result>."
+
+error:
+  number: "<prefix><#FF5C7A>Give a whole number."
+  offline: "<prefix><#FFB84D>That player is not online."
+
+info:
+  reloaded: "<prefix><#5CE1A0>NexusTalents reloaded."
+
+commands:
+  talents:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusTalents</bold></gradient> <dark_gray>- commands"
+    tree: {usage: "/<label> tree <tree>", description: "open one tree"}
+    points: {usage: "/<label> points", description: "show your points"}
+    spend: {usage: "/<label> spend <tree> <talent>", description: "buy a rank"}
+    respec: {usage: "/<label> respec [tree]", description: "reset a tree or all of them"}
+    grant: {usage: "/<label> grant <player> <amount> [pool]", description: "give or take points"}
+    reset: {usage: "/<label> reset <player> [tree]", description: "reset a player without cost"}
+    reload: {usage: "/<label> reload", description: "reload the config"}
