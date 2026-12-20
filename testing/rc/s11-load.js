@@ -47,6 +47,29 @@ function owner(sample) {
   return 'server';
 }
 
+// Opens a menu and records how long it took. A menu that misses the 4 s limit is followed for 10 more seconds: one that still
+// arrives was opened by the server, so the miss is time lost on the way (the bots share this machine with the server).
+async function openMenu(bot, name, stats) {
+  const t0 = Date.now();
+  try {
+    await bot.openWin(name);
+    stats.openMs.push(Date.now() - t0);
+  } catch (e) {
+    stats.noMenu++; stats.noMenuBy[name] = (stats.noMenuBy[name] || 0) + 1;
+    const lag = loopLag.recent();
+    const late = await new Promise(res => { const t = setTimeout(() => res(false), 10000); bot.once('windowOpen', () => { clearTimeout(t); res(true); }); });
+    stats.timeouts.push({ menu: name, lateOpen: late, loopLagMs: lag, at: new Date().toISOString().substr(11, 8) });
+    if (late) stats.lateOpens++;
+  }
+}
+// Delay of the bots' own event loop (it also has to parse the chunks and entities the server sends to every bot).
+const loopLag = (() => {
+  let last = Date.now(), worst = 0, hist = []; const all = [];
+  setInterval(() => { const now = Date.now(), d = now - last - 100; last = now; hist.push([now, d]); all.push(d); if (hist.length > 100) hist.shift(); }, 100).unref();
+  return { recent: () => Math.max(0, ...hist.filter(h => Date.now() - h[0] < 5000).map(h => h[1])), summary: () => { const a = [...all].sort((x, y) => x - y); return { samples: a.length, p50: a[Math.floor(a.length * .5)], p99: a[Math.floor(a.length * .99)], max: a[a.length - 1], over500ms: a.filter(x => x > 500).length, over1000ms: a.filter(x => x > 1000).length }; } };
+})();
+process.on('uncaughtException', e => { console.log('uncaught', e.message); });
+
 async function player(i, until, stats) {
   const name = 'Load' + String(i).padStart(2, '0');
   const bot = make(name);
@@ -59,15 +82,15 @@ async function player(i, until, stats) {
   const x = 300 + (i % 8) * 40, z = 300 + Math.floor(i / 8) * 40;
   const act = [
     async () => { await bot.cmd('balance', 300); },
-    async () => { await bot.openWin('warps').catch(() => { stats.noMenu++; stats.noMenuBy['warps'] = (stats.noMenuBy['warps'] || 0) + 1; }); await sleep(500); await bot.closeWin(); },
-    async () => { await bot.openWin('shop').catch(() => { stats.noMenu++; stats.noMenuBy['shop'] = (stats.noMenuBy['shop'] || 0) + 1; }); const s = bot.find(/Building Blocks/); if (s) await bot.click(s.slot, 0, 0, 500); const st = bot.find(/^Cobblestone x16/); if (st) { await bot.click(st.slot, 0, 0, 500); const buy = bot.find(/^Buy 16$/); if (buy) { await bot.click(buy.slot, 0, 0, 500); stats.buys++; } } await bot.closeWin(); },
+    async () => { await openMenu(bot, 'warps', stats); await sleep(500); await bot.closeWin(); },
+    async () => { await openMenu(bot, 'shop', stats); const s = bot.find(/Building Blocks/); if (s) await bot.click(s.slot, 0, 0, 500); const st = bot.find(/^Cobblestone x16/); if (st) { await bot.click(st.slot, 0, 0, 500); const buy = bot.find(/^Buy 16$/); if (buy) { await bot.click(buy.slot, 0, 0, 500); stats.buys++; } } await bot.closeWin(); },
     async () => { await bot.cmd(`pay Load${String((i + 1) % BOTS).padStart(2, '0')} 1`, 300); stats.pays++; },
     async () => { await bot.cmd(`sethome h${i % 3}`, 300); await bot.cmd(`home h${i % 3}`, 400); },
-    async () => { await bot.openWin('quests').catch(() => { stats.noMenu++; stats.noMenuBy['quests'] = (stats.noMenuBy['quests'] || 0) + 1; }); await sleep(400); await bot.closeWin(); },
-    async () => { await bot.openWin('homes').catch(() => { stats.noMenu++; stats.noMenuBy['homes'] = (stats.noMenuBy['homes'] || 0) + 1; }); await sleep(400); await bot.closeWin(); },
+    async () => { await openMenu(bot, 'quests', stats); await sleep(400); await bot.closeWin(); },
+    async () => { await openMenu(bot, 'homes', stats); await sleep(400); await bot.closeWin(); },
     async () => { bot.chat(`hello from ${name} ${Date.now() % 1000}`); await sleep(300); },
     async () => { await bot.cmd('kit daily', 300); },
-    async () => { await bot.openWin('ah').catch(() => { stats.noMenu++; stats.noMenuBy['ah'] = (stats.noMenuBy['ah'] || 0) + 1; }); await sleep(400); await bot.closeWin(); },
+    async () => { await openMenu(bot, 'ah', stats); await sleep(400); await bot.closeWin(); },
     async () => { await bot.cmd('baltop', 300); },
     async () => { await bot.cmd('friends', 300); },
     async () => { await bot.cmd('bank', 300); },
@@ -94,7 +117,7 @@ async function player(i, until, stats) {
   await sleep(5000);
   const idle = await mspt();
   console.log('idle mspt', idle);
-  const stats = { joined: 0, joinFail: 0, kicked: 0, dropped: 0, actions: 0, actionErrors: 0, noMenu: 0, noMenuBy: {}, buys: 0, pays: 0 };
+  const stats = { joined: 0, joinFail: 0, kicked: 0, dropped: 0, actions: 0, actionErrors: 0, noMenu: 0, noMenuBy: {}, openMs: [], timeouts: [], lateOpens: 0, buys: 0, pays: 0 };
   const until = Date.now() + 60000 + SECONDS * 1000;
   const players = [];
   for (let i = 0; i < BOTS; i++) { players.push(player(i, until, stats)); await sleep(700); }
@@ -117,7 +140,10 @@ async function player(i, until, stats) {
   const nexusOnMain = samples.filter(s => NEXUS_FRAME.test(s));
   const worstAvg = Math.max(...msptSeen.map(m => m.avg5)), worstMax = Math.max(...msptSeen.map(m => m.max5));
   const minTps = Math.min(...tpsSeen);
-  const result = { bots: BOTS, seconds: SECONDS, idle, owners, msptSeen, tpsSeen, samples: samples.length, dbOnMain: dbOnMain.length, nexusOnMain: nexusOnMain.length, stats };
+  const ms = [...stats.openMs].sort((a, b) => a - b); const opened = { count: ms.length, p50: ms[Math.floor(ms.length * .5)], p99: ms[Math.floor(ms.length * .99)], max: ms[ms.length - 1] };
+  const botLoop = loopLag.summary();
+  stats.openMs = undefined;
+  const result = { opened, botLoop, bots: BOTS, seconds: SECONDS, idle, owners, msptSeen, tpsSeen, samples: samples.length, dbOnMain: dbOnMain.length, nexusOnMain: nexusOnMain.length, stats };
   fs.writeFileSync('s11-perf-result.json', JSON.stringify(result, null, 1));
   if (dbOnMain.length) fs.writeFileSync('s11-perf-db-on-main.txt', dbOnMain.join('\n\n----\n\n'));
   fs.writeFileSync('s11-perf-samples.txt', samples.join('\n\n----\n\n'));

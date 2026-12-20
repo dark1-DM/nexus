@@ -71,8 +71,23 @@ class NexusLeaderboardsTest {
         return p;
     }
 
+    /**
+     * A refresh that finds another one of the same ranking still running returns that ranking's old snapshot at once (the plugin's own
+     * timer can be that other one), so the call is repeated until the snapshot was really built after it was asked for.
+     */
     private Snapshot refresh(String id) {
-        return result(boards.refresh(boards.registry().get(id)));
+        long asked = System.currentTimeMillis();
+        for (int i = 0; i < 100; i++) {
+            Snapshot s = result(boards.refresh(boards.registry().get(id)));
+            if (s.at() >= asked) {
+                return s;
+            }
+            try {
+                Thread.sleep(10);
+            } catch (InterruptedException ignored) {
+            }
+        }
+        throw new AssertionError("the ranking " + id + " was never rebuilt");
     }
 
     @Test
