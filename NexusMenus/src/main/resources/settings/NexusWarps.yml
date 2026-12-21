@@ -1,0 +1,71 @@
+# Settings of NexusWarps that Configuration Studio (/nexus config) can change.
+file: config.yml
+settings:
+  - key: player-warps.enabled
+    name: Player warps
+    category: Player warps
+    type: switch
+    example: "on"
+    description: Lets players create their own warps.
+    effect: When off, only staff warps exist. Existing player warps stay in the database.
+    apply: reload
+  - key: player-warps.default-limit
+    name: Warp limit
+    category: Player warps
+    type: whole
+    min: 0
+    max: 1000
+    example: 1
+    description: How many warps a player can create without a nexuswarps.limit.<number> permission.
+    effect: Players above the new limit keep their warps but can't create more.
+    apply: reload
+  - key: player-warps.create-cost
+    name: Creation fee
+    category: Player warps
+    type: decimal
+    min: 0
+    max: 1000000
+    example: 1000
+    description: Money taken when a player creates a warp. Needs an economy plugin; 0 is free.
+    effect: Acts as a money sink for players who like to place many warps.
+    apply: reload
+  - key: player-warps.max-visit-cost
+    name: Highest visit price
+    category: Player warps
+    type: decimal
+    min: 0
+    max: 1000000
+    example: 1000
+    description: The highest price an owner may ask for visits to their warp.
+    effect: Owners with a higher price keep it until they change it.
+    apply: reload
+  - key: teleport.cost
+    name: Default visit fee
+    category: Teleporting
+    type: decimal
+    min: 0
+    max: 1000000
+    example: 15
+    description: Money taken for visiting a warp that has no price of its own.
+    effect: Players with nexuswarps.bypass.cost visit for free.
+    apply: reload
+  - key: teleport.cooldown-seconds
+    name: Teleport cooldown
+    category: Teleporting
+    type: whole
+    min: 0
+    max: 3600
+    example: 5
+    description: Seconds a player must wait between two warp teleports.
+    effect: Stops players from chaining teleports.
+    apply: reload
+  - key: teleport.delay-seconds
+    name: Teleport warm-up
+    category: Teleporting
+    type: whole
+    min: -1
+    max: 60
+    example: 3
+    description: Seconds a player stands still before the teleport happens. -1 uses NexusCore's setting.
+    effect: Longer warm-ups make escaping a fight with a warp harder.
+    apply: reload

@@ -1,5 +1,13 @@
 # Changelog
 
+## Configuration Studio, first slice
+
+- NexusMenus: `/nexus config [plugin]` edits selected settings of NexusHomes, NexusWarps, NexusClaims and NexusRewards in game.
+  Values are validated against a definition (type, range, choices), written by changing only that line of `config.yml`,
+  backed up to `plugins/NexusMenus/config-backups/` and reloaded; the previous file is restored if the plugin can't load the
+  result. Undo and redo. New permission `nexus.menus.config` (default op). Plugins can ship a `settings.yml` to add their own
+  settings. See `CONFIG-STUDIO.md` for what is not built yet.
+
 ## NexusPermissions: escalation guard for the roles panel
 
 - A role editor who is not an operator and does not hold `nexusperms.admin` can now only allow permissions they hold
