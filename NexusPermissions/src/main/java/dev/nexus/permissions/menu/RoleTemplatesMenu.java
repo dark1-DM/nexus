@@ -65,6 +65,11 @@ public final class RoleTemplatesMenu extends PaginatedMenu {
                 plugin.messages().send(p, "result.invalid-name");
                 return true;
             }
+            var refused = RoleTemplates.refused(picked, plugin.manager(), plugin.roleGuard(), p);
+            if (!refused.isEmpty()) {
+                RoleSupport.refuseTemplate(plugin, p, picked.name(), refused);
+                return false;
+            }
             var future = RoleTemplates.create(plugin.manager(), name, picked);
             RoleSupport.apply(plugin, p, future, "role.create", name, picked == null ? "blank" : "template " + picked.id(), () -> {
                 if (plugin.manager().group(name).isPresent()) {
