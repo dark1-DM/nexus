@@ -36,7 +36,7 @@ category:
     - "#.......#"
     - "#.......#"
     - "#.......#"
-    - "<#BFI#C#>"
+    - "<BFOIAC#>"
   items:
     '#': {preset: filler}
     'a': {preset: accent-purple}
@@ -48,12 +48,37 @@ category:
     'C': {preset: close}
     'I':
       material: GOLD_NUGGET
+    # Plugin actions: sort (cycles the order), affordable (only items you can pay for). Placeholders: <sort> <affordable>
+    'O':
+      material: COMPARATOR
+      name: "<#9d8cff><bold>Sort: <white><sort>"
+      lore:
+        - "<gray>Click to change the order."
+      action: sort
+    'A':
+      material: EMERALD
+      name: "<#5CE1A0><bold>Affordable only: <white><affordable>"
+      lore:
+        - "<gray>Click to show only what"
+        - "<gray>your balance can buy."
+      action: affordable
+  sort-names:
+    shop: "shop order"
+    name: "name"
+    buy_low: "cheapest first"
+    buy_high: "most expensive first"
+    sell_high: "best sell price"
+  filter-on: "on"
+  filter-off: "off"
   item-entry:
     material: STONE          # replaced by the shop item
   buy-lines:
     - "<gray>Buy: <#FF5C7A><buy>"
   sell-lines:
     - "<gray>Sell: <#5CE1A0><sell>"
+  # Added when the item's price follows demand (dynamic-pricing). Placeholder: <trend> (change against shop.yml)
+  market-lines:
+    - "<gray>Market price: <white><trend></white> <dark_gray>vs. base"
   # Added when the item has a stock / per-player limits (shop.yml stock:).
   # Placeholders: <stock> <stock_max> <buy_left> <sell_left> <restock>
   stock-lines:

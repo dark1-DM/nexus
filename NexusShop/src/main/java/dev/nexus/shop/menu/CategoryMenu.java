@@ -28,6 +28,17 @@ public final class CategoryMenu extends PaginatedMenu {
     private final Player viewer;
     private final String categoryId;
     private final boolean editing;
+    private SortMode sort = SortMode.SHOP;
+    private boolean affordableOnly;
+
+    /** Ways to order the items of a category. {@link #SHOP} keeps the order of shop.yml. */
+    enum SortMode {
+        SHOP, NAME, BUY_LOW, BUY_HIGH, SELL_HIGH;
+
+        SortMode next() {
+            return values()[(ordinal() + 1) % values().length];
+        }
+    }
 
     public CategoryMenu(NexusShop plugin, Player viewer, String categoryId) {
         this(plugin, viewer, categoryId, false);
@@ -91,6 +102,8 @@ public final class CategoryMenu extends PaginatedMenu {
     @Override
     protected List<MenuItem> entries() {
         List<MenuItem> out = new ArrayList<>();
+        double balance = plugin.nexus().economy().getBalance(viewer);
+        List<ShopItem> visible = new ArrayList<>();
         for (ShopItem item : shopItems()) {
             if (!editing && item.permission() != null && !viewer.hasPermission(item.permission())) {
                 continue;
@@ -98,6 +111,13 @@ public final class CategoryMenu extends PaginatedMenu {
             if (categoryId != null && !matches(item.displayName(), item.id(), item.item().getType().name().replace('_', ' '))) {
                 continue;
             }
+            if (affordableOnly && !editing && !(item.canBuy() && plugin.shop().buyPrice(item) <= balance)) {
+                continue;
+            }
+            visible.add(item);
+        }
+        sortItems(visible);
+        for (ShopItem item : visible) {
             Placeholders ph = plugin.shop().placeholders(item, viewer);
             List<String> extra = new ArrayList<>();
             if (item.canBuy()) {
@@ -105,6 +125,9 @@ public final class CategoryMenu extends PaginatedMenu {
             }
             if (item.canSell()) {
                 extra.addAll(template.section().getStringList("sell-lines"));
+            }
+            if (plugin.shop().prices() != null && plugin.shop().prices().dynamic(item)) {
+                extra.addAll(template.section().getStringList("market-lines"));
             }
             if (item.stock() != null) {
                 if (item.stock().limitsStock() && item.canBuy()) {
@@ -124,6 +147,35 @@ public final class CategoryMenu extends PaginatedMenu {
             out.add(MenuItem.of(stack, click -> onClick(click, item)));
         }
         return out;
+    }
+
+    private void sortItems(List<ShopItem> items) {
+        var shop = plugin.shop();
+        switch (sort) {
+            case NAME -> items.sort(java.util.Comparator.comparing(
+                    i -> i.displayName().replaceAll("<[^>]*>", "").toLowerCase(java.util.Locale.ROOT)));
+            // Items that can't be bought (or sold) go last whichever way the list runs.
+            case BUY_LOW -> items.sort(java.util.Comparator.comparingDouble(
+                    i -> i.canBuy() ? shop.buyPrice(i) / i.unit() : Double.MAX_VALUE));
+            case BUY_HIGH -> items.sort(java.util.Comparator.comparingDouble(
+                    i -> i.canBuy() ? -shop.buyPrice(i) / i.unit() : Double.MAX_VALUE));
+            case SELL_HIGH -> items.sort(java.util.Comparator.comparingDouble(
+                    i -> i.canSell() ? -shop.sellPrice(i) / i.unit() : Double.MAX_VALUE));
+            default -> {
+            }
+        }
+    }
+
+    private void cycleSort(MenuClick click) {
+        sort = sort.next();
+        setPage(0);
+        refresh();
+    }
+
+    private void toggleAffordable(MenuClick click) {
+        affordableOnly = !affordableOnly;
+        setPage(0);
+        refresh();
     }
 
     private void onClick(MenuClick click, ShopItem item) {
@@ -153,8 +205,12 @@ public final class CategoryMenu extends PaginatedMenu {
         Placeholders ph = Placeholders.create()
                 .parsed("category", categoryId == null ? plugin.messages().text("search.category", "Search", viewer)
                         : category().map(ShopCategory::name).orElse(categoryId))
-                .add("balance", plugin.nexus().economy().format(plugin.nexus().economy().getBalance(viewer)));
-        template.apply(this, ph, Map.of());
+                .add("balance", plugin.nexus().economy().format(plugin.nexus().economy().getBalance(viewer)))
+                .parsed("sort", template.section().getString("sort-names." + sort.name().toLowerCase(java.util.Locale.ROOT),
+                        sort.name()))
+                .parsed("affordable", template.section().getString(affordableOnly ? "filter-on" : "filter-off",
+                        affordableOnly ? "on" : "off"));
+        template.apply(this, ph, Map.of("sort", this::cycleSort, "affordable", this::toggleAffordable));
         if (editing) {
             for (int slot : template.slots('I')) {
                 set(slot, MenuItem.of(dev.nexus.core.item.ItemParser.parse(plugin.menus().getSection("editor.add-item"), ph),
