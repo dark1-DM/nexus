@@ -62,5 +62,28 @@ help:
   - "<gray>/structure list, info <id>, browse"
   - "<gray>/structure pos1, pos2, record <id> [name], delete <id>"
   - "<gray>/structure place <id> [rotation|random] [mirror] [force], preview <id>"
+  - "<gray>/structure generate [type] [setting=value ...] [id=<id>] [turn] [mirror] [save|preview|force], generators"
   - "<gray>/structure nearby [radius], poi [radius], undo <number>, regen <number>"
   - "<gray>/structure status, reload"
+
+generators:
+  header: "<prefix><gray>Building generators. Use <white>/structure generate <type> setting=value<gray>, or <white>/structure generate<gray> for the menu."
+  line: "<gray>- <white><id> <dark_gray>(<name>): <gray><description> <dark_gray>[<settings><dark_gray>]"
+
+generate:
+  working: "<prefix><gray>Building a <white><type><gray>..."
+  saved: "<prefix><gray>Saved <white><name> <gray>as template <white><id><gray>. Place it with <white>/structure place <id><gray>."
+  error:
+    disabled: "<prefix><#FFB84D>The building generator is switched off."
+    unknown-type: "<prefix><#FFB84D>There is no generator called <white><detail><#FFB84D>. See <white>/structure generators<#FFB84D>."
+    unknown-parameter: "<prefix><#FFB84D>Unknown setting <white><detail><#FFB84D>. See <white>/structure generators<#FFB84D>."
+    bad-number: "<prefix><#FFB84D>That is not a whole number: <white><detail><#FFB84D>."
+    out-of-range: "<prefix><#FFB84D>Out of range: <white><detail><#FFB84D>."
+    bad-choice: "<prefix><#FFB84D>Pick one of: <white><detail><#FFB84D>."
+    too-big: "<prefix><#FFB84D>That design is too big (<white><detail> <#FFB84D>blocks)."
+    bad-id: "<prefix><#FFB84D>Template ids use lower-case letters, digits, - and _ (up to 48 characters)."
+    exists: "<prefix><#FFB84D>A template called <white><detail> <#FFB84D>exists already."
+    cooldown: "<prefix><#FFB84D>Wait <white><detail> <#FFB84D>more seconds before the next build."
+    gate-height: "<prefix><#FFB84D>A gate needs a wall at least <white><detail> <#FFB84D>blocks high."
+    gate-length: "<prefix><#FFB84D>A gate needs a wall at least <white><detail> <#FFB84D>blocks long."
+    failed: "<prefix><#FF5C7A>The building could not be made. See the console."

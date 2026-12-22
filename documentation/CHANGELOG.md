@@ -1,5 +1,11 @@
 # Changelog
 
+## Building generators, first slice
+
+- NexusStructures: `/structure generate` builds houses, towers and walls from a few settings (size, floors, roof, gate, eight block palettes), with a menu to change the settings, outline the footprint, save or build. `/structure generators` lists them. Designs are saved as ordinary templates (`gen_<type>_<hash>`) and placed by the existing sliced, journalled engine, so undo, rotation, mirroring and claim checks apply. Computation and file writes run off the main thread.
+- New permission `nexusstructures.generate` (default op), config section `generators` (enabled, max-volume, cooldown-seconds), admin panel tile, `GeneratorService` in the services manager for other plugins to register generators.
+- 18 new tests (35 in the module). Not run on a real server; see `NexusStructures.md`.
+
 ## Configuration Studio, first slice
 
 - NexusMenus: `/nexus config [plugin]` edits selected settings of NexusHomes, NexusWarps, NexusClaims and NexusRewards in game.
