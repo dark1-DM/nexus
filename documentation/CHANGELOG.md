@@ -1,5 +1,9 @@
 # Changelog
 
+## Preset rollback and reloads
+
+- NexusMenus: rolling back a preset puts back the value the editor actually replaced, so a value the owner changed between the preview and applying it is no longer lost. A preset or a rollback reloads each plugin once instead of once per value (`ConfigEditor.batch`).
+
 ## Configuration presets and the Control Center
 
 - NexusMenus: `/nexus control` opens a Control Center (settings, presets, roll back, menu layouts). Presets Casual,

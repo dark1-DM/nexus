@@ -24,6 +24,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.logging.Level;
 import java.util.stream.Stream;
@@ -271,13 +272,34 @@ public final class ConfigEditor {
             return new Outcome(Status.FAILED, setting.plugin() + " could not load the new file, the previous one was put back", setting, null, null);
         }
         if (setting.apply() == Setting.Apply.RELOAD) {
-            for (var module : plugin.nexus().modules().all()) {
-                if (module.plugin().getName().equals(setting.plugin())) {
-                    plugin.nexus().modules().reload(module);
-                }
+            if (deferredReloads != null) {
+                deferredReloads.add(setting.plugin());
+            } else {
+                reloadModule(setting.plugin());
             }
         }
         return null;
+    }
+
+    /** Plugins to reload once the running {@link #batch} ends; null outside a batch. */
+    private Set<String> deferredReloads;
+
+    /**
+     * Runs {@code work}, which may change many settings, and reloads each affected plugin once at the end instead of after
+     * every value. The files are still written and checked one setting at a time.
+     */
+    public synchronized <T> T batch(java.util.function.Supplier<T> work) {
+        if (deferredReloads != null) {
+            return work.get();
+        }
+        deferredReloads = new java.util.LinkedHashSet<>();
+        try {
+            return work.get();
+        } finally {
+            Set<String> plugins = deferredReloads;
+            deferredReloads = null;
+            plugins.forEach(this::reloadModule);
+        }
     }
 
     // ------------------------------------------------------------------ undo and redo
