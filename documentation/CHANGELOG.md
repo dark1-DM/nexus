@@ -1,5 +1,9 @@
 # Changelog
 
+## Generator wait after a failed build
+
+- NexusStructures: a generator build that fails (for example the template could not be saved) no longer starts the player's wait before the next request. A build that works still does.
+
 ## Building generators, first slice
 
 - NexusStructures: `/structure generate` builds houses, towers and walls from a few settings (size, floors, roof, gate, eight block palettes), with a menu to change the settings, outline the footprint, save or build. `/structure generators` lists them. Designs are saved as ordinary templates (`gen_<type>_<hash>`) and placed by the existing sliced, journalled engine, so undo, rotation, mirroring and claim checks apply. Computation and file writes run off the main thread.
