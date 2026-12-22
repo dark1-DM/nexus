@@ -98,6 +98,9 @@ public final class RoleMenu extends Menu {
                 plugin.messages().send(p, "editor.bad-value");
                 return true;
             }
+            if (!RoleSupport.mayWeigh(plugin, p, role, weight)) {
+                return false;
+            }
             RoleSupport.apply(plugin, p, plugin.manager().setWeight(role, weight), "group.weight", "group " + role,
                     String.valueOf(weight), () -> open(p));
             return false;

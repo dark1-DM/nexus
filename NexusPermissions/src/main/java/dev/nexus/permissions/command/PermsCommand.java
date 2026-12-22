@@ -10,6 +10,7 @@ import dev.nexus.core.util.TimeFormatter;
 import dev.nexus.permissions.NexusPermissions;
 import dev.nexus.permissions.PermissionsManager;
 import dev.nexus.permissions.PermissionsManager.Result;
+import dev.nexus.permissions.menu.RoleSupport;
 import dev.nexus.permissions.model.Calculator;
 import dev.nexus.permissions.model.Group;
 import dev.nexus.permissions.model.PermNode;
@@ -78,7 +79,7 @@ public final class PermsCommand {
         }));
         cmd.addSub(SubCommand.of("creategroup").permission("nexusperms.command.group").minArgs(1).executes(ctx -> {
             int weight = ctx.size() >= 2 ? ctx.intArg(1, -100000, 100000).orElse(Integer.MIN_VALUE) : 0;
-            if (weight == Integer.MIN_VALUE) {
+            if (weight == Integer.MIN_VALUE || !RoleSupport.mayWeigh(plugin, ctx.sender(), null, weight)) {
                 return;
             }
             done(plugin, ctx, m.createGroup(ctx.arg(0), weight), "group.created", "perms.group.create", ctx.arg(0),
@@ -139,9 +140,15 @@ public final class PermsCommand {
         }));
         cmd.addSub(SubCommand.of("export").permission("nexusperms.command.export").executes(ctx ->
                 dev.nexus.permissions.io.Transfer.export(plugin, ctx.sender(), ctx.arg(0, null))));
-        cmd.addSub(SubCommand.of("import").permission("nexusperms.command.import").minArgs(1).executes(ctx ->
-                dev.nexus.permissions.io.Transfer.importFile(plugin, ctx.sender(), ctx.label(), ctx.arg(0),
-                        ctx.size() >= 2 && ctx.arg(1).equalsIgnoreCase("confirm"))).completes((s, a) -> {
+        cmd.addSub(SubCommand.of("import").permission("nexusperms.command.import").minArgs(1).executes(ctx -> {
+            // An import replaces groups and users wholesale, so it can't be limited node by node.
+            if (!plugin.roleGuard().unrestricted(ctx.sender())) {
+                ctx.coreMessages().send(ctx.sender(), "general.no-permission");
+                return;
+            }
+            dev.nexus.permissions.io.Transfer.importFile(plugin, ctx.sender(), ctx.label(), ctx.arg(0),
+                    ctx.size() >= 2 && ctx.arg(1).equalsIgnoreCase("confirm"));
+        }).completes((s, a) -> {
                     if (a.length != 1) {
                         return a.length == 2 ? List.of("confirm") : List.of();
                     }
@@ -201,6 +208,9 @@ public final class PermsCommand {
                     return;
                 }
                 int w = Integer.parseInt(a[1]);
+                if (!RoleSupport.mayWeigh(plugin, sender, name, w)) {
+                    return;
+                }
                 done(plugin, sender, m.setWeight(name, w), "group.weight-set", "perms.group.weight", name, String.valueOf(w),
                         Placeholders.of("group", name, "weight", w));
             }
@@ -312,6 +322,12 @@ public final class PermsCommand {
         }
         String[] out = new String[1];
         String t = track.toLowerCase(Locale.ROOT);
+        if (up) {
+            String next = nextOnTrack(plugin.manager(), u, t, c);
+            if (next != null && !RoleSupport.mayHandOut(plugin, sender, next)) {
+                return;
+            }
+        }
         plugin.manager().promote(u.uuid(), t, up, c.server, c.world, out).whenComplete((r, e) -> Bukkit.getScheduler().runTask(plugin, () -> {
             if (r == Result.OK) {
                 String key = out[0] == null ? "user.demoted-off" : up ? "user.promoted" : "user.demoted";
@@ -322,6 +338,18 @@ public final class PermsCommand {
                 reply(plugin, sender, r == null ? Result.FAILED : r, Placeholders.of("player", u.name(), "track", t).add("group", "-"));
             }
         }));
+    }
+
+    /** The group a promotion would give: the one after the player's furthest group on the track, or the first. */
+    private static String nextOnTrack(PermissionsManager m, User u, String track, Context c) {
+        List<String> list = m.track(track).map(Track::groups).orElse(List.of());
+        int at = -1;
+        for (PermNode n : u.nodes()) {
+            if (n.isGroup() && n.value() && n.server().equals(c.server) && n.world().equals(c.world)) {
+                at = Math.max(at, list.indexOf(n.groupName()));
+            }
+        }
+        return at + 1 < list.size() ? list.get(at + 1) : null;
     }
 
     // ---- track ----
@@ -522,6 +550,12 @@ public final class PermsCommand {
             return;
         }
         PermNode n = c.apply(PermNode.of(node, value));
+        boolean setting = op.equals("set") || op.equals("settemp");
+        PermNode checked = setting ? n : target.nodes().stream().filter(x -> x.isPermission() && x.key().equals(node)
+                && x.server().equals(n.server()) && x.world().equals(n.world())).findFirst().orElse(null);
+        if (checked != null && !RoleSupport.mayChange(plugin, sender, checked, !setting)) {
+            return;
+        }
         Placeholders done = ph.add("node", node).add("value", value).add("context", contextText(plugin, n));
         switch (op) {
             case "set", "settemp" -> done(plugin, sender, target.set(n), temp ? "node.set-temp" : "node.set",
@@ -556,6 +590,10 @@ public final class PermsCommand {
             return;
         }
         PermNode n = c.apply(PermNode.parent(g));
+        boolean adding = op.equals("add") || op.equals("addtemp") || op.equals("set");
+        if (adding && !RoleSupport.mayHandOut(plugin, sender, g)) {
+            return;
+        }
         Placeholders done = ph.add("group", g).add("context", contextText(plugin, n))
                 .add("duration", plugin.nexus().time().formatSeconds(Math.max(0, c.seconds)));
         switch (op) {
