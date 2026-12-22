@@ -36,7 +36,7 @@ error:
   load-failed: "<prefix><#FF5C7A>The server could not load <white><detail></white>. See the console."
   unload-failed: "<prefix><#FF5C7A>Could not unload <white><detail></white>: players could not be moved out, or the server refused."
   database: "<prefix><#FF5C7A>The database refused the change for <white><detail></white>. See the console."
-  not-managed: "<prefix><#FF5C7A><white><detail></white> is not a world managed by NexusWorlds. Server worlds are never changed from here."
+  not-managed: "<prefix><#FF5C7A><white><world></white> is not a world managed by NexusWorlds. Server worlds are never changed from here."
   not-in-world: "<prefix><#FF5C7A>Stand inside <white><detail></white> to do that."
   low-disk: "<prefix><#FF5C7A>Not enough free disk space for a backup of <white><detail></white>. Nothing was changed."
   backup-failed: "<prefix><#FF5C7A>The backup failed (<detail>), so the world was left as it is."
