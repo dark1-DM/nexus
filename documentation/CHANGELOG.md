@@ -1,5 +1,15 @@
 # Changelog
 
+## NexusWorlds: first version
+
+- New module for permanent worlds: `/worlds` with list, info, tp, create, load, unload, setspawn, difficulty, pvp, autoload, backups,
+  regenerate, delete and confirm, plus a menu (list, world settings, create). Types normal, flat, amplified and large biomes in the
+  overworld, nether or end, with seed, difficulty and structures.
+- Delete and regenerate are armed first and run only after `/worlds confirm <world>` (or a typed world name in the menu). A zip backup
+  is written, read back and verified before the folder is removed; if it fails the world stays. Worlds not created by NexusWorlds
+  are never touched.
+- Table `managed_worlds`. 47 tests. Not checked on a live server in this entry; see the pull request.
+
 ## NexusPermissions: taking a denial away needs the permission too
 
 - In the roles panel, clearing a denied permission (the third click of the picker) is now checked like allowing it. Before,

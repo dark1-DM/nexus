@@ -1,0 +1,52 @@
+name: NexusWorlds
+version: '${project.version}'
+main: dev.nexus.worlds.NexusWorlds
+api-version: '26.3'
+description: Persistent worlds - create, load, teleport, configure, back up, regenerate and delete the extra worlds of a server.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+
+# The command (/worlds) is registered at runtime so its name and aliases can be changed in config.yml.
+
+permissions:
+  nexusworlds.player:
+    description: Everything a normal player needs.
+    default: true
+    children:
+      nexusworlds.use: true
+  nexusworlds.use:
+    description: List worlds and read their details (/worlds, /worlds list, /worlds info).
+    default: true
+  nexusworlds.teleport:
+    description: Teleport to any world (/worlds tp).
+    default: op
+  nexusworlds.teleport.others:
+    description: Send other players to a world (/worlds tp <world> <player>).
+    default: op
+  nexusworlds.create:
+    description: Create a world (/worlds create).
+    default: op
+  nexusworlds.manage:
+    description: Load, unload and change a world's settings (difficulty, pvp, spawn, autoload).
+    default: op
+  nexusworlds.regenerate:
+    description: Regenerate a world (/worlds regenerate). A backup is made first.
+    default: op
+  nexusworlds.delete:
+    description: Delete a world (/worlds delete). A backup is made first.
+    default: op
+  nexusworlds.reload:
+    description: Reload NexusWorlds.
+    default: op
+  nexusworlds.admin:
+    description: Every NexusWorlds permission.
+    default: op
+    children:
+      nexusworlds.player: true
+      nexusworlds.teleport: true
+      nexusworlds.teleport.others: true
+      nexusworlds.create: true
+      nexusworlds.manage: true
+      nexusworlds.regenerate: true
+      nexusworlds.delete: true
+      nexusworlds.reload: true

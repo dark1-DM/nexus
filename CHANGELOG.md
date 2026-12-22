@@ -10,6 +10,7 @@ This file is the summary. The per-stage notes with every detail, test result and
 
 ### Added
 
+- NexusWorlds: create, load, teleport to, configure, back up, regenerate and delete permanent worlds, with a menu. Delete and regenerate save a verified backup first and ask for confirmation.
 - Platform plugins: NexusNetwork (multi-server layer: signed message bus, locks, presence, transfers), NexusPermissions, NexusWorld, NexusLoot, NexusMobs, NexusInstances, NexusSeasons, NexusNotifications, NexusPluginManager.
 - Social: NexusParty, NexusGuilds, NexusMail, NexusTrade, NexusFriends, NexusChat, NexusAchievements, NexusProfiles, NexusRelationships, NexusMentors.
 - Economy: NexusBank, NexusPlayerShops, NexusReputation, NexusContracts, NexusBusinesses.

@@ -1030,6 +1030,22 @@ entries:
     - "/region flags <region> opens the flag editor."
     tips: []
     needs: []
+  worlds:
+    plugin: NexusWorlds
+    category: staff
+    icon: FILLED_MAP
+    name: Worlds
+    summary: Create and look after worlds.
+    command: worlds
+    permission: nexusworlds.create
+    what:
+    - "Permanent extra worlds: create, load, teleport, set difficulty and spawn, back up, regenerate and delete."
+    how:
+    - "/worlds opens the list of worlds."
+    - "/worlds create <name> makes a world. Add type=flat, env=nether or seed=123 to choose."
+    - "/worlds delete <name> and then /worlds confirm <name> remove a world after saving a backup."
+    tips: []
+    needs: []
   network:
     plugin: NexusNetwork
     category: staff
