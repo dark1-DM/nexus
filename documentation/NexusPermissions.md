@@ -48,6 +48,27 @@ Every change is written to the same tables as `/perms`, synced to other servers 
 (`perms.role...`). The panel needs `nexusperms.command.roles`; creating and deleting needs `nexusperms.command.group`,
 changing members `nexusperms.command.user`. Role icons are stored as the group's `meta.icon` node.
 
+## Escalation guard
+
+Whoever holds `nexusperms.command.roles` can edit roles. Without a check that includes giving a role they belong to
+every permission. With `roles.escalation-guard: true` (the default) the roles panel and `/roles` apply these rules to
+everyone who is not an operator, does not hold `nexusperms.admin` and is not the console:
+
+- A permission can only be **allowed** if the editor has it themselves. The panel says so and changes nothing.
+- `*` and every `nexusperms.*` node can only be allowed by operators and holders of `nexusperms.admin`.
+- A template is created only if every permission in it passes. Otherwise nothing is created and the refused permissions
+  are listed.
+- A role can only be given to a player, or inherited by another role, if every permission it allows (inherited ones
+  included) passes.
+- Denying a permission and setting it back to "not set" are never limited, they only take something away.
+
+Known limits: the guard covers the roles panel and `/roles`. `/perms group ... permission set` is protected only by its own
+permission (`nexusperms.command.group`), which is meant for administrators. Operators and `nexusperms.admin` holders are
+not limited at all. Set `roles.escalation-guard: false` to switch the guard off.
+
+Servers that gave `nexusperms.command.roles` to non-administrators will see refusals after updating: either give those
+people `nexusperms.admin`, give them the permissions they should be allowed to hand out, or turn the guard off.
+
 ## Commands
 
 
@@ -68,5 +89,5 @@ changing members `nexusperms.command.user`. Role icons are stored as the group's
 
 ## Status
 
-Tests: 40 (12 of them for the roles panel). Real servers: Stage 4 live suite 33/33 on two servers. This is the only Nexus plugin with a recorded
+Tests: 46 (18 of them for the roles panel). Real servers: Stage 4 live suite 33/33 on two servers. This is the only Nexus plugin with a recorded
 two-server result. Not tested: Bedrock, more than two servers, a database outage during login.

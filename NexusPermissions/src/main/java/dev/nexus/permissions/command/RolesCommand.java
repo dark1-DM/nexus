@@ -65,6 +65,12 @@ public final class RolesCommand {
                 return;
             }
             RoleTemplates.Template picked = template;
+            var refused = RoleTemplates.refused(picked, m, plugin.roleGuard(), ctx.sender());
+            if (!refused.isEmpty()) {
+                msg.send(ctx.sender(), "roles.escalation-template", Placeholders.create().parsed("template", picked.name()).add("nodes",
+                        String.join(", ", refused.stream().map(r -> r.node().key()).limit(8).toList()) + (refused.size() > 8 ? ", ..." : "")));
+                return;
+            }
             CompletableFuture<Result> future = RoleTemplates.create(m, name, picked);
             future.whenComplete((r, e) -> Bukkit.getScheduler().runTask(plugin, () -> {
                 if (e != null) {
@@ -112,6 +118,10 @@ public final class RolesCommand {
         plugin.manager().resolve(who).whenComplete((id, e) -> Bukkit.getScheduler().runTask(plugin, () -> {
             if (e != null || id == null || id.isEmpty()) {
                 msg.send(ctx.sender(), "roles.unknown-player", Placeholders.of("player", who));
+                return;
+            }
+            if (give && ctx.sender() instanceof org.bukkit.entity.Player && !plugin.roleGuard().unrestricted(ctx.sender())
+                    && !dev.nexus.permissions.menu.RoleSupport.mayHandOut(plugin, ctx.sender(), role)) {
                 return;
             }
             PermNode node = PermNode.parent(role);

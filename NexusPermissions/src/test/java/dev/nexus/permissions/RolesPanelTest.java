@@ -9,6 +9,7 @@ import dev.nexus.permissions.menu.RoleTemplatesMenu;
 import dev.nexus.permissions.menu.RolesMenu;
 import dev.nexus.permissions.model.Group;
 import dev.nexus.permissions.model.PermNode;
+import dev.nexus.permissions.roles.RoleGuard;
 import dev.nexus.permissions.roles.RoleTemplates;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
@@ -31,6 +32,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class RolesPanelTest {
@@ -92,10 +94,24 @@ class RolesPanelTest {
         return sb.toString();
     }
 
+    /** A role editor who is not a full administrator: holds the panel permissions only, plus {@code extra}. */
+    private PlayerMock joinDelegate(String name, String... extra) throws Exception {
+        PlayerMock p = join(name, false);
+        for (String node : List.of("nexusperms.command.roles", "nexusperms.command.group", "nexusperms.command.user")) {
+            p.addAttachment(plugin, node, true);
+        }
+        for (String node : extra) {
+            p.addAttachment(plugin, node, true);
+        }
+        drain(p);
+        return p;
+    }
+
     private PlayerMock join(String name, boolean admin) throws Exception {
         PlayerMock p = server.addPlayer(name);
         settle();
         if (admin) {
+            p.addAttachment(plugin, "nexusperms.admin", true);
             p.addAttachment(plugin, "nexusperms.command.roles", true);
             p.addAttachment(plugin, "nexusperms.command.group", true);
             p.addAttachment(plugin, "nexusperms.command.user", true);
@@ -326,5 +342,84 @@ class RolesPanelTest {
         static String prefix(Group g) {
             return g.nodes().stream().filter(PermNode::isPrefix).map(PermNode::chatText).findFirst().orElse("");
         }
+    }
+
+    @Test
+    void aDelegateCanOnlyAllowPermissionsTheyHold() throws Exception {
+        run("roles create builders");
+        PlayerMock editor = joinDelegate("Editor", "demo.alpha");
+        editor.performCommand("roles edit builders");
+        settle();
+        click(editor, "Permissions");
+        click(editor, "demo");
+        click(editor, "demo.alpha");
+        assertTrue(node("builders", "demo.alpha").orElseThrow().value(), "held permission can be allowed");
+        click(editor, "demo.beta");
+        assertTrue(node("builders", "demo.beta").isEmpty(), "a permission the editor lacks is refused");
+        assertTrue(drain(editor).contains("don't have it yourself"));
+    }
+
+    @Test
+    void denyingAndUnsettingAreNeverBlocked() throws Exception {
+        run("roles create builders");
+        run("perms group builders permission set demo.beta true");
+        PlayerMock editor = joinDelegate("Editor");
+        editor.performCommand("roles edit builders");
+        settle();
+        click(editor, "Permissions");
+        click(editor, "demo");
+        click(editor, "demo.beta"); // allowed -> denied
+        assertFalse(node("builders", "demo.beta").orElseThrow().value());
+        click(editor, "demo.beta"); // denied -> unset
+        assertTrue(node("builders", "demo.beta").isEmpty());
+    }
+
+    @Test
+    void permissionSystemNodesAndWildcardsNeedTheAdminPermission() throws Exception {
+        assertTrue(RoleGuard.sensitive("*"));
+        assertTrue(RoleGuard.sensitive("nexusperms.command.group"));
+        assertFalse(RoleGuard.sensitive("demo.alpha"));
+        run("roles create builders");
+        PlayerMock editor = joinDelegate("Editor", "demo.*");
+        editor.performCommand("roles edit builders");
+        settle();
+        click(editor, "Permissions");
+        click(editor, "demo");
+        click(editor, "Everything of demo");
+        assertTrue(node("builders", "demo.*").orElseThrow().value(), "holding demo.* allows demo.*");
+        PlayerMock owner = join("Owner", true);
+        assertNull(plugin.roleGuard().check(owner, PermNode.of("*", true)), "administrators are not limited");
+        assertEquals(RoleGuard.Reason.SENSITIVE, plugin.roleGuard().check(editor, PermNode.of("nexusperms.command.group", true)));
+    }
+
+    @Test
+    void aTemplateWithPermissionsTheEditorLacksIsNotCreated() throws Exception {
+        PlayerMock editor = joinDelegate("Editor");
+        editor.performCommand("roles create bosses owner");
+        settle();
+        assertTrue(drain(editor).contains("contains permissions you can't hand out"));
+        assertTrue(plugin.manager().group("bosses").isEmpty(), "nothing is created half-empty");
+        editor.performCommand("roles create plain");
+        settle();
+        assertTrue(plugin.manager().group("plain").isPresent());
+    }
+
+    @Test
+    void aDelegateCannotGiveThemselvesAStrongerRole() throws Exception {
+        run("roles create strong owner");
+        PlayerMock editor = joinDelegate("Editor");
+        editor.performCommand("roles give Editor strong");
+        settle();
+        assertTrue(drain(editor).contains("can't hand out the role strong"));
+        assertFalse(plugin.manager().user(editor.getUniqueId()).map(u -> u.nodes().stream().anyMatch(n -> n.isGroup() && n.groupName().equals("strong"))).orElse(false));
+        run("roles give Editor strong"); // the console may
+        assertTrue(plugin.manager().user(editor.getUniqueId()).orElseThrow().nodes().stream().anyMatch(n -> n.isGroup() && n.groupName().equals("strong")));
+    }
+
+    @Test
+    void theGuardCanBeTurnedOff() throws Exception {
+        plugin.settingsFile().set("roles.escalation-guard", false);
+        PlayerMock editor = joinDelegate("Editor");
+        assertNull(plugin.roleGuard().check(editor, PermNode.of("*", true)));
     }
 }

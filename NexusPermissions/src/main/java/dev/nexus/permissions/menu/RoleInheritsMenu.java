@@ -56,6 +56,9 @@ public final class RoleInheritsMenu extends PaginatedMenu {
             var stack = ItemBuilder.from(ItemBuilder.retype(template.item(on ? "on-item" : "off-item", ph), RoleSupport.icon(target)))
                     .glow(on).build();
             out.add(MenuItem.of(stack, click -> {
+                if (!on && !RoleSupport.mayHandOut(plugin, click.player(), target.name())) {
+                    return;
+                }
                 var change = on ? plugin.manager().unsetGroupNode(role, PermNode.parent(target.name()))
                         : plugin.manager().setGroupNode(role, PermNode.parent(target.name()));
                 RoleSupport.apply(plugin, click.player(), change, on ? "parent.remove" : "parent.add", "group " + role,

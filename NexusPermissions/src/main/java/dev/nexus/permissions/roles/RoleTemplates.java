@@ -87,6 +87,12 @@ public final class RoleTemplates {
         return out;
     }
 
+    /** Nodes of the template the actor may not allow, so the role is not created half-empty. */
+    public static List<RoleGuard.Refusal> refused(Template template, PermissionsManager manager, RoleGuard guard,
+                                                  org.bukkit.command.CommandSender actor) {
+        return template == null ? List.of() : guard.refused(actor, nodes(template, manager));
+    }
+
     /** Creates the group and applies the template's prefix, icon and permissions one after the other. */
     public static CompletableFuture<Result> create(PermissionsManager manager, String name, Template template) {
         String key = name.toLowerCase(Locale.ROOT);

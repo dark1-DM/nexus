@@ -18,7 +18,7 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 /** Shared helpers of the roles panel: placeholders, icons, members and recording changes. */
-final class RoleSupport {
+public final class RoleSupport {
 
     private RoleSupport() {
     }
@@ -83,6 +83,39 @@ final class RoleSupport {
             }
         });
         PermsMenus.after(plugin, player, future, then);
+    }
+
+    /** Tells the player why a node can't be allowed. */
+    static void refuse(NexusPermissions plugin, org.bukkit.command.CommandSender to, String node, dev.nexus.permissions.roles.RoleGuard.Reason reason) {
+        plugin.messages().send(to, reason == dev.nexus.permissions.roles.RoleGuard.Reason.SENSITIVE ? "roles.escalation-sensitive" : "roles.escalation-not-held",
+                Placeholders.of("node", node));
+    }
+
+    /** Tells the player which nodes of a template they may not hand out. */
+    static void refuseTemplate(NexusPermissions plugin, org.bukkit.command.CommandSender to, String template,
+                               List<dev.nexus.permissions.roles.RoleGuard.Refusal> refused) {
+        plugin.messages().send(to, "roles.escalation-template", Placeholders.create().parsed("template", template).add("nodes",
+                String.join(", ", refused.stream().map(r -> r.node().key()).limit(8).toList()) + (refused.size() > 8 ? ", ..." : "")));
+    }
+
+    /**
+     * True when the actor may hand out this role (give it to a player, or let another role inherit it): every permission it
+     * allows, inherited ones included, must be one they could allow themselves. Tells them when not.
+     */
+    public static boolean mayHandOut(NexusPermissions plugin, org.bukkit.command.CommandSender actor, String role) {
+        var guard = plugin.roleGuard();
+        if (guard.unrestricted(actor)) {
+            return true;
+        }
+        var allowed = plugin.manager().calculateGroup(role, "world").permissions().entrySet().stream()
+                .filter(java.util.Map.Entry::getValue).map(e -> PermNode.of(e.getKey(), true)).toList();
+        var refused = guard.refused(actor, allowed);
+        if (refused.isEmpty()) {
+            return true;
+        }
+        plugin.messages().send(actor, "roles.escalation-role", Placeholders.create().add("role", role).add("nodes",
+                String.join(", ", refused.stream().map(r -> r.node().key()).sorted().limit(8).toList()) + (refused.size() > 8 ? ", ..." : "")));
+        return false;
     }
 
     static UUID id(Player p) {

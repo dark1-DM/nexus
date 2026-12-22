@@ -1,5 +1,13 @@
 # Changelog
 
+## NexusPermissions: escalation guard for the roles panel
+
+- A role editor who is not an operator and does not hold `nexusperms.admin` can now only allow permissions they hold
+  themselves, never `*` or `nexusperms.*`, and cannot hand out a role that allows more than they could. Templates with
+  refused permissions are not created. Config key `roles.escalation-guard` (default `true`; `false` restores the old behaviour).
+  Existing roles and database records are not touched.
+- `ECOSYSTEM-INVENTORY.md`: list of all 77 modules with dependencies, menus, editors and test counts.
+
 ## Economy sinks and the daily checklist
 
 - NexusCore API 11: `SlotPurchases` (bought slot counters, journaled) and the `ChecklistProvider` service.

@@ -385,6 +385,10 @@ menus:
         - "<dark_gray>Everything comes from groups."
 
 roles:
+  escalation-not-held: "<prefix><#FF5C7A>You can't allow <white><node></white> because you don't have it yourself. Ask someone with <white>nexusperms.admin</white>."
+  escalation-sensitive: "<prefix><#FF5C7A><white><node></white> controls permissions themselves, so only operators and holders of <white>nexusperms.admin</white> can allow it."
+  escalation-role: "<prefix><#FF5C7A>You can't hand out the role <white><role></white> because it allows permissions you don't have: <white><nodes></white>."
+  escalation-template: "<prefix><#FF5C7A>The template <white><template></white> contains permissions you can't hand out: <white><nodes></white>. Nothing was created."
   created: "<prefix><#5CE1A0>Created the role <white><role></white><template>."
   template-suffix: " from the template <white><name></white>"
   unknown-template: "<prefix><#FF5C7A>There is no template called <white><template></white>. Templates: <white><templates></white>."

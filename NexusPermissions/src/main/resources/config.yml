@@ -27,6 +27,13 @@ login:
   deny-on-error: true
   error-message: "Your permissions could not be loaded. Please try again in a moment."
 
+roles:
+  # The roles panel and /roles let a person allow permissions on roles. With this on, only operators and holders of
+  # nexusperms.admin may allow a permission they do not have themselves, or any nexusperms.* node or the global *
+  # (a person with only nexusperms.command.roles could otherwise give a role they belong to every permission).
+  # Denying or unsetting is never limited. Turn off only if every role editor is fully trusted.
+  escalation-guard: true
+
 commands:
   perms:
     enabled: true
