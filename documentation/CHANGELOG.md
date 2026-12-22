@@ -1,5 +1,11 @@
 # Changelog
 
+## NexusPermissions: taking a denial away needs the permission too
+
+- In the roles panel, clearing a denied permission (the third click of the picker) is now checked like allowing it. Before,
+  an editor could remove a denial that a parent role's allow was being held back by and so grant the permission. Operators and
+  `nexusperms.admin` holders are not limited. New message `roles.escalation-unset`.
+
 ## NexusPermissions: escalation guard for the roles panel
 
 - A role editor who is not an operator and does not hold `nexusperms.admin` can now only allow permissions they hold

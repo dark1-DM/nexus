@@ -360,7 +360,7 @@ class RolesPanelTest {
     }
 
     @Test
-    void denyingAndUnsettingAreNeverBlocked() throws Exception {
+    void denyingIsNeverBlockedAndUnsettingNeedsThePermissionToo() throws Exception {
         run("roles create builders");
         run("perms group builders permission set demo.beta true");
         PlayerMock editor = joinDelegate("Editor");
@@ -370,7 +370,34 @@ class RolesPanelTest {
         click(editor, "demo");
         click(editor, "demo.beta"); // allowed -> denied
         assertFalse(node("builders", "demo.beta").orElseThrow().value());
+        click(editor, "demo.beta"); // denied -> unset would allow it again, and the editor does not hold it
+        assertFalse(node("builders", "demo.beta").orElseThrow().value(), "the denial stays");
+        assertTrue(drain(editor).contains("take away the denial of demo.beta"));
+    }
+
+    @Test
+    void anEditorWhoHoldsThePermissionMayTakeItsDenialAway() throws Exception {
+        run("roles create builders");
+        run("perms group builders permission set demo.beta false");
+        PlayerMock editor = joinDelegate("Editor", "demo.beta");
+        editor.performCommand("roles edit builders");
+        settle();
+        click(editor, "Permissions");
+        click(editor, "demo");
         click(editor, "demo.beta"); // denied -> unset
+        assertTrue(node("builders", "demo.beta").isEmpty());
+    }
+
+    @Test
+    void anAdministratorMayAlwaysTakeADenialAway() throws Exception {
+        run("roles create builders");
+        run("perms group builders permission set demo.beta false");
+        PlayerMock admin = join("Boss", true);
+        admin.performCommand("roles edit builders");
+        settle();
+        click(admin, "Permissions");
+        click(admin, "demo");
+        click(admin, "demo.beta");
         assertTrue(node("builders", "demo.beta").isEmpty());
     }
 
