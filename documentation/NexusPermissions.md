@@ -60,7 +60,8 @@ everyone who is not an operator, does not hold `nexusperms.admin` and is not the
   are listed.
 - A role can only be given to a player, or inherited by another role, if every permission it allows (inherited ones
   included) passes.
-- Denying a permission and setting it back to "not set" are never limited, they only take something away.
+- Denying a permission is never limited, it only takes something away. Taking a denial away (the third click of the
+  picker) is checked like allowing it, because a parent role may allow the permission and the denial was what stopped it.
 
 Known limits: the guard covers the roles panel and `/roles`. `/perms group ... permission set` is protected only by its own
 permission (`nexusperms.command.group`), which is meant for administrators. Operators and `nexusperms.admin` holders are
