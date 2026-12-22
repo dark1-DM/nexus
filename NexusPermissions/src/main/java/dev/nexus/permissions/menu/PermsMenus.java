@@ -452,6 +452,9 @@ public final class PermsMenus {
                 report(plugin, click.player(), Result.IN_USE);
                 return;
             }
+            if (!RoleSupport.mayDrop(plugin, click.player(), group)) {
+                return;
+            }
             ConfirmMenu.builder(plugin)
                     .question(plugin.messages().file().getString("confirm.delete-group", "Delete the group <group>?"))
                     .placeholders(Placeholders.of("group", group))

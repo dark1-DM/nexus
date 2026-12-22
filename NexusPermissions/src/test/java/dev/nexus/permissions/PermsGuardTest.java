@@ -202,6 +202,56 @@ class PermsGuardTest {
         assertTrue(node("builders", "demo.beta").isEmpty());
     }
 
+    // ---- taking groups away ----
+
+    @Test
+    void aGroupThatDeniesSomethingCannotBeRemovedOrDeletedWithoutHoldingIt() throws Exception {
+        run("perms creategroup locked");
+        run("perms group locked permission set demo.beta false");
+        run("perms creategroup builders");
+        run("perms group builders parent add locked");
+        PlayerMock plain = editor("Plain", "demo.alpha");
+        String removed = say(plain, "perms group builders parent remove locked");
+        assertTrue(removed.contains("can't take away or delete the role locked"), removed);
+        assertTrue(removed.contains("demo.beta"), "the denied permission is named: " + removed);
+        assertTrue(plugin.manager().group("builders").orElseThrow().nodes().stream().anyMatch(PermNode::isGroup));
+        say(plain, "perms deletegroup locked confirm");
+        assertTrue(plugin.manager().group("locked").isPresent(), "the group was not deleted");
+        // The editor and the roles panel share this check.
+        assertFalse(dev.nexus.permissions.menu.RoleSupport.mayChange(plugin, plain, PermNode.parent("locked"), true));
+        assertFalse(dev.nexus.permissions.menu.RoleSupport.mayDrop(plugin, plain, "locked"));
+
+        PlayerMock holder = editor("Holder", "demo.beta");
+        say(holder, "perms group builders parent remove locked");
+        assertTrue(plugin.manager().group("builders").orElseThrow().nodes().stream().noneMatch(PermNode::isGroup));
+        say(holder, "perms deletegroup locked confirm");
+        assertTrue(plugin.manager().group("locked").isEmpty());
+    }
+
+    @Test
+    void denialsInheritedFromAnotherGroupCountToo() throws Exception {
+        run("perms creategroup base");
+        run("perms group base permission set demo.beta false");
+        run("perms creategroup middle");
+        run("perms group middle parent add base");
+        PlayerMock plain = editor("Plain");
+        assertFalse(dev.nexus.permissions.menu.RoleSupport.mayDrop(plugin, plain, "middle"));
+    }
+
+    @Test
+    void aGroupThatDeniesNothingCanBeDeletedAndAdministratorsAreNotLimited() throws Exception {
+        run("perms creategroup plain");
+        run("perms group plain permission set demo.alpha true");
+        PlayerMock e = editor("Editor");
+        say(e, "perms deletegroup plain confirm");
+        assertTrue(plugin.manager().group("plain").isEmpty());
+        run("perms creategroup locked");
+        run("perms group locked permission set demo.beta false");
+        PlayerMock boss = admin("Boss");
+        say(boss, "perms deletegroup locked confirm");
+        assertTrue(plugin.manager().group("locked").isEmpty());
+    }
+
     // ---- handing out groups ----
 
     @Test

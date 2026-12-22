@@ -124,6 +124,33 @@ public final class RoleSupport {
         return false;
     }
 
+    /**
+     * True when the actor may take this role away from a player or a role, or delete it. Everything the role denies stops
+     * applying then, and taking away a denial counts as allowing (see {@link #mayChange}): the actor needs every permission
+     * the role denies, inherited denials included and in any world. Tells them when not.
+     */
+    public static boolean mayDrop(NexusPermissions plugin, org.bukkit.command.CommandSender actor, String role) {
+        var guard = plugin.roleGuard();
+        if (guard.unrestricted(actor)) {
+            return true;
+        }
+        java.util.Set<String> keys = new java.util.TreeSet<>();
+        for (String world : worldNames()) {
+            plugin.manager().calculateGroup(role, world).permissions().forEach((key, value) -> {
+                if (!value) {
+                    keys.add(key);
+                }
+            });
+        }
+        var refused = guard.refused(actor, keys.stream().map(k -> PermNode.of(k, true)).toList());
+        if (refused.isEmpty()) {
+            return true;
+        }
+        plugin.messages().send(actor, "roles.escalation-drop", Placeholders.create().add("role", role).add("nodes",
+                String.join(", ", refused.stream().map(r -> r.node().key()).sorted().limit(8).toList()) + (refused.size() > 8 ? ", ..." : "")));
+        return false;
+    }
+
     private static List<String> worldNames() {
         List<String> names = Bukkit.getWorlds().stream().map(w -> w.getName()).toList();
         return names.isEmpty() ? List.of("world") : names;
@@ -136,6 +163,9 @@ public final class RoleSupport {
      * Tells the actor when the change is refused.
      */
     public static boolean mayChange(NexusPermissions plugin, org.bukkit.command.CommandSender actor, PermNode node, boolean removing) {
+        if (node.isGroup()) {
+            return !removing || mayDrop(plugin, actor, node.groupName());
+        }
         if (!node.isPermission()) {
             return true;
         }

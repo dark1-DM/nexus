@@ -95,6 +95,9 @@ public final class PermsCommand {
                 msg.send(ctx.sender(), "group.delete-confirm", Placeholders.of("group", g, "label", ctx.label()));
                 return;
             }
+            if (!RoleSupport.mayDrop(plugin, ctx.sender(), g)) {
+                return;
+            }
             done(plugin, ctx, m.deleteGroup(g), "group.deleted", "perms.group.delete", g, "", Placeholders.of("group", g));
         }).completes(groupNames(m)));
         cmd.addSub(SubCommand.of("createtrack").permission("nexusperms.command.track").minArgs(1).executes(ctx ->
@@ -591,7 +594,7 @@ public final class PermsCommand {
         }
         PermNode n = c.apply(PermNode.parent(g));
         boolean adding = op.equals("add") || op.equals("addtemp") || op.equals("set");
-        if (adding && !RoleSupport.mayHandOut(plugin, sender, g)) {
+        if (adding ? !RoleSupport.mayHandOut(plugin, sender, g) : (op.equals("remove") || op.equals("removetemp")) && !RoleSupport.mayDrop(plugin, sender, g)) {
             return;
         }
         Placeholders done = ph.add("group", g).add("context", contextText(plugin, n))

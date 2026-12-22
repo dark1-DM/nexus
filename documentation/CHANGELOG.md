@@ -1,5 +1,9 @@
 # Changelog
 
+## NexusPermissions: taking away a role that denies something
+
+- Deleting a role, or taking it away from a role (`/perms`, the `/perms` editor, the roles panel), now needs every permission that role denies, inherited denials included. Taking the role away lifts those denials, which already counted as allowing. Operators, `nexusperms.admin` holders and the console are not limited, and the switch `roles.escalation-guard` still turns it off. New message `roles.escalation-drop`.
+
 ## NexusPermissions: `/perms` and its editor follow the escalation guard
 
 - `/perms` (group and user permissions, parents, track promotions, weights, `creategroup`), the `/perms` editor and the
