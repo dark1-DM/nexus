@@ -120,7 +120,7 @@ public final class ConfigSettingsMenu extends PaginatedMenu {
         }
     }
 
-    private static List<String> wrap(String text) {
+    static List<String> wrap(String text) {
         List<String> lines = new ArrayList<>();
         StringBuilder line = new StringBuilder();
         for (String word : text.split("\\s+")) {

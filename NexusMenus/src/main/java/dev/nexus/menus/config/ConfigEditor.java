@@ -155,6 +155,11 @@ public final class ConfigEditor {
         return write(actor, setting, parsed.value());
     }
 
+    /** Writes a value that is already typed (a preset entry or an earlier value). It is not validated again. */
+    public Outcome put(CommandSender actor, Setting setting, Object value) {
+        return write(actor, setting, value);
+    }
+
     /** Puts the plugin's default value back. */
     public Outcome reset(CommandSender actor, Setting setting) {
         return write(actor, setting, setting.defaultValue());
@@ -403,7 +408,7 @@ public final class ConfigEditor {
         }
     }
 
-    private static boolean same(Object a, Object b) {
+    static boolean same(Object a, Object b) {
         if (a instanceof Number x && b instanceof Number y) {
             return Double.compare(x.doubleValue(), y.doubleValue()) == 0;
         }

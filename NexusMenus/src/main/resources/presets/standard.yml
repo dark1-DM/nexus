@@ -1,0 +1,16 @@
+name: "Standard"
+description: "The values Nexus ships with. Use it to go back to the recommended setup for these settings."
+settings:
+  - { plugin: NexusHomes, key: homes.default-limit, value: 3 }
+  - { plugin: NexusHomes, key: teleport.cost, value: 10 }
+  - { plugin: NexusHomes, key: teleport.cooldown-seconds, value: 5 }
+  - { plugin: NexusHomes, key: teleport.cancel-on-move, value: true }
+  - { plugin: NexusWarps, key: player-warps.default-limit, value: 1 }
+  - { plugin: NexusWarps, key: player-warps.create-cost, value: 1000 }
+  - { plugin: NexusWarps, key: teleport.cost, value: 15 }
+  - { plugin: NexusWarps, key: teleport.cooldown-seconds, value: 5 }
+  - { plugin: NexusClaims, key: claims.default-chunk-limit, value: 64 }
+  - { plugin: NexusClaims, key: claims.default-claim-limit, value: 3 }
+  - { plugin: NexusClaims, key: claims.cost-per-chunk, value: 100 }
+  - { plugin: NexusClaims, key: claims.refund-percent, value: 50 }
+  - { plugin: NexusClaims, key: upkeep.enabled, value: true }

@@ -1,5 +1,13 @@
 # Changelog
 
+## Configuration presets and the Control Center
+
+- NexusMenus: `/nexus control` opens a Control Center (settings, presets, roll back, menu layouts). Presets Casual,
+  Standard and Hardcore ship with it; owners add their own in `plugins/NexusMenus/presets/`. Applying a preset shows a
+  preview first, keeps values the owner changed unless told to replace them, goes through the same validation and backups
+  as a single edit, and can be rolled back (`preset-history.yml`). Same permission, `nexus.menus.config`. Nothing is
+  changed in existing configs until a preset is applied and confirmed.
+
 ## Configuration Studio, first slice
 
 - NexusMenus: `/nexus config [plugin]` edits selected settings of NexusHomes, NexusWarps, NexusClaims and NexusRewards in game.

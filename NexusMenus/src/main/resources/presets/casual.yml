@@ -1,0 +1,16 @@
+name: "Casual"
+description: "Relaxed play: cheap and quick teleports, roomy limits, claims that cost little and never expire."
+settings:
+  - { plugin: NexusHomes, key: homes.default-limit, value: 5 }
+  - { plugin: NexusHomes, key: teleport.cost, value: 0 }
+  - { plugin: NexusHomes, key: teleport.cooldown-seconds, value: 3 }
+  - { plugin: NexusHomes, key: teleport.cancel-on-move, value: false }
+  - { plugin: NexusWarps, key: player-warps.default-limit, value: 3 }
+  - { plugin: NexusWarps, key: player-warps.create-cost, value: 0 }
+  - { plugin: NexusWarps, key: teleport.cost, value: 0 }
+  - { plugin: NexusWarps, key: teleport.cooldown-seconds, value: 3 }
+  - { plugin: NexusClaims, key: claims.default-chunk-limit, value: 128 }
+  - { plugin: NexusClaims, key: claims.default-claim-limit, value: 5 }
+  - { plugin: NexusClaims, key: claims.cost-per-chunk, value: 25 }
+  - { plugin: NexusClaims, key: claims.refund-percent, value: 100 }
+  - { plugin: NexusClaims, key: upkeep.enabled, value: false }
