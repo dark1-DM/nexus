@@ -10,9 +10,11 @@ import org.mockbukkit.mockbukkit.MockBukkit;
 import org.mockbukkit.mockbukkit.ServerMock;
 import org.mockbukkit.mockbukkit.entity.PlayerMock;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** The back button of a menu that a panel sent the player to, and its absence when the player typed the command. */
 class PanelTrailTest {
@@ -108,5 +110,48 @@ class PanelTrailTest {
         Menu target = new Plain(other);
         target.open(player);
         assertFalse(target.hasParent());
+    }
+
+    /** A menu whose layout fills the bottom row with buttons, so it has no free slot. */
+    private static final class Full extends Menu {
+        Full(Plugin owner) {
+            super(owner, Component.text("Full"), 2);
+        }
+
+        @Override
+        protected void render() {
+            for (int slot = 9; slot < 18; slot++) {
+                set(slot, new org.bukkit.inventory.ItemStack(org.bukkit.Material.DIAMOND), click -> { });
+            }
+        }
+    }
+
+    @Test
+    void aMenuWithAParentButNoBackButtonGetsOneInTheBottomRow() {
+        PlayerMock player = server.addPlayer();
+        Menu panel = new Plain(panelOwner);
+        Menu target = new Plain(other).parent(panel);
+        target.open(player);
+        MenuItem back = target.itemAt(target.size() - 9);
+        assertTrue(back != null && back.action() != null, "back button in the first slot of the bottom row");
+        assertEquals(org.bukkit.Material.ARROW, back.item().getType());
+    }
+
+    @Test
+    void aMenuWithoutAParentGetsNoBackButton() {
+        PlayerMock player = server.addPlayer();
+        Menu target = new Plain(other);
+        target.open(player);
+        assertNull(target.itemAt(target.size() - 9));
+    }
+
+    @Test
+    void aFullBottomRowIsLeftAlone() {
+        PlayerMock player = server.addPlayer();
+        Menu target = new Full(other).parent(new Plain(panelOwner));
+        target.open(player);
+        for (int slot = 9; slot < 18; slot++) {
+            assertEquals(org.bukkit.Material.DIAMOND, target.itemAt(slot).item().getType());
+        }
     }
 }

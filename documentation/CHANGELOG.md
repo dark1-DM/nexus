@@ -7,7 +7,9 @@
   Menus that use their own colours in titles keep them.
 - The server menu has a header tile with the player's head and balance, and tabs for Home, All plugins and Getting started.
   Helpers for other plugins: `MenuTheme`, `PanelTabs` and `PanelHeader` in `dev.nexus.menus.style`.
-- Menus opened from the server menu or the admin dashboard get a back button to it (`PanelTrail`).
+- Menus opened from the server menu or the admin dashboard get a back button to it (`PanelTrail`). A menu that has a parent
+  but no back button in its layout gets one in the first free slot of its bottom row.
+- NexusVotes is in the server menu catalog, and a test fails when a plugin with a menu is missing from it.
 - Admin dashboard: Plugin manager and Menu studio tiles (`nexusadmin.section.pluginmanager`, `nexusadmin.section.studio`).
 - `/nexus menu` opens the admin dashboard when NexusAdmin is installed.
 - Fixed footer rows that were shorter than nine characters in the server menu, the pet stable and the store history.
