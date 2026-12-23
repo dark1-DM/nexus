@@ -1233,3 +1233,34 @@ entries:
     - "/talents respec gives your points back."
     tips: []
     needs: []
+  mystats:
+    plugin: NexusPanels
+    category: progress
+    icon: PLAYER_HEAD
+    name: My stats
+    summary: Money, bank, jobs, skills, pets and quests on one page.
+    command: mystats
+    permission: nexuspanels.profile
+    what:
+    - One page with the numbers every other plugin keeps about you: playtime, wallet, bank, jobs, skills, pets and quests.
+    - Each tile opens that plugin's own menu. A plugin that is not installed on this server shows as not installed.
+    how:
+    - "/mystats opens your page. /panels lists every panel you may open."
+    tips: []
+    needs:
+    - NexusCore
+  myday:
+    plugin: NexusPanels
+    category: progress
+    icon: CLOCK
+    name: My day
+    summary: What you can claim today and how your quests stand.
+    command: myday
+    permission: nexuspanels.myday
+    what:
+    - "Today at a glance: the daily list (rewards, quests, votes, salary) with one button that claims everything that is ready, and your quest level."
+    how:
+    - "/myday opens the page. The green button claims what is ready; the streak bonus works as in /rewards today."
+    tips: []
+    needs:
+    - NexusRewards

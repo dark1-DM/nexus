@@ -1,5 +1,14 @@
 # Changelog
 
+## NexusPanels: profile, daily, moderation, economy and server health panels
+
+- New plugin NexusPanels with five panels: `/mystats`, `/myday`, `/modpanel`, `/econpanel`, `/healthpanel`, and `/panels`
+  as a list. They read the data of the other plugins (placeholders and public services) and open those plugins' own menus.
+  Permissions `nexuspanels.profile`, `.profile.others`, `.myday`, `.moderation`, `.economy`, `.health`, `.reload`.
+- The staff panels are added to the NexusAdmin section list; My stats and My day are in the NexusHub catalog.
+- NexusEconomy: `AccountRepository.flows(since)` returns money in and out per day, kind and source (payments between players left out).
+- Details in [NexusPanels](NexusPanels.md).
+
 ## Menus: themes, seasonal borders, tabs and a header tile
 
 - `theme:` and `season:` in NexusMenus' config.yml pick a look from `themes:` and `seasons:` in menus.yml. A theme only lists
