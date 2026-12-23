@@ -119,6 +119,8 @@ public class NexusMenus extends JavaPlugin {
                     .playerOnly().executes(ctx -> {
                         if (ctx.size() >= 1 && ctx.arg(0).equalsIgnoreCase("modules")) {
                             new ModulesMenu(this).open(ctx.player());
+                        } else if (dashboardInstead(ctx.player())) {
+                            ctx.player().performCommand("nexus admin");
                         } else {
                             new AdminMenu(this).open(ctx.player());
                         }
@@ -129,6 +131,14 @@ public class NexusMenus extends JavaPlugin {
                     .executes(this::studioCommand).completes(this::studioComplete));
         }
         nexus.modules().register(this, "menus", this::reload);
+    }
+
+    /**
+     * NexusAdmin's dashboard covers everything the small panel here shows (status, modules, reload, debug), so
+     * {@code /nexus menu} opens it when it is installed and the player may use it.
+     */
+    private boolean dashboardInstead(org.bukkit.entity.Player player) {
+        return getServer().getPluginManager().isPluginEnabled("NexusAdmin") && player.hasPermission("nexusadmin.use");
     }
 
     @Override
