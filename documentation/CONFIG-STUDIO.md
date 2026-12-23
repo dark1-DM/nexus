@@ -84,3 +84,6 @@ A unit test checks every shipped definition against the real `config.yml` of its
 - Settings are changed for this server only. Nothing is synchronised to other servers of a network.
 - Tested with MockBukkit only: no live Paper server and no Bedrock client. The Bedrock form fallback of NexusMenus covers
   the menus in theory; it was not tried with these.
+
+Undo replaces the whole file, including edits made by hand since the last change here. What it replaces is kept as
+`config-backups/<Plugin>/<file>.undone.<time>.yml` (newest 20).

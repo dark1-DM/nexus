@@ -121,6 +121,19 @@ class ConfigStudioTest {
     }
 
     @Test
+    void undoKeepsACopyOfEditsMadeByHand() throws Exception {
+        editor.set(console, setting("homes.default-limit"), "7");
+        Files.writeString(configFile(), fileText() + "# typed by the owner\n", StandardCharsets.UTF_8);
+        assertEquals(ConfigEditor.Status.CHANGED, editor.undo(console, "NexusHomes", "config.yml").status());
+        assertFalse(fileText().contains("# typed by the owner"));
+        Path dir = menus.getDataFolder().toPath().resolve("config-backups").resolve("NexusHomes");
+        try (var list = Files.list(dir)) {
+            Path kept = list.filter(p -> p.getFileName().toString().contains(".undone.")).findFirst().orElseThrow();
+            assertTrue(Files.readString(kept, StandardCharsets.UTF_8).contains("# typed by the owner"));
+        }
+    }
+
+    @Test
     void undoAndRedoMoveBetweenVersionsOfTheFile() throws Exception {
         Setting limit = setting("homes.default-limit");
         editor.set(console, limit, "7");
