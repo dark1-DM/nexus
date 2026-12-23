@@ -109,5 +109,6 @@ public final class ListMenu extends PaginatedMenu {
                         "description", plugin.messages().text("list.all-description", "", viewer()))
                 : Placeholders.of("category", category.name(), "description", category.description());
         template.apply(this, ph, Map.of());
+        HubTabs.place(plugin, this, template, category == null ? HubTabs.ALL : HubTabs.NONE, false);
     }
 }

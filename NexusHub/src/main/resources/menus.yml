@@ -8,11 +8,11 @@
 hub:
   title: "<gradient:#7F5AF0:#4F8CFF><bold>NEXUS</bold></gradient> <dark_gray>› <gray>Server menu"
   layout:
-    - "a###I###b"
+    - "aI#123##b"
     - "#.......#"
     - "#.......#"
     - "#.......#"
-    - "b#G###A#a"
+    - "b#######a"
     - "<#B#C#S#>"
   items:
     '#': {preset: filler}
@@ -33,26 +33,32 @@ hub:
       permission: "nexusadmin.use"
       locked: {preset: filler}
       action: open-staff
-    'I':
-      material: NETHER_STAR
-      name: "<white><bold>Server menu"
-      lore:
-        - "<gray>Everything this server offers,"
-        - "<gray>in one place."
-        - ""
-        - "<#4F8CFF><available> <gray>plugins available to you"
-    'G':
-      material: WRITABLE_BOOK
-      name: "<#5CE1A0><bold>Getting started"
-      lore:
-        - "<gray>New here? Read this first."
-      action: open-start
-    'A':
-      material: BOOKSHELF
-      name: "<#4F8CFF><bold>All plugins"
-      lore:
-        - "<gray>The full list, with search."
-      action: open-all
+    # Tabs and header are filled in by the menu: see tab-* and header-item below.
+    'I': {preset: filler}
+    '1': {preset: filler}
+    '2': {preset: filler}
+    '3': {preset: filler}
+  header-item:
+    material: PLAYER_HEAD
+    name: "<white><bold><player>"
+    lore:
+      - "<gray>Balance <#FFB84D><balance>"
+      - "<#4F8CFF><available> <gray>plugins available to you"
+  tab-home:
+    material: NETHER_STAR
+    name: "<white><bold>Home"
+    lore:
+      - "<gray>Categories of this server."
+  tab-all:
+    material: BOOKSHELF
+    name: "<#4F8CFF><bold>All plugins"
+    lore:
+      - "<gray>The full list, with search."
+  tab-start:
+    material: WRITABLE_BOOK
+    name: "<#5CE1A0><bold>Getting started"
+    lore:
+      - "<gray>New here? Read this first."
   category-item:
     material: CHEST
     name: "<white><bold><category>"
@@ -71,7 +77,7 @@ hub:
 list:
   title: "<gradient:#7F5AF0:#4F8CFF><bold>NEXUS</bold></gradient> <dark_gray>› <gray><category>"
   layout:
-    - "a###I###b"
+    - "a##123#Ib"
     - "#.......#"
     - "#.......#"
     - "#.......#"
@@ -87,6 +93,9 @@ list:
     'C': {preset: close}
     'F': {preset: search}
     '?': {preset: filler}
+    '1': {preset: filler}
+    '2': {preset: filler}
+    '3': {preset: filler}
     'I':
       material: BOOKSHELF
       name: "<white><bold><category>"

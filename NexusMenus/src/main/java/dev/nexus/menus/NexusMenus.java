@@ -170,7 +170,10 @@ public class NexusMenus extends JavaPlugin {
 
     private void applySettings() {
         listener.configure(config.getLong("click-cooldown-ms", 150), null);
-        GuiContext.configure(menus.getSection("presets"), menus.getSection("menus"), nexus.sounds(), messages,
+        org.bukkit.configuration.ConfigurationSection presets = dev.nexus.menus.style.MenuTheme.resolve(
+                menus.getSection("presets"), menus.getSection("themes"), config.getString("theme", "nexus"),
+                menus.getSection("seasons"), config.getString("season", "none"), getLogger()::warning);
+        GuiContext.configure(presets, menus.getSection("menus"), nexus.sounds(), messages,
                 menus.getString("sounds.open", "menu-open"),
                 menus.getString("sounds.click", "click"),
                 menus.getString("sounds.error", "error"));

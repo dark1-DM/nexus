@@ -1,5 +1,17 @@
 # Changelog
 
+## Menus: themes, seasonal borders, tabs and a header tile
+
+- `theme:` and `season:` in NexusMenus' config.yml pick a look from `themes:` and `seasons:` in menus.yml. A theme only lists
+  the presets (filler, accents, back, page buttons) and the keys it changes. Unknown names or materials are logged and ignored.
+  Menus that use their own colours in titles keep them.
+- The server menu has a header tile with the player's head and balance, and tabs for Home, All plugins and Getting started.
+  Helpers for other plugins: `MenuTheme`, `PanelTabs` and `PanelHeader` in `dev.nexus.menus.style`.
+- Menus opened from the server menu or the admin dashboard get a back button to it (`PanelTrail`).
+- Admin dashboard: Plugin manager and Menu studio tiles (`nexusadmin.section.pluginmanager`, `nexusadmin.section.studio`).
+- `/nexus menu` opens the admin dashboard when NexusAdmin is installed.
+- Fixed footer rows that were shorter than nine characters in the server menu, the pet stable and the store history.
+
 ## NexusPermissions: taking a denial away needs the permission too
 
 - In the roles panel, clearing a denied permission (the third click of the picker) is now checked like allowing it. Before,

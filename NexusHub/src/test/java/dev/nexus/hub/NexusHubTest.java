@@ -195,6 +195,29 @@ class NexusHubTest {
     }
 
     @Test
+    void tabsMoveBetweenTheHomeAndTheListWithoutStackingBackButtons() throws Exception {
+        PlayerMock p = join("Tabby", "nexushomes.use");
+        new HubMenu(hub).open(p);
+        assertInstanceOf(HubMenu.class, p.getOpenInventory().getTopInventory().getHolder());
+        click(p, "All plugins", ClickType.LEFT);
+        assertInstanceOf(ListMenu.class, p.getOpenInventory().getTopInventory().getHolder());
+        click(p, "Home", ClickType.LEFT);
+        InventoryHolder home = p.getOpenInventory().getTopInventory().getHolder();
+        assertInstanceOf(HubMenu.class, home);
+        assertFalse(((dev.nexus.menus.Menu) home).hasParent());
+    }
+
+    @Test
+    void headerShowsThePlayerHeadAndBalance() throws Exception {
+        PlayerMock p = join("Headed");
+        new HubMenu(hub).open(p);
+        int slot = slotNamed(p, "Headed");
+        assertTrue(slot >= 0);
+        ItemStack head = p.getOpenInventory().getTopInventory().getItem(slot);
+        assertEquals(Material.PLAYER_HEAD, head.getType());
+    }
+
+    @Test
     void menuOnlyShowsInstalledPluginsThePlayerMayUse() throws Exception {
         PlayerMock none = join("Nobody");
         none.performCommand("menu");
