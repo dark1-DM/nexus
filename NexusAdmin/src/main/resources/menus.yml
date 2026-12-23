@@ -35,8 +35,8 @@ menus:
       - "#P#E#W#K#"
       - "#Q#O#J#L#"
       - "#R#M#I#D#"
-      - "##G#X#T##"
-      - "BS#Y#N#Zb"
+      - "#G#X#T#V#"
+      - "BS#Y#N#UZ"
     items:
       '#': { preset: filler }
       'a': { preset: accent-purple }
@@ -55,6 +55,29 @@ menus:
         locked: { preset: filler }
         requires: NexusStore
         action: "run:store editor"
+      'U':
+        material: REDSTONE_TORCH
+        name: "<#7F5AF0><bold>Plugin manager"
+        lore:
+          - "<gray>Updates, dependencies, backups"
+          - "<gray>and per-plugin settings"
+          - ""
+          - "<#4F8CFF>Click to open"
+        permission: "nexusadmin.section.pluginmanager"
+        locked: { preset: filler }
+        requires: NexusPluginManager
+        action: "run:pm"
+      'V':
+        material: PAINTING
+        name: "<#4F8CFF><bold>Menu studio"
+        lore:
+          - "<gray>Change titles, icons and buttons"
+          - "<gray>of any menu, in game"
+          - ""
+          - "<#4F8CFF>Click to open"
+        permission: "nexusadmin.section.studio"
+        locked: { preset: filler }
+        action: "run:nexus gui"
       'Y':
         material: GOLDEN_HELMET
         name: "<#9D7BFF><bold>Roles"
