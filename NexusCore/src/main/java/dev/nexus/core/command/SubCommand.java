@@ -21,7 +21,7 @@ public final class SubCommand {
     private int minArgs;
     private boolean hidden;
     private Consumer<CommandContext> executor = ctx -> { };
-    private BiFunction<CommandSender, String[], List<String>> completer = (s, a) -> List.of();
+    private BiFunction<CommandSender, String[], List<String>> completer;
 
     private SubCommand(String name) {
         this.name = name.toLowerCase(Locale.ROOT);
@@ -104,6 +104,7 @@ public final class SubCommand {
         return executor;
     }
 
+    /** The completer set with {@link #completes}, or null when completion is inferred from the usage text. */
     BiFunction<CommandSender, String[], List<String>> completer() {
         return completer;
     }

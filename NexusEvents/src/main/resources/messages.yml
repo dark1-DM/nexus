@@ -20,3 +20,21 @@ error:
   not-running: "<prefix><#FFB84D>That event is not running."
   already-running: "<prefix><#FFB84D>That event is already running."
   failed: "<prefix><#FF5C7A>That did not work."
+
+commands:
+  event:
+    list:
+      usage: "/<label> list"
+      description: "list the server events"
+    top:
+      usage: "/<label> top [event]"
+      description: "show the event ranking"
+    start:
+      usage: "/<label> start <event>"
+      description: "start an event"
+    stop:
+      usage: "/<label> stop <event>"
+      description: "stop an event"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the event definitions"

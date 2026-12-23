@@ -64,3 +64,51 @@ help:
   - "<gray>/structure place <id> [rotation|random] [mirror] [force], preview <id>"
   - "<gray>/structure nearby [radius], poi [radius], undo <number>, regen <number>"
   - "<gray>/structure status, reload"
+
+commands:
+  structure:
+    browse:
+      usage: "/<label> browse"
+      description: "browse the structure templates"
+    list:
+      usage: "/<label> list"
+      description: "list all structure templates"
+    info:
+      usage: "/<label> info <template>"
+      description: "show a template's details"
+    pos1:
+      usage: "/<label> pos1"
+      description: "set the first corner at your position"
+    pos2:
+      usage: "/<label> pos2"
+      description: "set the second corner at your position"
+    record:
+      usage: "/<label> record <id>"
+      description: "record your selection as a template"
+    delete:
+      usage: "/<label> delete <template>"
+      description: "delete a template"
+    place:
+      usage: "/<label> place <template> [rotation]"
+      description: "place a template where you stand"
+    preview:
+      usage: "/<label> preview <template>"
+      description: "show an outline before placing"
+    nearby:
+      usage: "/<label> nearby [radius]"
+      description: "list structures around you"
+    poi:
+      usage: "/<label> poi [radius]"
+      description: "list points of interest around you"
+    undo:
+      usage: "/<label> undo <id>"
+      description: "undo a placed structure"
+    regen:
+      usage: "/<label> regen <id>"
+      description: "rebuild a placed structure"
+    status:
+      usage: "/<label> status"
+      description: "show the world generation queue"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the templates"
