@@ -55,7 +55,7 @@ menus:
       - "#########"
       - "#m#e#h###"
       - "b#######a"
-      - "B###C###C"
+      - "B#######C"
     items:
       '#': {preset: filler}
       'a': {preset: accent-purple}
@@ -114,7 +114,7 @@ menus:
     permission: "nexuspanels.profile"
     layout:
       - "aI#12###b"
-      - "#h#e#b#j#"
+      - "#h#e#k#j#"
       - "#s#p#q#c#"
       - "#########"
       - "B###r###C"
@@ -145,7 +145,7 @@ menus:
         action: "cmd:baltop"
         self-only: true
         requires: NexusEconomy
-      'b':
+      'k':
         material: ENDER_CHEST
         name: "<#4F8CFF><bold>Bank"
         lore:
@@ -370,7 +370,7 @@ menus:
       - "a#######b"
       - "#h#s#t###"
       - "#########"
-      - "#W#K#M#B#"
+      - "#W#K#M#X#"
       - "#.#.#U#N#"
       - "B###r###C"
     items:
@@ -429,7 +429,7 @@ menus:
         action: mute
         permission: "nexusmoderation.mute"
         locked: {preset: filler}
-      'B':
+      'X':
         material: BARRIER
         name: "<#FF5C7A><bold>Ban"
         lore:

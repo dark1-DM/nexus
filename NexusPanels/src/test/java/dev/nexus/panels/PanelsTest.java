@@ -106,6 +106,30 @@ class PanelsTest {
     }
 
     @Test
+    void menuFileHasNoRepeatedKeysAndEveryLayoutCharacterIsDefined() throws Exception {
+        org.yaml.snakeyaml.LoaderOptions options = new org.yaml.snakeyaml.LoaderOptions();
+        options.setAllowDuplicateKeys(false);
+        java.util.Map<String, Object> root;
+        try (var in = NexusPanels.class.getResourceAsStream("/menus.yml")) {
+            root = new org.yaml.snakeyaml.Yaml(options).load(in);
+        }
+        @SuppressWarnings("unchecked")
+        java.util.Map<String, java.util.Map<String, Object>> menus = (java.util.Map<String, java.util.Map<String, Object>>) root.get("menus");
+        for (var entry : menus.entrySet()) {
+            @SuppressWarnings("unchecked")
+            java.util.Map<String, Object> items = (java.util.Map<String, Object>) entry.getValue().get("items");
+            @SuppressWarnings("unchecked")
+            List<String> layout = (List<String>) entry.getValue().get("layout");
+            for (String row : layout) {
+                assertEquals(9, row.length(), entry.getKey() + " row " + row);
+                for (char c : row.toCharArray()) {
+                    assertTrue(items.containsKey(String.valueOf(c)), entry.getKey() + " uses '" + c + "' without defining it");
+                }
+            }
+        }
+    }
+
+    @Test
     void playersOpenTheirProfileAndGreyOutPluginsThatAreMissing() {
         PlayerMock p = server.addPlayer("Mia");
         p.performCommand("mystats");
