@@ -325,11 +325,8 @@ public final class PermsCommand {
         }
         String[] out = new String[1];
         String t = track.toLowerCase(Locale.ROOT);
-        if (up) {
-            String next = nextOnTrack(plugin.manager(), u, t, c);
-            if (next != null && !RoleSupport.mayHandOut(plugin, sender, next)) {
-                return;
-            }
+        if (!mayMoveOnTrack(plugin, sender, u, t, up, c)) {
+            return;
         }
         plugin.manager().promote(u.uuid(), t, up, c.server, c.world, out).whenComplete((r, e) -> Bukkit.getScheduler().runTask(plugin, () -> {
             if (r == Result.OK) {
@@ -343,16 +340,27 @@ public final class PermsCommand {
         }));
     }
 
-    /** The group a promotion would give: the one after the player's furthest group on the track, or the first. */
-    private static String nextOnTrack(PermissionsManager m, User u, String track, Context c) {
-        List<String> list = m.track(track).map(Track::groups).orElse(List.of());
+    /**
+     * A promotion or demotion swaps one group for another: the sender has to be allowed to hand out the new one and to take
+     * away the old one. Mirrors how {@link PermissionsManager#promote} picks both.
+     */
+    private static boolean mayMoveOnTrack(NexusPermissions plugin, CommandSender sender, User u, String track, boolean up,
+                                          Context c) {
+        List<String> list = plugin.manager().track(track).map(Track::groups).orElse(List.of());
         int at = -1;
         for (PermNode n : u.nodes()) {
             if (n.isGroup() && n.value() && n.server().equals(c.server) && n.world().equals(c.world)) {
                 at = Math.max(at, list.indexOf(n.groupName()));
             }
         }
-        return at + 1 < list.size() ? list.get(at + 1) : null;
+        int next = up ? at + 1 : at - 1;
+        if ((!up && at < 0) || next >= list.size()) {
+            return true; // nothing changes; the manager reports why
+        }
+        if (next >= 0 && !RoleSupport.mayHandOut(plugin, sender, list.get(next))) {
+            return false;
+        }
+        return at < 0 || RoleSupport.mayDrop(plugin, sender, list.get(at));
     }
 
     // ---- track ----
@@ -608,6 +616,13 @@ public final class PermsCommand {
                 if (!(target instanceof UserTarget)) {
                     msg.send(sender, usage, ph);
                     return;
+                }
+                // Setting the only group takes the other permanent ones in this context away.
+                for (PermNode old : target.nodes()) {
+                    if (old.isGroup() && !old.isTemporary() && old.server().equals(n.server()) && old.world().equals(n.world())
+                            && !old.groupName().equals(n.groupName()) && !RoleSupport.mayDrop(plugin, sender, old.groupName())) {
+                        return;
+                    }
                 }
                 done(plugin, sender, target.setOnly(g, c.server, c.world), "parent.set", "perms.user.parent.set",
                         target.name(), g + " " + n.contextText(), done);

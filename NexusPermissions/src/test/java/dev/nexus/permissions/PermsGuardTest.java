@@ -229,6 +229,33 @@ class PermsGuardTest {
     }
 
     @Test
+    void replacingOrLeavingADenyingGroupIsGuardedToo() throws Exception {
+        run("perms creategroup locked");
+        run("perms group locked permission set demo.beta false");
+        run("perms creategroup plain");
+        run("perms createtrack ladder");
+        run("perms track ladder append locked");
+        run("perms track ladder append plain");
+        PlayerMock target = server.addPlayer("Target");
+        settle();
+        run("perms user Target parent add locked");
+        PlayerMock mod = editor("Mod", "nexusperms.command.roles");
+        for (String command : List.of("perms user Target parent set plain", "perms promote Target ladder",
+                "perms demote Target ladder", "roles remove Target locked")) {
+            String reply = say(mod, command);
+            assertTrue(reply.contains("can't take away or delete the role locked"), command + ": " + reply);
+            assertTrue(hasParent(target, "locked"), command);
+        }
+        run("perms user Target parent set plain");
+        assertFalse(hasParent(target, "locked"), "the console is not limited");
+    }
+
+    private boolean hasParent(PlayerMock p, String group) {
+        return plugin.manager().user(p.getUniqueId()).orElseThrow().nodes().stream()
+                .anyMatch(n -> n.isGroup() && n.groupName().equals(group));
+    }
+
+    @Test
     void denialsInheritedFromAnotherGroupCountToo() throws Exception {
         run("perms creategroup base");
         run("perms group base permission set demo.beta false");
