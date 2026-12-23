@@ -69,7 +69,8 @@ public final class HubMenu extends PaginatedMenu {
         Player viewer = viewer();
         int available = viewer == null ? 0 : plugin.visible(viewer, null).size();
         Map<String, Consumer<MenuClick>> actions = Map.of(
-                "open-staff", click -> plugin.catalog().entry("admin").ifPresent(entry -> plugin.open(click.player(), entry, this)));
+                "open-staff", click -> plugin.catalog().entry("admin").ifPresent(entry -> plugin.open(click.player(), entry, this)),
+                "open-search", click -> HubSearch.ask(plugin, click.player(), this));
         template.apply(this, Placeholders.of("available", available), actions);
         HubTabs.place(plugin, this, template, HubTabs.HOME, true);
     }

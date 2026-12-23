@@ -13,7 +13,7 @@ hub:
     - "#.......#"
     - "#.......#"
     - "b#######a"
-    - "<#B#C#S#>"
+    - "<#BFC#S#>"
   items:
     '#': {preset: filler}
     'a': {preset: accent-purple}
@@ -22,6 +22,15 @@ hub:
     '>': {preset: next-page, unavailable: {preset: filler}}
     'B': {preset: back, unavailable: {preset: filler}}
     'C': {preset: close}
+    'F':
+      material: SPYGLASS
+      name: "<#4F8CFF><bold>Search"
+      lore:
+        - "<gray>Find a plugin or panel by"
+        - "<gray>name, command or what it does."
+        - ""
+        - "<#4F8CFF>Click <gray>to type a search"
+      action: open-search
     'S':
       material: COMMAND_BLOCK
       name: "<#FFB84D><bold>Staff dashboard"
@@ -160,6 +169,13 @@ entry:
     material: LANTERN
     name: "<#FFB84D><bold>Good to know"
   section-note:
+    material: BELL
+    name: "<#FF5C7A><bold>Requires"
+  # Shown instead of an empty section, so every guide page has the same four buttons.
+  section-tips-auto:
+    material: LANTERN
+    name: "<#FFB84D><bold>Good to know"
+  section-note-auto:
     material: BELL
     name: "<#FF5C7A><bold>Requires"
   open-item:
