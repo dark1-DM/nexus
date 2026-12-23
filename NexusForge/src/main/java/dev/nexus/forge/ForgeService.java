@@ -98,7 +98,8 @@ public final class ForgeService {
     /** Loads a player's failed-upgrade counter; call off the main thread. */
     public void loadPity(UUID player) {
         try {
-            pity.put(player, store.fails(player));
+            // an upgrade may have counted while this was loading; that newer value wins
+            pity.putIfAbsent(player, store.fails(player));
         } catch (SQLException e) {
             plugin.getLogger().warning("Could not load the forge counter of " + player + ": " + e.getMessage());
         }
