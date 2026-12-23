@@ -6,14 +6,14 @@
 # ============================================================
 
 hub:
-  title: "<gradient:#7F5AF0:#4F8CFF>Server menu</gradient>"
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>NEXUS</bold></gradient> <dark_gray>› <gray>Server menu"
   layout:
     - "a###I###b"
     - "#.......#"
     - "#.......#"
     - "#.......#"
     - "b#G###A#a"
-    - "<#BC#?#>"
+    - "<#B#C#S#>"
   items:
     '#': {preset: filler}
     'a': {preset: accent-purple}
@@ -22,7 +22,17 @@ hub:
     '>': {preset: next-page, unavailable: {preset: filler}}
     'B': {preset: back, unavailable: {preset: filler}}
     'C': {preset: close}
-    '?': {preset: filler}
+    'S':
+      material: COMMAND_BLOCK
+      name: "<#FFB84D><bold>Staff dashboard"
+      lore:
+        - "<gray>Server overview and tools"
+        - "<gray>for the team."
+        - ""
+        - "<#4F8CFF>Click to open"
+      permission: "nexusadmin.use"
+      locked: {preset: filler}
+      action: open-staff
     'I':
       material: NETHER_STAR
       name: "<white><bold>Server menu"
@@ -59,7 +69,7 @@ hub:
       - "<dark_gray>No Nexus plugin you may use is installed."
 
 list:
-  title: "<gradient:#7F5AF0:#4F8CFF><category></gradient>"
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>NEXUS</bold></gradient> <dark_gray>› <gray><category>"
   layout:
     - "a###I###b"
     - "#.......#"
@@ -104,7 +114,7 @@ list:
       - "<dark_gray>No plugin matches."
 
 entry:
-  title: "<gradient:#7F5AF0:#4F8CFF><name></gradient>"
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>NEXUS</bold></gradient> <dark_gray>› <gray><name>"
   layout:
     - "a###I###b"
     - "#W#H#T#N#"

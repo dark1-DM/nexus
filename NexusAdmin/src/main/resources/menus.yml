@@ -36,12 +36,13 @@ menus:
       - "#Q#O#J#L#"
       - "#R#M#I#D#"
       - "##G#X#T##"
-      - "bS#Y#N#Za"
+      - "BS#Y#N#Zb"
     items:
       '#': { preset: filler }
       'a': { preset: accent-purple }
       'b': { preset: accent-blue }
       'Z': { preset: close }
+      'B': { preset: back, unavailable: { preset: filler } }
       'S':
         material: EMERALD
         name: "<#FFB86B><bold>Coin store"
