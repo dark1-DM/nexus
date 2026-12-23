@@ -124,7 +124,7 @@ public class NexusHub extends JavaPlugin implements Listener {
     }
 
     /** Runs the plugin's command as the player (next tick, after the menu closed). */
-    public void open(Player player, GuideEntry entry) {
+    public void open(Player player, GuideEntry entry, dev.nexus.menus.Menu from) {
         if (!entry.hasCommand()) {
             return;
         }
@@ -137,6 +137,7 @@ public class NexusHub extends JavaPlugin implements Listener {
             messages.send(player, "guide.no-permission", ph);
             return;
         }
+        dev.nexus.menus.PanelTrail.mark(player, from);
         player.closeInventory();
         getServer().getScheduler().runTask(this, () -> {
             if (player.isOnline()) {

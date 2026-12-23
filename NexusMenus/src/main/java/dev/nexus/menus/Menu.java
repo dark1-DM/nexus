@@ -76,7 +76,6 @@ public abstract class Menu implements InventoryHolder {
         this.title = title;
     }
 
-    /** Sets the menu the back button returns to. Returns this menu for chaining. */
     /**
      * Works out the title for the player the menu is first opened for (menu texts can be translated per player).
      * Set by {@link MenuTemplate#configure(Menu)}.
@@ -85,6 +84,7 @@ public abstract class Menu implements InventoryHolder {
         this.titleResolver = resolver;
     }
 
+    /** Sets the menu the back button returns to. Returns this menu for chaining. */
     public Menu parent(Menu parent) {
         this.parent = parent;
         return this;
@@ -182,6 +182,9 @@ public abstract class Menu implements InventoryHolder {
             }
             GuiContext.sounds().play(player, GuiContext.errorSound());
             return false;
+        }
+        if (parent == null) {
+            parent = PanelTrail.take(player, this);
         }
         if (inventory == null) {
             if (titleResolver != null) {

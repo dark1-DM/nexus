@@ -91,7 +91,7 @@ public final class ListMenu extends PaginatedMenu {
         boolean shortcut = click.isShift() || click.isRight();
         boolean open = !bedrock && entry.hasCommand() && (mode.equals("open") ? !shortcut : shortcut);
         if (open) {
-            plugin.open(player, entry);
+            plugin.open(player, entry, this);
             return;
         }
         new EntryMenu(plugin, entry).parent(this).open(player);

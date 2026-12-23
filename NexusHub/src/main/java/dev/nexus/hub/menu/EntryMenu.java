@@ -56,7 +56,7 @@ public final class EntryMenu extends Menu {
         }
         Player viewer = viewer();
         if (entry.hasCommand() && viewer != null) {
-            put('O', template.item("open-item", ph), click -> plugin.open(click.player(), entry));
+            put('O', template.item("open-item", ph), click -> plugin.open(click.player(), entry, this));
         }
     }
 
