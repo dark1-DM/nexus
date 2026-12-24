@@ -58,8 +58,8 @@ public final class CookingService {
     private volatile CookingSettings settings;
     private volatile Set<String> usable = Set.of();
     private final Map<String, Station> stations = new ConcurrentHashMap<>();
-    private final Map<UUID, List<ActiveBuff>> buffs = new ConcurrentHashMap<>();
-    private final Map<UUID, Long> lastBuff = new ConcurrentHashMap<>();
+    final Map<UUID, List<ActiveBuff>> buffs = new ConcurrentHashMap<>();
+    final Map<UUID, Long> lastBuff = new ConcurrentHashMap<>();
     private BukkitTask ticker;
     private long cooked;
     private long eaten;
@@ -167,9 +167,12 @@ public final class CookingService {
                 persist(s);
             }
         }
-        for (var e : buffs.entrySet()) {
-            e.getValue().removeIf(b -> b.until() <= now);
-        }
+        buffs.values().removeIf(list -> {
+            list.removeIf(b -> b.until() <= now);
+            return list.isEmpty();
+        });
+        long cooldown = settings.buffCooldownSeconds() * 1000L;
+        lastBuff.values().removeIf(at -> now - at >= cooldown);
     }
 
     private void reset(Station s) {
