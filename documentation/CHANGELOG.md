@@ -20,6 +20,35 @@
   result. Undo and redo. New permission `nexus.menus.config` (default op). Plugins can ship a `settings.yml` to add their own
   settings. See `CONFIG-STUDIO.md` for what is not built yet.
 
+## NexusPermissions: the other ways of taking a group away are guarded
+
+- `parent set`, promote, demote, `/roles remove` and the role members menu now need the same permissions as removing a group with `parent remove`.
+
+## NexusPermissions: taking away a role that denies something
+
+- Deleting a role, or taking it away from a role (`/perms`, the `/perms` editor, the roles panel), now needs every permission that role denies, inherited denials included. Taking the role away lifts those denials, which already counted as allowing. Operators, `nexusperms.admin` holders and the console are not limited, and the switch `roles.escalation-guard` still turns it off. New message `roles.escalation-drop`.
+
+## NexusPermissions: `/perms` and its editor follow the escalation guard
+
+- `/perms` (group and user permissions, parents, track promotions, weights, `creategroup`), the `/perms` editor and the
+  weight and template steps of `/roles` now apply the same checks as the roles panel to anyone who is not an operator, a
+  `nexusperms.admin` holder or the console. Weights stay at or under the editor's own strongest group. `/perms import`
+  needs `nexusperms.admin`. Config key `roles.escalation-guard` still switches it all off. New message
+  `roles.escalation-weight`. Servers that handed `nexusperms.command.group` or `.user` to non-administrators will see
+  refusals after updating.
+- Handing out a group now looks at every loaded world, not only one named `world`.
+
+## Tournament prizes, forge counter and two flaky tests
+
+- NexusFishing: a player who left before a tournament prize was handed out lost it; the prize now waits for their next join. Ending a tournament no longer writes to the database on the main thread.
+- NexusForge: a late load of the failed-upgrade counter could overwrite a newer count.
+
+## NexusPermissions: taking a denial away needs the permission too
+
+- In the roles panel, clearing a denied permission (the third click of the picker) is now checked like allowing it. Before,
+  an editor could remove a denial that a parent role's allow was being held back by and so grant the permission. Operators and
+  `nexusperms.admin` holders are not limited. New message `roles.escalation-unset`.
+
 ## NexusPermissions: escalation guard for the roles panel
 
 - A role editor who is not an operator and does not hold `nexusperms.admin` can now only allow permissions they hold

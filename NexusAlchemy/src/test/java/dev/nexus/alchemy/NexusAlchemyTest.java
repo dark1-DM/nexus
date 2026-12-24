@@ -291,4 +291,23 @@ class NexusAlchemyTest {
         assertTrue(e.isCancelled());
         assertEquals(1, s.contents.size());
     }
+
+    @Test
+    void tickForgetsPlayersWhoseSicknessHasWornOff() {
+        java.util.UUID gone = java.util.UUID.randomUUID();
+        service.sickness.put(gone, new int[]{0});
+        service.sicknessAt.put(gone, System.currentTimeMillis());
+        java.util.UUID last = java.util.UUID.randomUUID();
+        service.sickness.put(last, new int[]{1});
+        service.sicknessAt.put(last, 0L);
+        java.util.UUID sick = java.util.UUID.randomUUID();
+        service.sickness.put(sick, new int[]{3});
+        service.sicknessAt.put(sick, System.currentTimeMillis());
+        service.tick();
+        assertFalse(service.sickness.containsKey(gone));
+        assertFalse(service.sicknessAt.containsKey(gone));
+        assertFalse(service.sickness.containsKey(last), "the last point wore off in this tick");
+        assertEquals(3, service.sickness.get(sick)[0], "recent sickness is kept");
+        assertTrue(service.sicknessAt.containsKey(sick));
+    }
 }

@@ -15,7 +15,8 @@ import java.util.Locale;
  * Whoever holds {@code nexusperms.command.roles} can allow permissions on roles. Without a check that is a way to
  * promote oneself: allow {@code *} on a role one is a member of. With the guard on, a person who is not an operator and does
  * not hold {@code nexusperms.admin} can only <em>allow</em> a permission they have themselves, and never the permission
- * system's own nodes or a global wildcard. Denying and unsetting are always allowed because they only take things away.
+ * system's own nodes or a global wildcard. Denying is always allowed because it only takes things away. Taking a denial away is
+ * checked like an allow, because a parent role may allow the permission and the denial was what stopped it.
  * The console is never limited.
  */
 public final class RoleGuard {
@@ -50,7 +51,7 @@ public final class RoleGuard {
         return !enabled || !(actor instanceof Player p) || p.isOp() || p.hasPermission(BYPASS);
     }
 
-    /** The reason this node can't be allowed by the actor, or null. A denying or unsetting node is always fine. */
+    /** The reason this node can't be allowed by the actor, or null. A denying node is always fine; callers check an unset denial as {@code PermNode.of(key, true)}. */
     public Reason check(CommandSender actor, PermNode node) {
         if (!node.isPermission() || !node.value() || unrestricted(actor)) {
             return null;
