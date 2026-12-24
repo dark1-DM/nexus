@@ -98,6 +98,9 @@ public final class RoleMenu extends Menu {
                 plugin.messages().send(p, "editor.bad-value");
                 return true;
             }
+            if (!RoleSupport.mayWeigh(plugin, p, role, weight)) {
+                return false;
+            }
             RoleSupport.apply(plugin, p, plugin.manager().setWeight(role, weight), "group.weight", "group " + role,
                     String.valueOf(weight), () -> open(p));
             return false;
@@ -129,6 +132,9 @@ public final class RoleMenu extends Menu {
     private void delete(MenuClick click) {
         if (role.equals(plugin.manager().settings().defaultGroup())) {
             PermsMenus.report(plugin, click.player(), dev.nexus.permissions.PermissionsManager.Result.IN_USE);
+            return;
+        }
+        if (!RoleSupport.mayDrop(plugin, click.player(), role)) {
             return;
         }
         ConfirmMenu.builder(plugin)

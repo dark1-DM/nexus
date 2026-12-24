@@ -38,6 +38,7 @@ public class NexusMenus extends JavaPlugin {
     private dev.nexus.menus.studio.MenuCustomizationStore studioStore;
     private final dev.nexus.menus.studio.MenuRegistry studioRegistry = new dev.nexus.menus.studio.MenuRegistry();
     private final dev.nexus.menus.config.ConfigEditor configEditor = new dev.nexus.menus.config.ConfigEditor(this);
+    private final dev.nexus.menus.config.PresetService presets = new dev.nexus.menus.config.PresetService(this);
     private final Map<UUID, Map<String, dev.nexus.menus.studio.StudioSession>> studioSessions = new ConcurrentHashMap<>();
 
     /** The click listener and menu registry. Available once NexusMenus is enabled. */
@@ -134,6 +135,10 @@ public class NexusMenus extends JavaPlugin {
                     .executes(this::configCommand)
                     .completes((sender, args) -> args.length == 1 ? configEditor.plugins() : List.of()));
         }
+        if (core != null) {
+            core.addSub(SubCommand.of("control").permission(dev.nexus.menus.config.ConfigEditor.PERMISSION).playerOnly()
+                    .executes(ctx -> controlCommand(ctx.player())));
+        }
         nexus.modules().register(this, "menus", this::reload);
     }
 
@@ -179,6 +184,16 @@ public class NexusMenus extends JavaPlugin {
     /** Reads and changes the settings of the other Nexus plugins. */
     public dev.nexus.menus.config.ConfigEditor configEditor() {
         return configEditor;
+    }
+
+    public dev.nexus.menus.config.PresetService presets() {
+        return presets;
+    }
+
+    private void controlCommand(Player player) {
+        configEditor.load();
+        presets.load();
+        new dev.nexus.menus.config.ControlCenterMenu(this).open(player);
     }
 
     private void configCommand(dev.nexus.core.command.CommandContext ctx) {
