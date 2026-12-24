@@ -36,6 +36,7 @@ public abstract class Menu implements InventoryHolder {
     private Boolean bedrockForm;
 
     private Player viewer;
+    private boolean backShown;
     private java.util.function.Function<Player, Component> titleResolver;
 
     protected Menu(Plugin owner, Component title, int rows) {
@@ -76,7 +77,6 @@ public abstract class Menu implements InventoryHolder {
         this.title = title;
     }
 
-    /** Sets the menu the back button returns to. Returns this menu for chaining. */
     /**
      * Works out the title for the player the menu is first opened for (menu texts can be translated per player).
      * Set by {@link MenuTemplate#configure(Menu)}.
@@ -85,6 +85,7 @@ public abstract class Menu implements InventoryHolder {
         this.titleResolver = resolver;
     }
 
+    /** Sets the menu the back button returns to. Returns this menu for chaining. */
     public Menu parent(Menu parent) {
         this.parent = parent;
         return this;
@@ -183,6 +184,9 @@ public abstract class Menu implements InventoryHolder {
             GuiContext.sounds().play(player, GuiContext.errorSound());
             return false;
         }
+        if (parent == null) {
+            parent = PanelTrail.take(player, this);
+        }
         if (inventory == null) {
             if (titleResolver != null) {
                 Component resolved = titleResolver.apply(player);
@@ -218,7 +222,11 @@ public abstract class Menu implements InventoryHolder {
 
     private void redraw() {
         items.clear();
+        backShown = false;
         render();
+        if (parent != null && !backShown) {
+            addFallbackBack();
+        }
         ItemStack[] contents = new ItemStack[size()];
         items.forEach((slot, item) -> {
             if (slot >= 0 && slot < contents.length) {
@@ -226,6 +234,32 @@ public abstract class Menu implements InventoryHolder {
             }
         });
         inventory.setContents(contents);
+    }
+
+    /** Called by {@link MenuTemplate#apply} when the layout has put its own back button in. */
+    void backButtonShown() {
+        backShown = true;
+    }
+
+    /**
+     * A menu that was opened from a panel but whose layout has no back button gets one in the first free slot of its
+     * bottom row (empty, or a plain pane). Menus with a back button of their own are not touched.
+     */
+    private void addFallbackBack() {
+        org.bukkit.configuration.ConfigurationSection preset = GuiContext.preset("back");
+        if (preset == null) {
+            return;
+        }
+        int last = size() - 9;
+        for (int slot = last; slot < size(); slot++) {
+            MenuItem existing = items.get(slot);
+            boolean free = existing == null || (existing.action() == null && existing.item() != null
+                    && existing.item().getType().name().endsWith("_STAINED_GLASS_PANE"));
+            if (free) {
+                items.put(slot, MenuItem.of(dev.nexus.core.item.ItemParser.parse(preset, null), click -> back(click.player())));
+                return;
+            }
+        }
     }
 
     public void set(int slot, MenuItem item) {

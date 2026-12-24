@@ -6,6 +6,11 @@
 # Minimum time between two clicks in any Nexus menu, in milliseconds (anti-spam, anti-macro).
 click-cooldown-ms: 150
 
+# Look of every Nexus menu (filler, accents, button colours). See `themes:` in menus.yml: nexus, ocean, ember, graphite.
+theme: nexus
+# Seasonal border on top of the theme: none, winter, spring, autumn, halloween. See `seasons:` in menus.yml.
+season: none
+
 bedrock:
   # Show Bedrock players (detected with Floodgate) a native form instead of a chest menu where a menu supports it:
   # list menus become a button list, confirm menus a yes/no dialog. Chest menus work on Bedrock either way.

@@ -27,6 +27,8 @@ Install it next to NexusCore. Every Nexus plugin that has menus lists it as a de
 | `/nexus` and `/nexus menu` (`nexus.command.menu`) | Opens the admin panel. |
 | `/nexus menu modules` (`nexus.command.menu` + `nexus.command.modules`) | Opens the modules page directly. |
 | `/nexus gui` (`nexus.menus.studio`, default op) | GUI Studio: edit any plugin menu in game. See `GUI-STUDIO.md`. |
+| `/nexus config [plugin]` (`nexus.menus.config`, default op) | Configuration Studio: change plugin settings in game, with validation, backups and undo. See `CONFIG-STUDIO.md`. |
+| `/nexus control` (`nexus.menus.config`, default op) | Control Center: settings, presets with preview and rollback, and GUI Studio in one menu. See `CONFIG-STUDIO.md`. |
 | `nexus.menus.bedrock-chest` (default false) | A Bedrock player with this permission always gets chest menus. |
 
 ## Chest menus and Bedrock

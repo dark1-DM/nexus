@@ -9,7 +9,9 @@ import dev.nexus.core.message.MessageBundle;
 import dev.nexus.structures.command.StructureCommands;
 import dev.nexus.structures.hook.ClaimsHook;
 import dev.nexus.structures.hook.LootHook;
+import dev.nexus.structures.generator.GeneratorService;
 import dev.nexus.structures.hook.MobsHook;
+import dev.nexus.structures.menu.GeneratorMenu;
 import dev.nexus.structures.menu.TemplateBrowser;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -42,6 +44,7 @@ public class NexusStructures extends JavaPlugin {
     private TemplateLibrary library;
     private Recorder recorder;
     private NaturalGenerator natural;
+    private GeneratorService generators;
     private LootHook lootHook;
     private BukkitTask regenTask;
     private final Map<UUID, Location2> corners = new ConcurrentHashMap<>();
@@ -88,8 +91,10 @@ public class NexusStructures extends JavaPlugin {
         hookIn();
         recorder = new Recorder(this, service);
         natural = new NaturalGenerator(this, service);
+        generators = new GeneratorService(this);
         getServer().getPluginManager().registerEvents(natural, this);
         getServer().getServicesManager().register(StructureService.class, service, this, ServicePriority.Normal);
+        getServer().getServicesManager().register(GeneratorService.class, generators, this, ServicePriority.Normal);
         StructureCommands.registerAll(this);
         service.start().exceptionally(t -> {
             getLogger().log(Level.SEVERE, "Could not load the placement records", t);
@@ -102,12 +107,15 @@ public class NexusStructures extends JavaPlugin {
         nexus.capabilities().provide("world.structures", getName());
         nexus.adminSections().register(new AdminSection("structures", getName(), "Structures", "Templates and placed structures",
                 Material.STRUCTURE_BLOCK, "nexusstructures.use", p -> new TemplateBrowser(this).open(p)));
+        nexus.adminSections().register(new AdminSection("generators", getName(), "Building generators", "Houses, towers and walls from a few settings",
+                Material.CRAFTING_TABLE, GeneratorService.PERMISSION, p -> new GeneratorMenu(this, null).open(p)));
         nexus.modules().register(this, "structures", this::reload);
         nexus.modules().statistics(this, out -> {
             out.put("structures_standing", String.valueOf(service.placements().size()));
             out.put("structures_templates", String.valueOf(library.size()));
             out.put("structures_blocks_placed", String.valueOf(service.blocksPlaced()));
             out.put("structures_natural_placed", String.valueOf(natural.placed()));
+            out.put("structures_generated", String.valueOf(generators.generated()));
         });
         getLogger().info("Loaded " + library.size() + " templates.");
     }
@@ -277,6 +285,10 @@ public class NexusStructures extends JavaPlugin {
 
     public Recorder recorder() {
         return recorder;
+    }
+
+    public GeneratorService generators() {
+        return generators;
     }
 
     public NaturalGenerator natural() {

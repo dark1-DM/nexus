@@ -177,6 +177,7 @@ public final class AdminActions {
             Consumer<Player> go = p -> {
                 plugin.nexus().audit().record(p, plugin, "admin.command", panel.target() == null ? ""
                         : AdminPanel.name(panel.target()), "/" + command);
+                dev.nexus.menus.PanelTrail.mark(p, panel);
                 p.closeInventory();
                 p.performCommand(command);
             };

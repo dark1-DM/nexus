@@ -1,0 +1,69 @@
+# Settings of NexusRewards that Configuration Studio (/nexus config) can change.
+file: config.yml
+settings:
+  - key: checklist.default-menu
+    name: Open the checklist
+    category: Checklist
+    type: switch
+    example: "on"
+    description: Makes /rewards open the daily checklist instead of the daily calendar.
+    effect: The calendar stays available as /rewards menu.
+    apply: reload
+  - key: checklist.streak-bonus.min-claimed
+    name: Entries for the streak
+    category: Checklist
+    type: whole
+    min: 1
+    max: 20
+    example: 2
+    description: How many entries one press of the claim button must hand out to count as a streak day.
+    effect: A higher number makes the streak harder to keep.
+    apply: reload
+  - key: checklist.streak-bonus.percent-per-day
+    name: Bonus per streak day
+    category: Checklist
+    type: decimal
+    min: 0
+    max: 100
+    example: 5
+    description: Percent added to the money of the claimed entries for every streak day after the first. 0 turns the bonus off.
+    effect: Raises how much money the checklist creates each day.
+    apply: reload
+  - key: checklist.streak-bonus.max-percent
+    name: Highest bonus
+    category: Checklist
+    type: decimal
+    min: 0
+    max: 1000
+    example: 50
+    description: The streak bonus never goes above this percent.
+    effect: Caps the extra money from long streaks.
+    apply: reload
+  - key: notify.on-join
+    name: Notify on join
+    category: Notices
+    type: switch
+    example: "on"
+    description: Tells players on join how many rewards are ready.
+    effect: Turn off if your join messages are already crowded.
+    apply: reload
+  - key: anti-exploit.min-playtime-minutes
+    name: Minimum playtime
+    category: Protection
+    type: whole
+    min: 0
+    max: 10080
+    example: 0
+    description: Minutes a new player must have played before they can claim anything. 0 means no wait.
+    effect: Makes throw-away accounts less useful.
+    apply: reload
+  - key: anti-exploit.max-daily-claims-per-ip
+    name: Daily claims per address
+    category: Protection
+    type: whole
+    min: 0
+    max: 1000
+    example: 3
+    description: How many accounts from one IP address can claim the daily reward each day. 0 means no limit.
+    effect: Blocks alt accounts; players sharing a home network count together.
+    apply: reload

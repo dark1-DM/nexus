@@ -137,7 +137,7 @@ history:
     - "#.......#"
     - "#.......#"
     - "#.......#"
-    - "<#B#C#>"
+    - "<##B#C##>"
   items:
     '#': {preset: filler}
     'a': {preset: accent-purple}
