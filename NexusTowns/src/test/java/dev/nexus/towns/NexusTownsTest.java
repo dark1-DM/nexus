@@ -341,6 +341,27 @@ class NexusTownsTest {
         assertTrue(rec().clean(), rec().toString());
     }
 
+    @Test
+    void aPlotCanBeBoughtWhileItsPriceIsStillBeingSaved() throws Exception {
+        PlayerMock mayor = join("Mayor", 5000, 0, 0);
+        found(mayor, "Fort");
+        PlayerMock cat = join("Cat", 1000, 0, 0);
+        joinTown(cat, mayor);
+        // Hold the save chain open so the price row cannot reach the database yet.
+        java.lang.reflect.Field writes = TownService.class.getDeclaredField("writes");
+        writes.setAccessible(true);
+        CompletableFuture<Void> gate = new CompletableFuture<>();
+        writes.set(svc, gate);
+        assertEquals(Result.OK, svc.setPlotPrice(mayor, 30000));
+        CompletableFuture<Result> buy = svc.buyPlot(cat);
+        Thread.sleep(150);
+        assertFalse(buy.isDone(), "the purchase must wait for the saved price");
+        gate.complete(null);
+        assertEquals(Result.OK, result(buy));
+        assertEquals(700.0, wallet(cat), 0.001);
+        assertTrue(rec().clean(), rec().toString());
+    }
+
     // ------------------------------------------------------------------ tax
 
     @Test

@@ -39,6 +39,14 @@ regen:
   # A structure is not regenerated while a player is this close.
   idle-radius: 48
 
+generators:
+  # The building generator (/structure generate). Players with nexusstructures.generate can build houses, towers and walls.
+  enabled: true
+  # Biggest design (width * height * depth) for players. Admins may go up to max-volume above.
+  max-volume: 40000
+  # Seconds a player waits between two requests. Admins never wait.
+  cooldown-seconds: 20
+
 poi:
   # Radius of the "structure:<template>" point of interest, added to half the footprint.
   structure-radius-extra: 12

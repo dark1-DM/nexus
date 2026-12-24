@@ -10,6 +10,9 @@ folia-supported: false
 
 # NexusMenus adds /nexus menu (permission nexus.command.menu, defined by NexusCore) and /nexus gui (nexus.menus.studio).
 permissions:
+  nexus.menus.config:
+    description: Use Configuration Studio (/nexus config) to change plugin settings in game.
+    default: op
   nexus.menus.studio:
     description: Use GUI Studio (/nexus gui) to change how Nexus menus look.
     default: op

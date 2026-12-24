@@ -44,7 +44,10 @@ class NexusBusinessesTest {
         plugin = MockBukkit.load(NexusBusinesses.class);
         svc = plugin.service();
         dev.nexus.menus.NexusMenus.service().configure(0, "");
-        server.getScheduler().performTicks(1);
+        // Let the recovery the plugin runs 40 ticks after start finish now; in the middle of a test its reload can
+        // put older rows back over a sale that is still being saved.
+        server.getScheduler().performTicks(41);
+        server.getScheduler().waitAsyncTasksFinished();
         bank.recover();
         svc.recover();
     }

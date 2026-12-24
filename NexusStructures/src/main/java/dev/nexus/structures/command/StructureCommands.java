@@ -15,6 +15,12 @@ import dev.nexus.structures.Recorder;
 import dev.nexus.structures.StructureService;
 import dev.nexus.structures.TemplateLibrary;
 import dev.nexus.structures.Transform;
+import dev.nexus.structures.generator.BuildingGenerator;
+import dev.nexus.structures.generator.GeneratorException;
+import dev.nexus.structures.generator.GeneratorRegistry;
+import dev.nexus.structures.generator.GeneratorService;
+import dev.nexus.structures.generator.Spec;
+import dev.nexus.structures.menu.GeneratorMenu;
 import dev.nexus.structures.menu.TemplateBrowser;
 import dev.nexus.structures.menu.TemplateMenu;
 import org.bukkit.Bukkit;
@@ -23,10 +29,12 @@ import org.bukkit.Particle;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
-/** /structure: list, info, browse, pos1, pos2, record, delete, place, preview, nearby, poi, undo, regen, status, reload. */
+/** /structure: list, info, browse, pos1, pos2, record, delete, place, preview, generate, generators, nearby, poi, undo, regen, status, reload. */
 public final class StructureCommands {
 
     private StructureCommands() {
@@ -97,6 +105,23 @@ public final class StructureCommands {
             }
             new TemplateMenu(plugin, l.id()).open(ctx.player());
         }).completes((s, a) -> a.length == 1 ? ids(plugin, a[0]) : List.of()));
+        cmd.addSub(SubCommand.of("generators").permission(GeneratorService.PERMISSION).executes(ctx -> {
+            ctx.reply("generators.header");
+            for (BuildingGenerator g : plugin.generators().registry().all()) {
+                StringBuilder settings = new StringBuilder();
+                for (Spec spec : GeneratorRegistry.specsOf(g)) {
+                    if (!settings.isEmpty()) {
+                        settings.append("<dark_gray>, ");
+                    }
+                    settings.append("<white>").append(spec.key()).append("<gray>=")
+                            .append(spec.isNumber() ? spec.min() + ".." + spec.max() + " (" + spec.defaultValue() + ")" : String.join("/", spec.choices()));
+                }
+                ctx.reply("generators.line", Placeholders.create().add("id", g.id()).parsed("name", g.name()).parsed("description", g.description())
+                        .parsed("settings", settings.toString()));
+            }
+        }));
+        cmd.addSub(SubCommand.of("generate").permission(GeneratorService.PERMISSION).playerOnly().executes(ctx -> generate(plugin, ctx))
+                .completes((s, a) -> completeGenerate(plugin, a)));
         cmd.addSub(SubCommand.of("nearby").permission("nexusstructures.use").playerOnly().executes(ctx -> {
             int radius = ctx.intArg(0, 8, 2000).orElse(200);
             Location at = ctx.player().getLocation();
@@ -152,6 +177,111 @@ public final class StructureCommands {
             ctx.reply("reloaded", Placeholders.of("count", service.templates().size()));
         }));
         plugin.nexus().commands().register(cmd);
+    }
+
+    /**
+     * {@code /structure generate [type] [setting=value ...] [id=<template id>] [turn|random|x|z|both|force|save|preview]}.
+     * Without a type the generator menu opens.
+     */
+    private static void generate(NexusStructures plugin, CommandContext ctx) {
+        Player p = ctx.player();
+        GeneratorService generators = plugin.generators();
+        if (ctx.size() == 0) {
+            new GeneratorMenu(plugin, null).open(p);
+            return;
+        }
+        Map<String, String> settings = new LinkedHashMap<>();
+        String customId = null;
+        int rotation = 0;
+        int mirror = 0;
+        boolean force = false;
+        boolean saveOnly = false;
+        boolean preview = false;
+        for (int i = 1; i < ctx.size(); i++) {
+            String a = ctx.arg(i).toLowerCase(Locale.ROOT);
+            int eq = a.indexOf('=');
+            if (eq > 0) {
+                if (a.substring(0, eq).equals("id")) {
+                    customId = a.substring(eq + 1);
+                } else {
+                    settings.put(a.substring(0, eq), a.substring(eq + 1));
+                }
+                continue;
+            }
+            switch (a) {
+                case "random" -> rotation = -1;
+                case "x" -> mirror = 1;
+                case "z" -> mirror = 2;
+                case "both" -> mirror = 3;
+                case "force" -> force = true;
+                case "save" -> saveOnly = true;
+                case "preview" -> preview = true;
+                default -> {
+                    try {
+                        rotation = Integer.parseInt(a);
+                    } catch (NumberFormatException ignored) {
+                        ctx.reply("generate.error.unknown-parameter", Placeholders.of("detail", a));
+                        return;
+                    }
+                }
+            }
+        }
+        try {
+            if (preview) {
+                GeneratorRegistry.Design design = generators.registry().design(ctx.arg(0), settings, generators.volumeLimit(p.hasPermission("nexusstructures.admin")));
+                outline(plugin, p, design.size()[0], design.size()[1], design.size()[2], design.generator().groundOffset(), Math.max(0, rotation), mirror);
+                ctx.reply("preview-on", Placeholders.of("seconds", plugin.service().settings().previewSeconds()));
+                return;
+            }
+            ctx.reply("generate.working", Placeholders.of("type", ctx.arg(0).toLowerCase(Locale.ROOT)));
+            final int turn = rotation;
+            final int flip = mirror;
+            final boolean forced = force;
+            final boolean placeNow = !saveOnly;
+            generators.prepare(p, ctx.arg(0), settings, customId).whenComplete((built, error) -> {
+                if (error != null) {
+                    plugin.getLogger().warning("Generator " + ctx.arg(0) + " failed: " + error);
+                    ctx.reply("generate.error.failed");
+                    return;
+                }
+                String name = built.loaded().meta().name();
+                if (!placeNow) {
+                    ctx.reply("generate.saved", Placeholders.create().add("id", built.loaded().id()).parsed("name", name));
+                    return;
+                }
+                generators.place(p, built, p.getLocation(), turn, flip, forced).thenAccept(r -> report(plugin, p, r, name));
+            });
+        } catch (GeneratorException e) {
+            ctx.reply("generate.error." + e.code(), Placeholders.of("detail", e.detail()));
+        }
+    }
+
+    private static List<String> completeGenerate(NexusStructures plugin, String[] args) {
+        String last = args[args.length - 1].toLowerCase(Locale.ROOT);
+        List<String> out = new ArrayList<>();
+        if (args.length == 1) {
+            plugin.generators().registry().all().forEach(g -> out.add(g.id()));
+        } else {
+            BuildingGenerator g = plugin.generators().registry().get(args[0]);
+            int eq = last.indexOf('=');
+            if (g != null && eq > 0) {
+                String key = last.substring(0, eq);
+                for (Spec spec : GeneratorRegistry.specsOf(g)) {
+                    if (spec.key().equals(key)) {
+                        if (spec.isNumber()) {
+                            out.add(key + "=" + spec.defaultValue());
+                        } else {
+                            spec.choices().forEach(c -> out.add(key + "=" + c));
+                        }
+                    }
+                }
+            } else if (g != null) {
+                GeneratorRegistry.specsOf(g).forEach(spec -> out.add(spec.key() + "="));
+                out.addAll(List.of("0", "90", "180", "270", "random", "x", "z", "both", "save", "preview", "force"));
+            }
+        }
+        out.removeIf(v -> !v.startsWith(last));
+        return out;
     }
 
     private static long number(String s) {
@@ -249,12 +379,17 @@ public final class StructureCommands {
 
     /** Outlines where a template would stand if it were placed at the player's feet, for the configured number of seconds. */
     public static void outline(NexusStructures plugin, Player player, TemplateLibrary.Loaded l, int rotation, int mirror) {
-        Transform t = new Transform(rotation, (mirror & 1) != 0, (mirror & 2) != 0, l.template().sizeX(), l.template().sizeZ());
+        outline(plugin, player, l.template().sizeX(), l.template().sizeY(), l.template().sizeZ(), l.meta().groundOffset(), rotation, mirror);
+    }
+
+    /** Outlines a footprint of the given size, centred on the player's feet, with its ground row {@code groundOffset} blocks from them. */
+    public static void outline(NexusStructures plugin, Player player, int sizeX, int sizeY, int sizeZ, int groundOffset, int rotation, int mirror) {
+        Transform t = new Transform(rotation, (mirror & 1) != 0, (mirror & 2) != 0, sizeX, sizeZ);
         Location feet = player.getLocation();
         int minX = feet.getBlockX() - t.width() / 2;
         int minZ = feet.getBlockZ() - t.depth() / 2;
-        int y = feet.getBlockY() + l.meta().groundOffset();
-        int height = l.template().sizeY();
+        int y = feet.getBlockY() + groundOffset;
+        int height = sizeY;
         List<double[]> points = new ArrayList<>();
         double w = t.width();
         double d = t.depth();

@@ -506,6 +506,9 @@ public final class MenuTemplate {
             for (int slot : targets) {
                 menu.set(slot, stack, handler);
             }
+            if (handler != null && action.equalsIgnoreCase("back")) {
+                menu.backButtonShown();
+            }
         }
     }
 

@@ -132,6 +132,21 @@ entries:
     tips:
     - The menu shows how long is left on a kit you claimed.
     needs: []
+  votes:
+    plugin: NexusVotes
+    category: essentials
+    icon: NETHER_STAR
+    name: Votes
+    summary: Vote links, your streak and the server goal.
+    command: vote
+    permission: nexusvotes.use
+    what:
+    - Vote for the server on the listed sites and get a reward for each vote, even if you were offline when it arrived. Voting on consecutive days builds a streak with bonuses, and every vote counts towards the server goal.
+    how:
+    - "/vote opens the vote menu with the links, your streak and the goal."
+    tips:
+    - Votes that arrive while you are offline wait in a queue and are paid when you join.
+    needs: []
   rewards:
     plugin: NexusRewards
     category: essentials

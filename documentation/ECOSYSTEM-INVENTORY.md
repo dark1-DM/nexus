@@ -87,7 +87,7 @@ Facts read from the repository on 2026-12-21 (module `plugin.yml`, resource file
 ## Findings
 
 - Test methods in module sources: 1733. Every module has at least one test and a documentation page.
-- 12 of 77 modules have an in-game editor class. There is no shared way to change `config.yml` values in game: NexusMenus customises menu layouts (GUI Studio) and nothing edits plain settings. This is the gap the Configuration Studio would fill.
+- 12 of 77 modules have an in-game editor class. `/nexus config` (Configuration Studio, first slice) edits selected `config.yml` settings of four plugins in game; everything else still needs the file. NexusMenus also customises menu layouts (GUI Studio).
 - NexusPermissions has the roles panel (`/roles`) and the older node editor (`/perms editor`). Until the escalation guard (see `NexusPermissions.md`) anyone holding `nexusperms.command.roles` could allow any permission on a role, including `*`.
 - NexusWorld protects regions; world creation, backups and cloning do not exist anywhere in the repository. NexusWorlds would not duplicate anything.
 - Open pull requests at the time of writing: #2 (CookieSMP modules, draft) and #14 (shop, bank, jobs menus, draft).
