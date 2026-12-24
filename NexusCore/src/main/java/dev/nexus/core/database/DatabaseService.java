@@ -37,7 +37,7 @@ public final class DatabaseService implements AutoCloseable {
     private final DatabaseType type;
     private final String tablePrefix;
     private final HikariDataSource dataSource;
-    private final ExecutorService executor;
+    private final java.util.concurrent.ThreadPoolExecutor executor;
     private final PlayerLanes lanes;
     private volatile BackupService backups;
     private final NexusLogger logger;
@@ -97,7 +97,7 @@ public final class DatabaseService implements AutoCloseable {
                     + root.getMessage() + "). Check that the database is running and the 'database' section of "
                     + "plugins/NexusCore/config.yml.", e);
         }
-        this.executor = Executors.newFixedThreadPool(threads, new NamedThreadFactory());
+        this.executor = (java.util.concurrent.ThreadPoolExecutor) Executors.newFixedThreadPool(threads, new NamedThreadFactory());
         this.lanes = new PlayerLanes(executor);
         try (Connection ignored = dataSource.getConnection()) {
             logger.info("Connected to " + type.name() + " database.");
@@ -445,7 +445,11 @@ public final class DatabaseService implements AutoCloseable {
             } catch (java.util.concurrent.ExecutionException | java.util.concurrent.TimeoutException e) {
                 return false;
             }
-            if (lanes.busyPlayers() == 0) {
+            // the pool has several threads, so the no-op above can finish before an older task still running on another thread
+            while (executor.getTaskCount() != executor.getCompletedTaskCount() && System.currentTimeMillis() < deadline) {
+                Thread.onSpinWait();
+            }
+            if (lanes.busyPlayers() == 0 && executor.getTaskCount() == executor.getCompletedTaskCount()) {
                 return true; // nothing new was queued by the work that just finished
             }
         }

@@ -1,0 +1,55 @@
+# ============================================================
+#  NexusWorlds configuration. Messages are in messages.yml, menus in menus.yml.
+#
+#  NexusWorlds looks after the extra, permanent worlds of a server (a creative plot world, a resource world, a nether copy ...).
+#  Only worlds created here are managed: the worlds from server.properties and worlds made by other plugins are listed but never
+#  changed or deleted. Temporary worlds for dungeons and minigames belong to NexusInstances, protected regions to NexusWorld.
+# ============================================================
+
+# Id of this server in the worlds table. Empty = server-<port>.
+server-id: ""
+
+limits:
+  # How many managed worlds this server may have.
+  max-worlds: 20
+
+names:
+  # World names may not start with these. nxi_ is where NexusInstances keeps its temporary worlds and deletes what it finds at start-up.
+  reserved-prefixes: [nxi_, nxw_]
+
+defaults:
+  # Used by /worlds create and the create menu when nothing else is given.
+  difficulty: normal
+  structures: true
+  pvp: true
+  autoload: true
+
+startup:
+  # Autoload worlds are loaded one at a time, this many ticks apart, after the server has started, so a long list does not stall start-up.
+  load-interval-ticks: 20
+
+teleport:
+  # Refuse destinations where the player would suffocate or fall into the void.
+  check-safe: true
+  delay-seconds: 0
+
+backups:
+  # A backup (zip file in plugins/NexusWorlds/backups) is always made before a world is regenerated or deleted. If it cannot be
+  # written and read back, the world is left alone.
+  keep-per-world: 5
+  # Do not start a delete or regenerate when less than this much disk is free.
+  min-free-mb: 512
+
+confirm:
+  # Seconds a delete or regenerate stays armed after /worlds delete <name>, waiting for /worlds confirm <name>.
+  seconds: 30
+
+return:
+  # Where players go when the world they are in is unloaded, regenerated or deleted. Empty = the spawn of the first world.
+  fallback-world: ""
+
+commands:
+  worlds:
+    enabled: true
+    name: worlds
+    aliases: [nworlds, nxw]

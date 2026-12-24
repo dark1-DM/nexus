@@ -4,12 +4,12 @@ A modular, from-scratch plugin ecosystem for Paper Survival Multiplayer servers.
 separate JAR built on one shared library, **NexusCore**, plus the shared menu plugin **NexusMenus**, so storage,
 messages, menus, teleports and integrations behave the same everywhere.
 
-Release candidate 2.0.0: 77 modules (NexusCore, NexusMenus and 75 plugins) built from one source tree. The plugins are independent
+Release candidate 2.0.0: 78 modules (NexusCore, NexusMenus and 76 plugins) built from one source tree. The plugins are independent
 JARs; install the ones you want. Each has a guide in [documentation](documentation/).
 
 | Group | Plugins |
 |---|---|
-| Foundation | NexusCore, NexusMenus, NexusNetwork, NexusPermissions, NexusWorld, NexusLoot, NexusMobs, NexusInstances, NexusSeasons, NexusNotifications, NexusPluginManager, NexusAdmin |
+| Foundation | NexusCore, NexusMenus, NexusNetwork, NexusPermissions, NexusWorld, NexusWorlds, NexusLoot, NexusMobs, NexusInstances, NexusSeasons, NexusNotifications, NexusPluginManager, NexusAdmin |
 | Economy | NexusEconomy, NexusShop, NexusAuction, NexusBank, NexusPlayerShops, NexusContracts, NexusBusinesses, NexusTrade, NexusMail, NexusReputation, NexusStore |
 | Land and governance | NexusClaims, NexusTowns, NexusAlliances, NexusGuilds, NexusParty, NexusEvents |
 | Player basics | NexusHomes, NexusWarps, NexusSpawn, NexusKits, NexusRewards, NexusCrates, NexusFriends, NexusChat, NexusProfiles, NexusAchievements, NexusCosmetics |
