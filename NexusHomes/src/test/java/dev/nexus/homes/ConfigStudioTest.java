@@ -121,16 +121,51 @@ class ConfigStudioTest {
     }
 
     @Test
-    void undoKeepsACopyOfEditsMadeByHand() throws Exception {
+    void undoRefusesWhenTheFileWasEditedByHand() throws Exception {
         editor.set(console, setting("homes.default-limit"), "7");
+        String edited = fileText() + "# typed by the owner\n";
+        Files.writeString(configFile(), edited, StandardCharsets.UTF_8);
+        ConfigEditor.Outcome refused = editor.undo(console, "NexusHomes", "config.yml");
+        assertEquals(ConfigEditor.Status.FAILED, refused.status());
+        assertTrue(refused.message().contains("outside Studio"), refused.message());
+        assertEquals(edited, fileText(), "the owner's edit is still there");
+        assertTrue(editor.canUndo("NexusHomes", "config.yml"), "the backup is kept");
+    }
+
+    @Test
+    void aChangeMadeAfterTheHandEditMakesUndoWorkAgain() throws Exception {
+        Setting limit = setting("homes.default-limit");
+        editor.set(console, limit, "7");
         Files.writeString(configFile(), fileText() + "# typed by the owner\n", StandardCharsets.UTF_8);
+        assertEquals(ConfigEditor.Status.FAILED, editor.undo(console, "NexusHomes", "config.yml").status());
+        // The next Studio change backs up the file including the owner's edit, so nothing can be lost by undoing it.
+        editor.set(console, limit, "9");
         assertEquals(ConfigEditor.Status.CHANGED, editor.undo(console, "NexusHomes", "config.yml").status());
-        assertFalse(fileText().contains("# typed by the owner"));
+        assertTrue(fileText().contains("# typed by the owner"), "the hand edit came back with the backup");
+        assertEquals(7, plugin.settingsFile().getInt("homes.default-limit", -1));
+    }
+
+    @Test
+    void redoRefusesWhenTheFileWasEditedByHandAfterAnUndo() throws Exception {
+        editor.set(console, setting("homes.default-limit"), "7");
+        assertEquals(ConfigEditor.Status.CHANGED, editor.undo(console, "NexusHomes", "config.yml").status());
+        String edited = fileText() + "# typed by the owner\n";
+        Files.writeString(configFile(), edited, StandardCharsets.UTF_8);
+        assertEquals(ConfigEditor.Status.FAILED, editor.redo(console, "NexusHomes", "config.yml").status());
+        assertEquals(edited, fileText());
+    }
+
+    @Test
+    void historyFromBeforeTheCheckStillUndoes() throws Exception {
+        editor.set(console, setting("homes.default-limit"), "7");
         Path dir = menus.getDataFolder().toPath().resolve("config-backups").resolve("NexusHomes");
         try (var list = Files.list(dir)) {
-            Path kept = list.filter(p -> p.getFileName().toString().contains(".undone.")).findFirst().orElseThrow();
-            assertTrue(Files.readString(kept, StandardCharsets.UTF_8).contains("# typed by the owner"));
+            for (Path marker : list.filter(p -> p.getFileName().toString().endsWith(".written")).toList()) {
+                Files.delete(marker);
+            }
         }
+        Files.writeString(configFile(), fileText() + "# typed by the owner\n", StandardCharsets.UTF_8);
+        assertEquals(ConfigEditor.Status.CHANGED, editor.undo(console, "NexusHomes", "config.yml").status(), "no record to compare with");
     }
 
     @Test
@@ -201,7 +236,7 @@ class ConfigStudioTest {
         }
         Path dir = menus.getDataFolder().toPath().resolve("config-backups").resolve("NexusHomes");
         try (var files = Files.list(dir)) {
-            assertEquals(20, files.count());
+            assertEquals(20, files.filter(f -> f.getFileName().toString().endsWith(".bak")).count());
         } catch (IOException e) {
             throw new AssertionError(e);
         }

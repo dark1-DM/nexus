@@ -230,6 +230,7 @@ public final class ConfigEditor {
         if (failed != null) {
             return failed;
         }
+        markWritten(setting.plugin(), setting.file(), text);
         plugin.nexus().audit().record(actor, plugin, "config.set", setting.plugin() + " " + setting.key(),
                 SettingParser.show(setting, before) + " -> " + SettingParser.show(setting, value));
         return new Outcome(Status.CHANGED, "changed", setting, before, value);
@@ -326,8 +327,11 @@ public final class ConfigEditor {
         try {
             Path target = live.file().toPath();
             String current = Files.readString(target, StandardCharsets.UTF_8);
+            if (editedOutside(pluginName, file, current)) {
+                return new Outcome(Status.FAILED, OUTSIDE_EDIT, null, null, null);
+            }
             String old = Files.readString(latest, StandardCharsets.UTF_8);
-            // The file may hold edits made by hand since the last change here; redo is only kept in memory.
+            // Redo is only kept in memory.
             keepUndone(pluginName, file, current);
             replace(target, old);
             Files.delete(latest);
@@ -338,6 +342,7 @@ public final class ConfigEditor {
                 live.reload();
                 return new Outcome(Status.FAILED, "the earlier file did not load, nothing was changed", null, null, null);
             }
+            markWritten(pluginName, file, old);
             reloadModule(pluginName);
             plugin.nexus().audit().record(actor, plugin, "config.undo", pluginName + " " + file, latest.getFileName().toString());
             return new Outcome(Status.CHANGED, "undone", null, null, null);
@@ -359,14 +364,19 @@ public final class ConfigEditor {
         try {
             Path target = live.file().toPath();
             String current = Files.readString(target, StandardCharsets.UTF_8);
+            if (editedOutside(pluginName, file, current)) {
+                return new Outcome(Status.FAILED, OUTSIDE_EDIT, null, null, null);
+            }
             backup(pluginName, file, current);
-            replace(target, stack.pop());
+            String redone = stack.pop();
+            replace(target, redone);
             live.reload();
             if (live.error() != null) {
                 replace(target, current);
                 live.reload();
                 return new Outcome(Status.FAILED, "that file did not load, nothing was changed", null, null, null);
             }
+            markWritten(pluginName, file, redone);
             reloadModule(pluginName);
             plugin.nexus().audit().record(actor, plugin, "config.redo", pluginName + " " + file, "");
             return new Outcome(Status.CHANGED, "redone", null, null, null);
@@ -406,6 +416,44 @@ public final class ConfigEditor {
         List<Path> all = backups(pluginName, file);
         for (int i = KEEP_BACKUPS; i < all.size(); i++) {
             Files.deleteIfExists(all.get(i));
+        }
+    }
+
+    private static final String OUTSIDE_EDIT = "the file was changed outside Studio since the last edit made here, so undo and redo would discard those changes. "
+            + "Older versions are in plugins/NexusMenus/config-backups.";
+
+    private Path writtenMarker(String pluginName, String file) {
+        return backupDir(pluginName).resolve(file.replace('/', '_') + ".written");
+    }
+
+    private static String digest(String content) {
+        try {
+            return java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(content.getBytes(StandardCharsets.UTF_8)));
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /** Remembers what the file held after Studio last wrote it, so a change made by hand afterwards can be told apart. */
+    private void markWritten(String pluginName, String file, String content) {
+        try {
+            Files.createDirectories(backupDir(pluginName));
+            Files.writeString(writtenMarker(pluginName, file), digest(content), StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            plugin.getLogger().log(Level.WARNING, "Could not record the state of " + file + " after the change", e);
+        }
+    }
+
+    /** True when the file is no longer what Studio last wrote. Without a record (history from before this check) it is not. */
+    private boolean editedOutside(String pluginName, String file, String current) {
+        Path marker = writtenMarker(pluginName, file);
+        if (!Files.exists(marker)) {
+            return false;
+        }
+        try {
+            return !Files.readString(marker, StandardCharsets.UTF_8).strip().equals(digest(current));
+        } catch (IOException e) {
+            return false;
         }
     }
 
