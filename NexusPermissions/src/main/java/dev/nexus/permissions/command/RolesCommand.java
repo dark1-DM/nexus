@@ -71,6 +71,9 @@ public final class RolesCommand {
                         String.join(", ", refused.stream().map(r -> r.node().key()).limit(8).toList()) + (refused.size() > 8 ? ", ..." : "")));
                 return;
             }
+            if (!dev.nexus.permissions.menu.RoleSupport.mayWeigh(plugin, ctx.sender(), null, picked == null ? 0 : picked.weight())) {
+                return;
+            }
             CompletableFuture<Result> future = RoleTemplates.create(m, name, picked);
             future.whenComplete((r, e) -> Bukkit.getScheduler().runTask(plugin, () -> {
                 if (e != null) {

@@ -141,6 +141,9 @@ public final class PermsMenus {
                     }
                 }
                 String name = parts[0].toLowerCase(Locale.ROOT);
+                if (!RoleSupport.mayWeigh(plugin, p, null, weight)) {
+                    return false;
+                }
                 after(plugin, p, plugin.manager().createGroup(name, weight), () -> {
                     if (plugin.manager().group(name).isPresent()) {
                         plugin.nexus().audit().record(p, plugin, "perms.group.create", name, "weight " + (parts.length > 1 ? parts[1] : "0"));
@@ -349,11 +352,18 @@ public final class PermsMenus {
                         .question(plugin.messages().file().getString("confirm.remove-node", "Remove <node>?"))
                         .placeholders(Placeholders.of("node", n.key()))
                         .parent(this)
-                        .onConfirm(pl -> change(pl, unsetNode(n), "node.unset", n.key() + " " + n.contextText()))
+                        .onConfirm(pl -> {
+                            if (RoleSupport.mayChange(plugin, pl, n, true)) {
+                                change(pl, unsetNode(n), "node.unset", n.key() + " " + n.contextText());
+                            }
+                        })
                         .open(p);
                 return;
             }
             // Left click on a permission flips it between true and false.
+            if (!n.value() && !RoleSupport.mayChange(plugin, p, n.withValue(true), false)) {
+                return;
+            }
             change(p, setNode(n.withValue(!n.value())), "node.set", n.key() + "=" + !n.value() + " " + n.contextText());
         }
 
@@ -368,6 +378,9 @@ public final class PermsMenus {
                     plugin.messages().send(p, "error.use-parent-or-meta");
                     return true;
                 }
+                if (!RoleSupport.mayChange(plugin, p, node, false)) {
+                    return false;
+                }
                 change(p, setNode(node), "node.set", key + "=" + value);
                 return false;
             });
@@ -380,6 +393,9 @@ public final class PermsMenus {
                 if (plugin.manager().group(parent).isEmpty()) {
                     report(plugin, p, Result.NO_GROUP);
                     return true;
+                }
+                if (!RoleSupport.mayHandOut(plugin, p, parent)) {
+                    return false;
                 }
                 change(p, setNode(PermNode.parent(parent)), "parent.add", parent);
                 return false;
@@ -412,6 +428,9 @@ public final class PermsMenus {
                 } catch (NumberFormatException e) {
                     plugin.messages().send(p, "editor.bad-value");
                     return true;
+                }
+                if (!RoleSupport.mayWeigh(plugin, p, group, weight)) {
+                    return false;
                 }
                 change(p, plugin.manager().setWeight(group, weight), "group.weight", String.valueOf(weight));
                 return false;

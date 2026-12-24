@@ -1,5 +1,15 @@
 # Changelog
 
+## NexusPermissions: `/perms` and its editor follow the escalation guard
+
+- `/perms` (group and user permissions, parents, track promotions, weights, `creategroup`), the `/perms` editor and the
+  weight and template steps of `/roles` now apply the same checks as the roles panel to anyone who is not an operator, a
+  `nexusperms.admin` holder or the console. Weights stay at or under the editor's own strongest group. `/perms import`
+  needs `nexusperms.admin`. Config key `roles.escalation-guard` still switches it all off. New message
+  `roles.escalation-weight`. Servers that handed `nexusperms.command.group` or `.user` to non-administrators will see
+  refusals after updating.
+- Handing out a group now looks at every loaded world, not only one named `world`.
+
 ## Tournament prizes, forge counter and two flaky tests
 
 - NexusFishing: a player who left before a tournament prize was handed out lost it; the prize now waits for their next join. Ending a tournament no longer writes to the database on the main thread.
