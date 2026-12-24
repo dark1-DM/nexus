@@ -296,6 +296,8 @@ public final class ConfigEditor {
             Path target = live.file().toPath();
             String current = Files.readString(target, StandardCharsets.UTF_8);
             String old = Files.readString(latest, StandardCharsets.UTF_8);
+            // The file may hold edits made by hand since the last change here; redo is only kept in memory.
+            keepUndone(pluginName, file, current);
             replace(target, old);
             Files.delete(latest);
             redo.computeIfAbsent(pluginName + ":" + file, k -> new ArrayDeque<>()).push(current);
@@ -373,6 +375,21 @@ public final class ConfigEditor {
         List<Path> all = backups(pluginName, file);
         for (int i = KEEP_BACKUPS; i < all.size(); i++) {
             Files.deleteIfExists(all.get(i));
+        }
+    }
+
+    /** Keeps what an undo replaces on disk, apart from the undo history. */
+    private void keepUndone(String pluginName, String file, String content) throws IOException {
+        Path dir = backupDir(pluginName);
+        Files.createDirectories(dir);
+        String prefix = file.replace('/', '_') + ".undone.";
+        Files.writeString(dir.resolve(prefix + LocalDateTime.now().format(STAMP) + ".yml"), content, StandardCharsets.UTF_8);
+        try (Stream<Path> list = Files.list(dir)) {
+            List<Path> kept = list.filter(p -> p.getFileName().toString().startsWith(prefix))
+                    .sorted(Comparator.comparing((Path p) -> p.getFileName().toString()).reversed()).toList();
+            for (int i = KEEP_BACKUPS; i < kept.size(); i++) {
+                Files.deleteIfExists(kept.get(i));
+            }
         }
     }
 
