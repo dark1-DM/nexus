@@ -37,6 +37,8 @@ public class NexusMenus extends JavaPlugin {
     private BedrockForms forms;
     private dev.nexus.menus.studio.MenuCustomizationStore studioStore;
     private final dev.nexus.menus.studio.MenuRegistry studioRegistry = new dev.nexus.menus.studio.MenuRegistry();
+    private final dev.nexus.menus.config.ConfigEditor configEditor = new dev.nexus.menus.config.ConfigEditor(this);
+    private final dev.nexus.menus.config.PresetService presets = new dev.nexus.menus.config.PresetService(this);
     private final Map<UUID, Map<String, dev.nexus.menus.studio.StudioSession>> studioSessions = new ConcurrentHashMap<>();
 
     /** The click listener and menu registry. Available once NexusMenus is enabled. */
@@ -130,6 +132,15 @@ public class NexusMenus extends JavaPlugin {
             core.addSub(SubCommand.of("gui").permission("nexus.menus.studio").playerOnly()
                     .executes(this::studioCommand).completes(this::studioComplete));
         }
+        if (core != null) {
+            core.addSub(SubCommand.of("config").permission(dev.nexus.menus.config.ConfigEditor.PERMISSION).playerOnly()
+                    .executes(this::configCommand)
+                    .completes((sender, args) -> args.length == 1 ? configEditor.plugins() : List.of()));
+        }
+        if (core != null) {
+            core.addSub(SubCommand.of("control").permission(dev.nexus.menus.config.ConfigEditor.PERMISSION).playerOnly()
+                    .executes(ctx -> controlCommand(ctx.player())));
+        }
         nexus.modules().register(this, "menus", this::reload);
     }
 
@@ -179,6 +190,44 @@ public class NexusMenus extends JavaPlugin {
                 menus.getString("sounds.error", "error"));
         GuiContext.layoutPresets(menus.getSection("layout-presets"));
         forms.configure(config.getSection("bedrock"));
+    }
+
+    // ------------------------------------------------------------------ Configuration Studio
+
+    /** Reads and changes the settings of the other Nexus plugins. */
+    public dev.nexus.menus.config.ConfigEditor configEditor() {
+        return configEditor;
+    }
+
+    public dev.nexus.menus.config.PresetService presets() {
+        return presets;
+    }
+
+    private void controlCommand(Player player) {
+        configEditor.load();
+        presets.load();
+        new dev.nexus.menus.config.ControlCenterMenu(this).open(player);
+    }
+
+    private void configCommand(dev.nexus.core.command.CommandContext ctx) {
+        Player player = ctx.player();
+        configEditor.load();
+        if (configEditor.plugins().isEmpty()) {
+            messages.send(player, "config.none");
+            return;
+        }
+        if (ctx.size() == 0) {
+            new dev.nexus.menus.config.ConfigPluginsMenu(this).open(player);
+            return;
+        }
+        String wanted = ctx.arg(0);
+        String name = configEditor.plugins().stream().filter(n -> n.equalsIgnoreCase(wanted)).findFirst().orElse(null);
+        if (name == null) {
+            messages.send(player, "config.unknown-plugin", dev.nexus.core.message.Placeholders.of("plugin", wanted,
+                    "plugins", String.join(", ", configEditor.plugins())));
+            return;
+        }
+        new dev.nexus.menus.config.ConfigSettingsMenu(this, name).parent(new dev.nexus.menus.config.ConfigPluginsMenu(this)).open(player);
     }
 
     // ------------------------------------------------------------------ GUI Studio
