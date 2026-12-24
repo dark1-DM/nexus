@@ -361,6 +361,95 @@ menus:
       lore:
         - "<dark_gray>Plugins list their menus in menus.yml"
 
+  config-plugins:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>Configuration</bold></gradient> <dark_gray>› <gray>Plugins"
+    layout-preset: list
+    items:
+      'S': { preset: filler }
+    plugin-item:
+      material: COMPARATOR
+      name: "<#9D7BFF><bold><plugin>"
+      lore:
+        - "<gray>Settings you can edit: <white><settings>"
+        - "<gray>Changed from the default: <white><changed>"
+        - ""
+        - "<#4F8CFF>Click <gray>to open"
+    empty-item:
+      material: STRUCTURE_VOID
+      name: "<gray>No editable settings found"
+      lore:
+        - "<dark_gray>Plugins list them in settings.yml"
+
+  config-settings:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>Configuration</bold></gradient> <dark_gray>› <gray><plugin>"
+    layout:
+      - "a#######b"
+      - "#.......#"
+      - "#.......#"
+      - "#.......#"
+      - "b#######a"
+      - "<U#BSC#R>"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      '<': { preset: previous-page, unavailable: { preset: filler } }
+      '>': { preset: next-page, unavailable: { preset: filler } }
+      'B': { preset: back, unavailable: { preset: filler } }
+      'S': { preset: search, unavailable: { preset: filler } }
+      'C': { preset: close }
+      'U':
+        material: ARROW
+        name: "<#FFB86B><bold>Undo"
+        lore:
+          - "<gray>Puts the file back as it was before"
+          - "<gray>your last change."
+        action: undo
+      'R':
+        material: SPECTRAL_ARROW
+        name: "<#FFB86B><bold>Redo"
+        lore:
+          - "<gray>Takes back your last undo."
+        action: redo
+    item-switch-on:
+      material: LIME_DYE
+      name: "<#5CE1A0><bold><name> <dark_gray>(on)"
+      lore:
+        - "<dark_gray><key> · <category>"
+    item-switch-off:
+      material: GRAY_DYE
+      name: "<#FF5C7A><bold><name> <dark_gray>(off)"
+      lore:
+        - "<dark_gray><key> · <category>"
+    item-number:
+      material: IRON_INGOT
+      name: "<#4F8CFF><bold><name> <dark_gray>= <white><value>"
+      lore:
+        - "<dark_gray><key> · <category>"
+    item-choice:
+      material: COMPARATOR
+      name: "<#9D7BFF><bold><name> <dark_gray>= <white><value>"
+      lore:
+        - "<dark_gray><key> · <category>"
+    item-text:
+      material: NAME_TAG
+      name: "<#9D7BFF><bold><name> <dark_gray>= <white><value>"
+      lore:
+        - "<dark_gray><key> · <category>"
+    setting-footer:
+      - ""
+      - "<gray>Now: <white><value> <dark_gray>(<state>)"
+      - "<gray>Default: <white><default>"
+      - "<gray>Allowed: <white><range>"
+      - "<gray>Example: <white><example>"
+      - "<gray>Takes effect: <white><apply>"
+      - ""
+      - "<#4F8CFF>Left click <gray>to change"
+      - "<#FFB86B>Right click <gray>to reset"
+    empty-item:
+      material: STRUCTURE_VOID
+      name: "<gray>Nothing matches"
+
   studio-menus:
     title: "<gradient:#7F5AF0:#4F8CFF><bold>GUI Studio</bold></gradient> <dark_gray>› <gray><plugin>"
     layout-preset: list

@@ -11,6 +11,23 @@ gui:
   confirm-reload-module: "Reload <module>?"
   loading: "<gray>Loading…"
 
+config:
+  none: "<prefix><#FF5C7A>No Nexus plugin lists editable settings yet."
+  unknown-plugin: "<prefix><#FF5C7A>No settings for <white><plugin></white>. Available: <white><plugins></white>."
+  prompt: "<prefix><gray>Type the new value, or <white>cancel</white>:"
+  apply-live: "at once"
+  apply-reload: "after the plugin reloads (done for you)"
+  apply-restart: "after a server restart"
+  state-default: "default"
+  state-changed: "changed"
+  label-effect: "Effect:"
+  saved-live: "<prefix><#5CE1A0><name> is now <white><value></white>."
+  saved-reload: "<prefix><#5CE1A0><name> is now <white><value></white>. The plugin was reloaded."
+  saved-restart: "<prefix><#5CE1A0><name> is now <white><value></white>. <gray>It takes effect after the next server restart."
+  unchanged: "<prefix><gray><name> already has that value."
+  refused: "<prefix><#FF5C7A>Nothing was changed: <reason>."
+  history-done: "<prefix><#5CE1A0>Done for <white><name></white>."
+
 studio:
   prompt-title: "<prefix><gray>Type the new menu title (MiniMessage works), <white>reset</white> to use the plugin's title, or <white>cancel</white>:"
   prompt-material: "<prefix><gray>Type an item name such as <white>DIAMOND</white> or <white>oak_sign</white>, or <white>cancel</white>:"
