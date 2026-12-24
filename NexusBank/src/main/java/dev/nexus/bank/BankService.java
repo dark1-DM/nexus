@@ -341,6 +341,16 @@ public final class BankService {
         return now / 86_400_000L;
     }
 
+    /** What one day of interest would pay on a balance, caps included (0 when interest is off or the balance is too low). */
+    public long projectedInterest(long balanceCents) {
+        BankSettings s = settings;
+        if (!s.interestEnabled() || s.dailyRate() <= 0 || balanceCents < s.interestMinBalanceCents()) {
+            return 0;
+        }
+        long interest = Math.round(balanceCents * s.dailyRate());
+        return s.maxInterestPerAccountCents() > 0 ? Math.min(interest, s.maxInterestPerAccountCents()) : interest;
+    }
+
     /** Pays today's interest to every account that has not got it yet. Blocking; returns the cents paid. */
     public long payInterest(long now) {
         BankSettings s = settings;
