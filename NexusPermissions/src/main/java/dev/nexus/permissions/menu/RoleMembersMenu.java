@@ -74,11 +74,16 @@ public final class RoleMembersMenu extends PaginatedMenu {
                 .question(plugin.messages().file().getString("confirm-roles.remove-member", "Remove <player> from <role>?"))
                 .placeholders(Placeholders.of("player", name, "role", role))
                 .parent(this)
-                .onConfirm(p -> RoleSupport.apply(plugin, p, plugin.manager().unsetUserNode(uuid, PermNode.parent(role)),
-                        "role.member.remove", name, role, () -> {
-                            plugin.messages().send(p, "roles.member-removed", Placeholders.of("player", name, "role", role));
-                            open(p);
-                        }))
+                .onConfirm(p -> {
+                    if (!RoleSupport.mayDrop(plugin, p, role)) {
+                        return;
+                    }
+                    RoleSupport.apply(plugin, p, plugin.manager().unsetUserNode(uuid, PermNode.parent(role)),
+                            "role.member.remove", name, role, () -> {
+                                plugin.messages().send(p, "roles.member-removed", Placeholders.of("player", name, "role", role));
+                                open(p);
+                            });
+                })
                 .open(admin);
     }
 

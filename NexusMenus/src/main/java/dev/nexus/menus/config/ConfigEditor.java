@@ -24,6 +24,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.logging.Level;
 import java.util.stream.Stream;
@@ -155,6 +156,11 @@ public final class ConfigEditor {
         return write(actor, setting, parsed.value());
     }
 
+    /** Writes a value that is already typed (a preset entry or an earlier value). It is not validated again. */
+    public Outcome put(CommandSender actor, Setting setting, Object value) {
+        return write(actor, setting, value);
+    }
+
     /** Puts the plugin's default value back. */
     public Outcome reset(CommandSender actor, Setting setting) {
         return write(actor, setting, setting.defaultValue());
@@ -266,13 +272,34 @@ public final class ConfigEditor {
             return new Outcome(Status.FAILED, setting.plugin() + " could not load the new file, the previous one was put back", setting, null, null);
         }
         if (setting.apply() == Setting.Apply.RELOAD) {
-            for (var module : plugin.nexus().modules().all()) {
-                if (module.plugin().getName().equals(setting.plugin())) {
-                    plugin.nexus().modules().reload(module);
-                }
+            if (deferredReloads != null) {
+                deferredReloads.add(setting.plugin());
+            } else {
+                reloadModule(setting.plugin());
             }
         }
         return null;
+    }
+
+    /** Plugins to reload once the running {@link #batch} ends; null outside a batch. */
+    private Set<String> deferredReloads;
+
+    /**
+     * Runs {@code work}, which may change many settings, and reloads each affected plugin once at the end instead of after
+     * every value. The files are still written and checked one setting at a time.
+     */
+    public synchronized <T> T batch(java.util.function.Supplier<T> work) {
+        if (deferredReloads != null) {
+            return work.get();
+        }
+        deferredReloads = new java.util.LinkedHashSet<>();
+        try {
+            return work.get();
+        } finally {
+            Set<String> plugins = deferredReloads;
+            deferredReloads = null;
+            plugins.forEach(this::reloadModule);
+        }
     }
 
     // ------------------------------------------------------------------ undo and redo
@@ -291,6 +318,8 @@ public final class ConfigEditor {
             Path target = live.file().toPath();
             String current = Files.readString(target, StandardCharsets.UTF_8);
             String old = Files.readString(latest, StandardCharsets.UTF_8);
+            // The file may hold edits made by hand since the last change here; redo is only kept in memory.
+            keepUndone(pluginName, file, current);
             replace(target, old);
             Files.delete(latest);
             redo.computeIfAbsent(pluginName + ":" + file, k -> new ArrayDeque<>()).push(current);
@@ -371,6 +400,21 @@ public final class ConfigEditor {
         }
     }
 
+    /** Keeps what an undo replaces on disk, apart from the undo history. */
+    private void keepUndone(String pluginName, String file, String content) throws IOException {
+        Path dir = backupDir(pluginName);
+        Files.createDirectories(dir);
+        String prefix = file.replace('/', '_') + ".undone.";
+        Files.writeString(dir.resolve(prefix + LocalDateTime.now().format(STAMP) + ".yml"), content, StandardCharsets.UTF_8);
+        try (Stream<Path> list = Files.list(dir)) {
+            List<Path> kept = list.filter(p -> p.getFileName().toString().startsWith(prefix))
+                    .sorted(Comparator.comparing((Path p) -> p.getFileName().toString()).reversed()).toList();
+            for (int i = KEEP_BACKUPS; i < kept.size(); i++) {
+                Files.deleteIfExists(kept.get(i));
+            }
+        }
+    }
+
     /** Backups of a file, newest first. */
     private List<Path> backups(String pluginName, String file) {
         Path dir = backupDir(pluginName);
@@ -403,7 +447,7 @@ public final class ConfigEditor {
         }
     }
 
-    private static boolean same(Object a, Object b) {
+    static boolean same(Object a, Object b) {
         if (a instanceof Number x && b instanceof Number y) {
             return Double.compare(x.doubleValue(), y.doubleValue()) == 0;
         }

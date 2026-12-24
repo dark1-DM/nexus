@@ -27,6 +27,16 @@ config:
   unchanged: "<prefix><gray><name> already has that value."
   refused: "<prefix><#FF5C7A>Nothing was changed: <reason>."
   history-done: "<prefix><#5CE1A0>Done for <white><name></white>."
+  preset-own: "your own preset"
+  preset-shipped: "ships with Nexus"
+  nothing-applied: "none yet"
+  preset-confirm: "Apply <preset> and change <keepchanges> settings? Your own values stay."
+  preset-confirm-overwrite: "Apply <preset> and replace <custom> values you set yourself?"
+  preset-applied: "<prefix><#5CE1A0>Applied <white><preset></white>: <white><count></white> settings changed. Roll back from the Control Center."
+  preset-partial: "<prefix><#FFB454>Stopped after <white><count></white> changes: <reason>. The ones made can be rolled back from the Control Center."
+  rollback-confirm: "Roll back <last>? The values it replaced come back."
+  rollback-done: "<prefix><#5CE1A0>Rolled back: <white><count></white> settings restored."
+  rollback-partial: "<prefix><#FFB454>Rolled back <white><count></white> settings. <reason>"
 
 studio:
   prompt-title: "<prefix><gray>Type the new menu title (MiniMessage works), <white>reset</white> to use the plugin's title, or <white>cancel</white>:"
