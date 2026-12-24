@@ -54,6 +54,13 @@ class NexusFishingTest {
         assertTrue(core.database().awaitQueued(5000));
     }
 
+    /** Ending a tournament saves first, then claims and hands out prizes on further async and main-thread tasks. */
+    private void finishDelivery() {
+        settle();
+        server.getScheduler().waitAsyncTasksFinished();
+        settle();
+    }
+
     private <T> T await(CompletableFuture<T> f) {
         for (int i = 0; i < 400 && !f.isDone(); i++) {
             core.database().awaitQueued(5000);
@@ -206,8 +213,7 @@ class NexusFishingTest {
         assertTrue(service.endTournament());
         assertFalse(service.endTournament(), "already over");
         assertNull(service.tournament());
-        settle();
-        settle();
+        finishDelivery();
         assertTrue(service.store().claimPrizes(player.getUniqueId()).isEmpty(), "prize rows were claimed on delivery");
         assertTrue(service.store().claimPrizes(bob.getUniqueId()).isEmpty());
     }
@@ -227,6 +233,24 @@ class NexusFishingTest {
         assertEquals(1, won.size());
         assertEquals(1, won.get(0).rank());
         assertTrue(service.store().claimPrizes(player.getUniqueId()).isEmpty(), "second claim gets nothing");
+    }
+
+    @Test
+    void prizesSurviveAPlayerLeavingBeforeDelivery() throws Exception {
+        service.startTournament(Tournament.Scoring.COUNT, 10);
+        service.caught(player, service.fish().get("pike"), 80, 4.0);
+        settle();
+        player.disconnect();
+        server.getScheduler().performTicks(2);
+        service.endTournament();
+        finishDelivery();
+
+        // the claim runs while the player still looks reachable, but they are gone before the hand-out
+        service.deliverPrizes(player);
+        server.getScheduler().waitAsyncTasksFinished();
+        finishDelivery();
+
+        assertEquals(1, service.store().claimPrizes(player.getUniqueId()).size(), "the prize is still waiting");
     }
 
     @Test
