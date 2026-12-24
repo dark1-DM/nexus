@@ -121,6 +121,8 @@ public class NexusMenus extends JavaPlugin {
                     .playerOnly().executes(ctx -> {
                         if (ctx.size() >= 1 && ctx.arg(0).equalsIgnoreCase("modules")) {
                             new ModulesMenu(this).open(ctx.player());
+                        } else if (dashboardInstead(ctx.player())) {
+                            ctx.player().performCommand("nexus admin");
                         } else {
                             new AdminMenu(this).open(ctx.player());
                         }
@@ -140,6 +142,14 @@ public class NexusMenus extends JavaPlugin {
                     .executes(ctx -> controlCommand(ctx.player())));
         }
         nexus.modules().register(this, "menus", this::reload);
+    }
+
+    /**
+     * NexusAdmin's dashboard covers everything the small panel here shows (status, modules, reload, debug), so
+     * {@code /nexus menu} opens it when it is installed and the player may use it.
+     */
+    private boolean dashboardInstead(org.bukkit.entity.Player player) {
+        return getServer().getPluginManager().isPluginEnabled("NexusAdmin") && player.hasPermission("nexusadmin.use");
     }
 
     @Override
@@ -171,7 +181,10 @@ public class NexusMenus extends JavaPlugin {
 
     private void applySettings() {
         listener.configure(config.getLong("click-cooldown-ms", 150), null);
-        GuiContext.configure(menus.getSection("presets"), menus.getSection("menus"), nexus.sounds(), messages,
+        org.bukkit.configuration.ConfigurationSection presets = dev.nexus.menus.style.MenuTheme.resolve(
+                menus.getSection("presets"), menus.getSection("themes"), config.getString("theme", "nexus"),
+                menus.getSection("seasons"), config.getString("season", "none"), getLogger()::warning);
+        GuiContext.configure(presets, menus.getSection("menus"), nexus.sounds(), messages,
                 menus.getString("sounds.open", "menu-open"),
                 menus.getString("sounds.click", "click"),
                 menus.getString("sounds.error", "error"));

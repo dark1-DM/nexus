@@ -8,7 +8,7 @@ stable:
     - "#.......#"
     - "#.......#"
     - "b#######a"
-    - "<#SMH#C>"
+    - "<#SMH#C#>"
   items:
     '#': {preset: filler}
     'a': {preset: accent-purple}

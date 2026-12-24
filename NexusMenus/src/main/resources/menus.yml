@@ -17,6 +17,43 @@
 #  (left click); Nexus never requires right-click, shift-click or drag to use a menu.
 # ============================================================
 
+# Looks. Pick one with `theme:` in config.yml. A theme lists only what it changes: the presets, and inside them the
+# keys (material, name). The default look is the `presets:` section.
+themes:
+  nexus: {}
+  ocean:
+    accent-purple: {material: CYAN_STAINED_GLASS_PANE}
+    accent-blue: {material: LIGHT_BLUE_STAINED_GLASS_PANE}
+    back: {name: "<#5CE1E6>← Back"}
+    previous-page: {name: "<#5CE1E6>← Previous page"}
+    next-page: {name: "<#5CE1E6>Next page →"}
+  ember:
+    accent-purple: {material: ORANGE_STAINED_GLASS_PANE}
+    accent-blue: {material: RED_STAINED_GLASS_PANE}
+    back: {name: "<#FFB84D>← Back"}
+    previous-page: {name: "<#FF7A45>← Previous page"}
+    next-page: {name: "<#FF7A45>Next page →"}
+  graphite:
+    filler: {material: GRAY_STAINED_GLASS_PANE}
+    border: {material: LIGHT_GRAY_STAINED_GLASS_PANE}
+    accent-purple: {material: LIGHT_GRAY_STAINED_GLASS_PANE}
+    accent-blue: {material: WHITE_STAINED_GLASS_PANE}
+
+# Seasonal borders on top of the theme. Switch with `season:` in config.yml.
+seasons:
+  winter:
+    accent-purple: {material: WHITE_STAINED_GLASS_PANE}
+    accent-blue: {material: LIGHT_BLUE_STAINED_GLASS_PANE}
+  spring:
+    accent-purple: {material: PINK_STAINED_GLASS_PANE}
+    accent-blue: {material: LIME_STAINED_GLASS_PANE}
+  autumn:
+    accent-purple: {material: ORANGE_STAINED_GLASS_PANE}
+    accent-blue: {material: BROWN_STAINED_GLASS_PANE}
+  halloween:
+    accent-purple: {material: ORANGE_STAINED_GLASS_PANE}
+    accent-blue: {material: PURPLE_STAINED_GLASS_PANE}
+
 sounds:
   # Names from NexusCore config.yml "sounds" (or raw sound keys). "" for none.
   open: "menu-open"

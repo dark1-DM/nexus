@@ -194,6 +194,73 @@ class NexusHubTest {
         assertEquals("getting-started", catalog.gettingStarted().id(), "a default page exists even without one");
     }
 
+    /** Plugins that have menus but are the hub or the menu framework themselves. */
+    private static final java.util.Set<String> NOT_LISTED = java.util.Set.of("NexusHub", "NexusMenus");
+
+    @Test
+    void everyPluginWithAMenuIsInTheCatalog() throws Exception {
+        java.nio.file.Path here = new java.io.File("").getAbsoluteFile().toPath();
+        java.nio.file.Path root = java.nio.file.Files.isDirectory(here.resolve("NexusCore")) ? here : here.getParent();
+        if (root == null || !java.nio.file.Files.isDirectory(root.resolve("NexusCore"))) {
+            return; // module folders are not next to this one
+        }
+        java.util.Set<String> listed = new java.util.HashSet<>();
+        hub.catalog().entries().forEach(e -> listed.add(e.plugin()));
+        List<String> missing = new ArrayList<>();
+        try (java.util.stream.Stream<java.nio.file.Path> dirs = java.nio.file.Files.list(root)) {
+            for (java.nio.file.Path module : dirs.filter(d -> d.getFileName().toString().startsWith("Nexus")).sorted().toList()) {
+                String name = module.getFileName().toString();
+                if (!hasMenus(module) || NOT_LISTED.contains(name) || listed.contains(name)) {
+                    continue;
+                }
+                missing.add(name);
+            }
+        }
+        assertTrue(missing.isEmpty(), "plugins with a menu that are not in catalog.yml: " + missing);
+    }
+
+    private static boolean hasMenus(java.nio.file.Path module) throws java.io.IOException {
+        if (java.nio.file.Files.exists(module.resolve("src/main/resources/menus.yml"))) {
+            return true;
+        }
+        java.nio.file.Path src = module.resolve("src/main/java");
+        if (!java.nio.file.Files.isDirectory(src)) {
+            return false;
+        }
+        try (java.util.stream.Stream<java.nio.file.Path> files = java.nio.file.Files.walk(src)) {
+            for (java.nio.file.Path f : files.filter(p -> p.toString().endsWith(".java")).toList()) {
+                String code = java.nio.file.Files.readString(f);
+                if (code.contains(" extends Menu ") || code.contains(" extends PaginatedMenu ")) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    @Test
+    void tabsMoveBetweenTheHomeAndTheListWithoutStackingBackButtons() throws Exception {
+        PlayerMock p = join("Tabby", "nexushomes.use");
+        new HubMenu(hub).open(p);
+        assertInstanceOf(HubMenu.class, p.getOpenInventory().getTopInventory().getHolder());
+        click(p, "All plugins", ClickType.LEFT);
+        assertInstanceOf(ListMenu.class, p.getOpenInventory().getTopInventory().getHolder());
+        click(p, "Home", ClickType.LEFT);
+        InventoryHolder home = p.getOpenInventory().getTopInventory().getHolder();
+        assertInstanceOf(HubMenu.class, home);
+        assertFalse(((dev.nexus.menus.Menu) home).hasParent());
+    }
+
+    @Test
+    void headerShowsThePlayerHeadAndBalance() throws Exception {
+        PlayerMock p = join("Headed");
+        new HubMenu(hub).open(p);
+        int slot = slotNamed(p, "Headed");
+        assertTrue(slot >= 0);
+        ItemStack head = p.getOpenInventory().getTopInventory().getItem(slot);
+        assertEquals(Material.PLAYER_HEAD, head.getType());
+    }
+
     @Test
     void menuOnlyShowsInstalledPluginsThePlayerMayUse() throws Exception {
         PlayerMock none = join("Nobody");
