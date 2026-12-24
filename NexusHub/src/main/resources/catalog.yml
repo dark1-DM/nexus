@@ -1279,3 +1279,63 @@ entries:
     tips: []
     needs:
     - NexusRewards
+  votes:
+    plugin: NexusVotes
+    category: fun
+    icon: PAPER
+    name: Votes
+    summary: Vote for the server and collect rewards.
+    command: vote
+    permission: nexusvotes.use
+    what:
+    - Each vote on a server list pays a reward. Votes cast while you are offline wait in a queue until you join.
+    - Voting on consecutive days builds a streak that pays extra at fixed milestones.
+    how:
+    - "/vote opens the menu with the voting sites and your streak."
+    - "/vote links prints the sites in chat; /vote top shows the best voters of the month."
+    tips: []
+    needs: []
+  modpanel:
+    plugin: NexusPanels
+    category: staff
+    icon: IRON_BARS
+    name: Moderation panel
+    summary: Open reports and player lookup on one page.
+    command: modpanel
+    permission: nexuspanels.moderation
+    what:
+    - Open reports, a player search and the players online. Opening a player shows the record and the punishment buttons.
+    how:
+    - "/modpanel opens the page. Warning, muting and banning still need the NexusModeration permissions."
+    tips: []
+    needs:
+    - NexusModeration
+  econpanel:
+    plugin: NexusPanels
+    category: staff
+    icon: GOLD_BLOCK
+    name: Economy overview
+    summary: Money in circulation, flows and the richest players.
+    command: econpanel
+    permission: nexuspanels.economy
+    what:
+    - Total money in circulation, what came in and went out recently, and the richest players.
+    how:
+    - "/econpanel opens the page."
+    tips: []
+    needs:
+    - NexusEconomy
+  healthpanel:
+    plugin: NexusPanels
+    category: staff
+    icon: REDSTONE_LAMP
+    name: Server health
+    summary: Memory, TPS and plugin errors at a glance.
+    command: healthpanel
+    permission: nexuspanels.health
+    what:
+    - Memory use, TPS, uptime and, with NexusPluginManager installed, the plugins that logged errors.
+    how:
+    - "/healthpanel opens the page."
+    tips: []
+    needs: []

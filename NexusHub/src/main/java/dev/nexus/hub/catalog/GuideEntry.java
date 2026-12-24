@@ -25,4 +25,26 @@ public record GuideEntry(String id, String plugin, String category, Material ico
     public boolean hasCommand() {
         return !command.isBlank();
     }
+
+    /** The texts a search looks through: name, summary, plugin, command, category name and the guide. */
+    public String[] searchFields(String categoryName) {
+        List<String> fields = new java.util.ArrayList<>(List.of(name, summary, plugin, command, categoryName));
+        fields.addAll(what);
+        fields.addAll(how);
+        return fields.toArray(String[]::new);
+    }
+
+    /** True when every word of {@code query} appears in {@link #searchFields}, ignoring case. */
+    public boolean matches(String query, String categoryName) {
+        StringBuilder all = new StringBuilder();
+        for (String f : searchFields(categoryName)) {
+            all.append(' ').append(f.toLowerCase(java.util.Locale.ROOT));
+        }
+        for (String word : query.toLowerCase(java.util.Locale.ROOT).split("\\s+")) {
+            if (!word.isEmpty() && !all.toString().contains(word)) {
+                return false;
+            }
+        }
+        return true;
+    }
 }

@@ -25,6 +25,18 @@ guide:
     tips: "Good to know"
     needs: "Requires"
 
+search:
+  prompt: "<prefix><gray>Type what to search for (or <white>cancel</white>):"
+  header: "<prefix><gray>Results for <white><query></white> (<white><count></white>):"
+  none: "<prefix><#FF5C7A>Nothing matches <white><query></white>."
+
+entry:
+  auto:
+    command: "Opens with /<command>."
+    permission: "Permission: <permission>."
+    nothing: "Nothing special to know."
+    needs-nothing: "No other plugin is needed."
+
 command:
   reloaded:
     - "<prefix><#5CE1A0>NexusHub reloaded in <ms>ms (<count> catalog entries)."
@@ -45,6 +57,9 @@ commands:
     list:
       usage: "/<label> list"
       description: "list the plugins you can use"
+    search:
+      usage: "/<label> search <text>"
+      description: "find a plugin or panel"
     npc:
       usage: "/<label> npc"
       description: "put a menu NPC where you stand"
