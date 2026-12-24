@@ -127,6 +127,9 @@ public final class RolesCommand {
                     && !dev.nexus.permissions.menu.RoleSupport.mayHandOut(plugin, ctx.sender(), role)) {
                 return;
             }
+            if (!give && !dev.nexus.permissions.menu.RoleSupport.mayDrop(plugin, ctx.sender(), role)) {
+                return;
+            }
             PermNode node = PermNode.parent(role);
             CompletableFuture<Result> future = give ? plugin.manager().setUserNode(id.get(), node)
                     : plugin.manager().unsetUserNode(id.get(), node);

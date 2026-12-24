@@ -389,6 +389,7 @@ roles:
   escalation-sensitive: "<prefix><#FF5C7A><white><node></white> controls permissions themselves, so only operators and holders of <white>nexusperms.admin</white> can allow it."
   escalation-unset: "<prefix><#FF5C7A>You can't take away the denial of <white><node></white>: that could allow it again, and you don't have it yourself. Ask someone with <white>nexusperms.admin</white>."
   escalation-role: "<prefix><#FF5C7A>You can't hand out the role <white><role></white> because it allows permissions you don't have: <white><nodes></white>."
+  escalation-drop: "<prefix><#FF5C7A>You can't take away or delete the role <white><role></white>: it denies permissions you don't have yourself, so removing it would allow them again: <white><nodes></white>."
   escalation-weight: "<prefix><#FF5C7A>You can't use the weight <white><weight></white>. A group can only be created, changed or moved up to the weight of your own strongest group (<white><limit></white>), because a heavier one could override the denials set there."
   escalation-template: "<prefix><#FF5C7A>The template <white><template></white> contains permissions you can't hand out: <white><nodes></white>. Nothing was created."
   created: "<prefix><#5CE1A0>Created the role <white><role></white><template>."

@@ -134,6 +134,9 @@ public final class RoleMenu extends Menu {
             PermsMenus.report(plugin, click.player(), dev.nexus.permissions.PermissionsManager.Result.IN_USE);
             return;
         }
+        if (!RoleSupport.mayDrop(plugin, click.player(), role)) {
+            return;
+        }
         ConfirmMenu.builder(plugin)
                 .question(plugin.messages().file().getString("confirm-roles.delete", "Delete the role <role>?"))
                 .placeholders(Placeholders.of("role", role))
