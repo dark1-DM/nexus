@@ -41,6 +41,7 @@ This file is the summary. The per-stage notes with every detail, test result and
 - NexusCore: system accounts of Bank, Contracts, Towns and Duels were cleaned up on a balance read that is not reliable for an account that does not exist yet. The cleanup now runs once and is recorded in `once_guard`.
 - NexusCore money journal: leases and conditional state changes, so several servers on one database cannot settle the same intent twice.
 - Cookbooks did nothing on a right click in the air (NexusCooking); dungeon rooms never woke up in a shifted instance layout; a killed boss could return after a crash (NexusDungeons, NexusBosses).
+- NexusTowns: buying a plot right after the price was set could be refused as already owned, because the sale row was still being written. The purchase now waits for pending saves. A reload that overlapped a money move could also set the cached plots and treasury back to older rows.
 - `keep_inventory` game rule in the `void` instance template is now spelled the way Paper 26 reads it.
 
 ### Security
