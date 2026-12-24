@@ -302,4 +302,20 @@ class NexusCookingTest {
         assertEquals(3, service.rankOfIngredient(berry));
         assertEquals(0, service.rankOfIngredient(new ItemStack(Material.SWEET_BERRIES)));
     }
+
+    @Test
+    void tickDropsExpiredBuffsAndFinishedCooldowns() {
+        long now = System.currentTimeMillis();
+        java.util.UUID idle = java.util.UUID.randomUUID();
+        service.buffs.put(idle, new java.util.ArrayList<>(List.of(new CookingService.ActiveBuff("hearty_stew", now - 1))));
+        service.lastBuff.put(idle, 0L);
+        java.util.UUID active = java.util.UUID.randomUUID();
+        service.buffs.put(active, new java.util.ArrayList<>(List.of(new CookingService.ActiveBuff("hearty_stew", now + 60_000))));
+        service.lastBuff.put(active, now);
+        service.tick();
+        assertFalse(service.buffs.containsKey(idle));
+        assertFalse(service.lastBuff.containsKey(idle));
+        assertEquals(1, service.buffs.get(active).size());
+        assertTrue(service.lastBuff.containsKey(active), "the cooldown still runs");
+    }
 }
