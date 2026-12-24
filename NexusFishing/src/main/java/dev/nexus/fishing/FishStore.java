@@ -150,8 +150,8 @@ public final class FishStore {
     }
 
     /** Closes the tournament and writes the prize rows in one transaction. False when somebody else closed it first. */
-    public boolean finish(long tournament, List<UUID> ranked) throws SQLException {
-        return db.transaction(c -> {
+    public CompletableFuture<Boolean> finish(long tournament, List<UUID> ranked) {
+        return db.transactionAsync(c -> {
             try (PreparedStatement ps = c.prepareStatement("UPDATE " + tournaments + " SET status = 'ENDED' WHERE id = ? AND status = 'ACTIVE'")) {
                 ps.setLong(1, tournament);
                 if (ps.executeUpdate() == 0) {
@@ -171,6 +171,18 @@ public final class FishStore {
     }
 
     public record Prize(long tournament, int rank) {
+    }
+
+    /** Marks claimed prizes as unclaimed again, for a player who left before they could be handed out. */
+    public CompletableFuture<Void> releasePrizes(UUID player, List<Prize> won) {
+        return db.runAsync(c -> {
+            try (PreparedStatement ps = c.prepareStatement("UPDATE " + prizes + " SET claimed = 0 WHERE tournament = ? AND player = ?")) {
+                for (Prize p : won) {
+                    DatabaseService.bind(ps, p.tournament(), player.toString());
+                    ps.executeUpdate();
+                }
+            }
+        });
     }
 
     /** Takes every unclaimed prize of the player; each row is flipped to claimed before it is returned, so a prize is handed out once. */

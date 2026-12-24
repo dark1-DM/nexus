@@ -396,15 +396,20 @@ public final class FishService {
         for (var e : t.standings()) {
             ranked.add(e.getKey());
         }
-        try {
-            if (!store.finish(t.id, ranked)) {
-                return false;
+        store.finish(t.id, ranked).whenComplete((closed, error) -> Bukkit.getScheduler().runTask(plugin, () -> {
+            if (error != null) {
+                plugin.getLogger().log(Level.WARNING, "Could not close the tournament", error);
+                if (tournament == null) {
+                    tournament = t; // try again on the next tick
+                }
+            } else if (closed) {
+                announceEnd(ranked);
             }
-        } catch (SQLException e) {
-            plugin.getLogger().log(Level.WARNING, "Could not close the tournament", e);
-            tournament = t;
-            return false;
-        }
+        }));
+        return true;
+    }
+
+    private void announceEnd(List<UUID> ranked) {
         String winner = ranked.isEmpty() ? "nobody" : String.valueOf(Bukkit.getOfflinePlayer(ranked.get(0)).getName());
         messages.broadcast("tournament.ended", Placeholders.of("winner", winner));
         for (UUID u : ranked) {
@@ -413,7 +418,6 @@ public final class FishService {
                 deliverPrizes(p);
             }
         }
-        return true;
     }
 
     /** Gives any unclaimed tournament prizes. Safe to call at any time: each prize row is claimed once. */
@@ -432,12 +436,16 @@ public final class FishService {
             }
             Bukkit.getScheduler().runTask(plugin, () -> {
                 Player online = Bukkit.getPlayer(id);
+                if (online == null) {
+                    store.releasePrizes(id, won); // left before delivery: give them on the next join
+                    return;
+                }
                 for (FishStore.Prize prize : won) {
                     ConfigurationSection s = prizeConfig == null ? null : prizeConfig.getConfigurationSection(String.valueOf(prize.rank()));
                     if (s == null && prizeConfig != null) {
                         s = prizeConfig.getConfigurationSection("other");
                     }
-                    if (s != null && online != null) {
+                    if (s != null) {
                         RewardBundle.parse(s, plugin.getLogger()).give(nexus, online, RewardBundle.Overflow.DROP, Placeholders.of("rank", prize.rank()));
                         messages.send(online, "tournament.prize", Placeholders.of("rank", prize.rank()));
                     }

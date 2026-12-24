@@ -1,5 +1,10 @@
 # Changelog
 
+## Tournament prizes, forge counter and two flaky tests
+
+- NexusFishing: a player who left before a tournament prize was handed out lost it; the prize now waits for their next join. Ending a tournament no longer writes to the database on the main thread.
+- NexusForge: a late load of the failed-upgrade counter could overwrite a newer count.
+
 ## NexusPermissions: taking a denial away needs the permission too
 
 - In the roles panel, clearing a denied permission (the third click of the picker) is now checked like allowing it. Before,
