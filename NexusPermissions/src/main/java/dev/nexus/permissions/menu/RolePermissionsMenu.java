@@ -111,6 +111,12 @@ public final class RolePermissionsMenu extends PaginatedMenu {
             change = plugin.manager().setGroupNode(role, PermNode.of(key, false));
             state = "deny";
         } else {
+            // Taking a denial away can hand the permission out again (a parent role may allow it), so it is checked like an allow.
+            RoleGuard.Reason refused = plugin.roleGuard().check(p, PermNode.of(key, true));
+            if (refused != null) {
+                plugin.messages().send(p, "roles.escalation-unset", Placeholders.of("node", key));
+                return;
+            }
             change = plugin.manager().unsetGroupNode(role, current.get());
             state = "unset";
         }

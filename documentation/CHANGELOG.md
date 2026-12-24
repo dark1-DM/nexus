@@ -1,5 +1,27 @@
 # Changelog
 
+## Generator wait after a failed build
+
+- NexusStructures: a generator build that fails (for example the template could not be saved) no longer starts the player's wait before the next request. A build that works still does.
+
+## Building generators, first slice
+
+- NexusStructures: `/structure generate` builds houses, towers and walls from a few settings (size, floors, roof, gate, eight block palettes), with a menu to change the settings, outline the footprint, save or build. `/structure generators` lists them. Designs are saved as ordinary templates (`gen_<type>_<hash>`) and placed by the existing sliced, journalled engine, so undo, rotation, mirroring and claim checks apply. Computation and file writes run off the main thread.
+- New permission `nexusstructures.generate` (default op), config section `generators` (enabled, max-volume, cooldown-seconds), admin panel tile, `GeneratorService` in the services manager for other plugins to register generators.
+- 18 new tests (35 in the module). Not run on a real server; see `NexusStructures.md`.
+
+## Preset rollback and reloads
+
+- NexusMenus: rolling back a preset puts back the value the editor actually replaced, so a value the owner changed between the preview and applying it is no longer lost. A preset or a rollback reloads each plugin once instead of once per value (`ConfigEditor.batch`).
+
+## Configuration presets and the Control Center
+
+- NexusMenus: `/nexus control` opens a Control Center (settings, presets, roll back, menu layouts). Presets Casual,
+  Standard and Hardcore ship with it; owners add their own in `plugins/NexusMenus/presets/`. Applying a preset shows a
+  preview first, keeps values the owner changed unless told to replace them, goes through the same validation and backups
+  as a single edit, and can be rolled back (`preset-history.yml`). Same permission, `nexus.menus.config`. Nothing is
+  changed in existing configs until a preset is applied and confirmed.
+
 ## Configuration Studio, first slice
 
 - NexusMenus: `/nexus config [plugin]` edits selected settings of NexusHomes, NexusWarps, NexusClaims and NexusRewards in game.
@@ -7,6 +29,35 @@
   backed up to `plugins/NexusMenus/config-backups/` and reloaded; the previous file is restored if the plugin can't load the
   result. Undo and redo. New permission `nexus.menus.config` (default op). Plugins can ship a `settings.yml` to add their own
   settings. See `CONFIG-STUDIO.md` for what is not built yet.
+
+## NexusPermissions: the other ways of taking a group away are guarded
+
+- `parent set`, promote, demote, `/roles remove` and the role members menu now need the same permissions as removing a group with `parent remove`.
+
+## NexusPermissions: taking away a role that denies something
+
+- Deleting a role, or taking it away from a role (`/perms`, the `/perms` editor, the roles panel), now needs every permission that role denies, inherited denials included. Taking the role away lifts those denials, which already counted as allowing. Operators, `nexusperms.admin` holders and the console are not limited, and the switch `roles.escalation-guard` still turns it off. New message `roles.escalation-drop`.
+
+## NexusPermissions: `/perms` and its editor follow the escalation guard
+
+- `/perms` (group and user permissions, parents, track promotions, weights, `creategroup`), the `/perms` editor and the
+  weight and template steps of `/roles` now apply the same checks as the roles panel to anyone who is not an operator, a
+  `nexusperms.admin` holder or the console. Weights stay at or under the editor's own strongest group. `/perms import`
+  needs `nexusperms.admin`. Config key `roles.escalation-guard` still switches it all off. New message
+  `roles.escalation-weight`. Servers that handed `nexusperms.command.group` or `.user` to non-administrators will see
+  refusals after updating.
+- Handing out a group now looks at every loaded world, not only one named `world`.
+
+## Tournament prizes, forge counter and two flaky tests
+
+- NexusFishing: a player who left before a tournament prize was handed out lost it; the prize now waits for their next join. Ending a tournament no longer writes to the database on the main thread.
+- NexusForge: a late load of the failed-upgrade counter could overwrite a newer count.
+
+## NexusPermissions: taking a denial away needs the permission too
+
+- In the roles panel, clearing a denied permission (the third click of the picker) is now checked like allowing it. Before,
+  an editor could remove a denial that a parent role's allow was being held back by and so grant the permission. Operators and
+  `nexusperms.admin` holders are not limited. New message `roles.escalation-unset`.
 
 ## NexusPermissions: escalation guard for the roles panel
 

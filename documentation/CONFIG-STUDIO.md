@@ -32,6 +32,46 @@ Settings available now (the menu always shows the real list):
 | NexusClaims | chunk limit, claim limit, price per chunk, refund, claim block price, upkeep on/off, upkeep per chunk and day, free chunks, grace days |
 | NexusRewards | checklist menu, streak minimum, bonus per day and cap, join notice, minimum playtime, daily claims per address |
 
+## Control Center and presets
+
+`/nexus control` is the one entry point: **Settings** (the editor above), **Presets**, **Roll back last preset** and
+**Menu layouts** (GUI Studio). It needs the same permission, `nexus.menus.config`.
+
+A preset is a named group of setting values. Three ship with NexusMenus:
+
+| Preset | Idea |
+|---|---|
+| Casual | roomy limits, free and quick teleports, cheap land with a full refund, no upkeep |
+| Standard | the values Nexus ships with, to go back to the recommended setup |
+| Hardcore | tight limits, teleports that cost money and time, expensive land with upkeep |
+
+Picking a preset shows a preview first: every setting it lists, the value now and the value it would set. Settings the
+owner changed from the default are marked. Nothing is written until a button is confirmed:
+
+- **Apply, keep my values** changes only settings that still have their default value. Values the owner set stay.
+- **Apply and replace my values** (shown only when there are such values) replaces them too and says how many.
+- Settings of plugins that are not installed, and values the setting does not allow, are listed as skipped and never
+  written.
+
+Every value goes through the same checks, backups and reloads as a single edit. What a preset replaced is remembered in
+`plugins/NexusMenus/preset-history.yml` (last 10 applications, setting names and old values only). **Roll back last
+preset** puts those values back, including ones the owner had set. If a write fails halfway, the changes made so far stay
+recorded and can be rolled back.
+
+Owners can add presets as files in `plugins/NexusMenus/presets/<name>.yml`; a file with a shipped name replaces that
+preset. Names use a-z, 0-9, `-` and `_`.
+
+```yaml
+name: "Friendly survival"
+description: "Shown under the name in the menu."
+settings:
+  - { plugin: NexusHomes, key: homes.default-limit, value: 4 }
+  - { plugin: NexusClaims, key: upkeep.enabled, value: false }
+```
+
+Files with YAML errors, without a name or without settings are skipped with a console warning. A unit test checks every
+shipped preset against the shipped definitions and the plugins' `config.yml`, and that Standard equals the defaults.
+
 ## What happens when you change a value
 
 1. The value is checked against the setting's definition.
@@ -79,8 +119,12 @@ A unit test checks every shipped definition against the real `config.yml` of its
 - Only plain values: switches, numbers, text and a fixed choice. Lists, maps, materials, sounds and permissions need their
   own pickers and are not editable yet.
 - Definitions have no declared dependencies or conflicts between settings. The `effect` text carries that information.
-- No presets, per-world or per-role values, import or export, comparison, or category reset. Backups can be undone one by
-  one but are not browsable.
+- Presets only set values of settings that have a definition, so they cover the same four plugins. No per-world or
+  per-role values, import or export of presets, comparison, or category reset. Backups can be undone one by one but are
+  not browsable. Rollback undoes the last preset only, newest first.
 - Settings are changed for this server only. Nothing is synchronised to other servers of a network.
 - Tested with MockBukkit only: no live Paper server and no Bedrock client. The Bedrock form fallback of NexusMenus covers
   the menus in theory; it was not tried with these.
+
+Undo replaces the whole file, including edits made by hand since the last change here. What it replaces is kept as
+`config-backups/<Plugin>/<file>.undone.<time>.yml` (newest 20).

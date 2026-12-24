@@ -70,6 +70,9 @@ public final class RoleTemplatesMenu extends PaginatedMenu {
                 RoleSupport.refuseTemplate(plugin, p, picked.name(), refused);
                 return false;
             }
+            if (!RoleSupport.mayWeigh(plugin, p, null, picked == null ? 0 : picked.weight())) {
+                return false;
+            }
             var future = RoleTemplates.create(plugin.manager(), name, picked);
             RoleSupport.apply(plugin, p, future, "role.create", name, picked == null ? "blank" : "template " + picked.id(), () -> {
                 if (plugin.manager().group(name).isPresent()) {

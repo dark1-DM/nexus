@@ -78,3 +78,86 @@ template:
       - "<gray>Points of interest: <white><pois>"
   confirm:
     delete: "Delete template <id>?"
+
+generator:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>STRUCTURES</bold></gradient> <dark_gray>› <gray>Building generator"
+  permission: "nexusstructures.generate"
+  layout:
+    - "a#######b"
+    - "#t#ppppp#"
+    - "#########"
+    - "#i#r#m#v#"
+    - "B##s#o##C"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+    'r':
+      action: rotate
+      material: COMPASS
+      name: "<#4F8CFF>Turn: <white><rotation> degrees"
+      lore:
+        - "<gray>Click to turn the building by 90 degrees."
+    'm':
+      action: mirror
+      material: SHEARS
+      name: "<#4F8CFF>Mirror: <white><mirror>"
+      lore:
+        - "<gray>Click to cycle: none, east-west, north-south, both."
+    'v':
+      action: preview
+      material: SPYGLASS
+      name: "<#4F8CFF>Show footprint"
+      lore:
+        - "<gray>Outlines the area with particles"
+        - "<gray>at your feet for <seconds> seconds."
+    's':
+      action: save
+      material: WRITABLE_BOOK
+      name: "<#4F8CFF>Save as template"
+      permission: nexusstructures.generate
+      lore:
+        - "<gray>Makes the template without placing it."
+        - "<gray>Place it later with <white>/structure place<gray>."
+    'o':
+      action: build
+      material: LIME_DYE
+      name: "<#5CE1A0>Build here"
+      permission: nexusstructures.place
+      lore:
+        - "<gray>Builds the structure centred on you."
+        - "<gray>Undo it with <white>/structure undo<gray>."
+        - "<gray>Turn: <white><rotation> <dark_gray>| <gray>Mirror: <white><mirror>"
+  type-item:
+    name: "<#9d8cff><bold><name>"
+    lore:
+      - "<gray><description>"
+      - ""
+      - "<gray>Click for the next type, right click for the last."
+      - "<dark_gray><count> types"
+  number-item:
+    name: "<#4F8CFF><label>: <white><value>"
+    lore:
+      - "<gray>Allowed: <white><range>"
+      - ""
+      - "<gray>Left click: more. Right click: less."
+      - "<gray>Shift: five steps at a time."
+  choice-item:
+    name: "<#4F8CFF><label>: <white><value>"
+    lore:
+      - "<gray>Choices: <white><range>"
+      - ""
+      - "<gray>Left click: next. Right click: last."
+  info-item:
+    name: "<#9d8cff><bold><name>"
+    lore:
+      - "<gray>Size: <white><size>"
+      - "<gray>Blocks: <white><volume> <dark_gray>(limit <limit>)"
+  problem-item:
+    material: BARRIER
+    name: "<#FFB84D>This design cannot be built"
+    lore:
+      - "<white><problem>"
+      - "<gray>Size: <white><size>"
