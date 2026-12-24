@@ -269,6 +269,15 @@ public final class ConfigEditor {
                 plugin.getLogger().log(Level.SEVERE, "Could not restore " + target, e);
             }
             live.reload();
+            // The backup taken for this change is identical to the restored file; left in place it would make "undo" do nothing.
+            Path stale = latestBackup(setting.plugin(), setting.file());
+            try {
+                if (stale != null) {
+                    Files.deleteIfExists(stale);
+                }
+            } catch (IOException e) {
+                plugin.getLogger().log(Level.WARNING, "Could not remove the backup " + stale, e);
+            }
             return new Outcome(Status.FAILED, setting.plugin() + " could not load the new file, the previous one was put back", setting, null, null);
         }
         if (setting.apply() == Setting.Apply.RELOAD) {
