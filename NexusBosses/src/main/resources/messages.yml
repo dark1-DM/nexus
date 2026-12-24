@@ -61,3 +61,30 @@ verdict:
   TOO_LITTLE_SHARE: "<#FFB84D>Too small a share of the damage"
   TOO_LITTLE_PRESENCE: "<#FFB84D>Not enough time in the arena"
   INACTIVE: "<#FFB84D>No recent hit when it died"
+
+commands:
+  boss:
+    list:
+      usage: "/<label> list"
+      description: "list all bosses and their status"
+    info:
+      usage: "/<label> info <boss>"
+      description: "show a boss's details and kill count"
+    rank:
+      usage: "/<label> rank [boss]"
+      description: "show the damage ranking of a running fight"
+    spawn:
+      usage: "/<label> spawn <boss>"
+      description: "spawn a boss where you stand"
+    schedule:
+      usage: "/<label> schedule <boss> <minutes>"
+      description: "spawn a boss in a number of minutes"
+    setspawn:
+      usage: "/<label> setspawn <boss>"
+      description: "set the spawn point of a boss to your position"
+    kill:
+      usage: "/<label> kill <fight>"
+      description: "end a running boss fight"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the boss definitions"

@@ -41,3 +41,42 @@ error:
 log-empty: "<prefix><gray>No forge history for <white><player><gray>."
 log-line: "<gray><action> <white><item> <dark_gray>| <gray><from> to <to> <dark_gray>| <gray><outcome> (<chance>%)"
 reloaded: "<prefix><gray>Reloaded."
+
+commands:
+  forge:
+    menu:
+      usage: "/<label> menu"
+      description: "open the forge"
+    info:
+      usage: "/<label> info"
+      description: "show the forge state of your held item"
+    upgrade:
+      usage: "/<label> upgrade [protect]"
+      description: "upgrade the item in your hand"
+    reforge:
+      usage: "/<label> reforge"
+      description: "reroll the modifiers of your held item"
+    socket:
+      usage: "/<label> socket"
+      description: "add a socket to your held item"
+    extract:
+      usage: "/<label> extract"
+      description: "take a gem out of your held item"
+    repair:
+      usage: "/<label> repair"
+      description: "repair your held item"
+    salvage:
+      usage: "/<label> salvage [confirm]"
+      description: "break the held item down into materials"
+    gem:
+      usage: "/<label> gem <player> <gem> [amount]"
+      description: "give a gem"
+    charm:
+      usage: "/<label> charm <player> <charm>"
+      description: "give a charm"
+    log:
+      usage: "/<label> log <player>"
+      description: "show a player's recent forge actions"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the forge config"

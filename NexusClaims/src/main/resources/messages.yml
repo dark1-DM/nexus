@@ -283,6 +283,9 @@ commands:
     reload:
       usage: "/<label> reload"
       description: "reload NexusClaims"
+    shop:
+      usage: "/<label> shop"
+      description: "open the claim shop"
   claims:
     help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusClaims</bold></gradient> <dark_gray>- /claims"
   unclaim:

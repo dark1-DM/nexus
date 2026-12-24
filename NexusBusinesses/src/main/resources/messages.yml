@@ -42,3 +42,48 @@ error:
   bank-cap: "<prefix><#FF5C7A>The account is at its limit."
   failed: "<prefix><#FF5C7A>That did not work."
   no-player: "<prefix><#FF5C7A>That player is not online."
+
+commands:
+  business:
+    list:
+      usage: "/<label> list"
+      description: "open the list of businesses"
+    info:
+      usage: "/<label> info [business]"
+      description: "show a business and its employees"
+    create:
+      usage: "/<label> create <name>"
+      description: "found a business"
+    invite:
+      usage: "/<label> invite <player>"
+      description: "invite a player to your business"
+    join:
+      usage: "/<label> join [business]"
+      description: "accept an invite or join an open business"
+    leave:
+      usage: "/<label> leave"
+      description: "leave your business"
+    fire:
+      usage: "/<label> fire <employee>"
+      description: "remove an employee"
+    salary:
+      usage: "/<label> salary <employee> <amount>"
+      description: "set an employee's pay per payroll"
+    hiring:
+      usage: "/<label> hiring <on"
+      description: "off>|open or close your business for applications"
+    fund:
+      usage: "/<label> fund <amount>"
+      description: "pay money into the business account"
+    withdraw:
+      usage: "/<label> withdraw <amount>"
+      description: "take money from the business account"
+    rename:
+      usage: "/<label> rename <name>"
+      description: "rename your business"
+    disband:
+      usage: "/<label> disband [confirm]"
+      description: "close your business for good"
+    payroll:
+      usage: "/<label> payroll"
+      description: "run the payroll now"

@@ -4,6 +4,11 @@ prefix: "<gradient:#7F5AF0:#4F8CFF><bold>BANK</bold></gradient> <dark_gray>»</d
 balance: "<prefix><gray>Your bank balance is <#5CE1A0><amount>"
 received: "<prefix><white><player> <gray>sent you <#5CE1A0><amount> <gray>in your bank."
 
+prompt:
+  amount-deposit: "<prefix><gray>Type the amount to deposit <dark_gray>(or <white>all</white>, or <white>cancel</white>)"
+  amount-withdraw: "<prefix><gray>Type the amount to withdraw <dark_gray>(or <white>all</white>, or <white>cancel</white>)"
+  send: "<prefix><gray>Type the amount to send to <white><player></white> <dark_gray>(or <white>cancel</white>)"
+
 done:
   deposited: "<prefix><gray>Deposited <#5CE1A0><amount><gray>."
   withdrawn: "<prefix><gray>Withdrew <#5CE1A0><amount><gray>."

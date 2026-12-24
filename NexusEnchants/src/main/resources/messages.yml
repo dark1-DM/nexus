@@ -25,3 +25,24 @@ error:
   bad-level: "<prefix><#FFB84D>That level is not allowed (maximum <max>)."
   no-item-stack: "<prefix><#FFB84D>Put one item in your hand, not a stack."
   unknown-result: "<prefix><#FF5C7A>That did not work."
+
+commands:
+  enchants:
+    list:
+      usage: "/<label> list"
+      description: "browse all custom enchantments"
+    info:
+      usage: "/<label> info <enchant>"
+      description: "show what an enchantment does"
+    give:
+      usage: "/<label> give <player> <enchant> [level]"
+      description: "give an enchantment book"
+    apply:
+      usage: "/<label> apply <enchant>"
+      description: "apply an enchantment to the item in your hand"
+    remove:
+      usage: "/<label> remove <enchant>"
+      description: "remove an enchantment from the item in your hand"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the enchantment catalog"

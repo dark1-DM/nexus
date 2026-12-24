@@ -123,6 +123,7 @@ public final class MenuListener implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         lastClick.remove(event.getPlayer().getUniqueId());
+        PanelTrail.clear(event.getPlayer());
     }
 
     /** Closes menus belonging to a plugin that is being disabled so no stale GUI stays open. */

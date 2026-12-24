@@ -432,6 +432,8 @@ Discord commands (`!status`, `!profile`...) are limited by Discord roles in conf
 | `nexusadmin.section.rewards` | op | Open the rewards section. |
 | `nexusadmin.section.store` | op | The Coin store tile of the dashboard. |
 | `nexusadmin.section.roles` | op | The Roles tile of the dashboard. |
+| `nexusadmin.section.pluginmanager` | op | The Plugin manager tile of the dashboard. |
+| `nexusadmin.section.studio` | op | The Menu studio tile of the dashboard. |
 | `nexusadmin.plugins` | op | See which Nexus plugins are installed and running. |
 | `nexusadmin.plugins.reload` | op | Reload one Nexus plugin from the plugin list (logged). |
 | `nexusadmin.integrations` | op | See the status of integrations (Vault, LuckPerms, DiscordSRV, ...). |

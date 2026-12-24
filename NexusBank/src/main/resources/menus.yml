@@ -1,4 +1,5 @@
-# NexusBank menus. Actions: dep1 dep2 dep3 depall wd1 wd2 wd3 wdall history
+# NexusBank menus. Actions: dep1 dep2 dep3 depall wd1 wd2 wd3 wdall dep-custom wd-custom send history
+# Placeholders: <bank> <wallet> <a1> <a2> <a3> <interest> (one day's interest at the current balance) <rate> (percent per day)
 bank:
   title: "<gradient:#7F5AF0:#4F8CFF><bold>BANK</bold></gradient> <dark_gray>› <gray>Savings"
   permission: "nexusbank.use"
@@ -6,7 +7,7 @@ bank:
     - "a#######b"
     - "#1#2#3#A#"
     - "#4#5#6#B#"
-    - "#######H#"
+    - "I#D#W#S#H"
     - "b###C###a"
   items:
     '#': {preset: filler}
@@ -22,6 +23,10 @@ bank:
     'A': {material: EMERALD_BLOCK, name: "<#5CE1A0><bold>Deposit everything", lore: ["<gray>Wallet: <white><wallet>"], action: depall}
     'B': {material: REDSTONE_BLOCK, name: "<#FFB84D><bold>Withdraw everything", lore: ["<gray>Bank: <white><bank>"], action: wdall}
     'H': {material: BOOK, name: "<#9d8cff><bold>History", action: history}
+    'D': {material: LIME_CONCRETE, name: "<#5CE1A0><bold>Deposit amount", lore: ["<gray>Type any amount in chat,", "<gray>such as 2500, 1.5k or all."], action: dep-custom}
+    'W': {material: ORANGE_CONCRETE, name: "<#FFB84D><bold>Withdraw amount", lore: ["<gray>Type any amount in chat,", "<gray>such as 2500, 1.5k or all."], action: wd-custom}
+    'S': {material: PLAYER_HEAD, name: "<#4F8CFF><bold>Send to a player", lore: ["<gray>Moves bank money straight", "<gray>into their account."], action: send}
+    'I': {material: CLOCK, name: "<#9d8cff><bold>Daily interest", lore: ["<gray>Pays about <white><interest></white> a day", "<gray>(<white><rate>%</white> of your balance).", "<gray>Paid once per day at 00:00 UTC."]}
   balance-item:
     material: GOLD_INGOT
     name: "<#FFB84D><bold>Bank: <bank>"
@@ -52,3 +57,30 @@ history:
   empty-item:
     material: STRUCTURE_VOID
     name: "<gray>No history yet"
+
+# Online players to send money to. Click a head, then type the amount in chat.
+players:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>BANK</bold></gradient> <dark_gray>› <gray>Send to"
+  permission: "nexusbank.use"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<##BC###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+  player-item:
+    material: PLAYER_HEAD
+    name: "<#4F8CFF><bold><target>"
+    lore: ["<gray>Click to send money."]
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Nobody else is online"

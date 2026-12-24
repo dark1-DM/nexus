@@ -40,6 +40,7 @@ import java.util.concurrent.TimeUnit;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -579,5 +580,23 @@ class NexusJobsTest {
         plugin.settingsFile().set("jobsreborn.mode", "force");
         plugin.jobs().detectJobsReborn();
         assertFalse(plugin.jobs().handedOver());
+    }
+
+    @Test
+    void jobsMenuFilterAndOrder() throws Exception {
+        PlayerMock p = join("Filter");
+        assertEquals(JobService.ChangeResult.OK, plugin.jobs().join(p, job("miner"), true));
+        new JobsMenu(plugin, p).open(p);
+        int all = plugin.catalog().all().size();
+        assertTrue(all > 1);
+        assertNotNull(find(p, "Showing: all jobs"));
+        click(p, "Showing:", ClickType.LEFT);
+        assertNotNull(find(p, "Showing: your jobs"));
+        assertNotNull(find(p, "Miner"));
+        assertNull(find(p, "Hunter"), "jobs you don't work as are hidden");
+        click(p, "Showing:", ClickType.LEFT);
+        assertNotNull(find(p, "Hunter"));
+        click(p, "Order:", ClickType.LEFT);
+        assertNotNull(find(p, "Order: highest level first"));
     }
 }

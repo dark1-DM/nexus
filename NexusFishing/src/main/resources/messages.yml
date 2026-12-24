@@ -47,3 +47,33 @@ tournament:
 give:
   ok: "<prefix><gray>Gave <white><player> <gray>the item."
   unknown: "<prefix><#FFB84D>Unknown kind or id."
+
+commands:
+  fishing:
+    log:
+      usage: "/<label> log"
+      description: "open your fishing log"
+    records:
+      usage: "/<label> records"
+      description: "show your best catches"
+    bait:
+      usage: "/<label> bait"
+      description: "list the bait types"
+    sell:
+      usage: "/<label> sell"
+      description: "sell your catch"
+    tournament:
+      usage: "/<label> tournament"
+      description: "show the running tournament"
+    start:
+      usage: "/<label> start <count"
+      description: "weight|biggest|points> [minutes]|start a fishing tournament"
+    stop:
+      usage: "/<label> stop"
+      description: "end the tournament"
+    give:
+      usage: "/<label> give <player> <bait"
+      description: "rod|item> <id> [amount]|give a fishing item"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the fishing config"

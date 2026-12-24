@@ -16,7 +16,7 @@ JARs; install the ones you want. Each has a guide in [documentation](documentati
 | Progression | NexusOrigins, NexusSkills, NexusJobs, NexusClasses, NexusTalents, NexusEnchants, NexusForge, NexusMagic, NexusItems, NexusQuests |
 | World and professions | NexusStructures, NexusExploration, NexusPets, NexusMounts, NexusFarming, NexusFishing, NexusMines, NexusAlchemy, NexusCooking |
 | Combat and endgame | NexusCombat, NexusBosses, NexusDungeons, NexusDuels, NexusGraves |
-| Servers and display | NexusNPC, NexusHolograms, NexusPortals, NexusLeaderboards, NexusScoreboard, NexusHub |
+| Servers and display | NexusNPC, NexusHolograms, NexusPortals, NexusLeaderboards, NexusScoreboard, NexusHub, NexusPanels |
 | Community | NexusVotes, NexusRelationships, NexusMentors |
 | Operations | NexusModeration, NexusAntiExploit, NexusAnalytics, NexusDiscord |
 
@@ -80,6 +80,7 @@ none).
 - [NexusMenus guide](documentation/NexusMenus.md) – menu theme, admin panel, Bedrock forms
 - [Integrations](documentation/INTEGRATIONS.md) – the 31 detected plugins and what Nexus does with each
 - [NexusHub guide](documentation/NexusHub.md) – the player menu, per-plugin guides, menu NPC, catalog
+- [NexusPanels](documentation/NexusPanels.md) – profile, daily, moderation, economy and server health panels
 - [NexusHomes guide](documentation/NexusHomes.md) – homes, menus, commands, config
 - [NexusWarps guide](documentation/NexusWarps.md) – server and player warps, menus, commands, config
 - [NexusShop guide](documentation/NexusShop.md) – categories, prices, quantity menu, selling

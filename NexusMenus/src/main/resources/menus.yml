@@ -17,6 +17,43 @@
 #  (left click); Nexus never requires right-click, shift-click or drag to use a menu.
 # ============================================================
 
+# Looks. Pick one with `theme:` in config.yml. A theme lists only what it changes: the presets, and inside them the
+# keys (material, name). The default look is the `presets:` section.
+themes:
+  nexus: {}
+  ocean:
+    accent-purple: {material: CYAN_STAINED_GLASS_PANE}
+    accent-blue: {material: LIGHT_BLUE_STAINED_GLASS_PANE}
+    back: {name: "<#5CE1E6>← Back"}
+    previous-page: {name: "<#5CE1E6>← Previous page"}
+    next-page: {name: "<#5CE1E6>Next page →"}
+  ember:
+    accent-purple: {material: ORANGE_STAINED_GLASS_PANE}
+    accent-blue: {material: RED_STAINED_GLASS_PANE}
+    back: {name: "<#FFB84D>← Back"}
+    previous-page: {name: "<#FF7A45>← Previous page"}
+    next-page: {name: "<#FF7A45>Next page →"}
+  graphite:
+    filler: {material: GRAY_STAINED_GLASS_PANE}
+    border: {material: LIGHT_GRAY_STAINED_GLASS_PANE}
+    accent-purple: {material: LIGHT_GRAY_STAINED_GLASS_PANE}
+    accent-blue: {material: WHITE_STAINED_GLASS_PANE}
+
+# Seasonal borders on top of the theme. Switch with `season:` in config.yml.
+seasons:
+  winter:
+    accent-purple: {material: WHITE_STAINED_GLASS_PANE}
+    accent-blue: {material: LIGHT_BLUE_STAINED_GLASS_PANE}
+  spring:
+    accent-purple: {material: PINK_STAINED_GLASS_PANE}
+    accent-blue: {material: LIME_STAINED_GLASS_PANE}
+  autumn:
+    accent-purple: {material: ORANGE_STAINED_GLASS_PANE}
+    accent-blue: {material: BROWN_STAINED_GLASS_PANE}
+  halloween:
+    accent-purple: {material: ORANGE_STAINED_GLASS_PANE}
+    accent-blue: {material: PURPLE_STAINED_GLASS_PANE}
+
 sounds:
   # Names from NexusCore config.yml "sounds" (or raw sound keys). "" for none.
   open: "menu-open"
@@ -360,6 +397,241 @@ menus:
       name: "<gray>No editable menus found"
       lore:
         - "<dark_gray>Plugins list their menus in menus.yml"
+
+  config-plugins:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>Configuration</bold></gradient> <dark_gray>› <gray>Plugins"
+    layout-preset: list
+    items:
+      'S': { preset: filler }
+    plugin-item:
+      material: COMPARATOR
+      name: "<#9D7BFF><bold><plugin>"
+      lore:
+        - "<gray>Settings you can edit: <white><settings>"
+        - "<gray>Changed from the default: <white><changed>"
+        - ""
+        - "<#4F8CFF>Click <gray>to open"
+    empty-item:
+      material: STRUCTURE_VOID
+      name: "<gray>No editable settings found"
+      lore:
+        - "<dark_gray>Plugins list them in settings.yml"
+
+  config-settings:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>Configuration</bold></gradient> <dark_gray>› <gray><plugin>"
+    layout:
+      - "a#######b"
+      - "#.......#"
+      - "#.......#"
+      - "#.......#"
+      - "b#######a"
+      - "<U#BSC#R>"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      '<': { preset: previous-page, unavailable: { preset: filler } }
+      '>': { preset: next-page, unavailable: { preset: filler } }
+      'B': { preset: back, unavailable: { preset: filler } }
+      'S': { preset: search, unavailable: { preset: filler } }
+      'C': { preset: close }
+      'U':
+        material: ARROW
+        name: "<#FFB86B><bold>Undo"
+        lore:
+          - "<gray>Puts the file back as it was before"
+          - "<gray>your last change."
+        action: undo
+      'R':
+        material: SPECTRAL_ARROW
+        name: "<#FFB86B><bold>Redo"
+        lore:
+          - "<gray>Takes back your last undo."
+        action: redo
+    item-switch-on:
+      material: LIME_DYE
+      name: "<#5CE1A0><bold><name> <dark_gray>(on)"
+      lore:
+        - "<dark_gray><key> · <category>"
+    item-switch-off:
+      material: GRAY_DYE
+      name: "<#FF5C7A><bold><name> <dark_gray>(off)"
+      lore:
+        - "<dark_gray><key> · <category>"
+    item-number:
+      material: IRON_INGOT
+      name: "<#4F8CFF><bold><name> <dark_gray>= <white><value>"
+      lore:
+        - "<dark_gray><key> · <category>"
+    item-choice:
+      material: COMPARATOR
+      name: "<#9D7BFF><bold><name> <dark_gray>= <white><value>"
+      lore:
+        - "<dark_gray><key> · <category>"
+    item-text:
+      material: NAME_TAG
+      name: "<#9D7BFF><bold><name> <dark_gray>= <white><value>"
+      lore:
+        - "<dark_gray><key> · <category>"
+    setting-footer:
+      - ""
+      - "<gray>Now: <white><value> <dark_gray>(<state>)"
+      - "<gray>Default: <white><default>"
+      - "<gray>Allowed: <white><range>"
+      - "<gray>Example: <white><example>"
+      - "<gray>Takes effect: <white><apply>"
+      - ""
+      - "<#4F8CFF>Left click <gray>to change"
+      - "<#FFB86B>Right click <gray>to reset"
+    empty-item:
+      material: STRUCTURE_VOID
+      name: "<gray>Nothing matches"
+
+  control-center:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>Control Center</bold></gradient>"
+    layout:
+      - "a#######b"
+      - "#S#P#U#G#"
+      - "b#######a"
+      - "####C####"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      'C': { preset: close }
+      'S':
+        material: COMPARATOR
+        name: "<#9D7BFF><bold>Settings"
+        lore:
+          - "<gray>Change settings of <white><plugins></white> plugins"
+          - "<gray>without editing files."
+          - ""
+          - "<#4F8CFF>Click <gray>to open"
+        action: open-config
+      'P':
+        material: WRITABLE_BOOK
+        name: "<#9D7BFF><bold>Presets"
+        lore:
+          - "<gray>Switch a group of settings at once."
+          - "<gray>You see every change first."
+          - "<gray>Presets available: <white><presets>"
+          - ""
+          - "<#4F8CFF>Click <gray>to open"
+        action: open-presets
+      'U':
+        material: CLOCK
+        name: "<#FFB86B><bold>Roll back last preset"
+        lore:
+          - "<gray>Last applied: <white><last>"
+          - "<gray>Puts back the values it replaced."
+          - ""
+          - "<#FFB86B>Click <gray>to roll back"
+        action: rollback
+        requires-handler: true
+        unavailable:
+          material: GRAY_DYE
+          name: "<gray>Nothing to roll back"
+          lore:
+            - "<dark_gray>No preset has been applied yet."
+      'G':
+        material: PAINTING
+        name: "<#9D7BFF><bold>Menu layouts"
+        lore:
+          - "<gray>Change how plugin menus look"
+          - "<gray>with GUI Studio."
+          - ""
+          - "<#4F8CFF>Click <gray>to open"
+        action: "command:nexus gui"
+
+  config-presets:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>Configuration</bold></gradient> <dark_gray>› <gray>Presets"
+    layout-preset: list
+    items:
+      'S': { preset: filler }
+    preset-item:
+      material: WRITABLE_BOOK
+      name: "<#9D7BFF><bold><name>"
+      lore:
+        - "<dark_gray><source>"
+    preset-footer:
+      - ""
+      - "<gray>Would change: <white><changes> <gray>settings"
+      - "<gray>Of those you changed yourself: <white><custom>"
+      - "<gray>Already set: <white><same>"
+      - ""
+      - "<#4F8CFF>Click <gray>to preview"
+    empty-item:
+      material: STRUCTURE_VOID
+      name: "<gray>No presets found"
+
+  config-preset-preview:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>Preview</bold></gradient> <dark_gray>› <gray><preset>"
+    layout:
+      - "a#######b"
+      - "#.......#"
+      - "#.......#"
+      - "#.......#"
+      - "b#######a"
+      - "<B#K#W#C>"
+    items:
+      '#': { preset: filler }
+      'a': { preset: accent-purple }
+      'b': { preset: accent-blue }
+      '<': { preset: previous-page, unavailable: { preset: filler } }
+      '>': { preset: next-page, unavailable: { preset: filler } }
+      'B': { preset: back, unavailable: { preset: filler } }
+      'C': { preset: close }
+      'K':
+        material: LIME_STAINED_GLASS_PANE
+        name: "<#5CE1A0><bold>Apply, keep my values"
+        lore:
+          - "<gray>Changes <white><keepchanges></white> settings."
+          - "<gray>Settings you changed yourself stay."
+          - ""
+          - "<#5CE1A0>Click <gray>to apply"
+        action: apply-keep
+        requires-handler: true
+        unavailable: { preset: filler }
+      'W':
+        material: ORANGE_STAINED_GLASS_PANE
+        name: "<#FFB454><bold>Apply and replace my values"
+        lore:
+          - "<gray>Changes <white><allchanges></white> settings."
+          - "<#FFB454>Replaces <white><custom></white> values you set yourself."
+          - "<gray>A rollback brings them back."
+          - ""
+          - "<#FFB454>Click <gray>to apply"
+        action: apply-all
+        requires-handler: true
+        unavailable: { preset: filler }
+    item-change:
+      material: LIME_DYE
+      name: "<#5CE1A0><bold><name>"
+      lore:
+        - "<dark_gray><plugin> · <key>"
+        - "<gray>Now: <white><before> <dark_gray>→ <white><after>"
+    item-custom:
+      material: ORANGE_DYE
+      name: "<#FFB454><bold><name>"
+      lore:
+        - "<dark_gray><plugin> · <key>"
+        - "<gray>Now: <white><before> <dark_gray>→ <white><after>"
+        - "<#FFB454>You set this value yourself."
+    item-same:
+      material: GRAY_DYE
+      name: "<gray><name>"
+      lore:
+        - "<dark_gray><plugin> · <key>"
+        - "<gray>Already <white><after>"
+    item-skipped:
+      material: BARRIER
+      name: "<#FF5C7A><bold><name>"
+      lore:
+        - "<dark_gray><plugin> · <key>"
+        - "<gray>Skipped: <white><note>"
+    empty-item:
+      material: STRUCTURE_VOID
+      name: "<gray>This preset lists no settings"
 
   studio-menus:
     title: "<gradient:#7F5AF0:#4F8CFF><bold>GUI Studio</bold></gradient> <dark_gray>› <gray><plugin>"

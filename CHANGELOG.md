@@ -11,6 +11,10 @@ This file is the summary. The per-stage notes with every detail, test result and
 ### Added
 
 - NexusWorlds: create, load, teleport to, configure, back up, regenerate and delete permanent worlds, with a menu. Delete and regenerate save a verified backup first and ask for confirmation.
+
+- NexusShop: category menus can be sorted (shop order, name, cheapest, most expensive, best sell price) and limited to items the player can afford; items with a demand-driven price show their change against shop.yml.
+- NexusBank: deposit and withdraw any amount from the menu (typed in chat, `all` works), send money from a list of online players, and see the interest one day pays at the current balance.
+- NexusJobs: the job list can show only your jobs and can put your highest levels first (the documented `my-jobs` action now exists).
 - Platform plugins: NexusNetwork (multi-server layer: signed message bus, locks, presence, transfers), NexusPermissions, NexusWorld, NexusLoot, NexusMobs, NexusInstances, NexusSeasons, NexusNotifications, NexusPluginManager.
 - Social: NexusParty, NexusGuilds, NexusMail, NexusTrade, NexusFriends, NexusChat, NexusAchievements, NexusProfiles, NexusRelationships, NexusMentors.
 - Economy: NexusBank, NexusPlayerShops, NexusReputation, NexusContracts, NexusBusinesses.
@@ -42,6 +46,7 @@ This file is the summary. The per-stage notes with every detail, test result and
 - NexusCore: system accounts of Bank, Contracts, Towns and Duels were cleaned up on a balance read that is not reliable for an account that does not exist yet. The cleanup now runs once and is recorded in `once_guard`.
 - NexusCore money journal: leases and conditional state changes, so several servers on one database cannot settle the same intent twice.
 - Cookbooks did nothing on a right click in the air (NexusCooking); dungeon rooms never woke up in a shifted instance layout; a killed boss could return after a crash (NexusDungeons, NexusBosses).
+- NexusTowns: buying a plot right after the price was set could be refused as already owned, because the sale row was still being written. The purchase now waits for pending saves. A reload that overlapped a money move could also set the cached plots and treasury back to older rows.
 - `keep_inventory` game rule in the `void` instance template is now spelled the way Paper 26 reads it.
 
 ### Security

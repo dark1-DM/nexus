@@ -58,3 +58,27 @@ drink:
 give:
   ok: "<prefix><gray>Gave <white><player> <gray>the item."
   unknown: "<prefix><#FFB84D>Unknown kind or id."
+
+commands:
+  alchemy:
+    recipes:
+      usage: "/<label> recipes"
+      description: "open your recipe book"
+    guide:
+      usage: "/<label> guide"
+      description: "read how brewing works"
+    sickness:
+      usage: "/<label> sickness"
+      description: "show your potion sickness"
+    stats:
+      usage: "/<label> stats"
+      description: "show how many potions you brewed and drank"
+    give:
+      usage: "/<label> give <player> <potion"
+      description: "ingredient> <id> [amount]|give a potion or ingredient to a player"
+    discover:
+      usage: "/<label> discover <player> <recipe"
+      description: "all>|unlock a recipe for a player"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the brewing config"

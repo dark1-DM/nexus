@@ -183,6 +183,22 @@ public final class AccountRepository {
                 AccountRepository::mapTx, account.toString(), limit, offset);
     }
 
+    /** Money that entered or left the economy on one UTC day ({@code day} counts days since 1970-01-01), by kind and source. */
+    public record Flow(String type, String source, long day, long sum, long count) {
+    }
+
+    /**
+     * What the history table says came into the economy and went out of it since {@code sinceMillis}. Payments between
+     * players are left out: they only move money. {@code source} is empty when the row has none.
+     */
+    public CompletableFuture<List<Flow>> flows(long sinceMillis) {
+        String day = db.type() == dev.nexus.core.database.DatabaseType.MYSQL ? "created_at DIV 86400000" : "created_at / 86400000";
+        return db.selectAsync("SELECT type, COALESCE(source, '') AS src, " + day + " AS day, SUM(amount) AS total, COUNT(*) AS n FROM "
+                        + transactions + " WHERE created_at >= ? AND type NOT IN ('PAY_SENT', 'PAY_RECEIVED') GROUP BY type, src, "
+                        + day, rs -> new Flow(rs.getString("type"), rs.getString("src"), rs.getLong("day"), rs.getLong("total"), rs.getLong("n")),
+                sinceMillis);
+    }
+
     /** True when a history row starts with {@code prefix} (the idempotency key marker written by the atomic ledger). */
     public boolean noteExists(String prefix) throws SQLException {
         return db.selectOne("SELECT 1 FROM " + transactions + " WHERE note LIKE ? LIMIT 1", rs -> 1, prefix + "%").isPresent();

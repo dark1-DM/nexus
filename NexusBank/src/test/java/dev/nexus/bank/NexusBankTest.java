@@ -535,4 +535,46 @@ class NexusBankTest {
         assertEquals(BankService.Result.OK, result(bank.send(sender, fresh, 5_000)));
         assertEquals(5_000, bankOf(fresh));
     }
+
+    @Test
+    void projectedInterestFollowsRateMinimumAndCap() {
+        var svc = plugin.service();
+        assertEquals(0, svc.projectedInterest(0));
+        assertEquals(0, svc.projectedInterest(50 * 100), "below the minimum balance");
+        long cents = 1_000_000_00L;
+        assertTrue(svc.projectedInterest(cents) > 0);
+        assertTrue(svc.projectedInterest(cents) <= svc.settings().maxInterestPerAccountCents(), "the per-account cap holds");
+    }
+
+    @Test
+    void menuShowsInterestAndSendPickerListsOtherPlayers() {
+        PlayerMock a = join("Alice", 5000);
+        PlayerMock b = join("Bob", 0);
+        new dev.nexus.bank.menu.BankMenu(plugin).open(a);
+        settle();
+        var inv = a.getOpenInventory().getTopInventory();
+        boolean interest = false;
+        for (int i = 0; i < inv.getSize(); i++) {
+            var it = inv.getItem(i);
+            if (it != null && it.getType() == org.bukkit.Material.CLOCK) {
+                interest = true;
+            }
+        }
+        assertTrue(interest, "the interest tile is shown");
+        new dev.nexus.bank.menu.PlayersMenu(plugin).open(a);
+        settle();
+        var picker = a.getOpenInventory().getTopInventory();
+        boolean bob = false;
+        boolean self = false;
+        for (int i = 0; i < picker.getSize(); i++) {
+            var it = picker.getItem(i);
+            if (it != null && it.getType() == org.bukkit.Material.PLAYER_HEAD) {
+                String n = dev.nexus.core.message.TextFormatter.plain(it.getItemMeta().displayName());
+                bob |= n.contains("Bob");
+                self |= n.contains("Alice");
+            }
+        }
+        assertTrue(bob);
+        assertFalse(self, "you can't send money to yourself");
+    }
 }

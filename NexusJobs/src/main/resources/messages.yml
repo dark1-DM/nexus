@@ -54,6 +54,10 @@ placeholder:
   no-jobs: "none"
 
 menu:
+  filter-all: "all jobs"
+  filter-mine: "your jobs"
+  order-default: "default"
+  order-level: "highest level first"
   action-line: "<dark_gray>• <gray><type> <white><targets></white> <dark_gray>→ <#5CE1A0><money></#5CE1A0> <#9D7BFF><xp> XP"
   any-target: "anything"
   types:
