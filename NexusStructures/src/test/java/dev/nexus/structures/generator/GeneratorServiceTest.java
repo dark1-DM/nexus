@@ -143,6 +143,29 @@ class GeneratorServiceTest {
     }
 
     @Test
+    void aBuildThatFailsDoesNotStartTheWait() throws Exception {
+        PlayerMock player = player("unlucky", false);
+        player.addAttachment(plugin, GeneratorService.PERMISSION, true);
+        // A file where the templates folder should be makes the save fail.
+        java.io.File folder = new java.io.File(plugin.getDataFolder(), "templates");
+        java.nio.file.Path moved = plugin.getDataFolder().toPath().resolve("templates-away");
+        java.nio.file.Files.move(folder.toPath(), moved);
+        java.nio.file.Files.writeString(folder.toPath(), "not a folder");
+        CompletableFuture<GeneratorService.Built> failed = generators.prepare(player, "house", Map.of("width", "11"), null);
+        for (int i = 0; i < 600 && !failed.isDone(); i++) {
+            core.database().awaitQueued(5000);
+            server.getScheduler().performTicks(1);
+            Thread.sleep(2);
+        }
+        assertTrue(failed.isCompletedExceptionally(), "the save could not be made");
+        assertEquals(0, generators.cooldownLeft(player), "nothing was built, so there is nothing to wait for");
+        java.nio.file.Files.delete(folder.toPath());
+        java.nio.file.Files.move(moved, folder.toPath());
+        assertDoesNotThrow(() -> await(generators.prepare(player, "house", Map.of("width", "11"), null)));
+        assertTrue(generators.cooldownLeft(player) > 0, "a build that worked still starts the wait");
+    }
+
+    @Test
     void theCommandGeneratesPlacesAndSaves() {
         PlayerMock p = player("cmd", true);
         p.performCommand("structure generate house width=9 depth=5 palette=sandstone");

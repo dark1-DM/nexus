@@ -100,9 +100,10 @@ public final class GeneratorService {
             id = customId;
         }
         TemplateLibrary.Loaded existing = plugin.service().templates().get(id);
-        if (player != null) {
-            lastRequest.put(player.getUniqueId(), System.currentTimeMillis());
-        }
+        // The wait starts now so a second request cannot start while this one builds; a failed build gives it back.
+        UUID waiting = player == null ? null : player.getUniqueId();
+        long stamp = System.currentTimeMillis();
+        Long beforeRequest = waiting == null ? null : lastRequest.put(waiting, stamp);
         if (existing != null) {
             return CompletableFuture.completedFuture(new Built(existing, true));
         }
@@ -119,10 +120,20 @@ public final class GeneratorService {
                     result.complete(new Built(loaded, false));
                 });
             } catch (IOException | RuntimeException e) {
-                plugin.getServer().getScheduler().runTask(plugin, () -> result.completeExceptionally(e));
+                plugin.getServer().getScheduler().runTask(plugin, () -> {
+                    if (waiting != null) {
+                        giveBackWait(waiting, stamp, beforeRequest);
+                    }
+                    result.completeExceptionally(e);
+                });
             }
         });
         return result;
+    }
+
+    /** Undoes the wait of a request whose build failed, unless the player has made a newer request since. */
+    private void giveBackWait(UUID player, long stamp, Long previous) {
+        lastRequest.computeIfPresent(player, (id, now) -> now != stamp ? now : previous);
     }
 
     /** Places a built design centred on the location. */
