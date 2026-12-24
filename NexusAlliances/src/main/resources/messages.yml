@@ -40,3 +40,9 @@ info:
 confirm:
   war: "Declare war on <other>?"
   break: "End the alliance with <other>?"
+
+commands:
+  alliance:
+    list:
+      usage: "/<label> list"
+      description: "show your organization's alliances, truces and wars"

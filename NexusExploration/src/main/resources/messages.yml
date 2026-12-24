@@ -52,3 +52,36 @@ help:
   - "<gray>/explore map give <player> [structure]"
   - "<gray>/explore relic list|bind <id>|unbind <id>|release <id>"
   - "<gray>/explore grant <player> <key>, forget <player> [key], reload"
+
+commands:
+  explore:
+    codex:
+      usage: "/<label> codex"
+      description: "open the lore codex"
+    atlas:
+      usage: "/<label> atlas"
+      description: "open the atlas of discovered places"
+    relics:
+      usage: "/<label> relics"
+      description: "browse the relics you found"
+    stats:
+      usage: "/<label> stats [player]"
+      description: "show exploration progress"
+    track:
+      usage: "/<label> track <place"
+      description: "clear>|point your compass at a place"
+    map:
+      usage: "/<label> map give <player> <place>"
+      description: "give a treasure map"
+    relic:
+      usage: "/<label> relic <list"
+      description: "bind|unbind|release> [relic]|bind relics to the block you look at"
+    grant:
+      usage: "/<label> grant <player> <page>"
+      description: "unlock a codex page for a player"
+    forget:
+      usage: "/<label> forget <player> [page]"
+      description: "take a codex page away"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the exploration content"

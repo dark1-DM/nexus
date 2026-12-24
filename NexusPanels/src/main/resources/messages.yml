@@ -38,3 +38,9 @@ confirm:
   unban: "Run <command>?"
   unmute: "Run <command>?"
   clearwarns: "Run <command>?"
+
+commands:
+  panels:
+    reload:
+      usage: "/<label> reload"
+      description: "reload the panel settings"

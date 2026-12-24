@@ -16,3 +16,21 @@ error:
   blocked: "<prefix><#FF5C7A>You cannot rate this player."
   failed: "<prefix><#FF5C7A>That did not work."
   no-rating: "<prefix><#FFB84D>You have not rated that player."
+
+commands:
+  rep:
+    like:
+      usage: "/<label> like <player>"
+      description: "give a player a positive rating"
+    dislike:
+      usage: "/<label> dislike <player>"
+      description: "give a player a negative rating"
+    unrate:
+      usage: "/<label> unrate <player>"
+      description: "take back your rating"
+    top:
+      usage: "/<label> top"
+      description: "show the best rated players"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the reputation settings"

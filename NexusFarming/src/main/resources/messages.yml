@@ -46,3 +46,30 @@ look:
 give:
   ok: "<prefix><gray>Gave <white><player> <gray>the item."
   unknown: "<prefix><#FFB84D>Unknown kind or id."
+
+commands:
+  farming:
+    guide:
+      usage: "/<label> guide"
+      description: "open the crop guide"
+    crops:
+      usage: "/<label> crops"
+      description: "list crops, growth times and seasons"
+    season:
+      usage: "/<label> season"
+      description: "show the current season"
+    stats:
+      usage: "/<label> stats"
+      description: "show your farming totals"
+    look:
+      usage: "/<label> look"
+      description: "inspect the crop you are looking at"
+    give:
+      usage: "/<label> give <player> <seed"
+      description: "tool|item> <id> [amount]|give a farming item"
+    sweep:
+      usage: "/<label> sweep"
+      description: "clean up crop data of removed plots"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the farming config"

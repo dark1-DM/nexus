@@ -66,6 +66,60 @@ help:
   - "<gray>/structure nearby [radius], poi [radius], undo <number>, regen <number>"
   - "<gray>/structure status, reload"
 
+commands:
+  structure:
+    generators:
+      usage: "/<label> generators"
+      description: "list the building generators and their settings"
+    generate:
+      usage: "/<label> generate [generator] [key=value] [preview|force|save|random|x|z|both]"
+      description: "build a house, tower or wall where you stand"
+    browse:
+      usage: "/<label> browse"
+      description: "browse the structure templates"
+    list:
+      usage: "/<label> list"
+      description: "list all structure templates"
+    info:
+      usage: "/<label> info <template>"
+      description: "show a template's details"
+    pos1:
+      usage: "/<label> pos1"
+      description: "set the first corner at your position"
+    pos2:
+      usage: "/<label> pos2"
+      description: "set the second corner at your position"
+    record:
+      usage: "/<label> record <id>"
+      description: "record your selection as a template"
+    delete:
+      usage: "/<label> delete <template>"
+      description: "delete a template"
+    place:
+      usage: "/<label> place <template> [rotation]"
+      description: "place a template where you stand"
+    preview:
+      usage: "/<label> preview <template>"
+      description: "show an outline before placing"
+    nearby:
+      usage: "/<label> nearby [radius]"
+      description: "list structures around you"
+    poi:
+      usage: "/<label> poi [radius]"
+      description: "list points of interest around you"
+    undo:
+      usage: "/<label> undo <id>"
+      description: "undo a placed structure"
+    regen:
+      usage: "/<label> regen <id>"
+      description: "rebuild a placed structure"
+    status:
+      usage: "/<label> status"
+      description: "show the world generation queue"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the templates"
+
 generators:
   header: "<prefix><gray>Building generators. Use <white>/structure generate <type> setting=value<gray>, or <white>/structure generate<gray> for the menu."
   line: "<gray>- <white><id> <dark_gray>(<name>): <gray><description> <dark_gray>[<settings><dark_gray>]"

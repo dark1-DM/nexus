@@ -55,7 +55,10 @@ command:
   usage: "<prefix><gray>Usage: <white><usage>"
   help-header: "<gradient:#7F5AF0:#4F8CFF><bold><plugin></bold></gradient> <dark_gray>- commands"
   help-entry: "<#4F8CFF><usage> <dark_gray>- <gray><description>"
+  help-entry-bare: "<#4F8CFF><usage>"
+  help-page: "<dark_gray>Page <white><page></white>/<pages> <dark_gray>- <gray>/<label> help <next> for more"
   unknown-subcommand: "<prefix><#FF5C7A>Unknown subcommand. Use <white>/<label> help</white>."
+  unknown-subcommand-suggest: "<prefix><#FF5C7A>Unknown subcommand. Did you mean <white>/<label> <suggestion></white>? <gray>(/<label> help lists them all)"
   info:
     header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusCore</bold></gradient> <gray>v<version>"
     database: "<gray>Storage: <white><type>"

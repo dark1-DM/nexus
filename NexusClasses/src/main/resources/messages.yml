@@ -53,3 +53,54 @@ reloaded: "<prefix><gray>Reloaded."
 confirm:
   choose: "<white>Become <class>? <gray>Cost: <price>"
   spec: "<white>Take the <spec> specialisation? <gray>Cost: <cost>"
+
+commands:
+  class:
+    menu:
+      usage: "/<label> menu"
+      description: "open your class menu"
+    list:
+      usage: "/<label> list"
+      description: "pick a class"
+    choose:
+      usage: "/<label> choose <class>"
+      description: "choose a class"
+    spec:
+      usage: "/<label> spec <specialization>"
+      description: "choose a specialization"
+    abilities:
+      usage: "/<label> abilities"
+      description: "browse the abilities you can use"
+    loadout:
+      usage: "/<label> loadout <slot 1-5> <ability>"
+      description: "put an ability into a slot"
+    cast:
+      usage: "/<label> cast [slot 1-5]"
+      description: "cast the selected or a given slot"
+    slot:
+      usage: "/<label> slot <slot 1-5>"
+      description: "select an ability slot"
+    wand:
+      usage: "/<label> wand"
+      description: "get the casting wand"
+    info:
+      usage: "/<label> info"
+      description: "show your class, level and stats"
+    simulate:
+      usage: "/<label> simulate <class> <level>"
+      description: "preview a class at a given level"
+    stats:
+      usage: "/<label> stats"
+      description: "open the class balance overview"
+    set:
+      usage: "/<label> set <player> <class>"
+      description: "set a player's class"
+    reset:
+      usage: "/<label> reset <player>"
+      description: "reset a player's class"
+    xp:
+      usage: "/<label> xp <player> <amount>"
+      description: "give class experience to a player"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the class definitions"
