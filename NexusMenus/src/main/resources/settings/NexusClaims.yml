@@ -1,0 +1,91 @@
+# Settings of NexusClaims that Configuration Studio (/nexus config) can change.
+file: config.yml
+settings:
+  - key: claims.default-chunk-limit
+    name: Chunk limit
+    category: Limits
+    type: whole
+    min: 0
+    max: 100000
+    example: 64
+    description: How many chunks a player can claim in total before bonuses and bought blocks.
+    effect: Players above the new limit keep their claims but can't claim more.
+    apply: reload
+  - key: claims.default-claim-limit
+    name: Claim limit
+    category: Limits
+    type: whole
+    min: 0
+    max: 1000
+    example: 3
+    description: How many separate claims a player can own.
+    effect: Players above the new limit keep their claims but can't create more.
+    apply: reload
+  - key: claims.cost-per-chunk
+    name: Price per chunk
+    category: Prices
+    type: decimal
+    min: 0
+    max: 1000000
+    example: 100
+    description: Money taken for every chunk a player claims. Needs an economy plugin; 0 is free.
+    effect: Unclaiming pays back the refund percentage below.
+    apply: reload
+  - key: claims.refund-percent
+    name: Refund
+    category: Prices
+    type: whole
+    min: 0
+    max: 100
+    example: 50
+    description: Percent of the price paid back when a chunk is unclaimed.
+    effect: Applies to unclaims from now on, not to earlier ones.
+    apply: reload
+  - key: claim-blocks.buy-price
+    name: Claim block price
+    category: Prices
+    type: decimal
+    min: 0
+    max: 1000000
+    example: 300
+    description: Price of one extra chunk of limit bought with /claim buy. 0 turns buying off.
+    effect: Together with the upkeep it decides how fast players grow.
+    apply: reload
+  - key: upkeep.enabled
+    name: Upkeep
+    category: Upkeep
+    type: switch
+    example: "on"
+    description: Charges players a daily fee for their claimed chunks.
+    effect: Without an economy nothing is charged. Turning it off does not refund anything.
+    apply: reload
+  - key: upkeep.cost-per-chunk-per-day
+    name: Upkeep per chunk and day
+    category: Upkeep
+    type: decimal
+    min: 0
+    max: 100000
+    example: 3
+    description: Daily fee for every chunk above the free chunks.
+    effect: Players who can't pay become overdue and eventually lose their claims.
+    apply: reload
+  - key: upkeep.free-chunks
+    name: Free chunks
+    category: Upkeep
+    type: whole
+    min: 0
+    max: 100000
+    example: 4
+    description: Chunks per player that cost nothing.
+    effect: New players with a small base stay free.
+    apply: reload
+  - key: upkeep.grace-days
+    name: Grace days
+    category: Upkeep
+    type: whole
+    min: 1
+    max: 365
+    example: 7
+    description: Days a player can be overdue before all their claims are released.
+    effect: Releasing claims can't be undone. Keep this generous.
+    apply: reload

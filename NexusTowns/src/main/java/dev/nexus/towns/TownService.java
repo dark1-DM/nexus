@@ -231,16 +231,21 @@ public final class TownService implements ClaimService.AccessProvider {
         // Rows are read only after the saves already made, or the cache would be set back to older values.
         Map<UUID, Town> read;
         long before;
+        long startsBefore;
+        boolean runningBefore;
         int attempt = 0;
         do {
             flushWrites();
             before = saved;
+            startsBefore = moveStarts.get();
+            runningBefore = !inFlight.isEmpty();
             read = new ConcurrentHashMap<>();
             store.load(read);
         } while (before != saved && ++attempt < 5); // a save was queued during the read: the rows may already be out of date
         Map<UUID, Town> fresh = read;
         // A money move that is still running has changed the cache but not (all of) the database yet: those values stay as they are.
-        boolean moving = !inFlight.isEmpty();
+        // Also counts a move that began, or was already running, while the rows were being read: those rows predate its result.
+        boolean moving = runningBefore || startsBefore != moveStarts.get() || !inFlight.isEmpty();
         towns.keySet().removeIf(id -> !fresh.containsKey(id));
         for (Town f : fresh.values()) {
             Town cur = towns.get(f.id());
@@ -420,7 +425,19 @@ public final class TownService implements ClaimService.AccessProvider {
                 });
     }
 
+    /** Starts {@code next} once every plain save queued so far has been written, without blocking the caller. */
+    private <T> CompletableFuture<T> afterWrites(java.util.function.Supplier<CompletableFuture<T>> next) {
+        CompletableFuture<Void> tail;
+        synchronized (this) {
+            tail = writes;
+        }
+        return tail.thenCompose(v -> next.get());
+    }
+
+    private final java.util.concurrent.atomic.AtomicLong moveStarts = new java.util.concurrent.atomic.AtomicLong();
+
     private <T> CompletableFuture<T> track(CompletableFuture<T> f) {
+        moveStarts.incrementAndGet();
         inFlight.add(f);
         f.whenComplete((v, t) -> inFlight.remove(f));
         return f;
@@ -937,8 +954,9 @@ public final class TownService implements ClaimService.AccessProvider {
         long price = plot.priceCents();
         UUID who = buyer.getUniqueId();
         String data = t.id() + "|" + who + "|" + price + "|" + k;
-        return guard(who, () -> nexus.journal().run(SCOPE, "plot", data, "town plot", List.of(new Leg(who, -price / 100.0), new Leg(TREASURY, price / 100.0)),
-                c -> TownStore.exec(c, "UPDATE " + store.plots + " SET owner = ? WHERE pkey = ? AND owner IS NULL AND price = ?", who.toString(), k, price) == 1).thenApply(o -> {
+        // The sale row (written by setPlotPrice) must be in the database before the conditional update below looks for it.
+        return guard(who, () -> afterWrites(() -> nexus.journal().run(SCOPE, "plot", data, "town plot", List.of(new Leg(who, -price / 100.0), new Leg(TREASURY, price / 100.0)),
+                c -> TownStore.exec(c, "UPDATE " + store.plots + " SET owner = ? WHERE pkey = ? AND owner IS NULL AND price = ?", who.toString(), k, price) == 1)).thenApply(o -> {
             if (!o.ok()) {
                 return failure(o, Result.PLOT_OWNED);
             }

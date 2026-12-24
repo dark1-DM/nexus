@@ -1,0 +1,21 @@
+name: "Hardcore"
+description: "A harder economy: tight limits, teleports that cost money and time, expensive land with daily upkeep."
+settings:
+  - { plugin: NexusHomes, key: homes.default-limit, value: 2 }
+  - { plugin: NexusHomes, key: teleport.cost, value: 50 }
+  - { plugin: NexusHomes, key: teleport.cooldown-seconds, value: 30 }
+  - { plugin: NexusHomes, key: teleport.delay-seconds, value: 5 }
+  - { plugin: NexusHomes, key: teleport.cancel-on-move, value: true }
+  - { plugin: NexusWarps, key: player-warps.default-limit, value: 1 }
+  - { plugin: NexusWarps, key: player-warps.create-cost, value: 5000 }
+  - { plugin: NexusWarps, key: teleport.cost, value: 50 }
+  - { plugin: NexusWarps, key: teleport.cooldown-seconds, value: 30 }
+  - { plugin: NexusWarps, key: teleport.delay-seconds, value: 5 }
+  - { plugin: NexusClaims, key: claims.default-chunk-limit, value: 32 }
+  - { plugin: NexusClaims, key: claims.default-claim-limit, value: 2 }
+  - { plugin: NexusClaims, key: claims.cost-per-chunk, value: 250 }
+  - { plugin: NexusClaims, key: claims.refund-percent, value: 25 }
+  - { plugin: NexusClaims, key: upkeep.enabled, value: true }
+  - { plugin: NexusClaims, key: upkeep.cost-per-chunk-per-day, value: 5 }
+  - { plugin: NexusClaims, key: upkeep.free-chunks, value: 2 }
+  - { plugin: NexusClaims, key: upkeep.grace-days, value: 3 }
