@@ -48,6 +48,34 @@ Every change is written to the same tables as `/perms`, synced to other servers 
 (`perms.role...`). The panel needs `nexusperms.command.roles`; creating and deleting needs `nexusperms.command.group`,
 changing members `nexusperms.command.user`. Role icons are stored as the group's `meta.icon` node.
 
+## Escalation guard
+
+Whoever holds `nexusperms.command.roles`, `nexusperms.command.group` or `nexusperms.command.user` can change what
+players are allowed to do. Without a check that includes giving themselves every permission. With
+`roles.escalation-guard: true` (the default) the roles panel, `/roles`, `/perms` and the `/perms` editor apply the same rules
+to everyone who is not an operator, does not hold `nexusperms.admin` and is not the console:
+
+- A permission can only be **allowed** if the editor has it themselves, on a group or on a player, permanent or temporary.
+  The command or menu says so and changes nothing.
+- `*` and every `nexusperms.*` node can only be allowed by operators and holders of `nexusperms.admin`.
+- A template is created only if every permission in it passes. Otherwise nothing is created and the refused permissions
+  are listed.
+- A group can only be given to a player (`parent add`, `addtemp`, `set`, a track promotion) or inherited by another group
+  if every permission it allows passes. Inherited permissions and permissions limited to a single world count.
+- Denying a permission is never limited, it only takes something away. Taking a denial away (the third click of the
+  picker, `permission unset` on a denial, or the right-click removal in the editor) is checked like allowing it, because a
+  parent role may allow the permission and the denial was what stopped it.
+- A **weight** decides which group wins when two disagree, so a group can only be created with, or moved to, a weight up
+  to that of the editor's own strongest group, and a group that is already heavier can't be moved at all.
+- `/perms import` replaces groups and users wholesale and is limited to operators and `nexusperms.admin` holders.
+
+The command and the editor use the same checks, so they give the same answers. Not covered: removing a parent group or
+deleting a group (which can lift denials set there), and prefixes, suffixes and meta values, which grant nothing.
+Operators and `nexusperms.admin` holders are not limited at all. Set `roles.escalation-guard: false` to switch the guard off.
+
+Servers that gave `nexusperms.command.roles` to non-administrators will see refusals after updating: either give those
+people `nexusperms.admin`, give them the permissions they should be allowed to hand out, or turn the guard off.
+
 ## Commands
 
 
@@ -68,5 +96,5 @@ changing members `nexusperms.command.user`. Role icons are stored as the group's
 
 ## Status
 
-Tests: 40 (12 of them for the roles panel). Real servers: Stage 4 live suite 33/33 on two servers. This is the only Nexus plugin with a recorded
+Tests: 46 (18 of them for the roles panel). Real servers: Stage 4 live suite 33/33 on two servers. This is the only Nexus plugin with a recorded
 two-server result. Not tested: Bedrock, more than two servers, a database outage during login.

@@ -1,0 +1,60 @@
+# Settings of NexusHomes that Configuration Studio (/nexus config) can change.
+file: config.yml
+settings:
+  - key: homes.default-limit
+    name: Home limit
+    category: Limits
+    type: whole
+    min: 0
+    max: 1000
+    example: 5
+    description: How many homes a player can set without a nexushomes.limit.<number> permission.
+    effect: Players with more homes than the new limit keep them but can't set new ones.
+    apply: reload
+  - key: teleport.cost
+    name: Teleport fee
+    category: Teleporting
+    type: decimal
+    min: 0
+    max: 1000000
+    example: 10
+    description: Money taken after a successful /home. Needs an economy plugin; 0 is free.
+    effect: Players without nexushomes.bypass.cost pay this on every home teleport.
+    apply: reload
+  - key: teleport.cooldown-seconds
+    name: Teleport cooldown
+    category: Teleporting
+    type: whole
+    min: 0
+    max: 3600
+    example: 5
+    description: Seconds a player must wait between two home teleports.
+    effect: Stops players from chaining teleports.
+    apply: reload
+  - key: teleport.delay-seconds
+    name: Teleport warm-up
+    category: Teleporting
+    type: whole
+    min: -1
+    max: 60
+    example: 3
+    description: Seconds a player stands still before the teleport happens. -1 uses NexusCore's setting.
+    effect: Longer warm-ups make escaping a fight with /home harder.
+    apply: reload
+  - key: teleport.cancel-on-move
+    name: Cancel on move
+    category: Teleporting
+    type: switch
+    example: "on"
+    description: Cancels the warm-up when the player moves.
+    effect: Turn off if you want players to be able to walk during the warm-up.
+    apply: reload
+  - key: menu.click-action
+    name: Menu click action
+    category: Menu
+    type: choice
+    options: [options, teleport]
+    example: options
+    description: What a left click on a home in the menu does.
+    effect: With teleport, right click opens the options instead.
+    apply: reload

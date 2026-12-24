@@ -18,7 +18,7 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 /** Shared helpers of the roles panel: placeholders, icons, members and recording changes. */
-final class RoleSupport {
+public final class RoleSupport {
 
     private RoleSupport() {
     }
@@ -83,6 +83,134 @@ final class RoleSupport {
             }
         });
         PermsMenus.after(plugin, player, future, then);
+    }
+
+    /** Tells the player why a node can't be allowed. */
+    static void refuse(NexusPermissions plugin, org.bukkit.command.CommandSender to, String node, dev.nexus.permissions.roles.RoleGuard.Reason reason) {
+        plugin.messages().send(to, reason == dev.nexus.permissions.roles.RoleGuard.Reason.SENSITIVE ? "roles.escalation-sensitive" : "roles.escalation-not-held",
+                Placeholders.of("node", node));
+    }
+
+    /** Tells the player which nodes of a template they may not hand out. */
+    static void refuseTemplate(NexusPermissions plugin, org.bukkit.command.CommandSender to, String template,
+                               List<dev.nexus.permissions.roles.RoleGuard.Refusal> refused) {
+        plugin.messages().send(to, "roles.escalation-template", Placeholders.create().parsed("template", template).add("nodes",
+                String.join(", ", refused.stream().map(r -> r.node().key()).limit(8).toList()) + (refused.size() > 8 ? ", ..." : "")));
+    }
+
+    /**
+     * True when the actor may hand out this role (give it to a player, or let another role inherit it): every permission it
+     * allows, inherited ones included and in any world, must be one they could allow themselves. Tells them when not.
+     */
+    public static boolean mayHandOut(NexusPermissions plugin, org.bukkit.command.CommandSender actor, String role) {
+        var guard = plugin.roleGuard();
+        if (guard.unrestricted(actor)) {
+            return true;
+        }
+        java.util.Set<String> keys = new java.util.TreeSet<>();
+        for (String world : worldNames()) {
+            plugin.manager().calculateGroup(role, world).permissions().forEach((key, value) -> {
+                if (value) {
+                    keys.add(key);
+                }
+            });
+        }
+        var refused = guard.refused(actor, keys.stream().map(k -> PermNode.of(k, true)).toList());
+        if (refused.isEmpty()) {
+            return true;
+        }
+        plugin.messages().send(actor, "roles.escalation-role", Placeholders.create().add("role", role).add("nodes",
+                String.join(", ", refused.stream().map(r -> r.node().key()).sorted().limit(8).toList()) + (refused.size() > 8 ? ", ..." : "")));
+        return false;
+    }
+
+    /**
+     * True when the actor may take this role away from a player or a role, or delete it. Everything the role denies stops
+     * applying then, and taking away a denial counts as allowing (see {@link #mayChange}): the actor needs every permission
+     * the role denies, inherited denials included and in any world. Tells them when not.
+     */
+    public static boolean mayDrop(NexusPermissions plugin, org.bukkit.command.CommandSender actor, String role) {
+        var guard = plugin.roleGuard();
+        if (guard.unrestricted(actor)) {
+            return true;
+        }
+        java.util.Set<String> keys = new java.util.TreeSet<>();
+        for (String world : worldNames()) {
+            plugin.manager().calculateGroup(role, world).permissions().forEach((key, value) -> {
+                if (!value) {
+                    keys.add(key);
+                }
+            });
+        }
+        var refused = guard.refused(actor, keys.stream().map(k -> PermNode.of(k, true)).toList());
+        if (refused.isEmpty()) {
+            return true;
+        }
+        plugin.messages().send(actor, "roles.escalation-drop", Placeholders.create().add("role", role).add("nodes",
+                String.join(", ", refused.stream().map(r -> r.node().key()).sorted().limit(8).toList()) + (refused.size() > 8 ? ", ..." : "")));
+        return false;
+    }
+
+    private static List<String> worldNames() {
+        List<String> names = Bukkit.getWorlds().stream().map(w -> w.getName()).toList();
+        return names.isEmpty() ? List.of("world") : names;
+    }
+
+    /**
+     * Checks a permission change made through {@code /perms} or the editor. Setting an allow needs the permission,
+     * setting a denial is always fine, and removing a denial counts as allowing (see {@link dev.nexus.permissions.roles.RoleGuard}).
+     * Removing an allow is fine. Nodes that are not permissions (parents, prefixes, meta) pass; parents have their own check.
+     * Tells the actor when the change is refused.
+     */
+    public static boolean mayChange(NexusPermissions plugin, org.bukkit.command.CommandSender actor, PermNode node, boolean removing) {
+        if (node.isGroup()) {
+            return !removing || mayDrop(plugin, actor, node.groupName());
+        }
+        if (!node.isPermission()) {
+            return true;
+        }
+        var guard = plugin.roleGuard();
+        if (removing) {
+            if (node.value()) {
+                return true;
+            }
+            if (guard.check(actor, PermNode.of(node.key(), true)) == null) {
+                return true;
+            }
+            plugin.messages().send(actor, "roles.escalation-unset", Placeholders.of("node", node.key()));
+            return false;
+        }
+        var reason = guard.check(actor, node);
+        if (reason == null) {
+            return true;
+        }
+        refuse(plugin, actor, node.key(), reason);
+        return false;
+    }
+
+    /**
+     * Checks a weight change. A weight decides which group wins when two disagree, so a group placed above the actor's own
+     * strongest group could override denials set there. The actor may therefore only move groups whose weight, before and
+     * after, does not exceed their own highest weight. {@code group} is null for a group that is being created.
+     */
+    public static boolean mayWeigh(NexusPermissions plugin, org.bukkit.command.CommandSender actor, String group, int weight) {
+        var guard = plugin.roleGuard();
+        if (guard.unrestricted(actor)) {
+            return true;
+        }
+        int own = ownTopWeight(plugin, (Player) actor);
+        int before = group == null ? Integer.MIN_VALUE : plugin.manager().group(group).map(Group::weight).orElse(Integer.MIN_VALUE);
+        if (Math.max(before, weight) <= own) {
+            return true;
+        }
+        plugin.messages().send(actor, "roles.escalation-weight", Placeholders.create().add("weight", weight).add("limit", own == Integer.MIN_VALUE ? 0 : own));
+        return false;
+    }
+
+    private static int ownTopWeight(NexusPermissions plugin, Player player) {
+        return plugin.manager().user(player.getUniqueId()).map(u -> plugin.manager().calculate(u, player.getWorld().getName()).groups())
+                .orElse(List.of()).stream().map(g -> plugin.manager().group(g).map(Group::weight).orElse(Integer.MIN_VALUE))
+                .max(Integer::compare).orElse(Integer.MIN_VALUE);
     }
 
     static UUID id(Player p) {

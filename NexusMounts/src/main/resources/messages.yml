@@ -61,3 +61,39 @@ give:
 
 confirm:
   release: "Release <name> for good?"
+
+commands:
+  mount:
+    garage:
+      usage: "/<label> garage"
+      description: "open your garage"
+    call:
+      usage: "/<label> call [mount]"
+      description: "call a mount"
+    away:
+      usage: "/<label> away"
+      description: "send your mount away"
+    dash:
+      usage: "/<label> dash"
+      description: "dash forward on your mount"
+    rename:
+      usage: "/<label> rename <name>"
+      description: "rename the mount you ride"
+    lock:
+      usage: "/<label> lock"
+      description: "lock the mount you are looking at"
+    unlock:
+      usage: "/<label> unlock"
+      description: "unlock the mount you are looking at"
+    trust:
+      usage: "/<label> trust <player>"
+      description: "let a player ride your mounts"
+    untrust:
+      usage: "/<label> untrust <player>"
+      description: "take riding rights away"
+    give:
+      usage: "/<label> give <player> <mount>"
+      description: "give a mount to a player"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the mount config"

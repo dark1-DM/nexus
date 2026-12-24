@@ -38,6 +38,12 @@ public final class RolePlayerPickerMenu extends PaginatedMenu {
 
     /** Gives a player the role as a direct parent, tells the admin and records it. */
     static void give(NexusPermissions plugin, Player admin, UUID target, String name, String role, Runnable then) {
+        if (!RoleSupport.mayHandOut(plugin, admin, role)) {
+            if (then != null) {
+                then.run();
+            }
+            return;
+        }
         RoleSupport.apply(plugin, admin, plugin.manager().setUserNode(target, PermNode.parent(role)), "role.member.add", name,
                 role, () -> {
                     plugin.messages().send(admin, "roles.member-added", Placeholders.of("player", name, "role", role));

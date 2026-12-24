@@ -25,6 +25,13 @@ public final class ListMenu extends PaginatedMenu {
     private final MenuTemplate template;
     private final Category category;
 
+    /** The list of every plugin the viewer may use, already filtered by {@code query} (null or blank: no filter). */
+    public static ListMenu searching(NexusHub plugin, String query) {
+        ListMenu menu = new ListMenu(plugin, null);
+        menu.search(query);
+        return menu;
+    }
+
     /** @param category the category to list, or null for every plugin the viewer may use */
     public ListMenu(NexusHub plugin, Category category) {
         this(plugin, MenuTemplate.from(plugin.menus().getSection("list")), category);
@@ -63,7 +70,7 @@ public final class ListMenu extends PaginatedMenu {
             return out;
         }
         for (GuideEntry entry : plugin.visible(viewer, category == null ? null : category.id())) {
-            if (!matches(entry.name(), entry.summary(), entry.plugin(), entry.command())) {
+            if (!matches(entry.searchFields(categoryName(entry)))) {
                 continue;
             }
             Placeholders ph = Placeholders.create().add("name", entry.name()).add("summary", entry.summary())
@@ -84,6 +91,10 @@ public final class ListMenu extends PaginatedMenu {
         return out;
     }
 
+    private String categoryName(GuideEntry entry) {
+        return plugin.catalog().category(entry.category()).map(Category::name).orElse("");
+    }
+
     private void onClick(MenuClick click, GuideEntry entry) {
         Player player = click.player();
         String mode = plugin.settingsFile().getString("menu.click-action", "details").toLowerCase(Locale.ROOT);
@@ -91,7 +102,7 @@ public final class ListMenu extends PaginatedMenu {
         boolean shortcut = click.isShift() || click.isRight();
         boolean open = !bedrock && entry.hasCommand() && (mode.equals("open") ? !shortcut : shortcut);
         if (open) {
-            plugin.open(player, entry);
+            plugin.open(player, entry, this);
             return;
         }
         new EntryMenu(plugin, entry).parent(this).open(player);
@@ -109,5 +120,6 @@ public final class ListMenu extends PaginatedMenu {
                         "description", plugin.messages().text("list.all-description", "", viewer()))
                 : Placeholders.of("category", category.name(), "description", category.description());
         template.apply(this, ph, Map.of());
+        HubTabs.place(plugin, this, template, category == null ? HubTabs.ALL : HubTabs.NONE, false);
     }
 }

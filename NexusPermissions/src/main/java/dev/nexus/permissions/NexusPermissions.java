@@ -175,6 +175,11 @@ public class NexusPermissions extends JavaPlugin {
         return messages;
     }
 
+    /** The escalation check of the roles panel, read from {@code roles.escalation-guard} each time so a reload applies it. */
+    public dev.nexus.permissions.roles.RoleGuard roleGuard() {
+        return new dev.nexus.permissions.roles.RoleGuard(config.getBoolean("roles.escalation-guard", true));
+    }
+
     public dev.nexus.permissions.roles.RoleTemplates roleTemplates() {
         return roleTemplates;
     }

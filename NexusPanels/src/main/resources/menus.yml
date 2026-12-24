@@ -1,0 +1,602 @@
+# ============================================================
+#  NexusPanels menus (NexusMenus format).
+#
+#  Button actions of these panels:
+#    open:<panel>     opens another panel: profile, myday, moderation, economy or health
+#    cmd:<command>    runs a command as the player; {player} is the player a page is about
+#    refresh          reads the numbers again
+#    self-only: true  (on a button) no click when the page is about somebody else
+#    requires: Plugin (on a button) shows "not installed" when that plugin is not running
+#  Text can use the <values> named above each menu. Layout character 'I' is the header tile (header-item) and
+#  '1' '2' '3' are the tab row (tabs: section at the bottom).
+# ============================================================
+
+not-installed:
+  material: GRAY_STAINED_GLASS_PANE
+  name: "<dark_gray><plugin>"
+  lore:
+    - "<gray>Not installed"
+
+tabs:
+  profile:
+    material: PLAYER_HEAD
+    name: "<white><bold>My stats"
+    lore:
+      - "<gray>Money, jobs, skills, pets, quests"
+  myday:
+    material: CLOCK
+    name: "<#FFB84D><bold>My day"
+    lore:
+      - "<gray>Daily list and quests"
+  moderation:
+    material: IRON_BARS
+    name: "<#FF5C7A><bold>Moderation"
+    lore:
+      - "<gray>Reports and punishments"
+  economy:
+    material: GOLD_INGOT
+    name: "<#FFB84D><bold>Economy"
+    lore:
+      - "<gray>Money in circulation"
+  health:
+    material: REPEATER
+    name: "<#5CE1A0><bold>Server health"
+    lore:
+      - "<gray>TPS, memory, errors"
+
+menus:
+  # Values: none. Shows the panels the player may open.
+  index:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>NEXUS</bold></gradient> <dark_gray>› <gray>Panels"
+    permission: "nexuspanels.profile"
+    layout:
+      - "a#######b"
+      - "#p#d#####"
+      - "#########"
+      - "#m#e#h###"
+      - "b#######a"
+      - "B#######C"
+    items:
+      '#': {preset: filler}
+      'a': {preset: accent-purple}
+      'b': {preset: accent-blue}
+      'B': {preset: back, unavailable: {preset: filler}}
+      'C': {preset: close}
+      'p':
+        material: PLAYER_HEAD
+        name: "<white><bold>My stats"
+        lore:
+          - "<gray>Your money, bank, jobs, skills,"
+          - "<gray>pets and quests on one page."
+        action: "open:profile"
+        permission: "nexuspanels.profile"
+        locked: {preset: filler}
+      'd':
+        material: CLOCK
+        name: "<#FFB84D><bold>My day"
+        lore:
+          - "<gray>What you can claim today,"
+          - "<gray>and how your quests stand."
+        action: "open:myday"
+        permission: "nexuspanels.myday"
+        locked: {preset: filler}
+      'm':
+        material: IRON_BARS
+        name: "<#FF5C7A><bold>Moderation"
+        lore:
+          - "<gray>Open reports, latest punishments,"
+          - "<gray>warn, mute and ban."
+        action: "open:moderation"
+        permission: "nexuspanels.moderation"
+        locked: {preset: filler}
+      'e':
+        material: GOLD_BLOCK
+        name: "<#FFB84D><bold>Economy overview"
+        lore:
+          - "<gray>Money in circulation, the richest"
+          - "<gray>players and where money goes."
+        action: "open:economy"
+        permission: "nexuspanels.economy"
+        locked: {preset: filler}
+      'h':
+        material: REPEATER
+        name: "<#5CE1A0><bold>Server health"
+        lore:
+          - "<gray>TPS, memory, players and errors."
+        action: "open:health"
+        permission: "nexuspanels.health"
+        locked: {preset: filler}
+
+  # Values: <player> <status> <playtime> <firstjoin> <wallet> <rank> <bank> <jobs> <jobcount> <power> <powerrank>
+  #         <pets> <petlimit> <pet> <petlevel> <questlevel> <claimable> <dailydone> <weeklydone>
+  profile:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>NEXUS</bold></gradient> <dark_gray>› <gray>Stats of <white><player>"
+    permission: "nexuspanels.profile"
+    layout:
+      - "aI#12###b"
+      - "#h#e#k#j#"
+      - "#s#p#q#c#"
+      - "#########"
+      - "B###r###C"
+    items:
+      '#': {preset: filler}
+      'a': {preset: accent-purple}
+      'b': {preset: accent-blue}
+      'B': {preset: back, unavailable: {preset: filler}}
+      'C': {preset: close}
+      '1': {preset: filler}
+      '2': {preset: filler}
+      'I': {preset: filler}
+      'h':
+        material: PLAYER_HEAD
+        name: "<white><bold><player>"
+        lore:
+          - "<gray>Status <white><status>"
+          - "<gray>Playtime <white><playtime>"
+          - "<gray>First joined <white><firstjoin>"
+      'e':
+        material: GOLD_INGOT
+        name: "<#FFB84D><bold>Wallet"
+        lore:
+          - "<gray>Balance <white><wallet>"
+          - "<gray>Rank <white>#<rank>"
+          - ""
+          - "<#4F8CFF>Click for the richest players"
+        action: "cmd:baltop"
+        self-only: true
+        requires: NexusEconomy
+      'k':
+        material: ENDER_CHEST
+        name: "<#4F8CFF><bold>Bank"
+        lore:
+          - "<gray>Saved <white><bank>"
+          - ""
+          - "<#4F8CFF>Click to open the bank"
+        action: "cmd:bank"
+        self-only: true
+        requires: NexusBank
+      'j':
+        material: IRON_PICKAXE
+        name: "<#5CE1A0><bold>Jobs"
+        lore:
+          - "<gray>Active <white><jobcount>"
+          - "<white><jobs>"
+          - ""
+          - "<#4F8CFF>Click to manage jobs"
+        action: "cmd:jobs"
+        self-only: true
+        requires: NexusJobs
+      's':
+        material: EXPERIENCE_BOTTLE
+        name: "<#7F5AF0><bold>Skills"
+        lore:
+          - "<gray>Power level <white><power>"
+          - "<gray>Server rank <white>#<powerrank>"
+          - ""
+          - "<#4F8CFF>Click to see your skills"
+        action: "cmd:skills"
+        self-only: true
+        requires: NexusSkills
+      'p':
+        material: BONE
+        name: "<#FFB84D><bold>Pets"
+        lore:
+          - "<gray>Owned <white><pets><gray> of <white><petlimit>"
+          - "<gray>Active <white><pet> <gray>level <white><petlevel>"
+          - ""
+          - "<#4F8CFF>Click to open your pets"
+        action: "cmd:pets"
+        self-only: true
+        requires: NexusPets
+      'q':
+        material: WRITABLE_BOOK
+        name: "<#4F8CFF><bold>Quests"
+        lore:
+          - "<gray>Quest level <white><questlevel>"
+          - "<gray>Done today <white><dailydone><gray>, this week <white><weeklydone>"
+          - "<gray>Ready to claim <white><claimable>"
+          - ""
+          - "<#4F8CFF>Click to open the quests"
+        action: "cmd:quests"
+        self-only: true
+        requires: NexusQuests
+      'c':
+        material: NAME_TAG
+        name: "<white><bold>Profile card"
+        lore:
+          - "<gray>The page other players see:"
+          - "<gray>title, bio and showcase."
+          - ""
+          - "<#4F8CFF>Click to open"
+        action: "cmd:profile {player}"
+        requires: NexusProfiles
+      'r':
+        material: SUNFLOWER
+        name: "<#4F8CFF>Refresh"
+        action: refresh
+    header-item:
+      material: PLAYER_HEAD
+      name: "<white><bold><player>"
+      lore:
+        - "<gray>Balance <#FFB84D><balance>"
+
+  # Values: <ready> <waiting> <done> <streak> <questlevel> <xp> <xpneeded> <claimable> <dailydone> <weeklydone>
+  #         <dailyreset> <weeklyreset>. One tile per source of the daily list fills the '.' slots.
+  myday:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>NEXUS</bold></gradient> <dark_gray>› <gray>My day"
+    permission: "nexuspanels.myday"
+    layout:
+      - "aI#12###b"
+      - "#.......#"
+      - "#.......#"
+      - "#s#c#q###"
+      - "B###r###C"
+    items:
+      '#': {preset: filler}
+      'a': {preset: accent-purple}
+      'b': {preset: accent-blue}
+      'B': {preset: back, unavailable: {preset: filler}}
+      'C': {preset: close}
+      '1': {preset: filler}
+      '2': {preset: filler}
+      'I': {preset: filler}
+      '.': {preset: filler}
+      's':
+        material: LIME_DYE
+        name: "<#5CE1A0><bold>Claim everything"
+        lore:
+          - "<gray>Ready now <white><ready>"
+          - "<gray>Not yet <white><waiting>"
+          - "<gray>Already done <white><done>"
+          - "<gray>Streak <white><streak> days"
+          - ""
+          - "<#4F8CFF>Click to claim what is ready"
+        action: claim-all
+        requires: NexusRewards
+      'c':
+        material: WRITABLE_BOOK
+        name: "<#4F8CFF><bold>Daily list"
+        lore:
+          - "<gray>The full list with rewards"
+          - "<gray>and the streak bonus."
+          - ""
+          - "<#4F8CFF>Click to open"
+        action: "cmd:rewards today"
+        requires: NexusRewards
+      'q':
+        material: BOOK
+        name: "<#FFB84D><bold>Quests"
+        lore:
+          - "<gray>Level <white><questlevel> <dark_gray>(<xp>/<xpneeded> xp)"
+          - "<gray>Done today <white><dailydone><gray>, this week <white><weeklydone>"
+          - "<gray>Ready to claim <white><claimable>"
+          - "<gray>Daily quests reset in <white><dailyreset>"
+          - "<gray>Weekly quests reset in <white><weeklyreset>"
+          - ""
+          - "<#4F8CFF>Click to open the quests"
+        action: "cmd:quests"
+        requires: NexusQuests
+      'r':
+        material: SUNFLOWER
+        name: "<#4F8CFF>Refresh"
+        action: refresh
+    header-item:
+      material: PLAYER_HEAD
+      name: "<white><bold><player>"
+      lore:
+        - "<gray>Balance <#FFB84D><balance>"
+    # Values: <source> <ready> <waiting> <done> <total>; the entries are added under the lore.
+    provider-item:
+      name: "<white><bold><source>"
+      command: "rewards today"
+      lore:
+        - "<gray><ready> ready, <waiting> waiting, <done> done"
+        - ""
+
+  # Values: <reports> <oldest> <online>. The latest punishments fill the '.' slots (recent-item).
+  moderation:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>NEXUS</bold></gradient> <dark_gray>› <gray>Moderation"
+    permission: "nexuspanels.moderation"
+    layout:
+      - "aI#123##b"
+      - "#.......#"
+      - "#.......#"
+      - "#R#F#H###"
+      - "B###r###C"
+    items:
+      '#': {preset: filler}
+      'a': {preset: accent-purple}
+      'b': {preset: accent-blue}
+      'B': {preset: back, unavailable: {preset: filler}}
+      'C': {preset: close}
+      '1': {preset: filler}
+      '2': {preset: filler}
+      '3': {preset: filler}
+      'I': {preset: filler}
+      '.': {preset: filler}
+      'R':
+        material: PAPER
+        name: "<#FF5C7A><bold>Open reports"
+        lore:
+          - "<gray>Waiting <white><reports>"
+          - "<gray>Oldest <white><oldest>"
+          - ""
+          - "<#4F8CFF>Click to handle them"
+        action: "cmd:reports"
+        requires: NexusModeration
+      'F':
+        material: COMPASS
+        name: "<#4F8CFF><bold>Find a player"
+        lore:
+          - "<gray>Type a name in chat to see their"
+          - "<gray>punishments and act on them."
+          - ""
+          - "<#4F8CFF>Click to search"
+        action: search
+        requires: NexusModeration
+      'H':
+        material: SPYGLASS
+        name: "<white><bold>Players online"
+        lore:
+          - "<gray>Online now <white><online>"
+          - ""
+          - "<#4F8CFF>Click to browse them"
+        action: "cmd:nadmin"
+        requires: NexusAdmin
+      'r':
+        material: SUNFLOWER
+        name: "<#4F8CFF>Refresh"
+        action: refresh
+    header-item:
+      material: PLAYER_HEAD
+      name: "<white><bold><player>"
+      lore:
+        - "<gray>Balance <#FFB84D><balance>"
+    # Values: <player> <type> <staff> <reason> <ago> <state>
+    recent-item:
+      name: "<white><bold><player> <dark_gray>(<type>)"
+      lore:
+        - "<gray>By <white><staff> <dark_gray>· <gray><ago>"
+        - "<gray>Reason <white><reason>"
+        - "<gray>Now <white><state>"
+        - ""
+        - "<#4F8CFF>Click to open this player"
+
+  # Values: <player> <status> <ban> <mute> <warns> <days> <h1> to <h5>
+  moderation-player:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>NEXUS</bold></gradient> <dark_gray>› <gray>Moderation <dark_gray>› <white><player>"
+    permission: "nexuspanels.moderation"
+    layout:
+      - "a#######b"
+      - "#h#s#t###"
+      - "#########"
+      - "#W#K#M#X#"
+      - "#.#.#U#N#"
+      - "B###r###C"
+    items:
+      '#': {preset: filler}
+      'a': {preset: accent-purple}
+      'b': {preset: accent-blue}
+      'B': {preset: back, unavailable: {preset: filler}}
+      'C': {preset: close}
+      '.': {preset: filler}
+      'h':
+        material: PLAYER_HEAD
+        name: "<white><bold><player>"
+        lore:
+          - "<gray>Status <white><status>"
+      's':
+        material: BARRIER
+        name: "<#FF5C7A><bold>In force"
+        lore:
+          - "<gray>Ban <white><ban>"
+          - "<gray>Mute <white><mute>"
+          - "<gray>Warnings (last <days> days) <white><warns>"
+      't':
+        material: WRITABLE_BOOK
+        name: "<white><bold>Latest"
+        lore:
+          - "<white><h1>"
+          - "<white><h2>"
+          - "<white><h3>"
+          - "<white><h4>"
+          - "<white><h5>"
+          - ""
+          - "<#4F8CFF>Click for the full history"
+        action: "cmd:history {player}"
+      'W':
+        material: YELLOW_DYE
+        name: "<#FFB84D><bold>Warn"
+        lore:
+          - "<gray>Asks for a reason in chat."
+        action: warn
+        permission: "nexusmoderation.warn"
+        locked: {preset: filler}
+      'K':
+        material: LEATHER_BOOTS
+        name: "<#FFB84D><bold>Kick"
+        lore:
+          - "<gray>Asks for a reason in chat."
+        action: kick
+        permission: "nexusmoderation.kick"
+        locked: {preset: filler}
+      'M':
+        material: GLOW_INK_SAC
+        name: "<#FF8A4D><bold>Mute"
+        lore:
+          - "<gray>Asks for how long and why,"
+          - "<gray>then for confirmation."
+        action: mute
+        permission: "nexusmoderation.mute"
+        locked: {preset: filler}
+      'X':
+        material: BARRIER
+        name: "<#FF5C7A><bold>Ban"
+        lore:
+          - "<gray>Asks for how long and why,"
+          - "<gray>then for confirmation."
+        action: ban
+        permission: "nexusmoderation.ban"
+        locked: {preset: filler}
+      'U':
+        material: LIME_DYE
+        name: "<#5CE1A0><bold>Lift mute"
+        action: unmute
+        permission: "nexusmoderation.mute"
+        locked: {preset: filler}
+      'N':
+        material: LIME_DYE
+        name: "<#5CE1A0><bold>Lift ban"
+        action: unban
+        permission: "nexusmoderation.ban"
+        locked: {preset: filler}
+      'r':
+        material: SUNFLOWER
+        name: "<#4F8CFF>Refresh"
+        action: refresh
+
+  # Values: <days> <total> <accounts> <average> <top1> to <top5> <in> <out> <net> <sparkin> <sparkout>
+  #         <source1> to <source3> <sink1> to <sink3> <balance> (the in/out bar)
+  economy:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>NEXUS</bold></gradient> <dark_gray>› <gray>Economy"
+    permission: "nexuspanels.economy"
+    layout:
+      - "aI#123##b"
+      - "#t#r#i#o#"
+      - "#########"
+      - "#.#.#.###"
+      - "B###F###C"
+    items:
+      '#': {preset: filler}
+      'a': {preset: accent-purple}
+      'b': {preset: accent-blue}
+      'B': {preset: back, unavailable: {preset: filler}}
+      'C': {preset: close}
+      '1': {preset: filler}
+      '2': {preset: filler}
+      '3': {preset: filler}
+      'I': {preset: filler}
+      '.': {preset: filler}
+      't':
+        material: GOLD_BLOCK
+        name: "<#FFB84D><bold>In circulation"
+        lore:
+          - "<gray>Total <white><total>"
+          - "<gray>Accounts <white><accounts>"
+          - "<gray>Average <white><average>"
+      'r':
+        material: PLAYER_HEAD
+        name: "<white><bold>Richest players"
+        lore:
+          - "<#FFB84D>1 <white><top1>"
+          - "<gray>2 <white><top2>"
+          - "<gray>3 <white><top3>"
+          - "<gray>4 <white><top4>"
+          - "<gray>5 <white><top5>"
+          - ""
+          - "<#4F8CFF>Click for the full list"
+        action: "cmd:baltop"
+      'i':
+        material: LIME_DYE
+        name: "<#5CE1A0><bold>Money in <dark_gray>(<days> days)"
+        lore:
+          - "<white><in> <dark_gray><sparkin>"
+          - "<white><source1>"
+          - "<gray><source2>"
+          - "<gray><source3>"
+      'o':
+        material: RED_DYE
+        name: "<#FF5C7A><bold>Money out <dark_gray>(<days> days)"
+        lore:
+          - "<white><out> <dark_gray><sparkout>"
+          - "<white><sink1>"
+          - "<gray><sink2>"
+          - "<gray><sink3>"
+      'F':
+        material: COMPARATOR
+        name: "<#4F8CFF><bold>Net flow"
+        lore:
+          - "<gray>Over <days> days <white><net>"
+          - "<dark_gray><balance>"
+          - ""
+          - "<gray>Payments between players are"
+          - "<gray>not counted: they only move money."
+    header-item:
+      material: PLAYER_HEAD
+      name: "<white><bold><player>"
+      lore:
+        - "<gray>Balance <#FFB84D><balance>"
+
+  # Values: <tps> <tps5> <tps15> <mspt> <used> <max> <membar> <mempercent> <uptime> <online> <chunks> <entities> <modules>
+  #         <errors> <errorcount> <worst> <peak> <fresh> <active> <sparkactive> <session>
+  health:
+    title: "<gradient:#7F5AF0:#4F8CFF><bold>NEXUS</bold></gradient> <dark_gray>› <gray>Server health"
+    permission: "nexuspanels.health"
+    layout:
+      - "aI#123##b"
+      - "#t#m#e#p#"
+      - "#########"
+      - "#########"
+      - "B###r#M#C"
+    items:
+      '#': {preset: filler}
+      'a': {preset: accent-purple}
+      'b': {preset: accent-blue}
+      'B': {preset: back, unavailable: {preset: filler}}
+      'C': {preset: close}
+      '1': {preset: filler}
+      '2': {preset: filler}
+      '3': {preset: filler}
+      'I': {preset: filler}
+      't':
+        material: REPEATER
+        name: "<#5CE1A0><bold>Tick rate"
+        lore:
+          - "<gray>TPS <tps> <dark_gray>(5m <tps5>, 15m <tps15>)"
+          - "<gray>Tick time <white><mspt> ms"
+          - "<gray>Up for <white><uptime>"
+      'm':
+        material: ENDER_PEARL
+        name: "<#4F8CFF><bold>Memory"
+        lore:
+          - "<white><used> <gray>of <white><max> MB <dark_gray>(<mempercent>%)"
+          - "<dark_gray><membar>"
+      'e':
+        material: TNT
+        name: "<#FF5C7A><bold>Plugin errors"
+        lore:
+          - "<gray>Different errors <white><errors>"
+          - "<gray>Occurrences <white><errorcount>"
+          - "<gray>Most from <white><worst>"
+          - ""
+          - "<#4F8CFF>Click for the details"
+        action: "cmd:pm errors"
+        requires: NexusPluginManager
+      'p':
+        material: PLAYER_HEAD
+        name: "<white><bold>Players"
+        lore:
+          - "<gray>Online <white><online>"
+          - "<gray>Peak this week <white><peak>"
+          - "<gray>New this week <white><fresh>"
+          - "<gray>Active per day <dark_gray><sparkactive>"
+          - "<gray>Average session <white><session>"
+      'M':
+        material: BOOKSHELF
+        name: "<#7F5AF0><bold>Plugin manager"
+        lore:
+          - "<gray><modules> Nexus modules running"
+          - "<gray>Load per world: <white><chunks> chunks, <entities> entities"
+          - ""
+          - "<#4F8CFF>Click to open"
+        action: "cmd:pm"
+        requires: NexusPluginManager
+      'r':
+        material: SUNFLOWER
+        name: "<#4F8CFF>Refresh"
+        action: refresh
+    header-item:
+      material: PLAYER_HEAD
+      name: "<white><bold><player>"
+      lore:
+        - "<gray>Balance <#FFB84D><balance>"

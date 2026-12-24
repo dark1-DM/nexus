@@ -282,8 +282,15 @@ class NexusBossesTest {
         a.disconnect();
         die(boss);
         settle();
+        // the kill row is written a few thread hops after the death
+        until(() -> {
+            try {
+                return service.store().unclaimedCount() == 1;
+            } catch (java.sql.SQLException e) {
+                throw new AssertionError(e);
+            }
+        });
         assertEquals(0, service.rewardsGiven());
-        assertEquals(1, service.store().unclaimedCount());
         PlayerMock back = new PlayerMock(server, "Alice", a.getUniqueId());
         server.addPlayer(back);
         until(() -> plugin.service().rewardsGiven() + service.rewardsGiven() >= 1);

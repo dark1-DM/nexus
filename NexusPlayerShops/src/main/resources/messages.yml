@@ -29,3 +29,39 @@ error:
   not-safe: "<prefix><#FF5C7A>Shops are closed: they need NexusEconomy to keep your money safe."
   busy: "<prefix><#FFB84D>Wait for your last purchase to finish."
   failed: "<prefix><#FF5C7A>The shop could not do that. No money was taken."
+
+commands:
+  pshop:
+    open:
+      usage: "/<label> open <player>"
+      description: "visit a player's shop"
+    sell:
+      usage: "/<label> sell <price>"
+      description: "list the item in your hand"
+    restock:
+      usage: "/<label> restock <listing>"
+      description: "add the item in your hand to a listing"
+    price:
+      usage: "/<label> price <listing> <price>"
+      description: "change a listing's price"
+    take:
+      usage: "/<label> take <listing> [amount]"
+      description: "take items back from a listing"
+    collect:
+      usage: "/<label> collect"
+      description: "collect your earnings"
+    rename:
+      usage: "/<label> rename <name>"
+      description: "rename your shop"
+    close:
+      usage: "/<label> close"
+      description: "close your shop"
+    reopen:
+      usage: "/<label> reopen"
+      description: "reopen your shop"
+    mine:
+      usage: "/<label> mine"
+      description: "open your own shop"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the shop settings"

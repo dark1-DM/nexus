@@ -52,6 +52,7 @@ public final class HubCommands {
             }
         });
         cmd.addSub(SubCommand.of("list").executes(ctx -> list(plugin, ctx.sender(), ctx.isPlayer() ? ctx.player() : null)));
+        cmd.addSub(SubCommand.of("search").minArgs(1).executes(ctx -> search(plugin, ctx)));
         cmd.addSub(SubCommand.of("npc").permission("nexushub.admin.npc").playerOnly()
                 .executes(ctx -> createNpc(plugin, ctx)));
         cmd.addSub(SubCommand.of("reload").permission("nexushub.admin.reload").executes(ctx -> {
@@ -61,6 +62,25 @@ public final class HubCommands {
                     "count", plugin.catalog().entries().size()));
         }));
         return cmd;
+    }
+
+    /** /menu search <text>: the matching plugins as a menu for players, as chat lines for the console. */
+    private static void search(NexusHub plugin, CommandContext ctx) {
+        String query = String.join(" ", ctx.args());
+        if (ctx.isPlayer()) {
+            dev.nexus.hub.menu.ListMenu.searching(plugin, query).parent(new HubMenu(plugin)).open(ctx.player());
+            return;
+        }
+        MessageBundle msg = plugin.messages();
+        List<GuideEntry> hits = plugin.catalog().entries().stream()
+                .filter(e -> dev.nexus.hub.catalog.HubCatalog.installed(plugin.getServer().getPluginManager(), e))
+                .filter(e -> e.matches(query, plugin.catalog().category(e.category()).map(dev.nexus.hub.catalog.Category::name).orElse(""))).toList();
+        Placeholders ph = Placeholders.of("query", query, "count", hits.size());
+        msg.send(ctx.sender(), hits.isEmpty() ? "search.none" : "search.header", ph);
+        for (GuideEntry e : hits) {
+            msg.send(ctx.sender(), "command.list-entry", Placeholders.create().add("name", e.name())
+                    .add("command", e.command().isBlank() ? "-" : e.command()).add("summary", e.summary()));
+        }
     }
 
     private static void list(NexusHub plugin, CommandSender sender, Player player) {

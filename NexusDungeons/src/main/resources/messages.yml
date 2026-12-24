@@ -132,3 +132,54 @@ abort:
 records:
   none: "<prefix><gray>No clears recorded yet."
   line: "<prefix><white>#<rank> <player> <dark_gray>- <white><time> <gray>(<clears> clears)"
+
+commands:
+  dungeon:
+    create:
+      usage: "/<label> create <dungeon> [difficulty]"
+      description: "start preparing a run"
+    ready:
+      usage: "/<label> ready"
+      description: "mark yourself ready"
+    unready:
+      usage: "/<label> unready"
+      description: "take your ready mark back"
+    cancel:
+      usage: "/<label> cancel"
+      description: "cancel the run you are preparing"
+    leave:
+      usage: "/<label> leave"
+      description: "leave your current run"
+    revive:
+      usage: "/<label> revive <player>"
+      description: "revive a fallen party member"
+    info:
+      usage: "/<label> info <dungeon>"
+      description: "show a dungeon's details"
+    records:
+      usage: "/<label> records <dungeon> [difficulty]"
+      description: "show the best times"
+    keys:
+      usage: "/<label> keys [dungeon]"
+      description: "show your dungeon keys"
+    key:
+      usage: "/<label> key give <player> <dungeon> <amount>"
+      description: "give dungeon keys to a player"
+    shard:
+      usage: "/<label> shard <player> [amount]"
+      description: "give revive shards to a player"
+    runs:
+      usage: "/<label> runs"
+      description: "list the running dungeons"
+    goto:
+      usage: "/<label> goto <room>"
+      description: "teleport to a room of your run"
+    abort:
+      usage: "/<label> abort <run>"
+      description: "end a running dungeon"
+    check:
+      usage: "/<label> check <dungeon>"
+      description: "check a dungeon definition for problems"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the dungeon definitions"

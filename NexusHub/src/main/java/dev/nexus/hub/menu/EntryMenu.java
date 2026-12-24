@@ -47,8 +47,8 @@ public final class EntryMenu extends Menu {
         put('I', ItemBuilder.retype(template.item("icon-item", ph), entry.icon()), null);
         section('W', "section-what", entry.what(), ph);
         section('H', "section-how", entry.how(), ph);
-        section('T', "section-tips", entry.tips(), ph);
-        section('N', "section-note", entry.needs(), ph);
+        section('T', entry.tips().isEmpty() ? "section-tips-auto" : "section-tips", tipLines(), ph);
+        section('N', entry.needs().isEmpty() ? "section-note-auto" : "section-note", needLines(), ph);
         if (!entry.hasCommand()) {
             for (int slot : template.slots('M')) {
                 set(slot, (MenuItem) null);
@@ -56,8 +56,35 @@ public final class EntryMenu extends Menu {
         }
         Player viewer = viewer();
         if (entry.hasCommand() && viewer != null) {
-            put('O', template.item("open-item", ph), click -> plugin.open(click.player(), entry));
+            put('O', template.item("open-item", ph), click -> plugin.open(click.player(), entry, this));
         }
+    }
+
+    /** The entry's own tips; without any, how to reach the plugin and who may use it, so the button is never empty. */
+    private List<String> tipLines() {
+        if (!entry.tips().isEmpty()) {
+            return entry.tips();
+        }
+        List<String> out = new java.util.ArrayList<>();
+        if (entry.hasCommand()) {
+            out.add(plugin.messages().text("entry.auto.command", "Opens with /<command>.", viewer())
+                    .replace("<command>", entry.command()));
+        }
+        if (!entry.permission().isBlank()) {
+            out.add(plugin.messages().text("entry.auto.permission", "Permission: <permission>.", viewer())
+                    .replace("<permission>", entry.permission()));
+        }
+        if (out.isEmpty()) {
+            out.add(plugin.messages().text("entry.auto.nothing", "Nothing special to know.", viewer()));
+        }
+        return out;
+    }
+
+    private List<String> needLines() {
+        if (!entry.needs().isEmpty()) {
+            return entry.needs();
+        }
+        return List.of(plugin.messages().text("entry.auto.needs-nothing", "No other plugin is needed.", viewer()));
     }
 
     private Placeholders placeholders() {

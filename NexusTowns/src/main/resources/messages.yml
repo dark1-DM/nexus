@@ -57,3 +57,69 @@ error:
   no-player: "<prefix><#FF5C7A>That player is not online."
   unknown-town: "<prefix><#FF5C7A>No such town."
   plot-usage: "<prefix><gray>/town plot price <amount> | buy | sell | assign <player> | clear"
+
+commands:
+  town:
+    list:
+      usage: "/<label> list"
+      description: "open the town list"
+    info:
+      usage: "/<label> info [town]"
+      description: "show a town"
+    create:
+      usage: "/<label> create <name>"
+      description: "found a town"
+    invite:
+      usage: "/<label> invite <player>"
+      description: "invite a player"
+    join:
+      usage: "/<label> join [town]"
+      description: "accept an invite or join an open town"
+    leave:
+      usage: "/<label> leave"
+      description: "leave your town"
+    kick:
+      usage: "/<label> kick <resident>"
+      description: "remove a resident"
+    promote:
+      usage: "/<label> promote <resident>"
+      description: "promote a resident"
+    demote:
+      usage: "/<label> demote <resident>"
+      description: "demote a resident"
+    mayor:
+      usage: "/<label> mayor <resident>"
+      description: "hand over the mayor role"
+    claim:
+      usage: "/<label> claim"
+      description: "claim the chunk you stand in"
+    unclaim:
+      usage: "/<label> unclaim"
+      description: "give up the chunk you stand in"
+    deposit:
+      usage: "/<label> deposit <amount>"
+      description: "pay into the town bank"
+    withdraw:
+      usage: "/<label> withdraw <amount>"
+      description: "take from the town bank"
+    tax:
+      usage: "/<label> tax <amount>"
+      description: "set the daily tax per resident"
+    open:
+      usage: "/<label> open"
+      description: "let anyone join"
+    close:
+      usage: "/<label> close"
+      description: "join by invite only"
+    rename:
+      usage: "/<label> rename <name>"
+      description: "rename the town"
+    disband:
+      usage: "/<label> disband [confirm]"
+      description: "close the town for good"
+    plot:
+      usage: "/<label> plot <price"
+      description: "buy|sell|clear|assign> [value]|manage the plot you stand on"
+    admin:
+      usage: "/<label> admin <tax"
+      description: "reconcile>|run the tax collection or check the town books"

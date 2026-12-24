@@ -158,6 +158,8 @@ class MenuDefinitionsLintTest {
         for (String row : layout) {
             if (row.length() > 9) {
                 problems.add(id + ": row '" + row + "' is longer than 9 characters and is cut off");
+            } else if (row.length() < 9) {
+                problems.add(id + ": row '" + row + "' is shorter than 9 characters, the last slots stay empty");
             }
         }
         int rows = Math.min(6, layout.size());

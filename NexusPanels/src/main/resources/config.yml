@@ -1,0 +1,39 @@
+# ============================================================
+#  NexusPanels configuration
+#  Menus are in menus.yml, texts in messages.yml. Reload with /panels reload or /nexus reload panels.
+# ============================================================
+
+# Seconds an open panel waits between refreshes of its numbers (0 turns the refresh off).
+refresh-seconds: 10
+
+# How many days the economy panel looks back for money coming in and going out.
+economy-days: 7
+
+# How many recent punishments the moderation panel lists.
+recent-punishments: 6
+
+commands:
+  panels:
+    enabled: true
+    name: "panels"
+    aliases: []
+  profile:
+    enabled: true
+    name: "mystats"
+    aliases: ["profilehub", "stats"]
+  myday:
+    enabled: true
+    name: "myday"
+    aliases: ["today"]
+  moderation:
+    enabled: true
+    name: "modpanel"
+    aliases: ["staffpanel"]
+  economy:
+    enabled: true
+    name: "econpanel"
+    aliases: ["economypanel"]
+  health:
+    enabled: true
+    name: "healthpanel"
+    aliases: ["serverhealth"]

@@ -10,6 +10,7 @@ import dev.nexus.permissions.NexusPermissions;
 import dev.nexus.permissions.PermissionsManager.Result;
 import dev.nexus.permissions.model.Group;
 import dev.nexus.permissions.model.PermNode;
+import dev.nexus.permissions.roles.RoleGuard;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.permissions.Permission;
@@ -99,12 +100,23 @@ public final class RolePermissionsMenu extends PaginatedMenu {
         CompletableFuture<Result> change;
         String state;
         if (current.isEmpty()) {
+            RoleGuard.Reason refused = plugin.roleGuard().check(p, PermNode.of(key, true));
+            if (refused != null) {
+                RoleSupport.refuse(plugin, p, key, refused);
+                return;
+            }
             change = plugin.manager().setGroupNode(role, PermNode.of(key, true));
             state = "allow";
         } else if (current.get().value()) {
             change = plugin.manager().setGroupNode(role, PermNode.of(key, false));
             state = "deny";
         } else {
+            // Taking a denial away can hand the permission out again (a parent role may allow it), so it is checked like an allow.
+            RoleGuard.Reason refused = plugin.roleGuard().check(p, PermNode.of(key, true));
+            if (refused != null) {
+                plugin.messages().send(p, "roles.escalation-unset", Placeholders.of("node", key));
+                return;
+            }
             change = plugin.manager().unsetGroupNode(role, current.get());
             state = "unset";
         }
