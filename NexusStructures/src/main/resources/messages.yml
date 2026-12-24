@@ -95,6 +95,12 @@ commands:
     preview:
       usage: "/<label> preview <template>"
       description: "show an outline before placing"
+    generate:
+      usage: "/<label> generate [type] [setting=value...] [rotation] [save|preview|force]"
+      description: "design and build a house, tower or wall"
+    generators:
+      usage: "/<label> generators"
+      description: "list the generator types and their settings"
     nearby:
       usage: "/<label> nearby [radius]"
       description: "list structures around you"
