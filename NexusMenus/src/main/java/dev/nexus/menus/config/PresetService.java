@@ -213,29 +213,34 @@ public final class PresetService {
             return new Result(0, 0, "you may not change settings");
         }
         List<Map<String, Object>> undo = new ArrayList<>();
-        int changed = 0;
-        int failed = 0;
-        String error = null;
-        for (Line line : plan.changes()) {
-            ConfigEditor.Outcome outcome = plugin.configEditor().put(actor, line.setting(), line.after());
-            if (outcome.status() == ConfigEditor.Status.CHANGED) {
-                changed++;
-                Map<String, Object> row = new LinkedHashMap<>();
-                row.put("plugin", line.setting().plugin());
-                row.put("key", line.setting().key());
-                row.put("before", line.before());
-                undo.add(row);
-            } else if (outcome.status() != ConfigEditor.Status.UNCHANGED) {
-                failed++;
-                error = line.setting().name() + ": " + outcome.message();
-                break;
+        int[] counts = new int[2];
+        String[] error = new String[1];
+        plugin.configEditor().batch(() -> {
+            for (Line line : plan.changes()) {
+                ConfigEditor.Outcome outcome = plugin.configEditor().put(actor, line.setting(), line.after());
+                if (outcome.status() == ConfigEditor.Status.CHANGED) {
+                    counts[0]++;
+                    Map<String, Object> row = new LinkedHashMap<>();
+                    row.put("plugin", line.setting().plugin());
+                    row.put("key", line.setting().key());
+                    // The value the editor replaced, not the one seen when the plan was made: the file may have changed since.
+                    row.put("before", outcome.before());
+                    undo.add(row);
+                } else if (outcome.status() != ConfigEditor.Status.UNCHANGED) {
+                    counts[1]++;
+                    error[0] = line.setting().name() + ": " + outcome.message();
+                    break;
+                }
             }
-        }
+            return null;
+        });
+        int changed = counts[0];
+        int failed = counts[1];
         if (!undo.isEmpty()) {
             remember(actor, plan.preset(), undo);
             plugin.nexus().audit().record(actor, plugin, "config.preset", plan.preset().id(), changed + " settings, mode " + plan.mode().name().toLowerCase(Locale.ROOT));
         }
-        return new Result(changed, failed, error);
+        return new Result(changed, failed, error[0]);
     }
 
     // ------------------------------------------------------------------ history and rollback
@@ -313,25 +318,30 @@ public final class PresetService {
                 }
             }
         }
-        int restored = 0;
         List<Map<?, ?>> left = new ArrayList<>();
-        String error = null;
-        for (int i = changes.size() - 1; i >= 0; i--) {
-            Map<?, ?> change = changes.get(i);
-            Setting setting = plugin.configEditor().find(String.valueOf(change.get("plugin")), String.valueOf(change.get("key"))).orElse(null);
-            if (setting == null) {
-                left.add(0, change);
-                error = String.valueOf(change.get("key")) + " is not available any more";
-                continue;
+        String[] errorOut = new String[1];
+        int[] restoredOut = new int[1];
+        plugin.configEditor().batch(() -> {
+            for (int i = changes.size() - 1; i >= 0; i--) {
+                Map<?, ?> change = changes.get(i);
+                Setting setting = plugin.configEditor().find(String.valueOf(change.get("plugin")), String.valueOf(change.get("key"))).orElse(null);
+                if (setting == null) {
+                    left.add(0, change);
+                    errorOut[0] = String.valueOf(change.get("key")) + " is not available any more";
+                    continue;
+                }
+                ConfigEditor.Outcome outcome = plugin.configEditor().put(actor, setting, change.get("before"));
+                if (outcome.ok()) {
+                    restoredOut[0]++;
+                } else {
+                    left.add(0, change);
+                    errorOut[0] = setting.name() + ": " + outcome.message();
+                }
             }
-            ConfigEditor.Outcome outcome = plugin.configEditor().put(actor, setting, change.get("before"));
-            if (outcome.ok()) {
-                restored++;
-            } else {
-                left.add(0, change);
-                error = setting.name() + ": " + outcome.message();
-            }
-        }
+            return null;
+        });
+        int restored = restoredOut[0];
+        String error = errorOut[0];
         entries.remove(entries.size() - 1);
         if (!left.isEmpty()) {
             Map<String, Object> rest = new LinkedHashMap<>();

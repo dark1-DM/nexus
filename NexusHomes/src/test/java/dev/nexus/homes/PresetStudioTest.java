@@ -147,6 +147,32 @@ class PresetStudioTest {
     }
 
     @Test
+    void rollbackRestoresWhatTheEditorReplacedNotWhatThePlanSaw() {
+        PresetService.Plan plan = presets.plan(casual(), Mode.OVERWRITE);
+        // The owner edits the value after the preview was made and before it is confirmed.
+        menus.configEditor().set(console, menus.configEditor().find("NexusHomes", "homes.default-limit").orElseThrow(), "8");
+        presets.apply(console, plan);
+        assertEquals(5, limit());
+        presets.rollback(console);
+        assertEquals(8, limit(), "the owner's later value comes back, not the one from the preview");
+    }
+
+    @Test
+    void aPresetReloadsEachPluginOnceNoMatterHowManyValuesItChanges() {
+        java.util.concurrent.atomic.AtomicInteger reloads = new java.util.concurrent.atomic.AtomicInteger();
+        menus.nexus().modules().register(plugin, "reload-counter", reloads::incrementAndGet);
+        PresetService.Result applied = presets.apply(console, presets.plan(casual(), Mode.OVERWRITE));
+        assertEquals(4, applied.changed());
+        assertEquals(1, reloads.get(), "four values, one reload");
+        reloads.set(0);
+        assertEquals(4, presets.rollback(console).changed());
+        assertEquals(1, reloads.get(), "a rollback reloads once too");
+        reloads.set(0);
+        menus.configEditor().set(console, menus.configEditor().find("NexusHomes", "homes.default-limit").orElseThrow(), "9");
+        assertEquals(1, reloads.get(), "a single change still reloads");
+    }
+
+    @Test
     void entriesThatAreNotAllowedOrNotListedAreSkippedAndTheRestStillWorks() throws IOException {
         writePreset("trial", """
                 name: "Trial"
