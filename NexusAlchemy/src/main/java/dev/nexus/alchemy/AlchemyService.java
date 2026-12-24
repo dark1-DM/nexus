@@ -62,8 +62,8 @@ public final class AlchemyService {
     private volatile AlchemyHooks hooks = AlchemyHooks.none();
     private volatile Set<String> usable = Set.of();
     private final Map<String, Station> stations = new ConcurrentHashMap<>();
-    private final Map<UUID, int[]> sickness = new ConcurrentHashMap<>();
-    private final Map<UUID, Long> sicknessAt = new ConcurrentHashMap<>();
+    final Map<UUID, int[]> sickness = new ConcurrentHashMap<>();
+    final Map<UUID, Long> sicknessAt = new ConcurrentHashMap<>();
     private BukkitTask ticker;
     private long brewed;
     private long drunk;
@@ -185,7 +185,12 @@ public final class AlchemyService {
                 stack[0]--;
                 sicknessAt.put(e.getKey(), now);
             }
+            if (stack == null || stack[0] <= 0) {
+                sickness.remove(e.getKey());
+                sicknessAt.remove(e.getKey());
+            }
         }
+        sickness.values().removeIf(stack -> stack[0] <= 0);
     }
 
     private void persist(Station s) {
