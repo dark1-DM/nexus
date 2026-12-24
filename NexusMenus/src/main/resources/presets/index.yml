@@ -1,0 +1,3 @@
+# Presets shipped with NexusMenus, in the order they are listed. Owners add their own as files in
+# plugins/NexusMenus/presets/ (same format); a file with the same name replaces the shipped one.
+presets: [casual, standard, hardcore]
