@@ -186,7 +186,7 @@ class NexusForgeTest {
 
     @Test
     void pityGrowsWithFailsAndResetsOnSuccess() throws Exception {
-        chances(0);
+        chances(-100); // the pity bonus is added to the chance, so 0 would let the second try succeed now and then
         PlayerMock p = join("Hana", 100000);
         materials(p, 64);
         sword(p);
