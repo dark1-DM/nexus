@@ -1,0 +1,47 @@
+name: NexusPanels
+version: '${project.version}'
+main: dev.nexus.panels.NexusPanels
+api-version: '26.3'
+description: Overview panels for players and staff (profile, daily tasks, moderation, economy, server health). Part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusEconomy, NexusBank, NexusJobs, NexusSkills, NexusPets, NexusQuests, NexusRewards, NexusProfiles, NexusModeration, NexusAnalytics, NexusPluginManager, NexusAdmin, NexusHub]
+
+# The command names and aliases are set in config.yml and registered when the plugin starts.
+# Staff panels also appear as tiles in the NexusAdmin dashboard (section list).
+permissions:
+  nexuspanels.player:
+    description: The panels meant for every player.
+    default: true
+    children:
+      nexuspanels.profile: true
+      nexuspanels.myday: true
+  nexuspanels.staff:
+    description: The staff panels.
+    default: op
+    children:
+      nexuspanels.profile.others: true
+      nexuspanels.moderation: true
+      nexuspanels.economy: true
+      nexuspanels.health: true
+  nexuspanels.profile:
+    description: Open your own profile hub (/mystats).
+    default: true
+  nexuspanels.profile.others:
+    description: Open another player's profile hub (/mystats <player>), read only.
+    default: op
+  nexuspanels.myday:
+    description: Open the daily panel (/myday).
+    default: true
+  nexuspanels.moderation:
+    description: Open the moderation panel (/modpanel). Warning, muting and banning still need the NexusModeration permissions.
+    default: op
+  nexuspanels.economy:
+    description: Open the economy overview (/econpanel).
+    default: op
+  nexuspanels.health:
+    description: Open the server health panel (/healthpanel).
+    default: op
+  nexuspanels.reload:
+    description: Reload NexusPanels (/panels reload).
+    default: op

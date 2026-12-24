@@ -1,0 +1,46 @@
+# ============================================================
+#  NexusPanels messages. Same format as NexusCore's messages.yml.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>PANELS</bold></gradient> <dark_gray>»</dark_gray> "
+
+no-permission: "<prefix><#FF5C7A>You can't open that panel."
+not-installed: "<prefix><#FF5C7A>That panel needs <white><plugin></white>, which is not running."
+unknown-player: "<prefix><#FF5C7A>No player called <white><player></white> has joined this server."
+players-only: "<prefix><#FF5C7A>Only players can open a panel."
+reloaded: "<prefix><#5CE1A0>NexusPanels reloaded."
+
+status:
+  online: "<#5CE1A0>online"
+  offline: "<gray>offline"
+
+state:
+  none: "none"
+  active: "active"
+  over: "over"
+  permanent: "permanent"
+
+# One mark in front of each entry of the daily list.
+mark:
+  ready: "<#5CE1A0>●"
+  waiting: "<#FFB84D>○"
+  done: "<dark_gray>✔"
+
+# Chat questions of the moderation panel (answer in chat, "cancel" stops).
+prompt:
+  player: "<#4F8CFF>Type the name of the player to look up."
+  reason: "<#4F8CFF>Type the reason."
+  duration: "<#4F8CFF>Type how long, like <white>30m</white>, <white>2h</white> or <white>7d</white>, or <white>0</white> for no end."
+
+confirm:
+  ban: "Run <command>?"
+  mute: "Run <command>?"
+  unban: "Run <command>?"
+  unmute: "Run <command>?"
+  clearwarns: "Run <command>?"
+
+commands:
+  panels:
+    reload:
+      usage: "/<label> reload"
+      description: "reload the panel settings"

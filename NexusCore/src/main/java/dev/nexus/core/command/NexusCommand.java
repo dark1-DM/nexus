@@ -58,7 +58,8 @@ public class NexusCommand extends Command {
         }
         setDescription(plugin.getName() + " command");
         setUsage("/" + getName() + " help");
-        addSub(SubCommand.of("help").aliases("?").executes(this::sendHelp));
+        addSub(SubCommand.of("help").aliases("?").executes(this::sendHelp)
+                .completes((sender, args) -> args.length <= 1 ? helpPages(sender) : List.of()));
     }
 
     public String id() {
@@ -124,7 +125,13 @@ public class NexusCommand extends Command {
                 if (fallback != null) {
                     fallback.accept(new CommandContext(sender, label, args, messages, coreMessages));
                 } else {
-                    coreMessages.send(sender, "command.unknown-subcommand", Placeholders.of("label", label));
+                    String guess = closestSub(sender, args[0]);
+                    if (guess != null) {
+                        coreMessages.send(sender, "command.unknown-subcommand-suggest",
+                                Placeholders.of("label", label, "suggestion", guess));
+                    } else {
+                        coreMessages.send(sender, "command.unknown-subcommand", Placeholders.of("label", label));
+                    }
                 }
                 return true;
             }
@@ -162,24 +169,123 @@ public class NexusCommand extends Command {
         return raw.replace("<label>", label).replace("{label}", label);
     }
 
+    /** Entries per page of {@code /<label> help}; keeps the list inside the chat window for large commands. */
+    static final int HELP_PAGE_SIZE = 8;
+
+    private List<SubCommand> helpEntries(CommandSender sender) {
+        List<SubCommand> list = new ArrayList<>();
+        for (SubCommand sub : subs.values()) {
+            if (!sub.isHidden() && !sub.name().equals("help") && canUse(sender, sub)) {
+                list.add(sub);
+            }
+        }
+        return list;
+    }
+
+    private List<String> helpPages(CommandSender sender) {
+        int pages = Math.max(1, (helpEntries(sender).size() + HELP_PAGE_SIZE - 1) / HELP_PAGE_SIZE);
+        if (pages == 1) {
+            return List.of();
+        }
+        List<String> out = new ArrayList<>();
+        for (int i = 1; i <= pages; i++) {
+            out.add(Integer.toString(i));
+        }
+        return out;
+    }
+
     private void sendHelp(CommandContext ctx) {
         CommandSender sender = ctx.sender();
+        List<SubCommand> entries = helpEntries(sender);
+        int pages = Math.max(1, (entries.size() + HELP_PAGE_SIZE - 1) / HELP_PAGE_SIZE);
+        int page = pageArg(ctx.arg(0), pages);
         String headerKey = "commands." + id + ".help-header";
         if (messages.exists(headerKey)) {
             messages.send(sender, headerKey, Placeholders.of("label", ctx.label()));
         } else {
             coreMessages.send(sender, "command.help-header", Placeholders.of("plugin", plugin.getName()));
         }
-        for (SubCommand sub : subs.values()) {
-            if (sub.isHidden() || sub.name().equals("help") || !canUse(sender, sub)) {
-                continue;
-            }
+        int from = (page - 1) * HELP_PAGE_SIZE;
+        for (SubCommand sub : entries.subList(from, Math.min(entries.size(), from + HELP_PAGE_SIZE))) {
             String descKey = "commands." + id + "." + sub.name() + ".description";
             String desc = messages.exists(descKey) ? messages.file().getString(descKey, "") : "";
-            coreMessages.send(sender, "command.help-entry", Placeholders.create()
-                    .add("usage", usageText(ctx.label(), sub))
-                    .parsed("description", desc));
+            coreMessages.send(sender, desc.isBlank() ? "command.help-entry-bare" : "command.help-entry",
+                    Placeholders.create().add("usage", usageText(ctx.label(), sub)).parsed("description", desc));
         }
+        if (pages > 1) {
+            coreMessages.send(sender, "command.help-page", Placeholders.create()
+                    .add("page", page).add("pages", pages).add("label", ctx.label())
+                    .add("next", page % pages + 1));
+        }
+    }
+
+    private static int pageArg(String raw, int pages) {
+        try {
+            return Math.max(1, Math.min(pages, Integer.parseInt(raw)));
+        } catch (NumberFormatException | NullPointerException e) {
+            return 1;
+        }
+    }
+
+    /** The sub-command the player most likely meant, or null when nothing is close. */
+    private String closestSub(CommandSender sender, String input) {
+        String wanted = input.toLowerCase(Locale.ROOT);
+        String best = null;
+        int bestDistance = Integer.MAX_VALUE;
+        for (SubCommand sub : helpEntries(sender)) {
+            List<String> names = new ArrayList<>(sub.aliases());
+            names.add(sub.name());
+            for (String name : names) {
+                int d = name.startsWith(wanted) || (wanted.length() >= 3 && wanted.startsWith(name))
+                        ? 0 : editDistance(wanted, name);
+                if (d < bestDistance) {
+                    bestDistance = d;
+                    best = sub.name();
+                }
+            }
+        }
+        int allowed = wanted.length() <= 4 ? 1 : 2;
+        return bestDistance <= allowed ? best : null;
+    }
+
+    private static int editDistance(String a, String b) {
+        int[] prev = new int[b.length() + 1];
+        int[] cur = new int[b.length() + 1];
+        for (int j = 0; j <= b.length(); j++) {
+            prev[j] = j;
+        }
+        for (int i = 1; i <= a.length(); i++) {
+            cur[0] = i;
+            for (int j = 1; j <= b.length(); j++) {
+                int cost = a.charAt(i - 1) == b.charAt(j - 1) ? 0 : 1;
+                cur[j] = Math.min(Math.min(cur[j - 1] + 1, prev[j] + 1), prev[j - 1] + cost);
+            }
+            int[] swap = prev;
+            prev = cur;
+            cur = swap;
+        }
+        return prev[b.length()];
+    }
+
+    /**
+     * Completion for sub-commands without their own completer, read from the usage text:
+     * {@code <player>} offers the online players and {@code <a|b|c>} or {@code [a|b|c]} offers the listed words.
+     * Other placeholders (amounts, names, ids) offer nothing.
+     */
+    private List<String> inferFromUsage(SubCommand sub, String label, String[] typed) {
+        String[] tokens = usageText(label, sub).trim().split("\\s+");
+        int index = 2 + typed.length - 1;
+        if (index >= tokens.length) {
+            return List.of();
+        }
+        String inner = tokens[index].replaceAll("^[<\\[]+|[>\\]]+$", "");
+        if (inner.contains("|")) {
+            return List.of(inner.split("\\|"));
+        }
+        if (inner.equals("player")) {
+            return PlayerArgs.online(plugin, typed[typed.length - 1]);
+        }
+        return List.of();
     }
 
     private boolean canUse(CommandSender sender, SubCommand sub) {
@@ -240,7 +346,10 @@ public class NexusCommand extends Command {
         String[] rest = java.util.Arrays.copyOfRange(args, 1, args.length);
         String prefix = rest[rest.length - 1].toLowerCase(Locale.ROOT);
         try {
-            for (String s : sub.completer().apply(sender, rest)) {
+            List<String> candidates = sub.completer() != null
+                    ? sub.completer().apply(sender, rest)
+                    : inferFromUsage(sub, alias, rest);
+            for (String s : candidates) {
                 if (s.toLowerCase(Locale.ROOT).startsWith(prefix)) {
                     out.add(s);
                 }

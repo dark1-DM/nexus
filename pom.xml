@@ -20,6 +20,7 @@
         <module>NexusWarps</module>
         <module>NexusShop</module>
         <module>NexusStore</module>
+        <module>NexusPanels</module>
         <module>NexusAuction</module>
         <module>NexusClaims</module>
         <module>NexusKits</module>
@@ -45,6 +46,7 @@
         <module>NexusLoot</module>
         <module>NexusNetwork</module>
         <module>NexusInstances</module>
+        <module>NexusWorlds</module>
         <module>NexusMobs</module>
         <module>NexusTrade</module>
         <module>NexusModeration</module>

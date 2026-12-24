@@ -4,6 +4,39 @@
 
 - NexusMenus: undo and redo in Configuration Studio now refuse when the file was edited outside Studio since the last change made there, and say so, instead of replacing the file and losing the edit. The next change made in Studio backs the file up with the hand edit in it, after which undo works again. Studio records a hash of what it last wrote in `config-backups/<plugin>/<file>.written`; history from before this change has no record and still undoes.
 
+## NexusWorlds: first version
+
+- New module for permanent worlds: `/worlds` with list, info, tp, create, load, unload, setspawn, difficulty, pvp, autoload, backups,
+  regenerate, delete and confirm, plus a menu (list, world settings, create). Types normal, flat, amplified and large biomes in the
+  overworld, nether or end, with seed, difficulty and structures.
+- Delete and regenerate are armed first and run only after `/worlds confirm <world>` (or a typed world name in the menu). A zip backup
+  is written, read back and verified before the folder is removed; if it fails the world stays. Worlds not created by NexusWorlds
+  are never touched.
+- Table `managed_worlds`. 47 tests. Not checked on a live server in this entry; see the pull request.
+
+## NexusPanels: profile, daily, moderation, economy and server health panels
+
+- New plugin NexusPanels with five panels: `/mystats`, `/myday`, `/modpanel`, `/econpanel`, `/healthpanel`, and `/panels`
+  as a list. They read the data of the other plugins (placeholders and public services) and open those plugins' own menus.
+  Permissions `nexuspanels.profile`, `.profile.others`, `.myday`, `.moderation`, `.economy`, `.health`, `.reload`.
+- The staff panels are added to the NexusAdmin section list; My stats and My day are in the NexusHub catalog.
+- NexusEconomy: `AccountRepository.flows(since)` returns money in and out per day, kind and source (payments between players left out).
+- Details in [NexusPanels](NexusPanels.md).
+
+## Menus: themes, seasonal borders, tabs and a header tile
+
+- `theme:` and `season:` in NexusMenus' config.yml pick a look from `themes:` and `seasons:` in menus.yml. A theme only lists
+  the presets (filler, accents, back, page buttons) and the keys it changes. Unknown names or materials are logged and ignored.
+  Menus that use their own colours in titles keep them.
+- The server menu has a header tile with the player's head and balance, and tabs for Home, All plugins and Getting started.
+  Helpers for other plugins: `MenuTheme`, `PanelTabs` and `PanelHeader` in `dev.nexus.menus.style`.
+- Menus opened from the server menu or the admin dashboard get a back button to it (`PanelTrail`). A menu that has a parent
+  but no back button in its layout gets one in the first free slot of its bottom row.
+- NexusVotes is in the server menu catalog, and a test fails when a plugin with a menu is missing from it.
+- Admin dashboard: Plugin manager and Menu studio tiles (`nexusadmin.section.pluginmanager`, `nexusadmin.section.studio`).
+- `/nexus menu` opens the admin dashboard when NexusAdmin is installed.
+- Fixed footer rows that were shorter than nine characters in the server menu, the pet stable and the store history.
+
 ## Generator wait after a failed build
 
 - NexusStructures: a generator build that fails (for example the template could not be saved) no longer starts the player's wait before the next request. A build that works still does.

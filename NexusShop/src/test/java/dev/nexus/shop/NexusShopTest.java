@@ -540,4 +540,43 @@ class NexusShopTest {
         server.getScheduler().performTicks(2);
         assertEquals(null, item("special", "saddle").stock());
     }
+
+    private List<ShopItem> listedItems(PlayerMock p, String category) {
+        List<ShopItem> out = new java.util.ArrayList<>();
+        for (int row = 1; row <= 4; row++) {
+            for (int col = 1; col <= 7; col++) {
+                ItemStack shown = top(p).getItem(row * 9 + col);
+                for (ShopItem it : plugin.shop().catalog().category(category).orElseThrow().items()) {
+                    if (shown != null && shown.getType() == it.item().getType()) {
+                        out.add(it);
+                    }
+                }
+            }
+        }
+        return out;
+    }
+
+    @Test
+    void categorySortAndAffordableFilter() throws Exception {
+        PlayerMock p = join("Sorter", 100);
+        new CategoryMenu(plugin, p, "minerals").open(p);
+        List<ShopItem> shopOrder = listedItems(p, "minerals");
+        assertFalse(shopOrder.isEmpty());
+        click(p, "Sort:");
+        List<String> names = listedItems(p, "minerals").stream().map(i -> i.displayName().toLowerCase()).toList();
+        assertEquals(names.stream().sorted().toList(), names, "second order is by name");
+        click(p, "Sort:");
+        List<ShopItem> cheap = listedItems(p, "minerals").stream().filter(ShopItem::canBuy).toList();
+        for (int i = 1; i < cheap.size(); i++) {
+            assertTrue(plugin.shop().buyPrice(cheap.get(i - 1)) / cheap.get(i - 1).unit()
+                    <= plugin.shop().buyPrice(cheap.get(i)) / cheap.get(i).unit(), "cheapest first");
+        }
+        click(p, "Affordable only");
+        List<ShopItem> affordable = listedItems(p, "minerals");
+        assertFalse(affordable.isEmpty());
+        assertTrue(affordable.size() < shopOrder.size(), "100 coins do not buy everything");
+        assertTrue(affordable.stream().allMatch(i -> i.canBuy() && plugin.shop().buyPrice(i) <= 100));
+        click(p, "Affordable only");
+        assertEquals(shopOrder.size(), listedItems(p, "minerals").size());
+    }
 }

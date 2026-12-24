@@ -2,7 +2,7 @@
 
 Facts read from the repository on 2026-12-21 (module `plugin.yml`, resource files, test sources). Nothing here is a quality judgement: what each plugin still lacks has to be reviewed module by module, which has not been done yet. See "Findings" at the end.
 
-77 plugin modules. Columns: *Hard deps* are `depend`, *Menus* means a `menus.yml` ships, *Editor* means the module has an in-game editor class, *Tests* counts `@Test` methods, *LOC* counts main Java lines.
+78 plugin modules. Columns: *Hard deps* are `depend`, *Menus* means a `menus.yml` ships, *Editor* means the module has an in-game editor class, *Tests* counts `@Test` methods, *LOC* counts main Java lines.
 
 | Module | What it does | Hard deps | Menus | Editor | Tests | LOC |
 |---|---|---|---|---|---|---|
@@ -83,12 +83,13 @@ Facts read from the repository on 2026-12-21 (module `plugin.yml`, resource file
 | [NexusVotes](NexusVotes.md) | Vote rewards with an offline queue, streaks and server goals, over Votifier protocol 2. | Core, Menus | yes | no | 23 | 1301 |
 | [NexusWarps](NexusWarps.md) | Server warps and player warps with a full GUI, part of the Nexus plugin ecosystem. | Core, Menus | yes | no | 20 | 2239 |
 | [NexusWorld](NexusWorld.md) | Admin regions with flags (build, PvP, mobs, entry, fly, ...), part of the Nexus plugin ecosystem. | Core, Menus | yes | no | 5 | 3281 |
+| [NexusWorlds](NexusWorlds.md) | Persistent worlds - create, load, teleport, configure, back up, regenerate and delete the extra worlds of a server. | Core, Menus | yes | no | 47 | 1837 |
 
 ## Findings
 
-- Test methods in module sources: 1733. Every module has at least one test and a documentation page.
-- 12 of 77 modules have an in-game editor class. `/nexus config` (Configuration Studio, first slice) edits selected `config.yml` settings of four plugins in game; everything else still needs the file. NexusMenus also customises menu layouts (GUI Studio).
+- Test methods in module sources: 1933. Every module has at least one test and a documentation page.
+- 12 of 79 modules have an in-game editor class. `/nexus config` (Configuration Studio, first slice) edits selected `config.yml` settings of four plugins in game; everything else still needs the file. NexusMenus also customises menu layouts (GUI Studio).
 - NexusPermissions has the roles panel (`/roles`) and the older node editor (`/perms editor`). Until the escalation guard (see `NexusPermissions.md`) anyone holding `nexusperms.command.roles` could allow any permission on a role, including `*`.
-- NexusWorld protects regions; world creation, backups and cloning do not exist anywhere in the repository. NexusWorlds would not duplicate anything.
+- NexusWorld protects regions. World creation and backups are in NexusWorlds; cloning does not exist yet.
 - Open pull requests at the time of writing: #2 (CookieSMP modules, draft) and #14 (shop, bank, jobs menus, draft).
 - Not assessed yet: per-module incomplete features, duplicate functionality between modules, which modules synchronise over the network, Bedrock behaviour of each menu, performance of each module. Claims about those would be guesses.

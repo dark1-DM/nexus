@@ -75,3 +75,45 @@ confirm:
   release: "Release <name> for good?"
 menus:
   empty: "No pets yet"
+
+commands:
+  pets:
+    stable:
+      usage: "/<label> stable"
+      description: "open your pet stable"
+    call:
+      usage: "/<label> call [pet]"
+      description: "call a pet"
+    home:
+      usage: "/<label> home"
+      description: "send your pet home"
+    mode:
+      usage: "/<label> mode [follow"
+      description: "defend|passive]|change how your pet behaves"
+    ability:
+      usage: "/<label> ability"
+      description: "use your pet's ability"
+    info:
+      usage: "/<label> info"
+      description: "show the pet that is out"
+    rename:
+      usage: "/<label> rename <name>"
+      description: "rename your pet"
+    evolve:
+      usage: "/<label> evolve"
+      description: "evolve your pet"
+    release:
+      usage: "/<label> release <pet> [confirm]"
+      description: "release a pet for good"
+    give:
+      usage: "/<label> give <player> <pet>"
+      description: "give a pet to a player"
+    egg:
+      usage: "/<label> egg <player> <type>"
+      description: "give a pet egg"
+    level:
+      usage: "/<label> level <player> <level>"
+      description: "set the level of a player's pet"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the pet config"

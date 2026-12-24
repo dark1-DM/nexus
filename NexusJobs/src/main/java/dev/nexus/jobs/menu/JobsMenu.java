@@ -29,6 +29,8 @@ public final class JobsMenu extends PaginatedMenu {
     private final NexusJobs plugin;
     private final MenuTemplate template;
     private final Player viewer;
+    private boolean mineOnly;
+    private boolean byLevel;
 
     public JobsMenu(NexusJobs plugin, Player viewer) {
         this(plugin, MenuTemplate.from(plugin.menus().getSection("jobs")), viewer);
@@ -50,7 +52,14 @@ public final class JobsMenu extends PaginatedMenu {
     @Override
     protected List<MenuItem> entries() {
         List<MenuItem> out = new ArrayList<>();
-        for (Job job : plugin.catalog().all()) {
+        List<Job> jobs = new ArrayList<>(plugin.catalog().all());
+        if (mineOnly) {
+            jobs.removeIf(j -> !plugin.jobs().isIn(viewer.getUniqueId(), j));
+        }
+        if (byLevel) {
+            jobs.sort(java.util.Comparator.comparingInt((Job j) -> plugin.jobs().level(viewer.getUniqueId(), j)).reversed());
+        }
+        for (Job job : jobs) {
             Placeholders ph = jobPlaceholders(plugin, viewer, job);
             ItemBuilder b = template.itemBuilder("job-item", ph);
             boolean joined = plugin.jobs().isIn(viewer.getUniqueId(), job);
@@ -146,7 +155,20 @@ public final class JobsMenu extends PaginatedMenu {
                 .add("money_today", plugin.nexus().economy().format(d == null ? 0 : d.moneyToday))
                 .add("money_limit", limit < 0 ? plugin.messages().file().getString("menu.no-limit", "no limit")
                         : plugin.nexus().economy().format(limit));
+        var msgs = plugin.messages().file();
+        ph.add("filter", msgs.getString(mineOnly ? "menu.filter-mine" : "menu.filter-all", mineOnly ? "my jobs" : "all jobs"))
+                .add("order", msgs.getString(byLevel ? "menu.order-level" : "menu.order-default", byLevel ? "highest level" : "default"));
         template.apply(this, ph, Map.of(
+                "my-jobs", c -> {
+                    mineOnly = !mineOnly;
+                    setPage(0);
+                    refresh();
+                },
+                "sort", c -> {
+                    byLevel = !byLevel;
+                    setPage(0);
+                    refresh();
+                },
                 "leaderboard", c -> new TopMenu(plugin, viewer, JobService.EARNED).parent(this).open(viewer),
                 "stats", c -> new StatsMenu(plugin, viewer, viewer.getUniqueId(), viewer.getName()).parent(this).open(viewer)));
     }

@@ -52,3 +52,27 @@ eat:
 give:
   ok: "<prefix><gray>Gave <white><player> <gray>the item."
   unknown: "<prefix><#FFB84D>Unknown kind or id."
+
+commands:
+  cooking:
+    recipes:
+      usage: "/<label> recipes"
+      description: "open your recipe book"
+    guide:
+      usage: "/<label> guide"
+      description: "read how cooking works"
+    buffs:
+      usage: "/<label> buffs"
+      description: "show your active food buffs"
+    stats:
+      usage: "/<label> stats"
+      description: "show how many dishes you cooked and ate"
+    give:
+      usage: "/<label> give <player> <dish"
+      description: "ingredient> <id> [amount]|give a dish or ingredient to a player"
+    discover:
+      usage: "/<label> discover <player> <recipe"
+      description: "all>|unlock a recipe for a player"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the cooking config"

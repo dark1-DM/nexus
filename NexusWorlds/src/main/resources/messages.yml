@@ -1,0 +1,119 @@
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>WORLDS</bold></gradient> <dark_gray>»</dark_gray> "
+
+info:
+  list-header: "<prefix><gray>Worlds: <white><count></white> loaded or known, <white><managed>/<max></white> managed here"
+  line-managed: "<gray> - <white><world></white> <dark_gray>[<environment>, <state>]</dark_gray> <white><players></white> players"
+  line-server: "<gray> - <white><world></white> <dark_gray>[<environment>, <state>, not managed]</dark_gray> <white><players></white> players"
+  detail-managed: "<prefix><white><world></white> <dark_gray>[<state>]</dark_gray> <gray>type <white><kind></white>, <white><environment></white>, seed <white><seed></white>, difficulty <white><difficulty></white>, pvp <white><pvp></white>, autoload <white><autoload></white>, created <white><created></white>, <white><backups></white> backups, <white><players></white> players"
+  detail-server: "<prefix><white><world></white> <dark_gray>[<state>]</dark_gray> <gray><environment>, <white><players></white> players. This world is not managed by NexusWorlds."
+  working: "<prefix><gray>Working on it. The server may pause for a moment."
+  working-backup: "<prefix><gray>Saving a backup of <white><world></white> first. Nothing is removed until the backup has been checked."
+  created: "<prefix><#5CE1A0>World <white><world></white> is ready. Use <white>/worlds tp <world></white> to go there."
+  loaded: "<prefix><#5CE1A0>World <white><world></white> loaded."
+  already-loaded: "<prefix><gray>World <white><world></white> is already loaded."
+  unloaded: "<prefix><#5CE1A0>World <white><world></white> unloaded."
+  already-unloaded: "<prefix><gray>World <white><world></white> is not loaded."
+  changed: "<prefix><#5CE1A0>Saved the settings of <white><world></white>."
+  spawn-set: "<prefix><#5CE1A0>Spawn of <white><world></white> moved to where you stand."
+  teleported: "<prefix><#5CE1A0>Welcome to <white><world></white>."
+  deleted: "<prefix><#5CE1A0>The world is deleted. Its backup is <white><file></white> in the backups folder."
+  regenerated: "<prefix><#5CE1A0>The world is new. The old one is saved as <white><file></white> in the backups folder."
+  armed-delete: "<prefix><#FFB84D>This will delete <white><world></white>. A backup is saved first. Run <white>/<label> confirm <world></white> within <seconds> seconds to go on."
+  armed-regenerate: "<prefix><#FFB84D>This will rebuild <white><world></white> and everything built there is lost. A backup is saved first. Run <white>/<label> confirm <world></white> within <seconds> seconds to go on."
+  backups-header: "<prefix><gray>Backups of <white><world></white> in <white><folder></white>:"
+  backup-line: "<gray> - <white><file></white> <dark_gray>(<size> MB)"
+  no-backups: "<prefix><gray>There are no backups of <white><world></white>."
+  reloaded: "<prefix><#5CE1A0>NexusWorlds reloaded."
+
+error:
+  usage: "<prefix><#FF5C7A>Usage: /worlds create <name> [type=normal|flat|amplified|large_biomes] [env=normal|nether|end] [seed=...] [difficulty=...] [structures=true|false]"
+  bad-name: "<prefix><#FF5C7A>World names use lowercase letters, digits, - and _, from 2 to 32 characters: <detail>"
+  reserved-name: "<prefix><#FF5C7A>Names starting with <white><detail></white> are reserved."
+  too-many: "<prefix><#FF5C7A>This server already has the most worlds it may manage (<detail>)."
+  name-taken: "<prefix><#FF5C7A>A world or a world folder called <white><detail></white> already exists."
+  busy: "<prefix><#FF5C7A><white><detail></white> is being changed right now. Try again in a moment."
+  create-failed: "<prefix><#FF5C7A>The server could not create <white><detail></white>. See the console."
+  load-failed: "<prefix><#FF5C7A>The server could not load <white><detail></white>. See the console."
+  unload-failed: "<prefix><#FF5C7A>Could not unload <white><detail></white>: players could not be moved out, or the server refused."
+  database: "<prefix><#FF5C7A>The database refused the change for <white><detail></white>. See the console."
+  not-managed: "<prefix><#FF5C7A><white><world></white> is not a world managed by NexusWorlds. Server worlds are never changed from here."
+  not-in-world: "<prefix><#FF5C7A>Stand inside <white><detail></white> to do that."
+  low-disk: "<prefix><#FF5C7A>Not enough free disk space for a backup of <white><detail></white>. Nothing was changed."
+  backup-failed: "<prefix><#FF5C7A>The backup failed (<detail>), so the world was left as it is."
+  delete-failed: "<prefix><#FF5C7A>The backup is saved, but the world folder could not be removed completely. See the console."
+  unknown-world: "<prefix><#FF5C7A>There is no world called <white><world></white>."
+  unknown-player: "<prefix><#FF5C7A><white><player></white> is not online."
+  not-loaded: "<prefix><#FF5C7A>World <white><world></white> is not loaded."
+  teleport-failed: "<prefix><#FF5C7A>Could not teleport to <white><world></white>. The spawn may not be safe."
+  nothing-armed: "<prefix><#FF5C7A>Nothing is waiting for confirmation for <white><world></white>. Start with /worlds delete or /worlds regenerate."
+  name-mismatch: "<prefix><#FF5C7A>That is not <white><world></white>. Nothing was changed."
+  name-missing: "<prefix><#FF5C7A>Give the world a name first."
+  bad-option: "<prefix><#FF5C7A>I do not understand <white><detail></white>."
+  bad-type: "<prefix><#FF5C7A>Unknown type <white><detail></white>. Use normal, flat, amplified or large_biomes."
+  bad-environment: "<prefix><#FF5C7A>Unknown dimension <white><detail></white>. Use normal, nether or end."
+  bad-difficulty: "<prefix><#FF5C7A>Unknown difficulty <white><detail></white>. Use peaceful, easy, normal or hard."
+  need-player: "<prefix><#FF5C7A>Only players can do that."
+  no-permission: "<prefix><#FF5C7A>You are not allowed to do that."
+
+confirm:
+  delete-question: "Delete world <world>?"
+  delete-prompt: "<prefix><gray>Type the world name in chat to delete it for good (a backup is saved first), or type <white>cancel</white>."
+  regenerate-question: "Regenerate world <world>?"
+  regenerate-prompt: "<prefix><gray>Type the world name in chat to rebuild it from a new seed (a backup is saved first), or type <white>cancel</white>."
+
+create:
+  prompt-name: "<prefix><gray>Type the new world's name in chat (lowercase letters, digits, - and _), or type <white>cancel</white>."
+  prompt-seed: "<prefix><gray>Type a seed (a number or any text), <white>random</white> for a random one, or <white>cancel</white>."
+
+command:
+  reloaded:
+    - "<prefix><#5CE1A0>NexusWorlds reloaded in <ms>ms."
+
+commands:
+  worlds:
+    help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusWorlds</bold></gradient> <dark_gray>- commands"
+    list:
+      usage: "/<label> list"
+      description: "all worlds"
+    info:
+      usage: "/<label> info <world>"
+      description: "details of a world"
+    tp:
+      usage: "/<label> tp <world> [player]"
+      description: "go to a world's spawn"
+    create:
+      usage: "/<label> create <name> [type=] [env=] [seed=] [difficulty=] [structures=]"
+      description: "create a world"
+    load:
+      usage: "/<label> load <world>"
+      description: "load a managed world"
+    unload:
+      usage: "/<label> unload <world>"
+      description: "unload a managed world"
+    setspawn:
+      usage: "/<label> setspawn"
+      description: "set the spawn of your world to where you stand"
+    difficulty:
+      usage: "/<label> difficulty <world> <peaceful|easy|normal|hard>"
+      description: "change a world's difficulty"
+    pvp:
+      usage: "/<label> pvp <world> <on|off>"
+      description: "switch pvp in a world"
+    autoload:
+      usage: "/<label> autoload <world> <on|off>"
+      description: "load a world when the server starts"
+    regenerate:
+      usage: "/<label> regenerate <world> [seed]"
+      description: "rebuild a world (backup first, needs confirm)"
+    delete:
+      usage: "/<label> delete <world>"
+      description: "delete a world (backup first, needs confirm)"
+    confirm:
+      usage: "/<label> confirm <world>"
+      description: "confirm a delete or regenerate"
+    backups:
+      usage: "/<label> backups <world>"
+      description: "list the backups of a world"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the config"

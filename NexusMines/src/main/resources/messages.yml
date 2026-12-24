@@ -48,3 +48,42 @@ place:
 boost:
   usage: "<prefix><#FFB84D>Use /mine boost <multiplier 1-5> <minutes>."
   "on": "<prefix><gray>Ore drops in mines are multiplied by <white><mult> <gray>for <white><minutes> <gray>minutes."
+
+commands:
+  mine:
+    list:
+      usage: "/<label> list"
+      description: "list all mines"
+    info:
+      usage: "/<label> info <mine>"
+      description: "show a mine's details"
+    tp:
+      usage: "/<label> tp <mine>"
+      description: "teleport to a mine"
+    pos1:
+      usage: "/<label> pos1"
+      description: "set the first corner at your position"
+    pos2:
+      usage: "/<label> pos2"
+      description: "set the second corner at your position"
+    create:
+      usage: "/<label> create <id> <table> [reset minutes] [percent]"
+      description: "create a mine from your selection"
+    setexit:
+      usage: "/<label> setexit <mine>"
+      description: "set the exit point of a mine"
+    reset:
+      usage: "/<label> reset <mine>"
+      description: "reset a mine now"
+    delete:
+      usage: "/<label> delete <mine>"
+      description: "delete a mine"
+    boost:
+      usage: "/<label> boost <multiplier> <minutes>"
+      description: "boost ore drops for a while"
+    tables:
+      usage: "/<label> tables"
+      description: "list the loot tables"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the mine config"

@@ -132,6 +132,21 @@ entries:
     tips:
     - The menu shows how long is left on a kit you claimed.
     needs: []
+  votes:
+    plugin: NexusVotes
+    category: essentials
+    icon: NETHER_STAR
+    name: Votes
+    summary: Vote links, your streak and the server goal.
+    command: vote
+    permission: nexusvotes.use
+    what:
+    - Vote for the server on the listed sites and get a reward for each vote, even if you were offline when it arrived. Voting on consecutive days builds a streak with bonuses, and every vote counts towards the server goal.
+    how:
+    - "/vote opens the vote menu with the links, your streak and the goal."
+    tips:
+    - Votes that arrive while you are offline wait in a queue and are paid when you join.
+    needs: []
   rewards:
     plugin: NexusRewards
     category: essentials
@@ -1030,6 +1045,22 @@ entries:
     - "/region flags <region> opens the flag editor."
     tips: []
     needs: []
+  worlds:
+    plugin: NexusWorlds
+    category: staff
+    icon: FILLED_MAP
+    name: Worlds
+    summary: Create and look after worlds.
+    command: worlds
+    permission: nexusworlds.create
+    what:
+    - "Permanent extra worlds: create, load, teleport, set difficulty and spawn, back up, regenerate and delete."
+    how:
+    - "/worlds opens the list of worlds."
+    - "/worlds create <name> makes a world. Add type=flat, env=nether or seed=123 to choose."
+    - "/worlds delete <name> and then /worlds confirm <name> remove a world after saving a backup."
+    tips: []
+    needs: []
   network:
     plugin: NexusNetwork
     category: staff
@@ -1231,5 +1262,96 @@ entries:
     - "/talents opens the trees."
     - "/talents spend <tree> <node> buys a rank."
     - "/talents respec gives your points back."
+    tips: []
+    needs: []
+  mystats:
+    plugin: NexusPanels
+    category: progress
+    icon: PLAYER_HEAD
+    name: My stats
+    summary: Money, bank, jobs, skills, pets and quests on one page.
+    command: mystats
+    permission: nexuspanels.profile
+    what:
+    - One page with the numbers every other plugin keeps about you: playtime, wallet, bank, jobs, skills, pets and quests.
+    - Each tile opens that plugin's own menu. A plugin that is not installed on this server shows as not installed.
+    how:
+    - "/mystats opens your page. /panels lists every panel you may open."
+    tips: []
+    needs:
+    - NexusCore
+  myday:
+    plugin: NexusPanels
+    category: progress
+    icon: CLOCK
+    name: My day
+    summary: What you can claim today and how your quests stand.
+    command: myday
+    permission: nexuspanels.myday
+    what:
+    - "Today at a glance: the daily list (rewards, quests, votes, salary) with one button that claims everything that is ready, and your quest level."
+    how:
+    - "/myday opens the page. The green button claims what is ready; the streak bonus works as in /rewards today."
+    tips: []
+    needs:
+    - NexusRewards
+  votes:
+    plugin: NexusVotes
+    category: fun
+    icon: PAPER
+    name: Votes
+    summary: Vote for the server and collect rewards.
+    command: vote
+    permission: nexusvotes.use
+    what:
+    - Each vote on a server list pays a reward. Votes cast while you are offline wait in a queue until you join.
+    - Voting on consecutive days builds a streak that pays extra at fixed milestones.
+    how:
+    - "/vote opens the menu with the voting sites and your streak."
+    - "/vote links prints the sites in chat; /vote top shows the best voters of the month."
+    tips: []
+    needs: []
+  modpanel:
+    plugin: NexusPanels
+    category: staff
+    icon: IRON_BARS
+    name: Moderation panel
+    summary: Open reports and player lookup on one page.
+    command: modpanel
+    permission: nexuspanels.moderation
+    what:
+    - Open reports, a player search and the players online. Opening a player shows the record and the punishment buttons.
+    how:
+    - "/modpanel opens the page. Warning, muting and banning still need the NexusModeration permissions."
+    tips: []
+    needs:
+    - NexusModeration
+  econpanel:
+    plugin: NexusPanels
+    category: staff
+    icon: GOLD_BLOCK
+    name: Economy overview
+    summary: Money in circulation, flows and the richest players.
+    command: econpanel
+    permission: nexuspanels.economy
+    what:
+    - Total money in circulation, what came in and went out recently, and the richest players.
+    how:
+    - "/econpanel opens the page."
+    tips: []
+    needs:
+    - NexusEconomy
+  healthpanel:
+    plugin: NexusPanels
+    category: staff
+    icon: REDSTONE_LAMP
+    name: Server health
+    summary: Memory, TPS and plugin errors at a glance.
+    command: healthpanel
+    permission: nexuspanels.health
+    what:
+    - Memory use, TPS, uptime and, with NexusPluginManager installed, the plugins that logged errors.
+    how:
+    - "/healthpanel opens the page."
     tips: []
     needs: []

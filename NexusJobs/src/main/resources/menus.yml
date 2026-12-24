@@ -2,7 +2,7 @@
 #  NexusJobs menus. Same format as every Nexus menu ('.' = content slots, presets from NexusMenus, actions).
 # ============================================================
 
-# All jobs. Plugin actions: leaderboard, stats, my-jobs (shows only your jobs / all jobs).
+# All jobs. Plugin actions: leaderboard, stats, my-jobs (shows only your jobs / all jobs), sort (highest level first).
 # Frame placeholders: <player> <count> <max> <money_today> <money_limit>
 # Job placeholders: <job> <level> <max_level> <xp> <needed> <percent> <bar> <rank> <status> <salary> <members>
 jobs:
@@ -11,7 +11,7 @@ jobs:
     - "#.......#"
     - "#.......#"
     - "b#######a"
-    - "<##LCS##>"
+    - "<#LMOSC#>"
   items:
     '#': {preset: filler}
     'a': {preset: accent-purple}
@@ -27,6 +27,20 @@ jobs:
     'S':
       material: WRITABLE_BOOK
       action: stats
+    # my-jobs switches between every job and only the ones you work as; sort puts your highest levels first.
+    # Placeholders: <filter> <order>
+    'M':
+      material: NAME_TAG
+      name: "<#9d8cff><bold>Showing: <white><filter>"
+      lore:
+        - "<gray>Click to switch."
+      action: my-jobs
+    'O':
+      material: COMPARATOR
+      name: "<#9d8cff><bold>Order: <white><order>"
+      lore:
+        - "<gray>Click to switch."
+      action: sort
   job-item: {}
   joined-glow: true
   empty-item: {preset: empty}

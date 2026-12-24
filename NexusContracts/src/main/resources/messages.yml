@@ -31,3 +31,33 @@ error:
 admin:
   clean: "<prefix><#5CE1A0>Books are clean: escrow holds <held>."
   mismatch: "<prefix><#FF5C7A>MISMATCH: escrow holds <held>, contracts need <expected>, open intents <open>."
+
+commands:
+  contract:
+    commission:
+      usage: "/<label> commission <amount> <item description>"
+      description: "post a request for an item"
+    deliver:
+      usage: "/<label> deliver <player> <amount> <item description>"
+      description: "offer a delivery to one player"
+    bounty:
+      usage: "/<label> bounty <player> <amount> [days]"
+      description: "put a bounty on a player"
+    fulfill:
+      usage: "/<label> fulfill <id>"
+      description: "fulfill a contract"
+    cancel:
+      usage: "/<label> cancel <id>"
+      description: "cancel one of your contracts"
+    mine:
+      usage: "/<label> mine"
+      description: "list your open contracts"
+    collect:
+      usage: "/<label> collect"
+      description: "collect what is waiting for you"
+    reconcile:
+      usage: "/<label> reconcile"
+      description: "check the contract accounts for mismatches"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the contract settings"

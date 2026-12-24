@@ -10,6 +10,11 @@ This file is the summary. The per-stage notes with every detail, test result and
 
 ### Added
 
+- NexusWorlds: create, load, teleport to, configure, back up, regenerate and delete permanent worlds, with a menu. Delete and regenerate save a verified backup first and ask for confirmation.
+
+- NexusShop: category menus can be sorted (shop order, name, cheapest, most expensive, best sell price) and limited to items the player can afford; items with a demand-driven price show their change against shop.yml.
+- NexusBank: deposit and withdraw any amount from the menu (typed in chat, `all` works), send money from a list of online players, and see the interest one day pays at the current balance.
+- NexusJobs: the job list can show only your jobs and can put your highest levels first (the documented `my-jobs` action now exists).
 - Platform plugins: NexusNetwork (multi-server layer: signed message bus, locks, presence, transfers), NexusPermissions, NexusWorld, NexusLoot, NexusMobs, NexusInstances, NexusSeasons, NexusNotifications, NexusPluginManager.
 - Social: NexusParty, NexusGuilds, NexusMail, NexusTrade, NexusFriends, NexusChat, NexusAchievements, NexusProfiles, NexusRelationships, NexusMentors.
 - Economy: NexusBank, NexusPlayerShops, NexusReputation, NexusContracts, NexusBusinesses.

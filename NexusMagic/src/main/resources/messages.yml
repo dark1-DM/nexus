@@ -46,3 +46,39 @@ unknown-target: "<prefix><#FFB84D>Player or spell not found."
 given: "<prefix><gray>Gave <white><spell><gray> to <white><player><gray>."
 forgot: "<prefix><gray><player> forgot the spell."
 reloaded: "<prefix><#5CE1A0>Magic reloaded."
+
+commands:
+  magic:
+    book:
+      usage: "/<label> book"
+      description: "open your spell book"
+    craft:
+      usage: "/<label> craft"
+      description: "open the spell crafting table"
+    cast:
+      usage: "/<label> cast [spell]"
+      description: "cast the selected spell or a given one"
+    bind:
+      usage: "/<label> bind <slot 1-6> <spell>"
+      description: "bind a spell to a slot"
+    slot:
+      usage: "/<label> slot <slot 1-6>"
+      description: "select a spell slot"
+    wand:
+      usage: "/<label> wand"
+      description: "get the casting wand"
+    mana:
+      usage: "/<label> mana"
+      description: "show your mana"
+    give:
+      usage: "/<label> give <player> <spell> [level]"
+      description: "teach a spell to a player"
+    forget:
+      usage: "/<label> forget <player> <spell>"
+      description: "remove a spell from a player"
+    setmana:
+      usage: "/<label> setmana <player> <amount>"
+      description: "set a player's mana"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the spell catalog"
