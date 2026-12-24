@@ -43,4 +43,4 @@ commands:
   panels:
     reload:
       usage: "/<label> reload"
-      description: "reload the panels"
+      description: "reload the panel settings"
