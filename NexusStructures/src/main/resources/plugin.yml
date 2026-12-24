@@ -2,7 +2,7 @@ name: NexusStructures
 version: '${project.version}'
 main: dev.nexus.structures.NexusStructures
 api-version: '26.3'
-description: Structure templates, a sliced placement engine with crash-safe undo, natural ruins, camps and shrines, and points of interest.
+description: Structure templates, a sliced placement engine with crash-safe undo, natural ruins, camps and shrines, points of interest and a building generator.
 authors: [Nexus]
 depend: [NexusCore, NexusMenus]
 softdepend: [NexusWorld, NexusLoot, NexusMobs, NexusClaims, NexusInstances, WorldEdit, FastAsyncWorldEdit]
@@ -17,6 +17,9 @@ permissions:
   nexusstructures.record:
     description: Record templates from the world.
     default: op
+  nexusstructures.generate:
+    description: Build houses, towers and walls with the building generator.
+    default: op
   nexusstructures.admin:
     description: Everything above, plus placing over regions, deleting templates and reloading.
     default: op
@@ -24,3 +27,4 @@ permissions:
       nexusstructures.use: true
       nexusstructures.place: true
       nexusstructures.record: true
+      nexusstructures.generate: true
