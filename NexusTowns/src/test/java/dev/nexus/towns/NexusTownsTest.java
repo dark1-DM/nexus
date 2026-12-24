@@ -471,7 +471,7 @@ class NexusTownsTest {
     }
 
     @Test
-    void townsAreRestoredFromTheDatabase() {
+    void townsAreRestoredFromTheDatabase() throws Exception {
         PlayerMock mayor = join("Mayor", 5000, 0, 0);
         Town t = found(mayor, "Fort");
         PlayerMock cat = join("Cat", 1000, 0, 0);
@@ -481,6 +481,7 @@ class NexusTownsTest {
         svc.setRole(mayor, cat.getUniqueId(), Town.Role.ASSISTANT);
         settle();
         settle();
+        svc.load(); // waits for the saves still queued behind one another, which settle() cannot see
         TownService fresh = new TownService(plugin, plugin.nexus(), svc.store(), claimsPlugin.claims(), svc.settings());
         fresh.recover();
         Town back = fresh.byName("Fort");

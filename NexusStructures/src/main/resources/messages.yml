@@ -68,6 +68,12 @@ help:
 
 commands:
   structure:
+    generators:
+      usage: "/<label> generators"
+      description: "list the building generators and their settings"
+    generate:
+      usage: "/<label> generate [generator] [key=value] [preview|force|save|random|x|z|both]"
+      description: "build a house, tower or wall where you stand"
     browse:
       usage: "/<label> browse"
       description: "browse the structure templates"
