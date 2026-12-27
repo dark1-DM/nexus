@@ -257,18 +257,47 @@ public final class MessageBundle {
         send(sender, key, null);
     }
 
-    /** Sends a message, honouring the {@code [actionbar]} and {@code [title]} prefixes. */
+    /**
+     * Sends a message, honouring the {@code [actionbar]} and {@code [title]} prefixes. A result message (one starting
+     * {@code <prefix>} in the success or danger colour) without its own {@code [sound]} line also plays the
+     * {@code message-success} or {@code message-error} sound.
+     */
     public void send(CommandSender sender, String key, Placeholders placeholders) {
         Player viewer = sender instanceof Player p ? p : null;
-        for (String line : raw(key, viewer)) {
+        List<String> lines = raw(key, viewer);
+        for (String line : lines) {
             deliver(sender, line, placeholders, viewer);
         }
+        String sound = feedbackSound(lines);
+        if (sound != null && viewer != null && soundPlayer != null) {
+            soundPlayer.accept(viewer, sound);
+        }
+    }
+
+    private static String feedbackSound(List<String> lines) {
+        String found = null;
+        for (String line : lines) {
+            String trimmed = line.stripLeading();
+            if (startsWithIgnoreCase(trimmed, SOUND)) {
+                return null;
+            }
+            String text = stripType(trimmed);
+            if (found == null && startsWithIgnoreCase(text, "<prefix><#5CE1A0>")) {
+                found = "message-success";
+            } else if (found == null && startsWithIgnoreCase(text, "<prefix><#FF5C7A>")) {
+                found = "message-error";
+            }
+        }
+        return found;
     }
 
     /** Sends a message to every online player and the console. */
     public void broadcast(String key, Placeholders placeholders) {
         for (Player player : plugin.getServer().getOnlinePlayers()) {
-            send(player, key, placeholders);
+            // no result sound: an announcement is not the outcome of something this player did
+            for (String line : raw(key, player)) {
+                deliver(player, line, placeholders, player);
+            }
         }
         send(plugin.getServer().getConsoleSender(), key, placeholders);
     }

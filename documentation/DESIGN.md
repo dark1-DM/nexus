@@ -42,7 +42,8 @@ coloured call to action ("Click to teleport"). Fillers have no tooltip. Corners 
 
 Plugins play named sounds from NexusCore's `config.yml` (`menu-open`, `click`, `success`, `error`, `confirm`,
 `purchase`, `reward-claim`, `teleport-*`) so server owners tune them once. Messages can add a sound with a
-`[sound] success` line. Animations (crates, quest effects) are scheduled tasks with configurable length and can
+`[sound] success` line. A result message that starts `<prefix>` in the success or danger colour and names no sound
+plays `message-success` or `message-error`. Animations (crates, quest effects) are scheduled tasks with configurable length and can
 be turned off.
 
 ## Commands
