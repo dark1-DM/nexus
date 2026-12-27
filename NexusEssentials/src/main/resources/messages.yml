@@ -48,8 +48,8 @@ rules:
     - "<gray>4. <white>Listen to staff."
 
 afk:
-  on: "<gray><player> is now away."
-  off: "<gray><player> is back."
+  "on": "<gray><player> is now away."
+  "off": "<gray><player> is back."
   self-on: "<prefix><gray>You are marked as away. Move or type to come back."
   self-off: "<prefix><gray>Welcome back."
 

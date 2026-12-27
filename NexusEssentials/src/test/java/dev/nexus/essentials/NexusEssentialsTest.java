@@ -193,6 +193,16 @@ class NexusEssentialsTest {
     }
 
     @Test
+    void othersAreToldWhenSomeoneGoesAwayAndComesBack() throws Exception {
+        PlayerMock alex = join("Alex", 0);
+        PlayerMock sam = join("Sam", 40);
+        alex.performCommand("afk");
+        assertTrue(drain(sam).contains("Alex is now away."));
+        alex.performCommand("afk");
+        assertTrue(drain(sam).contains("Alex is back."));
+    }
+
+    @Test
     void theEverydayCommandsAnswer() throws Exception {
         PlayerMock alex = join("Alex", 0);
         alex.performCommand("rules");
