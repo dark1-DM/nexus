@@ -1,26 +1,74 @@
 package dev.nexus.essentials;
 
 import dev.nexus.core.message.Placeholders;
+import org.bukkit.Location;
+import org.bukkit.NamespacedKey;
 import org.bukkit.World;
+import org.bukkit.block.Container;
 import org.bukkit.entity.Item;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.ItemMergeEvent;
+import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.BlockStateMeta;
+import org.bukkit.inventory.meta.BundleMeta;
+import org.bukkit.inventory.meta.EnchantmentStorageMeta;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.util.ArrayList;
 import java.util.List;
 
-/** Removes dropped items on a timer, with warnings, leaving anything that looks valuable or belongs to a plugin. */
-public final class ItemCleanup {
+/**
+ * Removes dropped items on a timer, with warnings, leaving death drops, containers with contents and anything that
+ * looks valuable or belongs to a plugin.
+ */
+public final class ItemCleanup implements Listener {
 
     /** A pickup delay of 32767 marks an item that can never be picked up: a shop or hologram display. */
     private static final int NEVER_PICKED_UP = 32767;
 
+    /** How far from the player, in blocks, a fresh item still counts as part of their death drops. */
+    private static final double DEATH_DROP_RADIUS = 4;
+
     private final NexusEssentials plugin;
     private final List<BukkitTask> tasks = new ArrayList<>();
+    private final NamespacedKey deathDrop;
 
     ItemCleanup(NexusEssentials plugin) {
         this.plugin = plugin;
+        this.deathDrop = new NamespacedKey(plugin, "death-drop");
+    }
+
+    /**
+     * Death drops are marked so the cleanup leaves them to the server's own despawn time. They only exist once the
+     * event is over, so they are looked for on the next tick.
+     */
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onDeath(PlayerDeathEvent event) {
+        if (event.getDrops().isEmpty()) {
+            return;
+        }
+        Location at = event.getEntity().getLocation();
+        plugin.getServer().getScheduler().runTask(plugin, () -> at.getWorld()
+                .getNearbyEntities(at, DEATH_DROP_RADIUS, DEATH_DROP_RADIUS, DEATH_DROP_RADIUS,
+                        entity -> entity instanceof Item && entity.getTicksLived() <= 2)
+                .forEach(entity -> mark((Item) entity)));
+    }
+
+    /** A marked stack that merges into another takes its protection with it. */
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onMerge(ItemMergeEvent event) {
+        if (event.getEntity().getPersistentDataContainer().has(deathDrop)) {
+            mark(event.getTarget());
+        }
+    }
+
+    private void mark(Item item) {
+        item.getPersistentDataContainer().set(deathDrop, PersistentDataType.BOOLEAN, true);
     }
 
     /** (Re)starts the timers from the config. */
@@ -70,8 +118,24 @@ public final class ItemCleanup {
             return false;
         }
         ItemStack stack = item.getItemStack();
+        // Shulker boxes are kept even when empty: they are never litter.
+        if (stack.getType().name().endsWith("SHULKER_BOX")) {
+            return false;
+        }
         ItemMeta meta = stack.hasItemMeta() ? stack.getItemMeta() : null;
         return meta == null || !meta.hasDisplayName() && !meta.hasEnchants()
-                && meta.getPersistentDataContainer().getKeys().isEmpty();
+                && meta.getPersistentDataContainer().getKeys().isEmpty() && !holdsSomething(meta);
+    }
+
+    /** Stored enchantments of a book, or items inside a bundle or a container block. */
+    private static boolean holdsSomething(ItemMeta meta) {
+        if (meta instanceof EnchantmentStorageMeta book && book.hasStoredEnchants()) {
+            return true;
+        }
+        if (meta instanceof BundleMeta bundle && bundle.hasItems()) {
+            return true;
+        }
+        return meta instanceof BlockStateMeta block && block.hasBlockState()
+                && block.getBlockState() instanceof Container container && !container.getSnapshotInventory().isEmpty();
     }
 }

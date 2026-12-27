@@ -5,6 +5,12 @@ import dev.nexus.core.message.TextFormatter;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.block.Chest;
+import org.bukkit.enchantments.Enchantment;
+import org.bukkit.event.entity.ItemMergeEvent;
+import org.bukkit.inventory.meta.BlockStateMeta;
+import org.bukkit.inventory.meta.BundleMeta;
+import org.bukkit.inventory.meta.EnchantmentStorageMeta;
 import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -179,6 +185,62 @@ class NexusEssentialsTest {
         assertFalse(ItemCleanup.removable(special));
         plain.setPickupDelay(32767);
         assertFalse(ItemCleanup.removable(plain), "display items are never picked up and never removed");
+    }
+
+    @Test
+    void cleanupKeepsContainersWithContentsAndStoredEnchants() {
+        ItemStack shulker = new ItemStack(Material.SHULKER_BOX);
+        ItemStack bundle = new ItemStack(Material.BUNDLE);
+        BundleMeta bundleMeta = (BundleMeta) bundle.getItemMeta();
+        bundleMeta.addItem(new ItemStack(Material.DIAMOND, 3));
+        bundle.setItemMeta(bundleMeta);
+        ItemStack chest = new ItemStack(Material.CHEST);
+        BlockStateMeta chestMeta = (BlockStateMeta) chest.getItemMeta();
+        Chest state = (Chest) chestMeta.getBlockState();
+        state.getSnapshotInventory().addItem(new ItemStack(Material.DIAMOND));
+        chestMeta.setBlockState(state);
+        chest.setItemMeta(chestMeta);
+        ItemStack book = new ItemStack(Material.ENCHANTED_BOOK);
+        EnchantmentStorageMeta bookMeta = (EnchantmentStorageMeta) book.getItemMeta();
+        bookMeta.addStoredEnchant(Enchantment.MENDING, 1, false);
+        book.setItemMeta(bookMeta);
+
+        for (ItemStack stack : new ItemStack[]{shulker, bundle, chest, book}) {
+            Item item = world.dropItem(new Location(world, 0, 64, 0), stack);
+            assertFalse(ItemCleanup.removable(item), stack.getType() + " must survive the cleanup");
+        }
+        for (Material empty : new Material[]{Material.BUNDLE, Material.CHEST}) {
+            Item item = world.dropItem(new Location(world, 0, 64, 0), new ItemStack(empty));
+            assertTrue(ItemCleanup.removable(item), "an empty " + empty + " is ordinary litter");
+        }
+    }
+
+    @Test
+    void cleanupLeavesDeathDropsToTheNormalDespawnTime() throws Exception {
+        PlayerMock alex = join("Alex", 0);
+        Item litter = world.dropItem(new Location(world, 30, 64, 0), new ItemStack(Material.DIRT));
+        alex.getInventory().addItem(new ItemStack(Material.DIAMOND, 5));
+        alex.setHealth(0);
+        // The server spawns the drops right after the death event.
+        Item drop = world.dropItem(alex.getLocation(), new ItemStack(Material.DIAMOND, 5));
+        server.getScheduler().performTicks(1);
+
+        assertTrue(ItemCleanup.removable(litter), "litter away from the death is still removed");
+        assertFalse(ItemCleanup.removable(drop), "a death drop is left to despawn on its own");
+    }
+
+    @Test
+    void aDeathDropStaysProtectedWhenItMergesIntoAnotherStack() throws Exception {
+        PlayerMock alex = join("Alex", 0);
+        alex.getInventory().addItem(new ItemStack(Material.DIRT));
+        alex.setHealth(0);
+        Item drop = world.dropItem(alex.getLocation(), new ItemStack(Material.DIRT));
+        server.getScheduler().performTicks(1);
+        Item other = world.dropItem(new Location(world, 30, 64, 0), new ItemStack(Material.DIRT));
+
+        server.getPluginManager().callEvent(new ItemMergeEvent(drop, other));
+
+        assertFalse(ItemCleanup.removable(other));
     }
 
     @Test

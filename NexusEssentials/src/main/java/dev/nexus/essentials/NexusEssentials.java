@@ -51,7 +51,7 @@ public class NexusEssentials extends JavaPlugin {
         if (getServer().getPluginManager().isPluginEnabled("NexusClaims")) {
             ClaimsHook.install(this, rtp);
         }
-        for (Object listener : new Object[]{tpa, back, afk, new TrashListener()}) {
+        for (Object listener : new Object[]{tpa, back, afk, cleanup, new TrashListener()}) {
             getServer().getPluginManager().registerEvents((org.bukkit.event.Listener) listener, this);
         }
         for (Player online : getServer().getOnlinePlayers()) {
