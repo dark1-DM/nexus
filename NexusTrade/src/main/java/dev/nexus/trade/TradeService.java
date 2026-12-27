@@ -402,7 +402,7 @@ public final class TradeService implements Listener {
         if (Double.isNaN(amount) || Double.isInfinite(amount) || amount < 0 || (settings.maxMoney() > 0 && amount > settings.maxMoney())) {
             return TradeResult.BAD_MONEY;
         }
-        amount = Math.floor(amount * 100) / 100.0;
+        amount = nexus.economy().floor(amount);
         if (amount > 0) {
             if (!nexus.economy().isAvailable()) {
                 return TradeResult.NO_ECONOMY;
@@ -537,11 +537,11 @@ public final class TradeService implements Listener {
     // ------------------------------------------------------------------ completing
 
     private double taxOf(double money) {
-        return Math.floor(money * settings.taxPercent()) / 100.0;
+        return nexus.economy().floor(money * settings.taxPercent() / 100.0);
     }
 
     private double feeFor(Player player) {
-        return nexus.permissions().has(player, "nexustrade.bypass.fee") ? 0 : settings.fee();
+        return nexus.permissions().has(player, "nexustrade.bypass.fee") ? 0 : nexus.economy().floor(settings.fee());
     }
 
     private void fail(TradeSession session, String key) {

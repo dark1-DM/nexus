@@ -156,7 +156,7 @@ public final class ContractService {
     }
 
     public long tax(long gross) {
-        return gross * settings.taxPercent() / 100;
+        return nexus.economy().floorCents(gross * settings.taxPercent() / 100);
     }
 
     private static String newRef() {

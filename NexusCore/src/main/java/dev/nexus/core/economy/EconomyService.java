@@ -159,6 +159,37 @@ public final class EconomyService {
         return amount >= 0 && !Double.isNaN(amount) && !Double.isInfinite(amount);
     }
 
+    /**
+     * {@code amount} rounded down to what the wallet can hold exactly, and never finer than cents. Money computed by a
+     * plugin that keeps its own records (a tax, interest) goes through this so the record and the wallet agree.
+     */
+    public double floor(double amount) {
+        return BigDecimal.valueOf(amount).setScale(centDigits(), RoundingMode.DOWN).doubleValue();
+    }
+
+    /** {@link #floor(double)} for amounts counted in cents (1/100 of a currency unit). */
+    public long floorCents(long cents) {
+        int digits = centDigits();
+        return cents - cents % (digits == 0 ? 100 : digits == 1 ? 10 : 1);
+    }
+
+    /** True if the wallet can hold this many cents exactly. */
+    public boolean holdsCents(long cents) {
+        return floorCents(cents) == cents;
+    }
+
+    /** True unless the wallet keeps fewer than two decimals and would round {@code amount}. */
+    public boolean holds(double amount) {
+        int digits = centDigits();
+        return digits == 2 || BigDecimal.valueOf(amount).setScale(4, RoundingMode.HALF_UP).stripTrailingZeros().scale() <= digits;
+    }
+
+    private int centDigits() {
+        EconomyProvider p = provider;
+        int digits = p == null ? 2 : p.fractionalDigits();
+        return digits < 0 || digits > 2 ? 2 : digits;
+    }
+
     private static double round(double amount, int digits) {
         int scale = digits < 0 || digits > 8 ? 2 : digits;
         return BigDecimal.valueOf(amount).setScale(scale, RoundingMode.HALF_UP).doubleValue();

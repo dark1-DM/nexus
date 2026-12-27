@@ -57,6 +57,16 @@ class NexusWorldTest {
     }
 
     @Test
+    void theContainerFlagCoversStations() {
+        Region market = region("market", 10);
+        PlayerMock p = server.addPlayer("Visitor");
+        var block = world.getBlockAt(5, 5, 5);
+        assertTrue(new dev.nexus.core.event.StationUseEvent(p, block).callEvent());
+        plugin.regions().setFlag(market, RegionFlag.CONTAINERS, false);
+        assertFalse(new dev.nexus.core.event.StationUseEvent(p, block).callEvent());
+    }
+
+    @Test
     void duplicateAndInvalidIdsAreRejected() {
         region("a", 5);
         assertEquals(RegionManager.Result.EXISTS, plugin.regions().create("a", "world", Shape.Cuboid.of(0, 0, 0, 1, 1, 1), "t"));

@@ -126,7 +126,7 @@ public final class ShopService {
     }
 
     public long tax(long total) {
-        return total * settings.taxPercent() / 100;
+        return nexus.economy().floorCents(total * settings.taxPercent() / 100);
     }
 
     // ---- selling ----
@@ -137,7 +137,7 @@ public final class ShopService {
         if (item != Result.OK) {
             return CompletableFuture.completedFuture(item);
         }
-        if (priceCents < settings.minPriceCents() || priceCents > settings.maxPriceCents()) {
+        if (priceCents < settings.minPriceCents() || priceCents > settings.maxPriceCents() || !nexus.economy().holdsCents(priceCents)) {
             return CompletableFuture.completedFuture(Result.PRICE);
         }
         return store.countListings(owner.getUniqueId()).thenCompose(n -> {
@@ -164,7 +164,7 @@ public final class ShopService {
     }
 
     public CompletableFuture<Result> price(Player owner, long id, long cents) {
-        if (cents < settings.minPriceCents() || cents > settings.maxPriceCents()) {
+        if (cents < settings.minPriceCents() || cents > settings.maxPriceCents() || !nexus.economy().holdsCents(cents)) {
             return CompletableFuture.completedFuture(Result.PRICE);
         }
         return store.setPrice(id, owner.getUniqueId(), cents).thenApply(ok -> ok ? Result.OK : Result.NOT_YOURS);

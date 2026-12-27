@@ -600,7 +600,7 @@ public final class DuelService {
                 legs = List.of(new Leg(ESCROW, -gross / 100.0), new Leg(m.first(), m.wagerCents() / 100.0), new Leg(m.second(), m.wagerCents() / 100.0));
                 reason = "duel refund";
             } else {
-                tax = Math.round(gross * s.taxPercent() / 100.0);
+                tax = nexus.economy().floorCents(Math.round(gross * s.taxPercent() / 100.0));
                 legs = tax == 0 ? List.of(new Leg(ESCROW, -gross / 100.0), new Leg(winner, gross / 100.0))
                         : List.of(new Leg(ESCROW, -gross / 100.0), new Leg(winner, (gross - tax) / 100.0));
                 reason = "duel payout";
