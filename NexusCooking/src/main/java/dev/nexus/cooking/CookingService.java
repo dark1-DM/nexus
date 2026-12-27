@@ -157,7 +157,10 @@ public final class CookingService {
     }
 
     public void tick() {
-        long now = System.currentTimeMillis();
+        tickAt(System.currentTimeMillis());
+    }
+
+    void tickAt(long now) {
         for (Station s : stations.values()) {
             if (s.state == Station.State.COOKING && now >= s.readyAt) {
                 s.state = Station.State.READY;
@@ -170,6 +173,9 @@ public final class CookingService {
         for (var e : buffs.entrySet()) {
             e.getValue().removeIf(b -> b.until() <= now);
         }
+        // drop players with nothing left to remember; running buffs and cooldowns survive a relog
+        buffs.values().removeIf(List::isEmpty);
+        lastBuff.values().removeIf(at -> now - at >= settings.buffCooldownSeconds() * 1000L);
     }
 
     private void reset(Station s) {
@@ -513,6 +519,11 @@ public final class CookingService {
     }
 
     // ---- eating
+
+    /** How many players still have buffs or a buff cooldown held in memory. */
+    int buffEntries() {
+        return Math.max(buffs.size(), lastBuff.size());
+    }
 
     public List<ActiveBuff> activeBuffs(UUID id) {
         List<ActiveBuff> list = buffs.get(id);

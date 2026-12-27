@@ -3,6 +3,9 @@ package dev.nexus.core.command;
 import dev.nexus.core.message.MessageBundle;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.core.permission.PermissionService;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.event.HoverEvent;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -124,7 +127,7 @@ public class NexusCommand extends Command {
                 if (fallback != null) {
                     fallback.accept(new CommandContext(sender, label, args, messages, coreMessages));
                 } else {
-                    coreMessages.send(sender, "command.unknown-subcommand", Placeholders.of("label", label));
+                    sendUnknown(sender, label, args[0]);
                 }
                 return true;
             }
@@ -152,8 +155,8 @@ public class NexusCommand extends Command {
 
     /** Sends the usage line of a sub-command. */
     public void sendUsage(CommandSender sender, String label, SubCommand sub) {
-        coreMessages.send(sender, "command.usage", Placeholders.create()
-                .add("usage", usageText(label, sub)));
+        sendClickable(sender, "command.usage", Placeholders.create().add("usage", usageText(label, sub)),
+                "/" + label + " " + sub.name() + " ", null);
     }
 
     private String usageText(String label, SubCommand sub) {
@@ -176,10 +179,64 @@ public class NexusCommand extends Command {
             }
             String descKey = "commands." + id + "." + sub.name() + ".description";
             String desc = messages.exists(descKey) ? messages.file().getString(descKey, "") : "";
-            coreMessages.send(sender, "command.help-entry", Placeholders.create()
+            sendClickable(sender, "command.help-entry", Placeholders.create()
                     .add("usage", usageText(ctx.label(), sub))
-                    .parsed("description", desc));
+                    .parsed("description", desc), "/" + ctx.label() + " " + sub.name() + " ", desc);
         }
+    }
+
+    /** Says the sub-command is unknown, offering the closest one the sender may use when the input looks like a typo. */
+    private void sendUnknown(CommandSender sender, String label, String input) {
+        String typed = input.toLowerCase(Locale.ROOT);
+        String best = null;
+        int bestDistance = 3;
+        for (SubCommand sub : subs.values()) {
+            if (sub.isHidden() || !canUse(sender, sub)) {
+                continue;
+            }
+            int distance = distance(typed, sub.name());
+            if (distance < bestDistance && distance < typed.length()) {
+                best = sub.name();
+                bestDistance = distance;
+            }
+        }
+        if (best == null) {
+            coreMessages.send(sender, "command.unknown-subcommand", Placeholders.of("label", label));
+            return;
+        }
+        String command = "/" + label + " " + best;
+        sendClickable(sender, "command.did-you-mean", Placeholders.of("command", command), command, null);
+    }
+
+    /** Sends a core message that puts {@code command} in the player's chat box when clicked. */
+    private void sendClickable(CommandSender sender, String key, Placeholders placeholders, String command, String hover) {
+        Player viewer = sender instanceof Player p ? p : null;
+        for (Component line : coreMessages.lines(key, placeholders, viewer)) {
+            Component tip = hover == null || hover.isEmpty() ? coreMessages.get("command.click-hint", null, viewer)
+                    : dev.nexus.core.message.TextFormatter.parse(hover);
+            sender.sendMessage(line.clickEvent(ClickEvent.suggestCommand(command)).hoverEvent(HoverEvent.showText(tip)));
+        }
+    }
+
+    /** Edit distance between two short words; swapping two neighbouring letters counts as one mistake. */
+    static int distance(String a, String b) {
+        int[][] d = new int[a.length() + 1][b.length() + 1];
+        for (int i = 0; i <= a.length(); i++) {
+            d[i][0] = i;
+        }
+        for (int j = 0; j <= b.length(); j++) {
+            d[0][j] = j;
+        }
+        for (int i = 1; i <= a.length(); i++) {
+            for (int j = 1; j <= b.length(); j++) {
+                int cost = a.charAt(i - 1) == b.charAt(j - 1) ? 0 : 1;
+                d[i][j] = Math.min(Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1), d[i - 1][j - 1] + cost);
+                if (i > 1 && j > 1 && a.charAt(i - 1) == b.charAt(j - 2) && a.charAt(i - 2) == b.charAt(j - 1)) {
+                    d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+                }
+            }
+        }
+        return d[a.length()][b.length()];
     }
 
     private boolean canUse(CommandSender sender, SubCommand sub) {

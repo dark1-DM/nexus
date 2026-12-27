@@ -228,6 +228,17 @@ class NexusCookingTest {
     }
 
     @Test
+    void finishedBuffsAndCooldownsAreForgotten() {
+        service.update(service.dishes(), service.recipes(), service.books(), service.qualities(),
+                new CookingSettings(8, 2, 30, 6, 0.6, service.settings().blocks(), true));
+        service.eat(player, service.dishItem(service.dishes().get("hearty_stew"), 1, 1));
+        service.tick();
+        assertEquals(1, service.buffEntries(), "running buffs and cooldowns stay, also through a relog");
+        service.tickAt(System.currentTimeMillis() + 86_400_000L);
+        assertEquals(0, service.buffEntries());
+    }
+
+    @Test
     void theBuffCapStopsAThirdDish() {
         service.update(service.dishes(), service.recipes(), service.books(), service.qualities(),
                 new CookingSettings(8, 2, 0, 6, 0.6, service.settings().blocks(), true));

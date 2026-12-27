@@ -233,6 +233,20 @@ class NexusAlchemyTest {
     }
 
     @Test
+    void wornOffSicknessIsForgotten() {
+        service.drink(player, service.flask(service.potions().get("night_eye"), 0, 1));
+        service.tick();
+        assertEquals(1, service.sicknessEntries(), "stacks that are still running stay, also through a relog");
+        long later = System.currentTimeMillis();
+        for (int i = 0; i < 10 && service.sicknessEntries() > 0; i++) {
+            later += service.settings().sicknessDecaySeconds() * 1000L;
+            service.tickAt(later);
+        }
+        assertEquals(0, service.sicknessEntries());
+        assertEquals(0, service.sicknessOf(player.getUniqueId()));
+    }
+
+    @Test
     void notAFlaskIsNotDrunk() {
         assertEquals(AlchemyService.Drink.NOT_A_FLASK, service.drink(player, new ItemStack(Material.POTION)));
     }

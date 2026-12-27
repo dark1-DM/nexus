@@ -163,7 +163,10 @@ public final class AlchemyService {
 
     /** Moves brewing stations to READY and barrels to DONE when their time is up; also lets sickness wear off. */
     public void tick() {
-        long now = System.currentTimeMillis();
+        tickAt(System.currentTimeMillis());
+    }
+
+    void tickAt(long now) {
         for (Station s : stations.values()) {
             if (s.state == Station.State.BREWING && now >= s.readyAt) {
                 s.state = Station.State.READY;
@@ -186,6 +189,14 @@ public final class AlchemyService {
                 sicknessAt.put(e.getKey(), now);
             }
         }
+        // a player with no sickness left needs no entry; one who still has some keeps it through a relog
+        sickness.values().removeIf(stack -> stack[0] <= 0);
+        sicknessAt.keySet().retainAll(sickness.keySet());
+    }
+
+    /** How many players still have sickness stacks held in memory. */
+    int sicknessEntries() {
+        return Math.max(sickness.size(), sicknessAt.size());
     }
 
     private void persist(Station s) {

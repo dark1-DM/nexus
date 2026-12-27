@@ -4,6 +4,14 @@ All notable changes to Nexus are listed here, newest first. The format follows [
 
 This file is the summary. The per-stage notes with every detail, test result and known flaky test are in [documentation/CHANGELOG.md](documentation/CHANGELOG.md), and what was and was not tested for the candidate is in [documentation/RELEASE.md](documentation/RELEASE.md).
 
+## [Unreleased]
+
+### Added
+
+- NexusEssentials: `/tpa`, `/tpahere`, `/rtp`, `/back`, `/rules`, `/afk`, `/seen`, `/enderchest`, `/craft`, `/trash`, `/hat` and a timed cleanup of dropped items.
+- NexusCore: `/nexus health`, a "did you mean" suggestion for mistyped sub-commands, and clickable help and usage lines in every Nexus plugin.
+- NexusHub guides for the new commands, and a `/rtp`, `/tpa`, `/menu` hint in the NexusSpawn welcome steps (new installs; existing `messages.yml` values are kept).
+
 ## [2.0.0] - unreleased (release candidate built 2026-12-14)
 
 76 modules: NexusCore, NexusMenus and 74 plugins, all versioned 2.0.0 (no `-SNAPSHOT`). NexusCore API version 10.

@@ -1,0 +1,39 @@
+# ============================================================
+#  NexusEssentials menus. Same format as the other Nexus menus.
+#  '.' marks the slots that hold players; pages are added automatically.
+# ============================================================
+
+# Opened by /tpa or /tpahere without a name. Placeholders: <player>
+tpa-picker:
+  title: "<gradient:#7F5AF0:#4F8CFF>Who to teleport with?</gradient>"
+  layout:
+    - "a###I###b"
+    - "#.......#"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<##BCF##>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'B': {preset: back, unavailable: {preset: filler}}
+    'C': {preset: close}
+    'F': {preset: search}
+    'I':
+      material: ENDER_PEARL
+      name: "<white><bold>Teleport request"
+      lore:
+        - "<gray>Click a player to send it."
+        - "<gray>They choose to accept or deny."
+  player-item:
+    material: PLAYER_HEAD
+    skull-owner: "<player>"
+    name: "<white><bold><player>"
+    lore:
+      - "<dark_gray>Click to send a request"
+  empty-item:
+    material: STRUCTURE_VOID
+    name: "<gray>Nobody else is online"

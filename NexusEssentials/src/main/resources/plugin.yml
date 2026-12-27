@@ -1,0 +1,89 @@
+name: NexusEssentials
+version: '${project.version}'
+main: dev.nexus.essentials.NexusEssentials
+api-version: '26.3'
+description: Teleport requests, random teleport, /back and everyday commands, part of the Nexus plugin ecosystem.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusClaims]
+
+# Commands are registered at runtime so their names and aliases can be changed in config.yml.
+
+permissions:
+  nexusessentials.player:
+    description: Everything a normal player needs.
+    default: true
+    children:
+      nexusessentials.command.tpa: true
+      nexusessentials.command.tpahere: true
+      nexusessentials.command.tpaccept: true
+      nexusessentials.command.tpdeny: true
+      nexusessentials.command.tptoggle: true
+      nexusessentials.command.rtp: true
+      nexusessentials.command.back: true
+      nexusessentials.back.death: true
+      nexusessentials.command.rules: true
+      nexusessentials.command.afk: true
+      nexusessentials.command.seen: true
+      nexusessentials.command.enderchest: true
+      nexusessentials.command.trash: true
+      nexusessentials.command.craft: true
+      nexusessentials.command.hat: true
+  nexusessentials.admin:
+    description: Every NexusEssentials permission.
+    default: op
+    children:
+      nexusessentials.player: true
+      nexusessentials.command.clearitems: true
+      nexusessentials.bypass.cooldown: true
+  nexusessentials.command.tpa:
+    description: Ask to teleport to a player (/tpa).
+    default: true
+  nexusessentials.command.tpahere:
+    description: Ask a player to teleport to you (/tpahere).
+    default: true
+  nexusessentials.command.tpaccept:
+    description: Accept a teleport request.
+    default: true
+  nexusessentials.command.tpdeny:
+    description: Deny a teleport request.
+    default: true
+  nexusessentials.command.tptoggle:
+    description: Stop or allow teleport requests to you.
+    default: true
+  nexusessentials.command.rtp:
+    description: Teleport to a random place in the wild (/rtp).
+    default: true
+  nexusessentials.command.back:
+    description: Return to where you were before your last teleport (/back).
+    default: true
+  nexusessentials.back.death:
+    description: /back also returns to where you died.
+    default: true
+  nexusessentials.command.rules:
+    description: Read the server rules.
+    default: true
+  nexusessentials.command.afk:
+    description: Mark yourself as away (/afk).
+    default: true
+  nexusessentials.command.seen:
+    description: See when a player was last online (/seen).
+    default: true
+  nexusessentials.command.enderchest:
+    description: Open your ender chest anywhere (/enderchest).
+    default: true
+  nexusessentials.command.trash:
+    description: Open a bin for unwanted items (/trash).
+    default: true
+  nexusessentials.command.craft:
+    description: Open a crafting table anywhere (/craft).
+    default: true
+  nexusessentials.command.hat:
+    description: Wear the item in your hand (/hat).
+    default: true
+  nexusessentials.command.clearitems:
+    description: Remove dropped items now (/clearitems).
+    default: op
+  nexusessentials.bypass.cooldown:
+    description: No cooldown on /tpa and /rtp.
+    default: op

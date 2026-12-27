@@ -55,6 +55,16 @@ command:
   usage: "<prefix><gray>Usage: <white><usage>"
   help-header: "<gradient:#7F5AF0:#4F8CFF><bold><plugin></bold></gradient> <dark_gray>- commands"
   help-entry: "<#4F8CFF><usage> <dark_gray>- <gray><description>"
+  did-you-mean: "<prefix><gray>Did you mean <white><u><command></u></white>?"
+  click-hint: "<gray>Click to put this in your chat box"
+  health:
+    header: "<prefix><gray>Server health"
+    tps: "<gray>TPS (1m, 5m, 15m): <white><tps></white> <dark_gray>· tick <mspt> ms"
+    memory: "<gray>Memory: <white><used></white> of <max> MB"
+    world: "<gray>World <white><world></white>: <chunks> chunks, <entities> entities, <players> players"
+    database: "<gray>Database: <white><ping></white>"
+    config-ok: "<gray>Config files: <green>no problems"
+    config-problems: "<gray>Config files: <#FF5C7A><count> problems <dark_gray>(/<label> validate)"
   unknown-subcommand: "<prefix><#FF5C7A>Unknown subcommand. Use <white>/<label> help</white>."
   info:
     header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusCore</bold></gradient> <gray>v<version>"
