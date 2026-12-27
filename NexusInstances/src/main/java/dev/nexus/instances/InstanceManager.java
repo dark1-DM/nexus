@@ -185,6 +185,11 @@ public final class InstanceManager {
         return reservedBytes.get();
     }
 
+    /** How many players still have an instance or a return place held in memory. */
+    int trackedPlayers() {
+        return Math.max(returns.size(), playerInstance.size());
+    }
+
     public Optional<Instance> instanceOf(Player p) {
         String id = playerInstance.get(p.getUniqueId());
         if (id != null) {
@@ -542,7 +547,14 @@ public final class InstanceManager {
         byId.remove(inst.id());
         closed++;
         reservedBytes.addAndGet(-Math.max(0, inst.bytes()));
-        playerInstance.values().removeIf(inst.id()::equals);
+        // players who were offline when it closed: their return place stays in the database and is read on join
+        playerInstance.entrySet().removeIf(e -> {
+            if (!inst.id().equals(e.getValue())) {
+                return false;
+            }
+            returns.remove(e.getKey());
+            return true;
+        });
         Bukkit.getPluginManager().callEvent(new InstanceClosedEvent(inst, reason));
         async(() -> store.close(inst.id(), clock.getAsLong(), reason));
         copier.execute(() -> {
