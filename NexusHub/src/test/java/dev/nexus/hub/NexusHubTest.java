@@ -541,4 +541,42 @@ class NexusHubTest {
         assertTrue(out.toString().contains("Homes"), out.toString());
         assertFalse(out.toString().contains("Shop"), out.toString());
     }
+
+    @Test
+    void theMenuItemIsGivenKeptAndNeverDuplicated() throws Exception {
+        PlayerMock p = join("Ada");
+        assertTrue(dev.nexus.menus.LockedItem.is(p.getInventory().getItem(8)));
+        hub.hotbarItem().update(p);
+        assertEquals(1, java.util.Arrays.stream(p.getInventory().getContents()).filter(dev.nexus.menus.LockedItem::is).count());
+
+        var drop = new org.bukkit.event.player.PlayerDropItemEvent(p, p.getWorld().dropItem(p.getLocation(), p.getInventory().getItem(8)));
+        server.getPluginManager().callEvent(drop);
+        assertTrue(drop.isCancelled());
+
+        List<ItemStack> drops = new ArrayList<>(List.of(p.getInventory().getItem(8).clone(), new ItemStack(Material.DIRT)));
+        var death = new org.bukkit.event.entity.PlayerDeathEvent(p,
+                org.bukkit.damage.DamageSource.builder(org.bukkit.damage.DamageType.GENERIC).build(), drops, 0, Component.empty(), false);
+        server.getPluginManager().callEvent(death);
+        assertEquals(1, drops.size());
+    }
+
+    @Test
+    void theMenuItemCanBeHiddenAndNeverReplacesAnItem() throws Exception {
+        PlayerMock p = join("Ada");
+        p.performCommand("menu item");
+        assertEquals(null, p.getInventory().getItem(8));
+        p.getInventory().setItem(8, new ItemStack(Material.DIRT));
+        p.performCommand("menu item");
+        assertEquals(Material.DIRT, p.getInventory().getItem(8).getType());
+        assertTrue(drain(p).contains("Empty your menu item slot"));
+    }
+
+    @Test
+    void rightClickingTheMenuItemOpensTheServerMenu() throws Exception {
+        PlayerMock p = join("Ada");
+        var click = new org.bukkit.event.player.PlayerInteractEvent(p, org.bukkit.event.block.Action.RIGHT_CLICK_AIR,
+                p.getInventory().getItem(8), null, org.bukkit.block.BlockFace.SELF, org.bukkit.inventory.EquipmentSlot.HAND);
+        server.getPluginManager().callEvent(click);
+        assertInstanceOf(HubMenu.class, p.getOpenInventory().getTopInventory().getHolder());
+    }
 }

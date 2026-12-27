@@ -57,6 +57,9 @@ public final class MenuListener implements Listener {
         }
         long now = System.currentTimeMillis();
         if (event.getClickedInventory() != top) {
+            if (LockedItem.is(event.getCurrentItem())) {
+                return; // never offered, attached or listed by a menu
+            }
             Long lastBottom = lastClick.put(player.getUniqueId(), now);
             if (lastBottom == null || now - lastBottom >= clickCooldownMs) {
                 try {

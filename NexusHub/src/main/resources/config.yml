@@ -13,6 +13,14 @@ menu:
   # what the server really has.
   show-missing: false
 
+# The server menu item: a right click or tap opens /menu. It is only put into an empty slot, cannot be dropped or
+# moved, and players can hide it with /menu item.
+menu-item:
+  enabled: true
+  # Hotbar slot, 1 to 9.
+  slot: 9
+  material: CLOCK
+
 first-join:
   # Tell new players about /menu once their profile is loaded.
   hint: true

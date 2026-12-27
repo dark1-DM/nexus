@@ -29,6 +29,7 @@ public class NexusHub extends JavaPlugin implements Listener {
     private ConfigFile catalogFile;
     private MessageBundle messages;
     private volatile HubCatalog catalog;
+    private dev.nexus.hub.item.HotbarItem hotbarItem;
 
     @Override
     public void onEnable() {
@@ -53,6 +54,8 @@ public class NexusHub extends JavaPlugin implements Listener {
         catalogFile = nexus.configs().loadContent(this, "catalog.yml");
         catalog = HubCatalog.load(catalogFile.raw(), getLogger());
         getServer().getPluginManager().registerEvents(this, this);
+        hotbarItem = new dev.nexus.hub.item.HotbarItem(this);
+        getServer().getPluginManager().registerEvents(hotbarItem, this);
         HubCommands.registerAll(this);
         nexus.placeholders().register("hub", (player, params) -> {
             Player online = player == null ? null : player.getPlayer();
@@ -87,6 +90,7 @@ public class NexusHub extends JavaPlugin implements Listener {
         nexus.commands().unregisterAll(this);
         HubCommands.registerAll(this);
         dev.nexus.menus.NexusMenus.closeMenusOf(this);
+        getServer().getOnlinePlayers().forEach(hotbarItem::update);
     }
 
     @EventHandler
@@ -105,6 +109,10 @@ public class NexusHub extends JavaPlugin implements Listener {
                 new HubMenu(this).open(player);
             }
         }, delay);
+    }
+
+    public dev.nexus.hub.item.HotbarItem hotbarItem() {
+        return hotbarItem;
     }
 
     // ---------------------------------------------------------------- catalog helpers
