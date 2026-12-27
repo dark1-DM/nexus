@@ -24,7 +24,7 @@ business:
     lore: ["<gray>Owner: <white><owner>", "<gray>Employees: <white><employees>/<max>", "<gray>Account: <white><balance>", "<gray>Sales: <white><turnover>"]
 
 employees:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>EMPLOYEES</bold></gradient>"
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>BUSINESS</bold></gradient> <dark_gray>› <gray>Employees"
   permission: "nexusbusinesses.use"
   layout:
     - "a#######b"

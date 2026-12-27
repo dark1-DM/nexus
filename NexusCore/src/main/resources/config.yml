@@ -100,6 +100,9 @@ sounds:
   click: "ui.button.click|0.4|1.0"
   success: "entity.experience_orb.pickup|0.6|1.2"
   error: "block.note_block.bass|0.7|0.6"
+  # Played with green or red result messages that have no [sound] line of their own. "" turns it off.
+  message-success: "entity.experience_orb.pickup|0.4|1.4"
+  message-error: "block.note_block.bass|0.5|0.6"
   confirm: "block.note_block.pling|0.6|1.6"
   purchase: "entity.villager.yes|0.6|1.0"
   reward-claim: "entity.player.levelup|0.6|1.4"

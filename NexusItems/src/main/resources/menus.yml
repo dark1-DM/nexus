@@ -49,9 +49,10 @@ recipe:
     - "#ggg#####"
     - "#ggg##R##"
     - "#ggg#####"
-    - "####B####"
+    - "####B###C"
   items:
     '#': {preset: filler}
+    'C': {preset: close}
     'a': {preset: accent-purple}
     'b': {preset: accent-blue}
     'B': {preset: back}
