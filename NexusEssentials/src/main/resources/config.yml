@@ -35,11 +35,12 @@ afk:
   announce: true
 
 # Removes items lying on the ground, to keep the server fast. Players are warned 60 and 10 seconds before.
-# Items with a custom name or enchantment, display items of other plugins and fresh drops are never removed.
+# Never removed: items with a custom name or enchantment (enchanted books too), shulker boxes, bundles and containers
+# with something inside, players' death drops (they despawn as usual), display items of other plugins and fresh drops.
 item-cleanup:
   # Minutes between two cleanups. 0 = off.
   interval-minutes: 15
-  # Items younger than this survive the cleanup, so a fresh death drop is safe.
+  # Items younger than this survive the cleanup.
   min-age-seconds: 120
 
 commands:
