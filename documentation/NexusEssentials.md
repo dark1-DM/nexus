@@ -29,5 +29,11 @@ teleport blocking applies; its default list already includes `tpa`, `back`, `rtp
 ## Item cleanup
 
 Every `item-cleanup.interval-minutes` (default 15, `0` turns it off) dropped items older than
-`min-age-seconds` are removed, with warnings 60 and 10 seconds before. Items with a custom name or enchantment,
-items carrying plugin data, display items and protected items are kept.
+`min-age-seconds` are removed, with warnings 60 and 10 seconds before. Kept:
+
+- items with a custom name or enchantment, including enchanted books;
+- shulker boxes, and bundles or container blocks with something inside;
+- players' death drops, which despawn after the server's usual time;
+- items carrying plugin data, display items and protected items.
+
+Everything else is removed, also plain valuables such as diamonds or netherite ingots thrown on the ground.
