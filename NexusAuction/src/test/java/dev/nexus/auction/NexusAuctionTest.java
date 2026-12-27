@@ -153,11 +153,21 @@ class NexusAuctionTest {
     }
 
     private Listing list(PlayerMock seller, Material m, int amount, String price) throws Exception {
+        List<Listing> before = plugin.auctions().activeBy(seller.getUniqueId());
         seller.getInventory().setItemInMainHand(ItemStack.of(m, amount));
         seller.performCommand("ah sell " + price);
         flush();
         drain(seller);
-        return plugin.auctions().activeBy(seller.getUniqueId()).getFirst();
+        // Found by id, not as the newest: two listings can be created in the same millisecond.
+        return plugin.auctions().activeBy(seller.getUniqueId()).stream()
+                .filter(l -> before.stream().noneMatch(old -> old.id().equals(l.id())))
+                .findFirst().orElseThrow();
+    }
+
+    /** Overwrites a stored listing's timestamps, so that ordering does not depend on how fast the test runs. */
+    private void stamp(Listing listing, long createdAt, long closedAt) throws Exception {
+        assertEquals(1, await(core.database().updateAsync("UPDATE " + core.database().table("auction_listings")
+                + " SET created_at = ?, closed_at = ? WHERE id = ?", createdAt, closedAt, listing.id())));
     }
 
     @Test
@@ -541,11 +551,16 @@ class NexusAuctionTest {
         PlayerMock s = join("Trader", 0);
         PlayerMock b = join("Customer", 1000);
         Listing sword = list(s, Material.DIAMOND_SWORD, 1, "200");
-        list(s, Material.BREAD, 8, "10");
+        Listing bread = list(s, Material.BREAD, 8, "10");
         Listing gold = list(s, Material.GOLD_INGOT, 4, "40");
         await(plugin.auctions().buy(b, sword.id()));
         s.performCommand("ah cancel " + gold.shortId());
         flush();
+        // Closed rows sort by closing time, active ones by creation time; the creation order here is deliberately
+        // different from the expected history.
+        stamp(sword, 1_000, 5_000);
+        stamp(bread, 4_000, 0);
+        stamp(gold, 2_000, 6_000);
 
         List<Listing> history = await(plugin.auctions().history(s.getUniqueId()));
         assertEquals(3, history.size());

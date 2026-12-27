@@ -30,6 +30,7 @@ This file is the summary. The per-stage notes with every detail, test result and
 - Servers and display: NexusNPC, NexusHolograms, NexusPortals, NexusLeaderboards, NexusScoreboard, NexusHub.
 - Operations: NexusModeration, NexusAntiExploit, NexusAnalytics, NexusVotes.
 - NexusCore: crash-safe money journal (`journal()`), atomic multi-account transfers (`ledger()`), exactly-once claims (`once()`), `capabilities()`, `flags()`, `adminSections()`, `SystemAccounts.provision(...)`, `TextPlaceholders.apply`, `RegionService.remove`, and the `BlockList` interface for blocked players.
+- NexusCore: `/nexus health`, and clickable help, usage and "did you mean" lines in every Nexus command.
 - NexusMobs: `registerExtra` and `unregisterExtra` for mob definitions from other plugins.
 - NexusStructures: `forgetWorld(world)`.
 - NexusMenus: `requires-handler`, per-viewer title placeholders.
@@ -38,6 +39,7 @@ This file is the summary. The per-stage notes with every detail, test result and
 
 ### Changed
 
+- NexusInstances no longer keeps a return location in memory after an instance closes.
 - NexusTrade runs every trade through a persistent escrow (`trade_escrow`). A crash at any step is finished or undone at the next start.
 - NexusClaims runs paid claims, area claims, claim blocks and refunds through the money journal with durable transaction ids (`claim_transactions`). Refunds cannot be paid twice.
 - NexusBank checks the receiver's `max-balance` atomically in the database.
