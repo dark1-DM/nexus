@@ -21,6 +21,7 @@ permission-overrides:
 | `nexus.command.debug` | op | `/nexus debug [plugin] [on\|off]` and the debug button in the admin panel. |
 | `nexus.command.integrations` | op | `/nexus integrations [all]` – detected plugins, versions and states. |
 | `nexus.command.log` | op | `/nexus log [player] [count]` – recent admin actions. |
+| `nexus.command.health` | op | `/nexus health` – speed, memory, worlds, database and config problems. |
 | `nexus.teleport.bypass-delay` | false | Skip the warm-up on every Nexus teleport (homes, warps, spawn). The node itself is set by `teleport.bypass-delay-permission`. |
 
 ## NexusMenus

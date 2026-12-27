@@ -29,6 +29,7 @@ This file is the summary. The per-stage notes with every detail, test result and
 - Servers and display: NexusNPC, NexusHolograms, NexusPortals, NexusLeaderboards, NexusScoreboard, NexusHub.
 - Operations: NexusModeration, NexusAntiExploit, NexusAnalytics, NexusVotes.
 - NexusCore: crash-safe money journal (`journal()`), atomic multi-account transfers (`ledger()`), exactly-once claims (`once()`), `capabilities()`, `flags()`, `adminSections()`, `SystemAccounts.provision(...)`, `TextPlaceholders.apply`, `RegionService.remove`, and the `BlockList` interface for blocked players.
+- NexusCore: `/nexus health`, and clickable help, usage and "did you mean" lines in every Nexus command.
 - NexusMobs: `registerExtra` and `unregisterExtra` for mob definitions from other plugins.
 - NexusStructures: `forgetWorld(world)`.
 - NexusMenus: `requires-handler`, per-viewer title placeholders.
