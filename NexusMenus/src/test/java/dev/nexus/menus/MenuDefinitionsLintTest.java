@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * Reads the default menus.yml of every module in the repository and checks what a server owner would otherwise only
  * find by opening each menu: layout size, characters without a definition, unknown presets, unreadable materials and
- * slots outside the menu. Skipped when the module folders are not next to this one.
+ * slots outside the menu. Every lint fails when it finds no files to read, so it cannot pass without checking anything.
  */
 class MenuDefinitionsLintTest {
 
@@ -98,30 +98,37 @@ class MenuDefinitionsLintTest {
 
     private static Path repoRoot() {
         Path here = new File("").getAbsoluteFile().toPath();
-        return Files.isDirectory(here.resolve("NexusCore")) ? here : here.getParent();
+        Path root = Files.isDirectory(here.resolve("NexusCore")) ? here : here.getParent();
+        assertTrue(root != null && Files.isDirectory(root.resolve("NexusMenus")), "module folders not found from " + here);
+        return root;
+    }
+
+    /** The module folders of the repository. Only these are read, not other checkouts below the root. */
+    private static List<Path> modules(Path root) throws IOException {
+        try (Stream<Path> dirs = Files.list(root)) {
+            return dirs.filter(p -> Files.isDirectory(p) && p.getFileName().toString().startsWith("Nexus")).sorted().toList();
+        }
     }
 
     @Test
     void everyDefaultMenuIsWellFormed() throws IOException {
         Path root = repoRoot();
-        if (root == null || !Files.isDirectory(root.resolve("NexusMenus"))) {
-            return;
-        }
         YamlConfiguration shared = YamlConfiguration.loadConfiguration(root.resolve("NexusMenus/src/main/resources/menus.yml").toFile());
         ConfigurationSection presets = shared.getConfigurationSection("presets");
         ConfigurationSection layoutPresets = shared.getConfigurationSection("layout-presets");
         List<String> problems = new ArrayList<>();
         int menus = 0;
-        try (Stream<Path> modules = Files.list(root)) {
-            for (Path module : modules.filter(p -> p.getFileName().toString().startsWith("Nexus")).sorted().toList()) {
-                Path file = module.resolve("src/main/resources/menus.yml");
-                if (!Files.isRegularFile(file)) {
-                    continue;
-                }
-                YamlConfiguration yaml = YamlConfiguration.loadConfiguration(file.toFile());
-                menus += check(new Module(module.getFileName().toString(), sourceOf(module)), yaml, "", presets, layoutPresets, problems, 0);
+        int scanned = 0;
+        for (Path module : modules(root)) {
+            Path file = module.resolve("src/main/resources/menus.yml");
+            if (!Files.isRegularFile(file)) {
+                continue;
             }
+            scanned++;
+            YamlConfiguration yaml = YamlConfiguration.loadConfiguration(file.toFile());
+            menus += check(new Module(module.getFileName().toString(), sourceOf(module)), yaml, "", presets, layoutPresets, problems, 0);
         }
+        assertTrue(scanned > 0, "no menus.yml found below " + root);
         System.out.println("menu lint: " + menus + " menus, " + problems.size() + " problems");
         problems.forEach(p -> System.out.println("  " + p));
         assertTrue(problems.isEmpty(), problems.size() + " menu definition problems:\n" + String.join("\n", problems));
@@ -227,21 +234,28 @@ class MenuDefinitionsLintTest {
     @Test
     void noResourceFileUsesAnUnquotedBooleanWordAsAKey() throws IOException {
         Path root = repoRoot();
-        if (root == null || !Files.isDirectory(root.resolve("NexusMenus"))) {
-            return;
-        }
         java.util.regex.Pattern bad = java.util.regex.Pattern.compile("^\\s*(on|off|yes|no|On|Off|Yes|No|ON|OFF|YES|NO)\\s*:");
         List<String> found = new ArrayList<>();
-        try (Stream<Path> files = Files.walk(root)) {
-            for (Path f : files.filter(p -> p.toString().contains("src/main/resources") && p.toString().endsWith(".yml")).toList()) {
-                List<String> lines = Files.readAllLines(f);
-                for (int i = 0; i < lines.size(); i++) {
-                    if (bad.matcher(lines.get(i)).find()) {
-                        found.add(root.relativize(f) + ":" + (i + 1) + "  " + lines.get(i).trim());
+        int scanned = 0;
+        for (Path module : modules(root)) {
+            Path resources = module.resolve("src/main/resources");
+            if (!Files.isDirectory(resources)) {
+                continue;
+            }
+            try (Stream<Path> files = Files.walk(resources)) {
+                for (Path f : files.filter(p -> p.getFileName().toString().endsWith(".yml")).toList()) {
+                    scanned++;
+                    List<String> lines = Files.readAllLines(f);
+                    for (int i = 0; i < lines.size(); i++) {
+                        if (bad.matcher(lines.get(i)).find()) {
+                            found.add(root.relativize(f) + ":" + (i + 1) + "  " + lines.get(i).trim());
+                        }
                     }
                 }
             }
         }
+        System.out.println("boolean key lint: " + scanned + " files, " + found.size() + " problems");
+        assertTrue(scanned > 0, "no resource .yml files found below " + root);
         assertTrue(found.isEmpty(), "Quote these keys (\"on\": ...):\n" + String.join("\n", found));
     }
 
@@ -249,9 +263,6 @@ class MenuDefinitionsLintTest {
     @Test
     void everyMessageKeyACommandSendsIsDefined() throws IOException {
         Path root = repoRoot();
-        if (root == null || !Files.isDirectory(root.resolve("NexusMenus"))) {
-            return;
-        }
         java.util.regex.Pattern call = java.util.regex.Pattern.compile(
                 "\\b(?:reply|send)\\s*\\(\\s*(?:[A-Za-z_.()]+\\s*,\\s*)?\"([a-z][a-z0-9_-]*(?:\\.[a-z0-9_-]+)+)\"\\s*[,)]");
         Set<String> shared = new java.util.HashSet<>();
@@ -259,29 +270,30 @@ class MenuDefinitionsLintTest {
             shared.addAll(YamlConfiguration.loadConfiguration(root.resolve(m + "/src/main/resources/messages.yml").toFile()).getKeys(true));
         }
         List<String> missing = new ArrayList<>();
-        try (Stream<Path> modules = Files.list(root)) {
-            for (Path module : modules.filter(p -> p.getFileName().toString().startsWith("Nexus")).sorted().toList()) {
-                Path messages = module.resolve("src/main/resources/messages.yml");
-                Set<String> keys = Files.isRegularFile(messages)
-                        ? YamlConfiguration.loadConfiguration(messages.toFile()).getKeys(true) : Set.of();
-                Path src = module.resolve("src/main/java");
-                if (!Files.isDirectory(src)) {
-                    continue;
-                }
-                try (Stream<Path> files = Files.walk(src)) {
-                    for (Path f : files.filter(p -> p.toString().endsWith(".java")).toList()) {
-                        java.util.regex.Matcher matcher = call.matcher(Files.readString(f));
-                        while (matcher.find()) {
-                            String key = matcher.group(1);
-                            if (!keys.contains(key) && !shared.contains(key)) {
-                                missing.add(module.getFileName() + " " + f.getFileName() + ": " + key);
-                            }
+        int scanned = 0;
+        for (Path module : modules(root)) {
+            Path messages = module.resolve("src/main/resources/messages.yml");
+            Set<String> keys = Files.isRegularFile(messages)
+                    ? YamlConfiguration.loadConfiguration(messages.toFile()).getKeys(true) : Set.of();
+            Path src = module.resolve("src/main/java");
+            if (!Files.isDirectory(src)) {
+                continue;
+            }
+            try (Stream<Path> files = Files.walk(src)) {
+                for (Path f : files.filter(p -> p.toString().endsWith(".java")).toList()) {
+                    scanned++;
+                    java.util.regex.Matcher matcher = call.matcher(Files.readString(f));
+                    while (matcher.find()) {
+                        String key = matcher.group(1);
+                        if (!keys.contains(key) && !shared.contains(key)) {
+                            missing.add(module.getFileName() + " " + f.getFileName() + ": " + key);
                         }
                     }
                 }
             }
         }
-        System.out.println("message lint: " + missing.size() + " missing");
+        assertTrue(scanned > 0, "no Java sources found below " + root);
+        System.out.println("message lint: " + scanned + " files, " + missing.size() + " missing");
         missing.forEach(m -> System.out.println("  " + m));
         assertTrue(missing.isEmpty(), "Message keys that are sent but not defined:\n" + String.join("\n", missing));
     }
