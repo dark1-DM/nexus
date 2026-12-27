@@ -4,7 +4,7 @@ A modular, from-scratch plugin ecosystem for Paper Survival Multiplayer servers.
 separate JAR built on one shared library, **NexusCore**, plus the shared menu plugin **NexusMenus**, so storage,
 messages, menus, teleports and integrations behave the same everywhere.
 
-Release candidate 2.0.0: 78 modules (NexusCore, NexusMenus and 76 plugins) built from one source tree. The plugins are independent
+Release candidate 2.0.0: 80 modules (NexusCore, NexusMenus and 78 plugins) built from one source tree. The plugins are independent
 JARs; install the ones you want. Each has a guide in [documentation](documentation/).
 
 | Group | Plugins |
@@ -12,7 +12,7 @@ JARs; install the ones you want. Each has a guide in [documentation](documentati
 | Foundation | NexusCore, NexusMenus, NexusNetwork, NexusPermissions, NexusWorld, NexusWorlds, NexusLoot, NexusMobs, NexusInstances, NexusSeasons, NexusNotifications, NexusPluginManager, NexusAdmin |
 | Economy | NexusEconomy, NexusShop, NexusAuction, NexusBank, NexusPlayerShops, NexusContracts, NexusBusinesses, NexusTrade, NexusMail, NexusReputation, NexusStore |
 | Land and governance | NexusClaims, NexusTowns, NexusAlliances, NexusGuilds, NexusParty, NexusEvents |
-| Player basics | NexusHomes, NexusWarps, NexusSpawn, NexusKits, NexusRewards, NexusCrates, NexusFriends, NexusChat, NexusProfiles, NexusAchievements, NexusCosmetics |
+| Player basics | NexusEssentials, NexusHomes, NexusWarps, NexusSpawn, NexusKits, NexusRewards, NexusCrates, NexusFriends, NexusChat, NexusProfiles, NexusAchievements, NexusCosmetics |
 | Progression | NexusOrigins, NexusSkills, NexusJobs, NexusClasses, NexusTalents, NexusEnchants, NexusForge, NexusMagic, NexusItems, NexusQuests |
 | World and professions | NexusStructures, NexusExploration, NexusPets, NexusMounts, NexusFarming, NexusFishing, NexusMines, NexusAlchemy, NexusCooking |
 | Combat and endgame | NexusCombat, NexusBosses, NexusDungeons, NexusDuels, NexusGraves |
@@ -81,6 +81,7 @@ none).
 - [Integrations](documentation/INTEGRATIONS.md) – the 31 detected plugins and what Nexus does with each
 - [NexusHub guide](documentation/NexusHub.md) – the player menu, per-plugin guides, menu NPC, catalog
 - [NexusPanels](documentation/NexusPanels.md) – profile, daily, moderation, economy and server health panels
+- [NexusEssentials guide](documentation/NexusEssentials.md) – teleport requests, random teleport, /back, everyday commands
 - [NexusHomes guide](documentation/NexusHomes.md) – homes, menus, commands, config
 - [NexusWarps guide](documentation/NexusWarps.md) – server and player warps, menus, commands, config
 - [NexusShop guide](documentation/NexusShop.md) – categories, prices, quantity menu, selling

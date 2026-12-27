@@ -45,6 +45,30 @@ The admin panel itself uses `nexus.command.menu` (and the matching `nexus.comman
 
 A plugin appears in the menu only for players who have that plugin's own permission (from `catalog.yml`).
 
+## NexusEssentials
+
+| Permission | Default | Description |
+|---|---|---|
+| `nexusessentials.player` | everyone | Parent of all player nodes below. |
+| `nexusessentials.command.tpa` | everyone | `/tpa`. |
+| `nexusessentials.command.tpahere` | everyone | `/tpahere`. |
+| `nexusessentials.command.tpaccept` | everyone | `/tpaccept`. |
+| `nexusessentials.command.tpdeny` | everyone | `/tpdeny`. |
+| `nexusessentials.command.tptoggle` | everyone | `/tptoggle`. |
+| `nexusessentials.command.rtp` | everyone | `/rtp`. |
+| `nexusessentials.command.back` | everyone | `/back`. |
+| `nexusessentials.command.rules` | everyone | `/rules`. |
+| `nexusessentials.command.afk` | everyone | `/afk`. |
+| `nexusessentials.command.seen` | everyone | `/seen`. |
+| `nexusessentials.command.enderchest` | everyone | `/enderchest`. |
+| `nexusessentials.command.trash` | everyone | `/trash`. |
+| `nexusessentials.command.craft` | everyone | `/craft`. |
+| `nexusessentials.command.hat` | everyone | `/hat`. |
+| `nexusessentials.back.death` | everyone | `/back` also returns to where you died. |
+| `nexusessentials.command.clearitems` | op | `/clearitems`. |
+| `nexusessentials.bypass.cooldown` | op | No cooldown on `/tpa` and `/rtp`. |
+| `nexusessentials.admin` | op | Everything above. |
+
 ## NexusHomes
 
 | Permission | Default | Description |

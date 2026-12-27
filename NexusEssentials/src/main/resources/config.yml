@@ -1,0 +1,60 @@
+# ============================================================
+#  NexusEssentials configuration. Texts (and the rules) are in messages.yml, menus in menus.yml.
+#  Reload with /nexus reload essentials. Teleport warm-up, cancel-on-move and safety checks come from
+#  NexusCore's "teleport" settings.
+# ============================================================
+
+tpa:
+  # How long a request can be accepted.
+  expire-seconds: 60
+  # Wait between two requests of the same player.
+  cooldown-seconds: 10
+
+rtp:
+  # Worlds /rtp may send players to. [] = every normal (overworld type) world.
+  # A player in any other world (nether, end) is sent to the first allowed world.
+  worlds: []
+  # Worlds whose name starts with one of these are never used (dungeon and duel copies).
+  excluded-world-prefixes: ["nxi_"]
+  # Distance from the world's spawn point, in blocks. The world border is always respected.
+  min-radius: 300
+  # A large radius generates a lot of new terrain, which costs disk space and memory.
+  max-radius: 3000
+  cooldown-seconds: 300
+  # How many random places to try before giving up.
+  attempts: 12
+
+back:
+  # /back is not remembered for places in worlds starting with one of these.
+  excluded-world-prefixes: ["nxi_"]
+
+afk:
+  # Mark players as away after this many seconds without moving or typing. 0 = only /afk.
+  auto-after-seconds: 300
+  # Tell everyone when someone goes away or comes back.
+  announce: true
+
+# Removes items lying on the ground, to keep the server fast. Players are warned 60 and 10 seconds before.
+# Items with a custom name or enchantment, display items of other plugins and fresh drops are never removed.
+item-cleanup:
+  # Minutes between two cleanups. 0 = off.
+  interval-minutes: 15
+  # Items younger than this survive the cleanup, so a fresh death drop is safe.
+  min-age-seconds: 120
+
+commands:
+  tpa: {enabled: true, name: "tpa", aliases: []}
+  tpahere: {enabled: true, name: "tpahere", aliases: []}
+  tpaccept: {enabled: true, name: "tpaccept", aliases: ["tpyes"]}
+  tpdeny: {enabled: true, name: "tpdeny", aliases: ["tpno"]}
+  tptoggle: {enabled: true, name: "tptoggle", aliases: []}
+  rtp: {enabled: true, name: "rtp", aliases: ["wild"]}
+  back: {enabled: true, name: "back", aliases: []}
+  rules: {enabled: true, name: "rules", aliases: []}
+  afk: {enabled: true, name: "afk", aliases: []}
+  seen: {enabled: true, name: "seen", aliases: []}
+  enderchest: {enabled: true, name: "enderchest", aliases: ["ec"]}
+  trash: {enabled: true, name: "trash", aliases: ["bin"]}
+  craft: {enabled: true, name: "craft", aliases: ["workbench"]}
+  hat: {enabled: true, name: "hat", aliases: []}
+  clearitems: {enabled: true, name: "clearitems", aliases: []}

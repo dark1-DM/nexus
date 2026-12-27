@@ -1,0 +1,72 @@
+# ============================================================
+#  NexusEssentials messages (MiniMessage). Placeholders: <player> <time> <seconds> <count>.
+#  If you rename a command in config.yml, change it in the clickable texts here too.
+# ============================================================
+
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>NEXUS</bold></gradient> <dark_gray>»</dark_gray> "
+
+tpa:
+  usage: "<prefix><gray>Use <white>/tpa <player></white> to visit someone, or <white>/tpa</white> to pick from a list."
+  sent: "<prefix><gray>Request sent to <white><player></white>. It runs out in <seconds>s."
+  received:
+    - "<prefix><white><player></white> <gray>wants to teleport to you."
+    - "<prefix><click:run_command:'/tpaccept'><hover:show_text:'Click to accept'><green><bold>[Accept]</bold></green></hover></click>  <click:run_command:'/tpdeny'><hover:show_text:'Click to deny'><red><bold>[Deny]</bold></red></hover></click> <dark_gray>or type /tpaccept"
+    - "[sound] confirm"
+  received-here:
+    - "<prefix><white><player></white> <gray>wants you to teleport to them."
+    - "<prefix><click:run_command:'/tpaccept'><hover:show_text:'Click to accept'><green><bold>[Accept]</bold></green></hover></click>  <click:run_command:'/tpdeny'><hover:show_text:'Click to deny'><red><bold>[Deny]</bold></red></hover></click> <dark_gray>or type /tpaccept"
+    - "[sound] confirm"
+  self: "<prefix><#FF5C7A>You can't send a request to yourself."
+  refused: "<prefix><#FF5C7A><player> is not taking teleport requests."
+  none: "<prefix><#FF5C7A>You have no teleport request to answer."
+  gone: "<prefix><#FF5C7A><player> is no longer online."
+  accepted: "<prefix><#5CE1A0><player> accepted your request."
+  you-accepted: "<prefix><#5CE1A0>Accepted <white><player></white>'s request."
+  denied: "<prefix><gray><player> denied your request."
+  you-denied: "<prefix><gray>Denied <white><player></white>'s request."
+  toggled-off: "<prefix><gray>You no longer get teleport requests. Type <white>/tptoggle</white> to allow them again."
+  toggled-on: "<prefix><gray>Players can send you teleport requests again."
+
+rtp:
+  searching: "<prefix><gray>Looking for a safe place..."
+  busy: "<prefix><#FF5C7A>Still looking for a place, one moment."
+  failed: "<prefix><#FF5C7A>No safe place found this time. Please try again."
+  no-world: "<prefix><#FF5C7A>Random teleport is not available here."
+  done: "<prefix><#5CE1A0>Welcome to the wild! <gray>Set a home with <white>/sethome</white> so you can return."
+
+back:
+  none: "<prefix><#FF5C7A>There is nowhere to go back to yet."
+  no-death: "<prefix><#FF5C7A>You can't return to where you died."
+  death-hint: "<prefix><gray>You died. <click:run_command:'/back'><hover:show_text:'Return to where you died'><#4F8CFF><bold>[Go back]</bold></hover></click>"
+
+rules:
+  lines:
+    - "<gradient:#7F5AF0:#4F8CFF><bold>Server rules</bold></gradient>"
+    - "<gray>1. <white>Be kind. No insults, hate or spam."
+    - "<gray>2. <white>Don't grief or steal."
+    - "<gray>3. <white>No cheats, hacked clients or bug abuse."
+    - "<gray>4. <white>Listen to staff."
+
+afk:
+  "on": "<gray><player> is now away."
+  "off": "<gray><player> is back."
+  self-on: "<prefix><gray>You are marked as away. Move or type to come back."
+  self-off: "<prefix><gray>Welcome back."
+
+seen:
+  usage: "<prefix><gray>Use <white>/seen <player></white>."
+  online: "<prefix><white><player></white> <gray>is online now."
+  offline: "<prefix><white><player></white> <gray>was last seen <white><time></white> ago (<date>)."
+
+hat:
+  empty: "<prefix><#FF5C7A>Hold the item you want to wear."
+  bound: "<prefix><#FF5C7A>Your helmet is cursed and can't be taken off."
+  done: "<prefix><#5CE1A0>Nice hat!"
+
+trash:
+  title: "<red>Trash <dark_gray>(closing deletes)"
+
+cleanup:
+  warning: "<gray>Items on the ground are removed in <white><seconds>s</white>. Pick up what you want to keep!"
+  done: "<gray>Removed <white><count></white> dropped items."
+
