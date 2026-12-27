@@ -66,6 +66,7 @@ onboarding:
     - "<prefix><gray>This is spawn. Type <#4F8CFF>/spawn</#4F8CFF> any time to come back here."
   homes:
     - "<prefix><gray>Found a nice place? <#4F8CFF>/sethome</#4F8CFF> saves it and <#4F8CFF>/home</#4F8CFF> brings you back."
+    - "<prefix><gray>Explore with <#4F8CFF>/rtp</#4F8CFF>, visit friends with <#4F8CFF>/tpa</#4F8CFF>, and open <#4F8CFF>/menu</#4F8CFF> to see everything."
   warps:
     - "<prefix><gray>Visit shops, farms and builds with <#4F8CFF>/warps</#4F8CFF>."
   money:

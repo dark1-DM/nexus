@@ -65,6 +65,40 @@ getting-started:
   - On Bedrock, a single tap does the same as a left click.
   needs: []
 entries:
+  teleport:
+    plugin: NexusEssentials
+    category: essentials
+    icon: ENDER_PEARL
+    name: Teleport requests
+    summary: Visit friends and explore.
+    command: tpa
+    permission: nexusessentials.command.tpa
+    what:
+    - Ask to teleport to a player, jump to a random place in the wild, or return to where you were.
+    how:
+    - "/tpa <player> asks to visit someone; they accept or deny."
+    - "/rtp takes you to a random place to settle."
+    - "/back returns you to your last location or where you died."
+    tips:
+    - Use /tptoggle if you don't want requests.
+    needs: []
+  handy:
+    plugin: NexusEssentials
+    category: essentials
+    icon: CRAFTING_TABLE
+    name: Handy commands
+    summary: Small things that save time.
+    command: rules
+    permission: nexusessentials.command.rules
+    what:
+    - Server rules, your ender chest and a crafting table anywhere, a bin, and more.
+    how:
+    - "/rules shows the server rules."
+    - "/ec and /craft open your ender chest or a crafting table."
+    - "/trash deletes unwanted items; /hat wears the item in your hand."
+    tips:
+    - /seen <player> shows when a friend was last online.
+    needs: []
   homes:
     plugin: NexusHomes
     category: essentials
