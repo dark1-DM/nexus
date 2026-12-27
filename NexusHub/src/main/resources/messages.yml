@@ -11,6 +11,20 @@ plural-many: "plugins"
 hint:
   first-join: "<prefix><gray>Welcome! Type <#4F8CFF>/<label></#4F8CFF> to see everything this server offers."
 
+menu-item:
+  name: "<gradient:#7F5AF0:#4F8CFF><bold>Server menu</bold></gradient>"
+  lore: "<gray>Right-click or tap to open"
+  hidden:
+    - "<prefix><gray>Menu item hidden. <white>/<label> item</white> brings it back."
+    - "[sound] success"
+  shown:
+    - "<prefix><#5CE1A0>Menu item shown."
+    - "[sound] success"
+  no-room:
+    - "<prefix><#FF5C7A>Empty your menu item slot, then run <white>/<label> item</white> twice."
+    - "[sound] error"
+  disabled: "<prefix><#FF5C7A>The menu item is turned off on this server."
+
 guide:
   not-found: "<prefix><#FF5C7A>No guide called <white><id></white>. Try <white>/<label> list</white>."
   header: "<prefix><white><bold><name></bold> <dark_gray>- <summary>"
@@ -60,6 +74,9 @@ commands:
     search:
       usage: "/<label> search <text>"
       description: "find a plugin or panel"
+    item:
+      usage: "/<label> item"
+      description: "hide or show the menu item"
     npc:
       usage: "/<label> npc"
       description: "put a menu NPC where you stand"

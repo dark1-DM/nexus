@@ -44,6 +44,29 @@ class MenuDefinitionsLintTest {
     private static final Set<String> BUILT_IN = Set.of("close", "back", "refresh", "previous-page", "next-page", "search",
             "clear-search", "confirm", "cancel");
 
+    /** Menus a player leaves by choosing (or that only play an animation), so they have no close button. */
+    private static final Set<String> NO_CLOSE = Set.of("NexusCrates:opening", "NexusDungeons:ready", "NexusLoot:needgreed",
+            "NexusTrade:trade", "NexusMenus:menus.confirm");
+
+    private static boolean hasClose(List<String> layout, ConfigurationSection own, ConfigurationSection preset) {
+        for (ConfigurationSection items : new ConfigurationSection[]{own, preset}) {
+            if (items == null) {
+                continue;
+            }
+            for (String key : items.getKeys(false)) {
+                ConfigurationSection def = items.getConfigurationSection(key);
+                if (def == null || !"close".equals(def.getString("preset", def.getString("action")))) {
+                    continue;
+                }
+                if (def.contains("slot") || def.contains("slots")
+                        || key.length() == 1 && layout.stream().anyMatch(row -> row.indexOf(key.charAt(0)) >= 0)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     private static String sourceOf(Path module) throws IOException {
         Path src = module.resolve("src/main/java");
         if (!Files.isDirectory(src)) {
@@ -161,6 +184,10 @@ class MenuDefinitionsLintTest {
             } else if (row.length() < 9) {
                 problems.add(id + ": row '" + row + "' is shorter than 9 characters, the last slots stay empty");
             }
+        }
+        if (!NO_CLOSE.contains(id) && !hasClose(layout, items,
+                lp == null || layoutPresets == null ? null : layoutPresets.getConfigurationSection(lp + ".items"))) {
+            problems.add(id + ": no close button in the layout");
         }
         int rows = Math.min(6, layout.size());
         if (items != null) {

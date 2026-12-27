@@ -57,7 +57,7 @@ public final class ShopCommands {
                     return;
                 }
             }
-            if (hand.getType().isAir() || qty < 1 || qty > hand.getAmount()) {
+            if (hand.getType().isAir() || dev.nexus.menus.LockedItem.is(hand) || qty < 1 || qty > hand.getAmount()) {
                 ctx.reply("error.hand");
                 return;
             }
@@ -83,7 +83,7 @@ public final class ShopCommands {
             ItemStack hand = p.getInventory().getItemInMainHand();
             long id = id(ctx.arg(0));
             int qty = hand.getAmount();
-            if (id < 0 || hand.getType().isAir()) {
+            if (id < 0 || hand.getType().isAir() || dev.nexus.menus.LockedItem.is(hand)) {
                 ctx.reply("error.hand");
                 return;
             }

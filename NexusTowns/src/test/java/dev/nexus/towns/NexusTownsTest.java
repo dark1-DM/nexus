@@ -614,7 +614,7 @@ class NexusTownsTest {
         mayor.performCommand("town");
         settle();
         click(mayor, slotOf(mayor, Material.PLAYER_HEAD));
-        assertTrue(title(mayor).contains("RESIDENTS"), title(mayor));
+        assertTrue(title(mayor).contains("TOWN › Residents"), title(mayor));
         // heads: mayor first (not clickable), then Res (clickable)
         var inv = mayor.getOpenInventory().getTopInventory();
         int resSlot = -1;
@@ -651,7 +651,7 @@ class NexusTownsTest {
         res.performCommand("town");
         settle();
         click(res, slotOf(res, Material.GOLD_INGOT));
-        assertTrue(title(res).contains("TREASURY"), title(res));
+        assertTrue(title(res).contains("TOWN › Treasury"), title(res));
         assertTrue(slotOf(res, Material.ORANGE_DYE) < 0, "residents do not see withdraw");
         click(res, slotOf(res, Material.LIME_DYE));
         for (int i = 0; i < 200 && t.treasuryCents() == 0; i++) {

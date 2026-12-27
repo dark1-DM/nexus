@@ -339,7 +339,7 @@ public final class AuctionService implements Listener {
             return done(new CreateResult(AuctionResult.BIDDING_DISABLED, null, 0));
         }
         ItemStack hand = seller.getInventory().getItemInMainHand();
-        if (hand.getType().isAir()) {
+        if (hand.getType().isAir() || dev.nexus.menus.LockedItem.is(hand)) {
             return done(new CreateResult(AuctionResult.NO_ITEM, null, 0));
         }
         if (!Double.isFinite(price) || price < settings.minPrice() || price > settings.maxPrice()) {

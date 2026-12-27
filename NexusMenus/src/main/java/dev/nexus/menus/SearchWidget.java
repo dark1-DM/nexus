@@ -5,7 +5,7 @@ import org.bukkit.entity.Player;
 
 /**
  * The search button of searchable lists (homes, warps, shop, auction, regions...). A click asks for the search text
- * (chat, or a text form on Bedrock) and reopens the list filtered; a right-click (Java) clears the search.
+ * (chat, or a text form on Bedrock) and reopens the list filtered; a right-click (Java) or a tap (Bedrock) clears it.
  * Menus opt in with {@link PaginatedMenu#searchable()} and filter with {@link PaginatedMenu#matches}.
  */
 public final class SearchWidget {
@@ -15,7 +15,8 @@ public final class SearchWidget {
 
     static void click(PaginatedMenu menu, MenuClick click) {
         Player player = click.player();
-        if (click.isRight() && menu.search() != null) {
+        // Bedrock has no right click, so there a tap clears an active search and the next tap searches again
+        if (menu.search() != null && (click.isRight() || Nexus.isAvailable() && Nexus.api().integrations().isBedrock(player.getUniqueId()))) {
             menu.search(null);
             menu.refresh();
             return;

@@ -411,7 +411,7 @@ class NexusBusinessesTest {
         click(ann, 3 * 9 + 4);
         assertTrue(title(ann).contains("BUSINESS"), title(ann));
         click(ann, slotNamed(ann, "Employees"));
-        assertTrue(title(ann).contains("EMPLOYEES"), title(ann));
+        assertTrue(title(ann).contains("BUSINESS › Employees"), title(ann));
         var inv = ann.getOpenInventory().getTopInventory();
         int catSlot = -1;
         for (int i = 0; i < inv.getSize(); i++) {
@@ -448,7 +448,7 @@ class NexusBusinessesTest {
             }
         }
         settle();
-        assertTrue(title(cat).contains("EMPLOYEES"), "heads are not clickable for employees: " + title(cat));
+        assertTrue(title(cat).contains("BUSINESS › Employees"), "heads are not clickable for employees: " + title(cat));
         assertNotNull(svc.of(cat.getUniqueId()));
     }
 

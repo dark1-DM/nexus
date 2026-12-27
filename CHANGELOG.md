@@ -11,6 +11,10 @@ This file is the summary. The per-stage notes with every detail, test result and
 ### Added
 
 - NexusEssentials: `/tpa`, `/tpahere`, `/rtp`, `/back`, `/rules`, `/afk`, `/seen`, `/enderchest`, `/craft`, `/trash`, `/hat` and a timed cleanup of dropped items, with NexusHub guides and a `/rtp`, `/tpa`, `/menu` hint in the NexusSpawn welcome steps (new installs; existing `messages.yml` values are kept).
+- NexusHub: a server menu item in the hotbar (`menu-item:` in config.yml); `/menu item` hides it.
+- Success and error sounds on green and red result messages (`sounds.message-success`, `message-error` in NexusCore's config.yml).
+- Close buttons on the claims, cosmetic, codex and item recipe menus; a tap clears a search on Bedrock.
+
 - NexusWorlds: create, load, teleport to, configure, back up, regenerate and delete permanent worlds, with a menu. Delete and regenerate save a verified backup first and ask for confirmation.
 
 - NexusShop: category menus can be sorted (shop order, name, cheapest, most expensive, best sell price) and limited to items the player can afford; items with a demand-driven price show their change against shop.yml.

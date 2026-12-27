@@ -130,7 +130,7 @@ category:
 
 # Placeholders: <time> <product> <price>
 history:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>YOUR PURCHASES</bold></gradient>"
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>STORE</bold></gradient> <dark_gray>› <gray>Your purchases"
   layout:
     - "a#######b"
     - "#.......#"
