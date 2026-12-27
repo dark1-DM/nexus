@@ -331,6 +331,7 @@ class NexusInstancesTest {
         assertTrue(store.returnOf(id).isPresent());
         p.disconnect();
         m.closeNow(i, "shutdown"); // simulates the world being gone at the next start
+        assertEquals(0, m.trackedPlayers(), "nothing is kept in memory for a player who never comes back");
         PlayerMock back = new PlayerMock(server, "Anna", id);
         server.addPlayer(back);
         back.setLocation(new Location(server.getWorld("world"), 0, 64, 0));

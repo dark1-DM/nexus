@@ -128,7 +128,7 @@ presets:
       - "<gray>Now: <white><search>"
       - ""
       - "<#4F8CFF>Click <gray>to search"
-      - "<#4F8CFF>Right-click <gray>to clear (Java)"
+      - "<#4F8CFF>Right-click <gray>to clear (Bedrock: tap)"
     action: search
   # Shown while a menu waits for data (history, statistics...).
   loading:

@@ -27,7 +27,7 @@ town:
     lore: ["<gray>Mayor: <white><mayor>", "<gray>Your role: <white><role>", "<gray>Residents: <white><residents>", "<gray>Chunks: <white><chunks>/<limit>", "<gray>Treasury: <white><treasury>"]
 
 residents:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>RESIDENTS</bold></gradient>"
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>TOWN</bold></gradient> <dark_gray>› <gray>Residents"
   permission: "nexustowns.use"
   layout:
     - "a#######b"
@@ -72,7 +72,7 @@ resident:
     lore: ["<gray>Role: <white><role>"]
 
 treasury:
-  title: "<gradient:#7F5AF0:#4F8CFF><bold>TREASURY</bold></gradient>"
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>TOWN</bold></gradient> <dark_gray>› <gray>Treasury"
   permission: "nexustowns.use"
   layout:
     - "a###i###b"

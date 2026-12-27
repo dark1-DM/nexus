@@ -53,6 +53,7 @@ public final class HubCommands {
         });
         cmd.addSub(SubCommand.of("list").executes(ctx -> list(plugin, ctx.sender(), ctx.isPlayer() ? ctx.player() : null)));
         cmd.addSub(SubCommand.of("search").minArgs(1).executes(ctx -> search(plugin, ctx)));
+        cmd.addSub(SubCommand.of("item").playerOnly().executes(ctx -> toggleItem(plugin, ctx.player())));
         cmd.addSub(SubCommand.of("npc").permission("nexushub.admin.npc").playerOnly()
                 .executes(ctx -> createNpc(plugin, ctx)));
         cmd.addSub(SubCommand.of("reload").permission("nexushub.admin.reload").executes(ctx -> {
@@ -62,6 +63,18 @@ public final class HubCommands {
                     "count", plugin.catalog().entries().size()));
         }));
         return cmd;
+    }
+
+    private static void toggleItem(NexusHub plugin, Player player) {
+        var item = plugin.hotbarItem();
+        if (!item.enabled()) {
+            plugin.messages().send(player, "menu-item.disabled");
+            return;
+        }
+        boolean hidden = item.toggle(player);
+        boolean placed = item.update(player);
+        plugin.messages().send(player, hidden ? "menu-item.hidden" : placed ? "menu-item.shown" : "menu-item.no-room",
+                Placeholders.of("label", menuLabel(plugin)));
     }
 
     /** /menu search <text>: the matching plugins as a menu for players, as chat lines for the console. */

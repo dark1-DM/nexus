@@ -23,6 +23,12 @@ Put `NexusHub-2.0.0.jar` in `plugins/` next to the Nexus plugins and restart. Ne
 - A plugin shows only if it is running and the player has its permission (usually `nexus<plugin>.use`). A guide the
   player can't see gives the same "no guide called" answer as one that doesn't exist.
 
+## Menu item
+
+A clock in the last hotbar slot opens the server menu with a right click or tap. It only goes into an empty slot,
+cannot be dropped, moved, sold or lost on death, and `/menu item` hides or shows it per player. Set it up under
+`menu-item` in config.yml (`enabled`, `slot` 1-9, `material`).
+
 ## Menu NPC
 
 With **NexusNPC** installed, an admin stands where the NPC should be and runs `/menu npc`. NexusHub then runs
@@ -73,6 +79,9 @@ category and carry an admin permission, so players never see them.
 |---|---|---|
 | `menu.click-action` | `details` | `details` or `open`, see above. |
 | `menu.show-missing` | `false` | List catalog plugins that are not installed, greyed out. |
+| `menu-item.enabled` | `true` | Give players the server menu item. |
+| `menu-item.slot` | `9` | Hotbar slot, 1 to 9. |
+| `menu-item.material` | `CLOCK` | What the item looks like. |
 | `first-join.hint` | `true` | Tell new players about `/menu`. |
 | `first-join.open-menu` | `false` | Also open the menu for them. |
 | `first-join.delay-ticks` | `60` | Wait after the profile loaded. |

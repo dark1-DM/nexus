@@ -112,7 +112,7 @@ public final class ContractCommands {
             ctx.reply("error.amount");
             return;
         }
-        if (hand.getType().isAir()) {
+        if (hand.getType().isAir() || dev.nexus.menus.LockedItem.is(hand)) {
             ctx.reply("error.hand");
             return;
         }

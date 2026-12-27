@@ -255,6 +255,8 @@ public final class CoreCommand {
                                 result.totalRows() + " rows");
                     }));
         }).completes((sender, args) -> args.length == 1 ? List.of("import") : List.of()));
+        command.addSub(SubCommand.of("health").aliases("status").permission("nexus.command.health")
+                .executes(ctx -> health(core, ctx)));
         command.addSub(SubCommand.of("validate").aliases("check").permission("nexus.command.validate").executes(ctx -> {
             var files = core.configs().all();
             var issues = dev.nexus.core.config.ConfigValidator.validate(files);
@@ -338,5 +340,47 @@ public final class CoreCommand {
 
     private static boolean isOn(String arg) {
         return arg.equalsIgnoreCase("on") || arg.equalsIgnoreCase("true");
+    }
+
+    /** One screen an owner can read at a glance: speed, memory, worlds, database and config files. */
+    private static void health(NexusCore core, CommandContext ctx) {
+        MessageBundle msg = core.coreMessages();
+        var server = core.getServer();
+        msg.send(ctx.sender(), "command.health.header");
+        msg.send(ctx.sender(), "command.health.tps", Placeholders.of("tps", safe(() -> {
+            double[] tps = server.getTPS();
+            return String.format(Locale.ROOT, "%.1f, %.1f, %.1f", tps[0], tps[1], tps[2]);
+        }), "mspt", safe(() -> String.format(Locale.ROOT, "%.1f", server.getAverageTickTime()))));
+        Runtime runtime = Runtime.getRuntime();
+        long mb = 1024 * 1024;
+        msg.send(ctx.sender(), "command.health.memory",
+                Placeholders.of("used", (runtime.totalMemory() - runtime.freeMemory()) / mb, "max", runtime.maxMemory() / mb));
+        for (var world : server.getWorlds()) {
+            msg.send(ctx.sender(), "command.health.world", Placeholders.of("world", world.getName(),
+                    "chunks", safe(() -> String.valueOf(world.getLoadedChunks().length)),
+                    "entities", safe(() -> String.valueOf(world.getEntityCount()))).add("players", world.getPlayers().size()));
+        }
+        var issues = dev.nexus.core.config.ConfigValidator.validate(core.configs().all());
+        if (issues.isEmpty()) {
+            msg.send(ctx.sender(), "command.health.config-ok");
+        } else {
+            msg.send(ctx.sender(), "command.health.config-problems",
+                    Placeholders.of("count", issues.size(), "label", ctx.label()));
+        }
+        long start = System.nanoTime();
+        core.database().schemaVersionsAsync().whenComplete((versions, error) -> {
+            long ping = (System.nanoTime() - start) / 1_000_000;
+            server.getScheduler().runTask(core, () -> msg.send(ctx.sender(), "command.health.database",
+                    Placeholders.of("ping", error == null ? ping + " ms" : "not reachable")));
+        });
+    }
+
+    /** A value the server can't provide doesn't stop the rest. */
+    private static String safe(java.util.function.Supplier<String> value) {
+        try {
+            return value.get();
+        } catch (RuntimeException | LinkageError e) {
+            return "n/a";
+        }
     }
 }
