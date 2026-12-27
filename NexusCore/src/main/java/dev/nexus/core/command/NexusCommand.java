@@ -3,6 +3,9 @@ package dev.nexus.core.command;
 import dev.nexus.core.message.MessageBundle;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.core.permission.PermissionService;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.event.HoverEvent;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -127,8 +130,8 @@ public class NexusCommand extends Command {
                 } else {
                     String guess = closestSub(sender, args[0]);
                     if (guess != null) {
-                        coreMessages.send(sender, "command.unknown-subcommand-suggest",
-                                Placeholders.of("label", label, "suggestion", guess));
+                        sendClickable(sender, "command.unknown-subcommand-suggest",
+                                Placeholders.of("label", label, "suggestion", guess), "/" + label + " " + guess, null);
                     } else {
                         coreMessages.send(sender, "command.unknown-subcommand", Placeholders.of("label", label));
                     }
@@ -159,8 +162,8 @@ public class NexusCommand extends Command {
 
     /** Sends the usage line of a sub-command. */
     public void sendUsage(CommandSender sender, String label, SubCommand sub) {
-        coreMessages.send(sender, "command.usage", Placeholders.create()
-                .add("usage", usageText(label, sub)));
+        sendClickable(sender, "command.usage", Placeholders.create().add("usage", usageText(label, sub)),
+                "/" + label + " " + sub.name() + " ", null);
     }
 
     private String usageText(String label, SubCommand sub) {
@@ -209,13 +212,24 @@ public class NexusCommand extends Command {
         for (SubCommand sub : entries.subList(from, Math.min(entries.size(), from + HELP_PAGE_SIZE))) {
             String descKey = "commands." + id + "." + sub.name() + ".description";
             String desc = messages.exists(descKey) ? messages.file().getString(descKey, "") : "";
-            coreMessages.send(sender, desc.isBlank() ? "command.help-entry-bare" : "command.help-entry",
-                    Placeholders.create().add("usage", usageText(ctx.label(), sub)).parsed("description", desc));
+            sendClickable(sender, desc.isBlank() ? "command.help-entry-bare" : "command.help-entry",
+                    Placeholders.create().add("usage", usageText(ctx.label(), sub)).parsed("description", desc),
+                    "/" + ctx.label() + " " + sub.name() + " ", desc);
         }
         if (pages > 1) {
             coreMessages.send(sender, "command.help-page", Placeholders.create()
                     .add("page", page).add("pages", pages).add("label", ctx.label())
                     .add("next", page % pages + 1));
+        }
+    }
+
+    /** Sends a core message that puts {@code command} in the player's chat box when clicked. */
+    private void sendClickable(CommandSender sender, String key, Placeholders placeholders, String command, String hover) {
+        Player viewer = sender instanceof Player p ? p : null;
+        for (Component line : coreMessages.lines(key, placeholders, viewer)) {
+            Component tip = hover == null || hover.isEmpty() ? coreMessages.get("command.click-hint", null, viewer)
+                    : dev.nexus.core.message.TextFormatter.parse(hover);
+            sender.sendMessage(line.clickEvent(ClickEvent.suggestCommand(command)).hoverEvent(HoverEvent.showText(tip)));
         }
     }
 

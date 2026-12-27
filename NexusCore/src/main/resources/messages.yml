@@ -57,6 +57,15 @@ command:
   help-entry: "<#4F8CFF><usage> <dark_gray>- <gray><description>"
   help-entry-bare: "<#4F8CFF><usage>"
   help-page: "<dark_gray>Page <white><page></white>/<pages> <dark_gray>- <gray>/<label> help <next> for more"
+  click-hint: "<gray>Click to put this in your chat box"
+  health:
+    header: "<prefix><gray>Server health"
+    tps: "<gray>TPS (1m, 5m, 15m): <white><tps></white> <dark_gray>· tick <mspt> ms"
+    memory: "<gray>Memory: <white><used></white> of <max> MB"
+    world: "<gray>World <white><world></white>: <chunks> chunks, <entities> entities, <players> players"
+    database: "<gray>Database: <white><ping></white>"
+    config-ok: "<gray>Config files: <green>no problems"
+    config-problems: "<gray>Config files: <#FF5C7A><count> problems <dark_gray>(/<label> validate)"
   unknown-subcommand: "<prefix><#FF5C7A>Unknown subcommand. Use <white>/<label> help</white>."
   unknown-subcommand-suggest: "<prefix><#FF5C7A>Unknown subcommand. Did you mean <white>/<label> <suggestion></white>? <gray>(/<label> help lists them all)"
   info:
@@ -150,6 +159,9 @@ command:
 commands:
   nexus:
     help-header: "<gradient:#7F5AF0:#4F8CFF><bold>NexusCore</bold></gradient> <dark_gray>- commands"
+    health:
+      usage: "/<label> health"
+      description: "speed, memory, worlds, database and config problems"
     menu:
       usage: "/<label> menu"
       description: "open the admin panel"
