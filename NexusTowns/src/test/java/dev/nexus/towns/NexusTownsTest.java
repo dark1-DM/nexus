@@ -506,6 +506,48 @@ class NexusTownsTest {
     }
 
     @Test
+    void townDataIsOnlyReloadedOnTheMainThread() {
+        var offThread = CompletableFuture.runAsync(() -> {
+            try {
+                svc.load();
+            } catch (java.sql.SQLException e) {
+                throw new IllegalStateException(e);
+            }
+        });
+        var refused = assertThrows(java.util.concurrent.ExecutionException.class, offThread::get);
+        assertInstanceOf(IllegalStateException.class, refused.getCause());
+    }
+
+    @Test
+    void theStartUpTaskLoadsTheTowns() throws InterruptedException {
+        PlayerMock mayor = join("Mayor", 5000, 0, 0);
+        found(mayor, "Fort");
+        server.getPluginManager().disablePlugin(plugin);
+        plugin = MockBukkit.load(NexusTowns.class);
+        svc = plugin.service();
+        for (int i = 0; i < 300 && !svc.ready(); i++) {
+            server.getScheduler().performTicks(1);
+            Thread.sleep(5);
+        }
+        assertTrue(svc.ready(), "the start-up task did not finish");
+        assertNotNull(svc.byName("Fort"));
+    }
+
+    @Test
+    void foundingSurvivesTheClaimRepairGettingThereFirst() throws Exception {
+        PlayerMock mayor = join("Mayor", 5000, 0, 0);
+        var founding = svc.create(mayor, "Fort");
+        // No ticks yet: the town gets stored, but founding cannot claim its chunk before the repair below does.
+        for (int i = 0; i < 1000 && svc.byName("Fort") == null; i++) {
+            Thread.sleep(5);
+            svc.load();
+        }
+        assertEquals(1, svc.repairClaims());
+        assertEquals(Result.CREATED, result(founding));
+        assertNotNull(svc.town(mayor.getUniqueId()));
+    }
+
+    @Test
     void invitesAndOpenTowns() {
         PlayerMock mayor = join("Mayor", 5000, 0, 0);
         found(mayor, "Fort");

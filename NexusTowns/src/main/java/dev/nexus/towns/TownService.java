@@ -202,20 +202,30 @@ public final class TownService implements ClaimService.AccessProvider {
 
     // ------------------------------------------------------------------ start-up
 
-    /**
-     * Blocking start-up: makes sure the treasury account exists with nothing in it, settles moves a crash left open, loads the towns and gives
-     * a town without claims its founding chunk back. Returns how many open moves were settled.
-     */
+    /** {@link #settle()} and {@link #open()} in one blocking call. Main thread. Returns how many open moves were settled. */
     public int recover() {
+        int n = settle();
+        open();
+        return n;
+    }
+
+    /**
+     * Makes sure the treasury account exists with nothing in it and settles moves a crash left open. Only touches the database, so it may run
+     * off the main thread. Blocking. Returns how many open moves were settled.
+     */
+    public int settle() {
         provisionTreasury();
-        int n = nexus.journal().recover(SCOPE);
-        ready = nexus.economy().isAvailable();
+        return nexus.journal().recover(SCOPE);
+    }
+
+    /** Loads the towns and opens them for money moves. Call after {@link #settle()}, on the main thread. */
+    public void open() {
         try {
             load();
         } catch (SQLException e) {
             plugin.getLogger().log(Level.SEVERE, "Towns: could not load towns", e);
         }
-        return n;
+        ready = nexus.economy().isAvailable();
     }
 
     private void provisionTreasury() {
@@ -226,8 +236,14 @@ public final class TownService implements ClaimService.AccessProvider {
         }
     }
 
-    /** Reads towns from the database into the live objects (existing Town objects are updated in place, so references stay valid). */
+    /**
+     * Reads towns from the database into the live objects (existing Town objects are updated in place, so references stay valid). Main thread
+     * only: players change these objects there, and a reload on another thread could write older rows over a change just made.
+     */
     public void load() throws SQLException {
+        if (!Bukkit.isPrimaryThread()) {
+            throw new IllegalStateException("Towns must be loaded on the main thread");
+        }
         // Rows are read only after the saves already made, or the cache would be set back to older values.
         Map<UUID, Town> read;
         long before;
@@ -516,7 +532,8 @@ public final class TownService implements ClaimService.AccessProvider {
                     }
                     Town t2 = towns.get(id);
                     ClaimResult cr = claims.claimFor(id, name, pos);
-                    if (t2 == null || (cr != ClaimResult.CLAIMED && cr != ClaimResult.EXTENDED)) {
+                    // ALREADY_YOURS: repairClaims() saw the stored town first and claimed its chunk, which is what was wanted.
+                    if (t2 == null || (cr != ClaimResult.CLAIMED && cr != ClaimResult.EXTENDED && cr != ClaimResult.ALREADY_YOURS)) {
                         // The claim could not be made after the town was stored: undo the founding.
                         if (t2 != null) {
                             removeTown(t2, true, cost, who);
