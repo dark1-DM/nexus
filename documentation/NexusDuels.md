@@ -18,6 +18,8 @@
 ## Permissions
 `nexusduels.use` (default true), `nexusduels.wager` (default true), `nexusduels.spectate` (default true), `nexusduels.admin` (op, also bypasses the command block).
 
+`nexusduels.admin` includes these, which can also be given one by one (all op): `.arena` (Set up duel arenas), `.bypass` (Run any command during a duel), `.reload` (reload).
+
 ## API
 `DuelService`, `DuelFinishedEvent` (winner, loser, wager, ranked). Each win fires the custom progress id `duels.win`. Placeholder `%nexus_duels_in_match%`. Capability `pvp.duels`.
 

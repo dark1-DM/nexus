@@ -63,7 +63,7 @@ class RolesPanelTest {
     }
 
     private void settle() throws Exception {
-        for (int i = 0; i < 16; i++) {
+        for (int i = 0; i < 64; i++) { // a role template is one write per node
             assertTrue(core.database().awaitQueued(5000), "database work did not finish");
             server.getScheduler().performTicks(1);
         }

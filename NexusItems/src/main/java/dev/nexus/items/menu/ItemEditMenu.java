@@ -1,5 +1,6 @@
 package dev.nexus.items.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.items.CustomItem;
 import dev.nexus.items.ItemCategory;
@@ -56,14 +57,14 @@ public final class ItemEditMenu extends PaginatedMenu {
         ItemEditor ed = plugin.editor();
         for (String attr : ed.attributes(itemId)) {
             Placeholders ph = Placeholders.create().add("attribute", attr).add("value", String.valueOf(ed.attributeValue(itemId, attr)));
-            out.add(MenuItem.of(template.item("attribute-entry", ph), c -> editAttribute(c, attr)));
+            out.add(MenuItem.of(template.item("attribute-entry", ph), MenuItem.clicks(c -> editAttribute(c, attr), ClickType.SHIFT_RIGHT)));
         }
         String base = "abilities.";
         for (String ab : ed.abilities(itemId)) {
             Placeholders ph = Placeholders.create().parsed("ability", ed.get(itemId, base + ab + ".name", ab))
                     .add("type", ed.get(itemId, base + ab + ".type", "?")).add("trigger", ed.get(itemId, base + ab + ".trigger", "RIGHT_CLICK"))
                     .add("cooldown", ed.get(itemId, base + ab + ".cooldown", "0")).add("chance", ed.get(itemId, base + ab + ".chance", "100"));
-            out.add(MenuItem.of(template.item("ability-entry", ph), c -> {
+            out.add(MenuItem.of(template.item("ability-entry", ph), MenuItem.clicks(c -> {
                 String key = c.isRight() ? "chance" : "cooldown";
                 ChatPrompt.askValue(plugin, plugin.messages(), c.player(), "editor.prompt-" + key, this, t -> {
                     try {
@@ -72,7 +73,7 @@ public final class ItemEditMenu extends PaginatedMenu {
                         return false;
                     }
                 });
-            }));
+            }, ClickType.RIGHT)));
         }
         return out;
     }
@@ -139,14 +140,14 @@ public final class ItemEditMenu extends PaginatedMenu {
             ed.setCategory(itemId, next(ids, category == null ? ids.getFirst() : category.id()));
             refresh();
         });
-        actions.put("lore", c -> {
+        actions.put("lore", MenuItem.clicks(c -> {
             if (c.isRight()) {
                 ed.clearLore(itemId);
                 refresh();
                 return;
             }
             ChatPrompt.askValue(plugin, plugin.messages(), c.player(), "editor.prompt-lore", this, t -> ed.addLore(itemId, t));
-        });
+        }, ClickType.RIGHT));
         actions.put("model", c -> ChatPrompt.askValue(plugin, plugin.messages(), c.player(), "editor.prompt-model", this,
                 t -> ed.setModel(itemId, t)));
         for (String flag : List.of("glow", "unbreakable", "placeable")) {

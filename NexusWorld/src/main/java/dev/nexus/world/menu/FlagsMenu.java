@@ -1,5 +1,6 @@
 package dev.nexus.world.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.item.ItemBuilder;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.menus.MenuClick;
@@ -60,7 +61,7 @@ public final class FlagsMenu extends PaginatedMenu {
             if (icon != null && icon.isItem()) {
                 b = ItemBuilder.from(ItemBuilder.retype(b.build(), icon));
             }
-            out.add(MenuItem.of(b.glow(own != null && own).build(), click -> cycle(click, flag)));
+            out.add(MenuItem.of(b.glow(own != null && own).build(), MenuItem.clicks(click -> cycle(click, flag), ClickType.RIGHT)));
         }
         return out;
     }

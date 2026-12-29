@@ -37,13 +37,22 @@ public final class SystemAccounts {
         if (!nexus.ledger().apply(null, reason, List.of(new Leg(account, 0.01))).ok()) {
             return false;
         }
-        nexus.ledger().sync();
+        sync(nexus);
         double now = nexus.economy().getBalance(Bukkit.getOfflinePlayer(account));
         if (now > 0 && !nexus.ledger().apply(null, reason, List.of(new Leg(account, -now))).ok()) {
             return false;
         }
-        nexus.ledger().sync();
+        sync(nexus);
         nexus.once().claim(scope, key, scope);
         return true;
+    }
+
+    /** Reports an unsaved ledger the way callers already handle storage failures; the guard stays unclaimed. */
+    private static void sync(NexusAPI nexus) throws SQLException {
+        try {
+            nexus.ledger().sync();
+        } catch (IllegalStateException e) {
+            throw new SQLException(e.getMessage(), e);
+        }
     }
 }

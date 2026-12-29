@@ -43,7 +43,7 @@ public final class CookingListener implements Listener {
             return;
         }
         Player p = e.getPlayer();
-        if (!p.hasPermission("nexuscooking.use") || (!p.hasPermission("nexuscooking.admin") && service.stationsOf(p.getUniqueId()) >= service.settings().stationsPerPlayer())) {
+        if (!p.hasPermission("nexuscooking.use") || (!p.hasPermission("nexuscooking.admin.bypass") && service.stationsOf(p.getUniqueId()) >= service.settings().stationsPerPlayer())) {
             e.setCancelled(true);
             plugin.messages().send(p, "station.limit");
             return;

@@ -1,5 +1,7 @@
 package dev.nexus.world.menu;
 
+import dev.nexus.menus.MenuItem;
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.menus.ConfirmMenu;
 import dev.nexus.menus.Menu;
@@ -66,7 +68,7 @@ public final class RegionMenu extends Menu {
                         RegionCommands.teleport(plugin, click.player(), region);
                     }
                 },
-                "priority", click -> {
+                "priority", MenuItem.clicks(click -> {
                     if (allowed(click.player(), "nexusworld.command.flag")) {
                         int step = click.isShift() ? 10 : 1;
                         int next = region.priority() + (click.isRight() ? -step : step);
@@ -74,7 +76,7 @@ public final class RegionMenu extends Menu {
                         RegionCommands.audit(plugin, click.player(), "priority", region.world() + "/" + region.id(), String.valueOf(next));
                         refresh();
                     }
-                },
+                }, ClickType.RIGHT, ClickType.SHIFT_LEFT, ClickType.SHIFT_RIGHT),
                 "members", click -> prompt(click.player(), "prompt.member", "nexusworld.command.members", input -> {
                     String[] parts = input.trim().split("\\s+");
                     if (parts.length == 2) {

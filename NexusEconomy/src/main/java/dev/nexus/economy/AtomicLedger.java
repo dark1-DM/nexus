@@ -39,7 +39,9 @@ final class AtomicLedger implements LedgerService {
 
     @Override
     public void sync() {
-        plugin.ledger().flush();
+        if (!plugin.ledger().save()) {
+            throw new IllegalStateException("The balance changes could not be saved; they are still waiting to be written.");
+        }
     }
 
     @Override
@@ -47,7 +49,9 @@ final class AtomicLedger implements LedgerService {
         if (key == null || !key.matches("[A-Za-z0-9:_.-]{1,100}")) {
             return null;
         }
-        plugin.ledger().flush();
+        if (!plugin.ledger().save()) {
+            return null; // the move may still be waiting to be written: neither yes nor no would be true
+        }
         try {
             return plugin.repository().noteExists("[" + key + "]");
         } catch (java.sql.SQLException e) {

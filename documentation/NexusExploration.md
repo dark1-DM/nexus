@@ -18,5 +18,7 @@ A codex of things to discover, an atlas of places found, treasure maps and relic
 ## Permissions
 `nexusexploration.use` (default true), `nexusexploration.admin` (op).
 
+`nexusexploration.admin` includes these, which can also be given one by one (all op): `.players` (See and change other players' discoveries), `.world` (Make explorer maps and place relics), `.reload` (reload).
+
 ## Limits
 If the server stops between the relic claim in the database and the item reaching the inventory, the relic is lost until an admin runs `/explore relic release <id>`.

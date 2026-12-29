@@ -16,6 +16,8 @@ Receives votes from voting sites, queues them for offline players, pays rewards,
 ## Permissions
 `nexusvotes.use` (default true), `nexusvotes.admin` (op).
 
+`nexusvotes.admin` includes these, which can also be given one by one (all op): `.test` (Send a test vote), `.queue` (See how many rewards are waiting), `.reload` (reload).
+
 ## Setup
 Give the voting sites your host, the `listener.port` (default 8192, open it in the firewall) and the token from `config.yml`.
 

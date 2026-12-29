@@ -17,5 +17,7 @@ Cooking stations, recipes, dish quality, feasts and food buffs.
 ## Permissions
 `nexuscooking.use` (default true), `nexuscooking.admin` (op).
 
+`nexuscooking.admin` includes these, which can also be given one by one (all op): `.give` (Give cooking items), `.players` (Force recipe discoveries), `.bypass` (Ignore station limits), `.reload` (reload).
+
 ## Not built
 Fire spread from grills, spoiled food, a shop price list for dishes.

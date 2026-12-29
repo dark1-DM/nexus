@@ -1,5 +1,6 @@
 package dev.nexus.permissions.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.item.ItemBuilder;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.menus.ChatPrompt;
@@ -254,7 +255,7 @@ public final class PermsMenus {
                         .parsed("text", n.isPrefix() || n.isSuffix() ? n.chatText() : "")
                         .add("meta_key", n.isMeta() ? n.metaKey() : "")
                         .add("meta_value", n.isMeta() ? n.metaValue() : "");
-                out.add(MenuItem.of(template.item(kind + "-item", ph), click -> clickNode(click, n)));
+                out.add(MenuItem.of(template.item(kind + "-item", ph), MenuItem.clicksIf(!n.isGroup() && n.isPermission(), click -> clickNode(click, n), ClickType.RIGHT)));
             }
             return out;
         }

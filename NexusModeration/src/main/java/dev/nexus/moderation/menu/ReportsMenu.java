@@ -1,5 +1,6 @@
 package dev.nexus.moderation.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.menus.MenuItem;
 import dev.nexus.menus.MenuTemplate;
@@ -63,7 +64,7 @@ public final class ReportsMenu extends PaginatedMenu {
         for (Report r : loaded) {
             Placeholders ph = Placeholders.create().add("id", r.id()).add("target", r.targetName()).add("reporter", r.reporterName())
                     .add("reason", r.reason()).add("date", fmt.format(new Date(r.createdAt())));
-            out.add(MenuItem.of(template.item("report-item", ph), click -> {
+            out.add(MenuItem.of(template.item("report-item", ph), MenuItem.clicks(click -> {
                 if (click.isRight()) {
                     new HistoryMenu(plugin, r.target(), r.targetName()).open(click.player());
                     return;
@@ -74,7 +75,7 @@ public final class ReportsMenu extends PaginatedMenu {
                                 new ReportsMenu(plugin).open(click.player());
                             }
                         }));
-            }));
+            }, ClickType.RIGHT)));
         }
         if (out.isEmpty() && isLoaded) {
             out.add(MenuItem.display(template.item("empty-item", null)));

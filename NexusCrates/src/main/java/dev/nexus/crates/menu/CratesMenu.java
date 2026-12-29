@@ -1,5 +1,6 @@
 package dev.nexus.crates.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.item.ItemBuilder;
 import dev.nexus.menus.MenuItem;
 import dev.nexus.menus.MenuTemplate;
@@ -54,7 +55,7 @@ public final class CratesMenu extends PaginatedMenu {
                     .addLore(template.section().getStringList("crate-lore"), ph)
                     .addLore(template.section().getStringList(openHere ? "hint-open" : "hint-preview"), ph)
                     .glow(virtual + physical > 0);
-            out.add(MenuItem.of(b.build(), click -> {
+            out.add(MenuItem.of(b.build(), MenuItem.clicksIf(openHere && crate.preview(), click -> {
                 if (click.isRight() || !openHere) {
                     if (crate.preview()) {
                         new PreviewMenu(plugin, crate, click.player()).parent(this).open(click.player());
@@ -63,7 +64,7 @@ public final class CratesMenu extends PaginatedMenu {
                 }
                 click.player().closeInventory();
                 plugin.openFromMenu(click.player(), crate);
-            }));
+            }, ClickType.RIGHT)));
         }
         return out;
     }

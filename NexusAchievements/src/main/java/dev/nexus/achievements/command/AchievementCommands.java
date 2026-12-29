@@ -58,7 +58,7 @@ public final class AchievementCommands {
             }
         }).completes((s, args) -> args.length == 1 && s instanceof Player p
                 ? service.completed(p.getUniqueId()).stream().filter(a -> !a.badge().isBlank()).map(Achievement::id).toList() : List.of()));
-        cmd.addSub(SubCommand.of("grant").permission("nexusachievements.admin").minArgs(2).executes(ctx -> {
+        cmd.addSub(SubCommand.of("grant").permission("nexusachievements.admin.players").minArgs(2).executes(ctx -> {
             Player target = plugin.getServer().getPlayerExact(ctx.arg(0));
             if (target == null) {
                 ctx.reply("error.offline", Placeholders.of("player", ctx.arg(0)));
@@ -68,7 +68,7 @@ public final class AchievementCommands {
                 ctx.reply("admin.cannot", Placeholders.of("player", target.getName(), "achievement", ctx.arg(1)));
             }
         }).completes((s, args) -> args.length == 1 ? dev.nexus.core.command.PlayerArgs.online(plugin, args[0]) : args.length == 2 ? ids(service, args[1]) : List.of()));
-        cmd.addSub(SubCommand.of("revoke").permission("nexusachievements.admin").minArgs(2).executes(ctx -> {
+        cmd.addSub(SubCommand.of("revoke").permission("nexusachievements.admin.players").minArgs(2).executes(ctx -> {
             Player target = plugin.getServer().getPlayerExact(ctx.arg(0));
             if (target == null) {
                 ctx.reply("error.offline", Placeholders.of("player", ctx.arg(0)));
@@ -78,7 +78,7 @@ public final class AchievementCommands {
                 ctx.reply("admin.cannot", Placeholders.of("player", target.getName(), "achievement", ctx.arg(1)));
             }
         }).completes((s, args) -> args.length == 1 ? dev.nexus.core.command.PlayerArgs.online(plugin, args[0]) : args.length == 2 ? ids(service, args[1]) : List.of()));
-        cmd.addSub(SubCommand.of("progress").permission("nexusachievements.admin").minArgs(3).executes(ctx -> {
+        cmd.addSub(SubCommand.of("progress").permission("nexusachievements.admin.players").minArgs(3).executes(ctx -> {
             Player target = plugin.getServer().getPlayerExact(ctx.arg(0));
             var amount = ctx.intArg(2, 1, 1_000_000);
             if (target == null || amount.isEmpty()) {
@@ -89,7 +89,7 @@ public final class AchievementCommands {
                 ctx.reply("admin.cannot", Placeholders.of("player", target.getName(), "achievement", ctx.arg(1)));
             }
         }));
-        cmd.addSub(SubCommand.of("reload").permission("nexusachievements.admin").executes(ctx -> {
+        cmd.addSub(SubCommand.of("reload").permission("nexusachievements.admin.reload").executes(ctx -> {
             plugin.reload();
             ctx.reply("info-reloaded");
         }));

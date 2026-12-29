@@ -14,3 +14,20 @@ permissions:
   nexusalchemy.admin:
     description: Give alchemy items, force discoveries, ignore station limits, reload.
     default: op
+    children:
+      nexusalchemy.admin.give: true
+      nexusalchemy.admin.players: true
+      nexusalchemy.admin.bypass: true
+      nexusalchemy.admin.reload: true
+  nexusalchemy.admin.give:
+    description: "Give alchemy items."
+    default: op
+  nexusalchemy.admin.players:
+    description: "Force recipe discoveries."
+    default: op
+  nexusalchemy.admin.bypass:
+    description: "Ignore station limits."
+    default: op
+  nexusalchemy.admin.reload:
+    description: "Reload the config files."
+    default: op

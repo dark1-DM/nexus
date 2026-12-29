@@ -68,7 +68,7 @@ public final class ContractCommands {
                 ctx.reply("error.id");
                 return;
             }
-            service.cancel(ctx.player().getUniqueId(), ctx.player().hasPermission("nexuscontracts.admin"), id).thenAccept(r -> run(plugin, () -> report(plugin, ctx.player(), r, 0)));
+            service.cancel(ctx.player().getUniqueId(), ctx.player().hasPermission("nexuscontracts.admin.cancel"), id).thenAccept(r -> run(plugin, () -> report(plugin, ctx.player(), r, 0)));
         }));
         cmd.addSub(SubCommand.of("mine").playerOnly().executes(ctx -> service.store().activeOf(ctx.player().getUniqueId()).thenAccept(list -> run(plugin, () -> {
             if (list.isEmpty()) {
@@ -80,16 +80,16 @@ public final class ContractCommands {
         }))));
         cmd.addSub(SubCommand.of("collect").playerOnly().executes(ctx -> service.collect(ctx.player()).thenAccept(n -> run(plugin, () ->
                 msg.send(ctx.player(), n > 0 ? "done.collected" : "info.nothing", Placeholders.of("count", String.valueOf(n)))))));
-        cmd.addSub(SubCommand.of("reconcile").permission("nexuscontracts.admin").executes(ctx -> plugin.getServer().getScheduler().runTaskAsynchronously(plugin, () -> {
+        cmd.addSub(SubCommand.of("reconcile").permission("nexuscontracts.admin.reconcile").executes(ctx -> plugin.getServer().getScheduler().runTaskAsynchronously(plugin, () -> {
             try {
                 var r = service.reconcile();
                 run(plugin, () -> ctx.reply(r.clean() ? "admin.clean" : "admin.mismatch", Placeholders.of("held", Amounts.format(r.escrowCents()),
                         "expected", Amounts.format(r.escrowedCents()), "open", String.valueOf(r.openIntents()))));
-            } catch (SQLException e) {
+            } catch (SQLException | IllegalStateException e) {
                 run(plugin, () -> ctx.reply("error.failed"));
             }
         })));
-        cmd.addSub(SubCommand.of("reload").permission("nexuscontracts.admin").executes(ctx -> {
+        cmd.addSub(SubCommand.of("reload").permission("nexuscontracts.admin.reload").executes(ctx -> {
             plugin.reload();
             ctx.reply("info.reloaded");
         }));

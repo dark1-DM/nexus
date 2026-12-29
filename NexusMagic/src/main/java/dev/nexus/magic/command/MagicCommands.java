@@ -65,7 +65,7 @@ public final class MagicCommands {
         }));
         cmd.addSub(SubCommand.of("mana").playerOnly().executes(ctx -> ctx.reply("mana", Placeholders.create()
                 .add("mana", (int) svc.mana(ctx.player().getUniqueId())).add("max", (int) svc.maxMana(ctx.player().getUniqueId())))));
-        cmd.addSub(SubCommand.of("give").permission("nexusmagic.admin").minArgs(3).executes(ctx -> {
+        cmd.addSub(SubCommand.of("give").permission("nexusmagic.admin.give").minArgs(3).executes(ctx -> {
             Player target = Bukkit.getPlayerExact(ctx.arg(0));
             SpellDef spell = svc.catalog().get(ctx.arg(2));
             if (target == null || spell == null) {
@@ -75,7 +75,7 @@ public final class MagicCommands {
             svc.giveBack(target, ctx.arg(1).equalsIgnoreCase("scroll") ? svc.scroll(spell) : svc.book(spell));
             ctx.reply("given", Placeholders.create().add("player", target.getName()).parsed("spell", spell.name()));
         }));
-        cmd.addSub(SubCommand.of("forget").permission("nexusmagic.admin").minArgs(2).executes(ctx -> {
+        cmd.addSub(SubCommand.of("forget").permission("nexusmagic.admin.players").minArgs(2).executes(ctx -> {
             Player target = Bukkit.getPlayerExact(ctx.arg(0));
             if (target == null || svc.catalog().get(ctx.arg(1)) == null) {
                 ctx.reply("unknown-target");
@@ -84,7 +84,7 @@ public final class MagicCommands {
             svc.forget(target.getUniqueId(), ctx.arg(1).toLowerCase(Locale.ROOT));
             ctx.reply("forgot", Placeholders.create().add("player", target.getName()));
         }));
-        cmd.addSub(SubCommand.of("setmana").permission("nexusmagic.admin").minArgs(2).executes(ctx -> {
+        cmd.addSub(SubCommand.of("setmana").permission("nexusmagic.admin.players").minArgs(2).executes(ctx -> {
             Player target = Bukkit.getPlayerExact(ctx.arg(0));
             if (target == null) {
                 ctx.reply("unknown-target");
@@ -93,7 +93,7 @@ public final class MagicCommands {
             svc.setMana(target.getUniqueId(), ctx.intArg(1, 0, 1000).orElse(0));
             ctx.reply("mana", Placeholders.create().add("mana", (int) svc.mana(target.getUniqueId())).add("max", (int) svc.maxMana(target.getUniqueId())));
         }));
-        cmd.addSub(SubCommand.of("reload").permission("nexusmagic.admin").executes(ctx -> {
+        cmd.addSub(SubCommand.of("reload").permission("nexusmagic.admin.reload").executes(ctx -> {
             plugin.reload();
             ctx.reply("reloaded");
         }));

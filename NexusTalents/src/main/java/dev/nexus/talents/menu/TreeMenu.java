@@ -86,7 +86,7 @@ public final class TreeMenu extends Menu {
     }
 
     private void respec(Player who) {
-        plugin.service().respec(who, tree.id(), who.hasPermission("nexustalents.admin")).thenAccept(r -> plugin.getServer().getScheduler().runTask(plugin, () -> {
+        plugin.service().respec(who, tree.id(), who.hasPermission("nexustalents.admin.bypass")).thenAccept(r -> plugin.getServer().getScheduler().runTask(plugin, () -> {
             plugin.messages().send(who, "respec." + r.name().toLowerCase(Locale.ROOT).replace('_', '-'), Placeholders.of("tree", tree.name()));
             if (who.isOnline()) {
                 new TreeMenu(plugin, tree, parent()).open(who);

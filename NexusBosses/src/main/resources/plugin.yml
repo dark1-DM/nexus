@@ -19,3 +19,16 @@ permissions:
   nexusbosses.admin:
     description: Kill bosses without rewards, reload, see every ranking.
     default: op
+    children:
+      nexusbosses.admin.kill: true
+      nexusbosses.admin.bypass: true
+      nexusbosses.admin.reload: true
+  nexusbosses.admin.kill:
+    description: "Remove a running boss."
+    default: op
+  nexusbosses.admin.bypass:
+    description: "Take part in boss fights while in creative."
+    default: op
+  nexusbosses.admin.reload:
+    description: "Reload the config files."
+    default: op

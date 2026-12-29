@@ -475,7 +475,7 @@ public final class BossService implements Listener {
         List<Player> out = new ArrayList<>();
         double r2 = radius * radius;
         for (Player p : boss.getWorld().getPlayers()) {
-            if (p.isDead() || p.getGameMode() == GameMode.SPECTATOR || p.getGameMode() == GameMode.CREATIVE && !p.hasPermission("nexusbosses.admin")) {
+            if (p.isDead() || p.getGameMode() == GameMode.SPECTATOR || p.getGameMode() == GameMode.CREATIVE && !p.hasPermission("nexusbosses.admin.bypass")) {
                 continue;
             }
             if (p.getLocation().distanceSquared(boss.getLocation()) <= r2) {

@@ -95,7 +95,7 @@ public final class PetCommands {
             }
             s.release(p, pet.id).thenAccept(ok -> ctx.reply("released", Placeholders.of("name", pet.name)));
         }));
-        cmd.addSub(SubCommand.of("give").permission("nexuspets.admin").minArgs(2).executes(ctx -> {
+        cmd.addSub(SubCommand.of("give").permission("nexuspets.admin.give").minArgs(2).executes(ctx -> {
             Player target = ctx.onlinePlayerArg(0).orElse(null);
             if (target == null) {
                 ctx.coreMessages().send(ctx.sender(), "general.player-not-online", Placeholders.of("player", ctx.arg(0)));
@@ -104,7 +104,7 @@ public final class PetCommands {
             int level = ctx.size() > 2 ? ctx.intArg(2, 1, 100).orElse(1) : 1;
             s.give(target, ctx.arg(1).toLowerCase(Locale.ROOT), level).thenAccept(r -> ctx.reply("give." + r.name().toLowerCase(), Placeholders.of("player", target.getName())));
         }).completes((sender, a) -> a.length == 2 ? s.catalog().all().stream().map(x -> x.id()).toList() : List.of()));
-        cmd.addSub(SubCommand.of("egg").permission("nexuspets.admin").minArgs(2).executes(ctx -> {
+        cmd.addSub(SubCommand.of("egg").permission("nexuspets.admin.give").minArgs(2).executes(ctx -> {
             Player target = ctx.onlinePlayerArg(0).orElse(null);
             if (target == null) {
                 ctx.coreMessages().send(ctx.sender(), "general.player-not-online", Placeholders.of("player", ctx.arg(0)));
@@ -118,7 +118,7 @@ public final class PetCommands {
             target.getInventory().addItem(egg).values().forEach(l -> target.getWorld().dropItem(target.getLocation(), l));
             ctx.reply("egg.given", Placeholders.of("player", target.getName()));
         }).completes((sender, a) -> a.length == 2 ? s.catalog().all().stream().map(x -> x.id()).toList() : List.of()));
-        cmd.addSub(SubCommand.of("level").permission("nexuspets.admin").minArgs(2).executes(ctx -> {
+        cmd.addSub(SubCommand.of("level").permission("nexuspets.admin.players").minArgs(2).executes(ctx -> {
             Player target = ctx.onlinePlayerArg(0).orElse(null);
             var pet = target == null ? java.util.Optional.<PetData>empty() : s.active(target.getUniqueId());
             if (pet.isEmpty()) {
@@ -130,7 +130,7 @@ public final class PetCommands {
             pet.get().touch();
             ctx.reply("level.set", Placeholders.of("level", pet.get().level));
         }));
-        cmd.addSub(SubCommand.of("reload").permission("nexuspets.admin").executes(ctx -> {
+        cmd.addSub(SubCommand.of("reload").permission("nexuspets.admin.reload").executes(ctx -> {
             plugin.reload();
             ctx.reply("reloaded");
         }));

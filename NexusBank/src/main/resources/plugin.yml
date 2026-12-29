@@ -14,3 +14,16 @@ permissions:
   nexusbank.admin:
     description: Reconcile, force interest, reload.
     default: op
+    children:
+      nexusbank.admin.reconcile: true
+      nexusbank.admin.interest: true
+      nexusbank.admin.reload: true
+  nexusbank.admin.reconcile:
+    description: "Check and repair bank records."
+    default: op
+  nexusbank.admin.interest:
+    description: "Run the interest payment."
+    default: op
+  nexusbank.admin.reload:
+    description: "Reload the config files."
+    default: op

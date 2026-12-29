@@ -77,20 +77,20 @@ public final class BankCommands {
                     })));
         }).completes((s, args) -> args.length == 1 ? PlayerArgs.online(plugin, args[0]) : List.of()));
         cmd.addSub(SubCommand.of("history").playerOnly().executes(ctx -> new HistoryMenu(plugin).open(ctx.player())));
-        cmd.addSub(SubCommand.of("reconcile").permission("nexusbank.admin").executes(ctx -> plugin.getServer().getScheduler().runTaskAsynchronously(plugin, () -> {
+        cmd.addSub(SubCommand.of("reconcile").permission("nexusbank.admin.reconcile").executes(ctx -> plugin.getServer().getScheduler().runTaskAsynchronously(plugin, () -> {
             try {
                 var r = service.reconcile();
                 main(plugin, () -> ctx.reply(r.clean() ? "admin.clean" : "admin.mismatch", Placeholders.of("accounts", Amounts.format(r.accountsCents()),
                         "vault", Amounts.format(r.vaultCents()), "open", String.valueOf(r.openIntents()))));
-            } catch (SQLException e) {
+            } catch (SQLException | IllegalStateException e) {
                 main(plugin, () -> ctx.reply("error.failed"));
             }
         })));
-        cmd.addSub(SubCommand.of("interest").permission("nexusbank.admin").executes(ctx -> plugin.getServer().getScheduler().runTaskAsynchronously(plugin, () -> {
+        cmd.addSub(SubCommand.of("interest").permission("nexusbank.admin.interest").executes(ctx -> plugin.getServer().getScheduler().runTaskAsynchronously(plugin, () -> {
             long paid = service.payInterest(System.currentTimeMillis());
             main(plugin, () -> ctx.reply("admin.interest", Placeholders.of("amount", Amounts.format(paid))));
         })));
-        cmd.addSub(SubCommand.of("reload").permission("nexusbank.admin").executes(ctx -> {
+        cmd.addSub(SubCommand.of("reload").permission("nexusbank.admin.reload").executes(ctx -> {
             plugin.reload();
             ctx.reply("info.reloaded");
         }));
