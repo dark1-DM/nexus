@@ -26,6 +26,8 @@ public class NexusEvents extends JavaPlugin implements Listener {
     private MessageBundle messages;
     private EventService service;
     private BukkitTask ticker;
+    private org.bukkit.scheduler.BukkitTask displayTicker;
+    private EventDisplay display;
 
     @Override
     public void onEnable() {
@@ -62,6 +64,8 @@ public class NexusEvents extends JavaPlugin implements Listener {
         nexus.capabilities().provide("events.competitions", getName());
         nexus.modules().register(this, "events", this::reload);
         getServer().getScheduler().runTaskLaterAsynchronously(this, () -> service.restore(System.currentTimeMillis()), 40L);
+        display = new EventDisplay(this);
+        displayTicker = getServer().getScheduler().runTaskTimer(this, () -> display.tick(System.currentTimeMillis()), 20L, 20L);
         ticker = getServer().getScheduler().runTaskTimerAsynchronously(this, () -> {
             service.flush();
             service.tick(System.currentTimeMillis());
@@ -99,6 +103,12 @@ public class NexusEvents extends JavaPlugin implements Listener {
         if (ticker != null) {
             ticker.cancel();
         }
+        if (displayTicker != null) {
+            displayTicker.cancel();
+        }
+        if (display != null) {
+            display.clear();
+        }
         if (service != null) {
             service.flush();
         }
@@ -109,6 +119,24 @@ public class NexusEvents extends JavaPlugin implements Listener {
             nexus.commands().unregisterAll(this);
             dev.nexus.menus.NexusMenus.closeMenusOf(this);
         }
+    }
+
+    @EventHandler
+    public void onQuit(org.bukkit.event.player.PlayerQuitEvent e) {
+        if (display != null) {
+            display.forget(e.getPlayer());
+        }
+    }
+
+    /** Writes one setting of an event to config.yml and uses it from now on. */
+    public void saveEventValue(String id, String path, Object value) {
+        config.set("events." + id + "." + path, value);
+        config.save();
+        service.update(EventDef.load(config));
+    }
+
+    public EventDisplay display() {
+        return display;
     }
 
     public void reload() {

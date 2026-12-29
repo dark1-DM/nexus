@@ -144,6 +144,87 @@ class NexusEventsTest {
         assertEquals(l.runId, fresh.running("mob-hunt").runId);
     }
 
+    // ------------------------------------------------------------------ calendar, rewards, retry
+
+    @Test
+    void theNewDefaultEventsAllLoad() {
+        for (String id : List.of("mob-hunt", "lumberjack", "fishing-derby", "mining-rush", "harvest-festival", "breeding-day", "pvp-hour")) {
+            assertNotNull(svc.def(id), id);
+        }
+    }
+
+    @Test
+    void aScheduledEventStartsOnlyOnItsDays() {
+        var day = java.time.LocalDate.of(2026, 3, 2); // a Monday; the lumberjack cup runs Monday and Thursday at 18:00
+        var zone = java.time.ZoneId.systemDefault();
+        svc.tick(day.plusDays(1).atTime(18, 0, 30).atZone(zone).toInstant().toEpochMilli());
+        assertNull(svc.running("lumberjack"), "not on a Tuesday");
+        svc.tick(day.plusDays(3).atTime(18, 0, 30).atZone(zone).toInstant().toEpochMilli());
+        assertNotNull(svc.running("lumberjack"), "on a Thursday");
+    }
+
+    @Test
+    void everyoneOverTheMinimumGetsTheParticipationReward() throws Exception {
+        List<PlayerMock> players = new ArrayList<>();
+        for (int i = 0; i < 5; i++) {
+            players.add(join("P" + i));
+        }
+        List<Double> before = players.stream().map(p -> core.economy().getBalance(p)).toList();
+        startHunt();
+        int[] kills = {30, 20, 10, 6, 2};
+        for (int i = 0; i < 5; i++) {
+            kill(players.get(i), kills[i]);
+        }
+        assertTrue(svc.stop("mob-hunt"));
+        settle();
+        assertEquals(500, core.economy().getBalance(players.get(0)) - before.get(0), 0.001, "a winner gets the rank prize only");
+        assertEquals(25, core.economy().getBalance(players.get(3)) - before.get(3), 0.001, "took part");
+        assertEquals(0, core.economy().getBalance(players.get(4)) - before.get(4), 0.001, "under the minimum");
+    }
+
+    @Test
+    void aPrizeThatCouldNotBePaidIsPaidLaterAndOnlyOnce() throws Exception {
+        PlayerMock a = join("Alice");
+        double before = core.economy().getBalance(a);
+        var l = startHunt();
+        // owed but not paid yet, as after a payment failure or a crash
+        assertTrue(svc.store().end(l.runId, List.of(new EventStore.Owed(l.runId, "mob-hunt", 1, a.getUniqueId(), "Alice", 50_000, List.of()))));
+        assertEquals(1, svc.store().owed().size());
+        svc.payOwed();
+        svc.payOwed();
+        settle();
+        assertEquals(500, core.economy().getBalance(a) - before, 0.001);
+        assertTrue(svc.store().owed().isEmpty());
+    }
+
+    @Test
+    void killingTheSamePlayerAgainDoesNotScore() throws Exception {
+        PlayerMock a = join("Alice");
+        PlayerMock b = join("Bob");
+        PlayerMock c = join("Carol");
+        var l = svc.start(svc.def("pvp-hour"), System.currentTimeMillis());
+        for (PlayerMock victim : List.of(b, b, b, c)) {
+            var death = new org.bukkit.event.entity.PlayerDeathEvent(victim,
+                    org.bukkit.damage.DamageSource.builder(org.bukkit.damage.DamageType.GENERIC).build(), new ArrayList<>(), 0, net.kyori.adventure.text.Component.empty(), false);
+            svc.onProgress(new NexusProgressEvent(a, ProgressType.PLAYER_KILL, "PLAYER", 1, a.getLocation(), false, death));
+        }
+        assertEquals(2, l.scoreOf(a.getUniqueId()), "Bob once, Carol once");
+    }
+
+    @Test
+    void theEditorOpensAndSavesAChange() {
+        PlayerMock a = join("Alice");
+        a.setOp(true);
+        server.dispatchCommand(a, "event editor");
+        settle();
+        a.simulateInventoryClick(a.getOpenInventory(), ClickType.LEFT, 10); // the first event
+        settle();
+        a.simulateInventoryClick(a.getOpenInventory(), ClickType.LEFT, 9 + 3); // 'D', length +5
+        settle();
+        assertEquals(35, svc.def("mob-hunt").durationMinutes());
+        assertEquals(35, plugin.settingsFile().getInt("events.mob-hunt.duration-minutes", 0));
+    }
+
     // ------------------------------------------------------------------ menus
 
     private static List<Integer> itemSlots(PlayerMock p) {

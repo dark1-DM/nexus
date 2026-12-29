@@ -1,4 +1,19 @@
 # NexusEvents config. Scores count NexusProgressEvents; blocks placed by players, creative and spectator players never count.
+#
+# Each event:
+#   type        what counts: MOB_KILL, BLOCK_BREAK, HARVEST, FISH, BREED, PLAYER_KILL, CRAFT, SMELT, ENCHANT, TAME ...
+#   keys        narrow it to these materials or mobs; empty = all
+#   every-minutes / daily-at   when it starts by itself (0 and [] = only by hand)
+#   days        limit both schedules to these weekdays, e.g. [saturday, sunday]; empty = every day
+#   min-score   needed for any reward
+#   participation   money and commands for everyone with min-score who won no rank prize
+#   unique-victims  PLAYER_KILL only: killing the same player twice in one run counts once
+
+bossbar:
+  enabled: true
+# Tell everyone when this many minutes are left; [] = never.
+announce-minutes-left: [10, 5, 1]
+
 events:
   mob-hunt:
     name: "Mob Hunt"
@@ -8,12 +23,14 @@ events:
     duration-minutes: 30
     every-minutes: 240       # starts every 4 hours (0 = only by hand or daily-at)
     daily-at: []             # e.g. ["18:00"]
+    days: []
     min-score: 5             # a prize needs at least this score
     max-score-per-minute: 120
     prizes:
       1: {money: 500, commands: []}
       2: {money: 250, commands: []}
       3: {money: 100, commands: []}
+    participation: {money: 25, commands: []}
   lumberjack:
     name: "Lumberjack Cup"
     icon: IRON_AXE
@@ -22,11 +39,93 @@ events:
     duration-minutes: 30
     every-minutes: 0
     daily-at: ["18:00"]
+    days: [monday, thursday]
     min-score: 20
     max-score-per-minute: 300
     prizes:
       1: {money: 500, commands: []}
       2: {money: 250, commands: []}
+    participation: {money: 25, commands: []}
+  fishing-derby:
+    name: "Fishing Derby"
+    icon: FISHING_ROD
+    type: FISH
+    keys: []
+    duration-minutes: 30
+    every-minutes: 0
+    daily-at: ["18:00"]
+    days: [tuesday, saturday]
+    min-score: 5
+    max-score-per-minute: 20
+    prizes:
+      1: {money: 500, commands: []}
+      2: {money: 250, commands: []}
+      3: {money: 100, commands: []}
+    participation: {money: 25, commands: []}
+  mining-rush:
+    name: "Mining Rush"
+    icon: DIAMOND_PICKAXE
+    type: BLOCK_BREAK
+    keys: [COAL_ORE, DEEPSLATE_COAL_ORE, IRON_ORE, DEEPSLATE_IRON_ORE, COPPER_ORE, DEEPSLATE_COPPER_ORE, GOLD_ORE, DEEPSLATE_GOLD_ORE,
+           REDSTONE_ORE, DEEPSLATE_REDSTONE_ORE, LAPIS_ORE, DEEPSLATE_LAPIS_ORE, DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE, EMERALD_ORE,
+           DEEPSLATE_EMERALD_ORE, NETHER_GOLD_ORE, NETHER_QUARTZ_ORE]
+    duration-minutes: 30
+    every-minutes: 0
+    daily-at: ["18:00"]
+    days: [wednesday, sunday]
+    min-score: 20
+    max-score-per-minute: 200
+    prizes:
+      1: {money: 600, commands: []}
+      2: {money: 300, commands: []}
+      3: {money: 150, commands: []}
+    participation: {money: 25, commands: []}
+  harvest-festival:
+    name: "Harvest Festival"
+    icon: WHEAT
+    type: HARVEST
+    keys: []
+    duration-minutes: 30
+    every-minutes: 0
+    daily-at: ["18:00"]
+    days: [friday]
+    min-score: 50
+    max-score-per-minute: 300
+    prizes:
+      1: {money: 500, commands: []}
+      2: {money: 250, commands: []}
+      3: {money: 100, commands: []}
+    participation: {money: 25, commands: []}
+  breeding-day:
+    name: "Breeding Day"
+    icon: EGG
+    type: BREED
+    keys: []
+    duration-minutes: 30
+    every-minutes: 0
+    daily-at: ["15:00"]
+    days: [saturday]
+    min-score: 5
+    max-score-per-minute: 20
+    prizes:
+      1: {money: 400, commands: []}
+      2: {money: 200, commands: []}
+  pvp-hour:
+    name: "PvP Hour"
+    icon: NETHERITE_SWORD
+    type: PLAYER_KILL
+    keys: []
+    duration-minutes: 60
+    every-minutes: 0
+    daily-at: ["20:00"]
+    days: [saturday]
+    min-score: 3
+    max-score-per-minute: 10
+    unique-victims: true
+    prizes:
+      1: {money: 750, commands: []}
+      2: {money: 400, commands: []}
+      3: {money: 200, commands: []}
 
 commands:
   event:

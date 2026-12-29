@@ -49,3 +49,55 @@ board:
   empty-item:
     material: STRUCTURE_VOID
     name: "<gray>Nobody has scored yet"
+
+editor:
+  title: "<gradient:#7F5AF0:#4F8CFF><bold>EDIT EVENTS</bold></gradient> <dark_gray>(<page>/<pages>)"
+  permission: "nexusevents.admin"
+  layout:
+    - "a#######b"
+    - "#.......#"
+    - "#.......#"
+    - "b#######a"
+    - "<###C###>"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    '<': {preset: previous-page, unavailable: {preset: filler}}
+    '>': {preset: next-page, unavailable: {preset: filler}}
+    'C': {preset: close}
+  on-item:
+    name: "<#5CE1A0><bold><event>"
+    lore: ["<gray>Id: <white><id>", "", "<#9d8cff>Click to edit"]
+  off-item:
+    name: "<gray><event>"
+    lore: ["<gray>Id: <white><id>", "<#FF5C7A>Switched off", "", "<#9d8cff>Click to edit"]
+
+event-editor:
+  title: "<dark_gray>Edit event <white><id>"
+  permission: "nexusevents.admin"
+  layout:
+    - "a#######b"
+    - "#E#D#V#M#"
+    - "#T#W#R###"
+    - "#1#2#3#P#"
+    - "b#######a"
+    - "###B#C###"
+  items:
+    '#': {preset: filler}
+    'a': {preset: accent-purple}
+    'b': {preset: accent-blue}
+    'B': {preset: back}
+    'C': {preset: close}
+    'E': {material: LEVER, name: "<white>Enabled: <enabled>", lore: ["<#9d8cff>Click to switch"], action: enabled}
+    'D': {material: CLOCK, name: "<white>Length: <duration> min", lore: ["<gray>Left +5, right -5, shift x10"], action: duration}
+    'V': {material: REPEATER, name: "<white>Every: <every> min", lore: ["<gray>0 = not on an interval", "<gray>Left +30, right -30, shift x10"], action: every}
+    'M': {material: TARGET, name: "<white>Minimum score: <min>", lore: ["<gray>Left +1, right -1, shift x10"], action: min-score}
+    'T': {material: COMPASS, name: "<white>Daily at: <times>", lore: ["<#9d8cff>Click to type"], action: daily-at}
+    'W': {material: MAP, name: "<white>Days: <days>", lore: ["<#9d8cff>Click to type"], action: days}
+    'R': {material: FIREWORK_ROCKET, name: "<white>Now: <state>", lore: ["<#9d8cff>Click to start or stop"], action: run}
+    '1': {material: GOLD_BLOCK, name: "<#FFB84D>1st prize: <prize1>", lore: ["<#9d8cff>Click to type"], action: prize1}
+    '2': {material: IRON_BLOCK, name: "<white>2nd prize: <prize2>", lore: ["<#9d8cff>Click to type"], action: prize2}
+    '3': {material: COPPER_BLOCK, name: "<#FFB86B>3rd prize: <prize3>", lore: ["<#9d8cff>Click to type"], action: prize3}
+    'P': {material: EMERALD, name: "<#5CE1A0>Taking part: <participation>", lore: ["<#9d8cff>Click to type"], action: participation}
+

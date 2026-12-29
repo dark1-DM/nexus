@@ -8,6 +8,7 @@ import dev.nexus.events.EventDef;
 import dev.nexus.events.EventService;
 import dev.nexus.events.NexusEvents;
 import dev.nexus.events.menu.BoardMenu;
+import dev.nexus.events.menu.EditorListMenu;
 import dev.nexus.events.menu.EventsMenu;
 
 import java.sql.SQLException;
@@ -79,6 +80,7 @@ public final class EventCommands {
                     boolean ok = service.stop(ctx.arg(0));
                     plugin.getServer().getScheduler().runTask(plugin, () -> ctx.reply(ok ? "admin.stopped" : "error.not-running"));
                 })).completes((s, args) -> args.length == 1 ? service.defs().stream().map(EventDef::id).toList() : List.of()));
+        cmd.addSub(SubCommand.of("editor").permission("nexusevents.admin").playerOnly().executes(ctx -> new EditorListMenu(plugin).open(ctx.player())));
         cmd.addSub(SubCommand.of("reload").permission("nexusevents.admin").executes(ctx -> {
             plugin.reload();
             ctx.reply("info.reloaded");

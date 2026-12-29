@@ -3,8 +3,10 @@ package dev.nexus.events;
 import dev.nexus.core.api.NexusAPI;
 import dev.nexus.core.ledger.LedgerService.Leg;
 import dev.nexus.core.progress.NexusProgressEvent;
+import dev.nexus.core.progress.ProgressType;
 import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
+import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.plugin.Plugin;
 
 import java.sql.SQLException;
@@ -12,7 +14,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -33,6 +35,8 @@ public final class EventService {
         final Map<UUID, String> names = new ConcurrentHashMap<>();
         final Map<UUID, long[]> rate = new ConcurrentHashMap<>();
         final Set<UUID> dirty = ConcurrentHashMap.newKeySet();
+        /** "killer:victim" pairs already counted. Kept in memory only, so a restart forgets them. */
+        final Set<String> victims = ConcurrentHashMap.newKeySet();
 
         Live(EventDef def, long runId, long endsAt) {
             this.def = def;
@@ -54,6 +58,8 @@ public final class EventService {
     private final EventStore store;
     private volatile List<EventDef> defs;
     private final Map<String, Live> live = new ConcurrentHashMap<>();
+    private final Set<String> warned = ConcurrentHashMap.newKeySet();
+    private long lastRetry;
 
     public EventService(Plugin plugin, NexusAPI nexus, EventStore store, List<EventDef> defs) {
         this.plugin = plugin;
@@ -123,8 +129,15 @@ public final class EventService {
                 finish(l);
             }
         }
+        if (now - lastRetry >= 60_000L) {
+            lastRetry = now;
+            payOwed();
+        }
         for (EventDef d : defs) {
             if (live.containsKey(d.id())) {
+                continue;
+            }
+            if (!d.days().isEmpty() && !d.days().contains(Instant.ofEpochMilli(now).atZone(ZoneId.systemDefault()).getDayOfWeek())) {
                 continue;
             }
             try {
@@ -191,6 +204,10 @@ public final class EventService {
             if (!d.keys().isEmpty() && !d.keys().contains(String.valueOf(e.key()).toUpperCase(Locale.ROOT))) {
                 continue;
             }
+            if (d.type() == ProgressType.PLAYER_KILL && d.uniqueVictims() && e.source() instanceof PlayerDeathEvent death
+                    && !l.victims.add(p.getUniqueId() + ":" + death.getEntity().getUniqueId())) {
+                continue;
+            }
             long[] bucket = l.rate.computeIfAbsent(p.getUniqueId(), k -> new long[2]);
             long minute = now / 60_000L;
             int add;
@@ -240,8 +257,9 @@ public final class EventService {
     private void finish(Live l) {
         live.remove(l.def.id());
         flush(l);
+        List<EventStore.Score> ranking = standings(l, Integer.MAX_VALUE);
         try {
-            if (!store.end(l.runId)) {
+            if (!store.end(l.runId, owed(l, ranking))) {
                 return; // another server or an earlier call ended it
             }
         } catch (SQLException e) {
@@ -249,46 +267,73 @@ public final class EventService {
             live.put(l.def.id(), l);
             return;
         }
-        List<EventStore.Score> ranking = standings(l, 1000);
-        Map<UUID, Integer> winners = new HashMap<>();
-        for (EventDef.Prize prize : l.def.prizes()) {
-            if (prize.position() > ranking.size()) {
-                continue;
-            }
-            EventStore.Score s = ranking.get(prize.position() - 1);
-            if (s.score() < l.def.minScore()) {
-                continue;
-            }
-            winners.put(s.player(), prize.position());
-            pay(l, prize, s);
-        }
-        List<EventStore.Score> top = ranking;
+        payOwed();
+        List<EventStore.Score> top = ranking.size() > 1000 ? new ArrayList<>(ranking.subList(0, 1000)) : ranking;
         plugin.getServer().getScheduler().runTask(plugin, () -> plugin.getServer().getPluginManager().callEvent(new EventEndedEvent(l.def.id(), l.def.name(), top)));
     }
 
-    private void pay(Live l, EventDef.Prize prize, EventStore.Score winner) {
-        String key = "run" + l.runId + ":pos" + prize.position();
+    /** Rank prizes, then the participation reward for everyone else who reached the minimum score. */
+    private List<EventStore.Owed> owed(Live l, List<EventStore.Score> ranking) {
+        List<EventStore.Owed> out = new ArrayList<>();
+        Set<UUID> ranked = new HashSet<>();
+        for (EventDef.Prize prize : l.def.prizes()) {
+            if (prize.position() < 1 || prize.position() > ranking.size()) {
+                continue;
+            }
+            EventStore.Score s = ranking.get(prize.position() - 1);
+            if (s.score() >= l.def.minScore() && ranked.add(s.player())) {
+                out.add(new EventStore.Owed(l.runId, l.def.id(), prize.position(), s.player(), s.name(), prize.moneyCents(), prize.commands()));
+            }
+        }
+        EventDef.Prize part = l.def.participation();
+        if (part != null) {
+            for (EventStore.Score s : ranking) {
+                if (s.score() >= l.def.minScore() && !ranked.contains(s.player())) {
+                    out.add(new EventStore.Owed(l.runId, l.def.id(), 0, s.player(), s.name(), part.moneyCents(), part.commands()));
+                }
+            }
+        }
+        return out;
+    }
+
+    /** Pays every prize still owed. One whose payment fails stays owed and is tried again. Blocking. */
+    public synchronized void payOwed() {
         try {
-            if (!nexus.once().claim("events", key, winner.player().toString())) {
-                return;
+            for (EventStore.Owed o : store.owed()) {
+                pay(o);
             }
         } catch (SQLException e) {
-            plugin.getLogger().log(Level.SEVERE, "Could not claim prize " + key, e);
+            plugin.getLogger().log(Level.WARNING, "Could not pay event prizes; they stay owed", e);
+        }
+    }
+
+    private void pay(EventStore.Owed o) throws SQLException {
+        String key = "run" + o.run() + (o.position() == 0 ? ":part:" + o.player() : ":pos" + o.position());
+        if (o.cents() > 0) {
+            // the ledger applies a key once only, so retrying after a crash can't pay twice
+            var r = nexus.ledger().apply("events:" + key, "event prize " + o.event(), List.of(new Leg(o.player(), o.cents() / 100.0)));
+            if (!r.ok()) {
+                if (warned.add(key)) {
+                    plugin.getLogger().warning("Event prize " + key + " for " + o.name() + " could not be paid, will retry: " + r.error());
+                }
+                return;
+            }
+        }
+        boolean first = nexus.once().claim("events", key, o.player().toString());
+        store.paid(o.run(), o.player());
+        if (!first) {
             return;
         }
-        if (prize.moneyCents() > 0) {
-            var r = nexus.ledger().apply("events:" + key, "event prize " + l.def.id(), List.of(new Leg(winner.player(), prize.moneyCents() / 100.0)));
-            if (!r.ok()) {
-                plugin.getLogger().warning("Event prize " + key + " for " + winner.name() + " could not be paid: " + r.error());
-            }
-        }
+        EventDef d = def(o.event());
+        String name = d == null ? o.event() : d.name();
         plugin.getServer().getScheduler().runTask(plugin, () -> {
-            for (String c : prize.commands()) {
-                plugin.getServer().dispatchCommand(plugin.getServer().getConsoleSender(), c.replace("%player%", winner.name()).replace("%position%", String.valueOf(prize.position())));
+            for (String c : o.commands()) {
+                plugin.getServer().dispatchCommand(plugin.getServer().getConsoleSender(), c.replace("%player%", o.name()).replace("%position%", String.valueOf(o.position())));
             }
-            Player p = plugin.getServer().getPlayer(winner.player());
+            Player p = plugin.getServer().getPlayer(o.player());
             if (p != null) {
-                ((NexusEvents) plugin).messages().send(p, "info.won", dev.nexus.core.message.Placeholders.of("event", l.def.name(), "position", String.valueOf(prize.position())));
+                ((NexusEvents) plugin).messages().send(p, o.position() == 0 ? "info.joined" : "info.won",
+                        dev.nexus.core.message.Placeholders.of("event", name, "position", String.valueOf(o.position())));
             }
         });
     }
