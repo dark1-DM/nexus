@@ -21,3 +21,10 @@ bedrock:
   confirm-button: "Confirm"
   cancel-button: "Cancel"
   input-title: "Nexus"
+  # Button texts for the second form of a button that does more than one thing in a chest menu.
+  click-buttons:
+    left: "Tap"
+    right: "Right click"
+    shift: "Shift click"
+    shift-right: "Shift + right click"
+    back: "Back"

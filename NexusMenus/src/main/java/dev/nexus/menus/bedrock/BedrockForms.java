@@ -7,6 +7,8 @@ import dev.nexus.menus.Menu;
 import dev.nexus.menus.MenuItem;
 import net.kyori.adventure.text.Component;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.event.inventory.ClickType;
+import java.util.EnumMap;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -47,6 +49,8 @@ public final class BedrockForms {
     private volatile String confirmText = "Confirm";
     private volatile String cancelText = "Cancel";
     private volatile String inputTitle = "Nexus";
+    private volatile Map<ClickType, String> clickTexts = clickTexts(null);
+    private volatile String choiceBackText = "Back";
 
     /** Per player: the menu whose button is being handled right now. */
     private final Map<UUID, Pending> pending = new ConcurrentHashMap<>();
@@ -75,8 +79,10 @@ public final class BedrockForms {
             confirmText = section.getString("confirm-button", "Confirm");
             cancelText = section.getString("cancel-button", "Cancel");
             inputTitle = section.getString("input-title", "Nexus");
+            choiceBackText = section.getString("click-buttons.back", "Back");
         }
         chestOnly = Set.copyOf(ids);
+        clickTexts = clickTexts(section);
         if (enabled && bridge == null && plugin.getServer().getPluginManager().isPluginEnabled("floodgate")) {
             try {
                 bridge = new FloodgateFormBridge(plugin);
@@ -203,10 +209,60 @@ public final class BedrockForms {
         if (!player.isOnline() || !menu.canOpen(player)) {
             return;
         }
+        MenuItem item = menu.items().get(slot);
+        if (item != null && !item.also().isEmpty() && sendChoices(player, menu, slot, item)) {
+            return;
+        }
+        click(player, menu, slot, ClickType.LEFT);
+    }
+
+    private void click(Player player, Menu menu, int slot, ClickType type) {
         run(player, menu, () -> {
             nexus.sounds().play(player, "click");
-            menu.performClick(player, slot);
+            menu.performClick(player, slot, type);
         });
+    }
+
+    /** A second form for a button that does more than one thing: which click is meant. */
+    private boolean sendChoices(Player player, Menu menu, int slot, MenuItem item) {
+        Label label = label(item.item());
+        if (label == null) {
+            return false;
+        }
+        List<ClickType> types = new ArrayList<>();
+        types.add(ClickType.LEFT);
+        types.addAll(item.also());
+        List<String> buttons = new ArrayList<>();
+        for (ClickType type : types) {
+            buttons.add(clickTexts.getOrDefault(type, type.name()));
+        }
+        buttons.add(choiceBackText);
+        return bridge.sendButtons(player, label.name, String.join("\n", label.lore), buttons,
+                index -> {
+                    if (!player.isOnline() || !menu.canOpen(player)) {
+                        return;
+                    }
+                    // Anything else, or a button that changed meanwhile, goes back to the menu.
+                    if (index >= 0 && index < types.size() && menu.items().get(slot) == item) {
+                        click(player, menu, slot, types.get(index));
+                    } else {
+                        open(player, menu);
+                    }
+                },
+                () -> menu.handleFormClose(player));
+    }
+
+    private static Map<ClickType, String> clickTexts(ConfigurationSection section) {
+        Map<ClickType, String> out = new EnumMap<>(ClickType.class);
+        out.put(ClickType.LEFT, text(section, "left", "Tap"));
+        out.put(ClickType.RIGHT, text(section, "right", "Right click"));
+        out.put(ClickType.SHIFT_LEFT, text(section, "shift", "Shift click"));
+        out.put(ClickType.SHIFT_RIGHT, text(section, "shift-right", "Shift + right click"));
+        return out;
+    }
+
+    private static String text(ConfigurationSection section, String key, String fallback) {
+        return section == null ? fallback : section.getString("click-buttons." + key, fallback);
     }
 
     private void run(Player player, Menu menu, Runnable action) {

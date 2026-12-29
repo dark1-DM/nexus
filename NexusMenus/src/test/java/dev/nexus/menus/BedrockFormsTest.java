@@ -294,6 +294,52 @@ class BedrockFormsTest {
     }
 
     @Test
+    void aButtonWithMoreThanOneClickAsksWhichOne() {
+        PlayerMock p = bedrockPlayer();
+        List<org.bukkit.event.inventory.ClickType> seen = new ArrayList<>();
+        Menu menu = new Menu(menus, Component.text("Friends"), 1) {
+            @Override
+            protected void render() {
+                set(0, MenuItem.of(dev.nexus.core.item.ItemBuilder.of(Material.PLAYER_HEAD).name("Alex").lore(List.of("Right click to remove"), null).build(),
+                        click -> seen.add(click.type())).also(org.bukkit.event.inventory.ClickType.RIGHT));
+            }
+        };
+        menu.open(p);
+        bridge.onClick.accept(0);
+        assertEquals("Alex", bridge.title.replaceAll("§.", ""));
+        assertEquals(List.of("Tap", "Right click", "Back"), bridge.buttons);
+        assertTrue(seen.isEmpty(), "nothing runs before the choice");
+        bridge.onClick.accept(1);
+        assertEquals(List.of(org.bukkit.event.inventory.ClickType.RIGHT), seen);
+
+        menu.open(p);
+        bridge.onClick.accept(0);
+        bridge.onClick.accept(2); // back
+        assertEquals("Friends", bridge.title);
+        assertEquals(1, seen.size());
+    }
+
+    @Test
+    void aPermissionLostWhileTheMenuIsOpenStopsClicks() {
+        PlayerMock p = server.addPlayer();
+        AtomicInteger clicked = new AtomicInteger();
+        Menu menu = new Menu(menus, Component.text("Staff"), 1) {
+            @Override
+            protected void render() {
+                set(0, dev.nexus.core.item.ItemBuilder.of(Material.DIAMOND).name("Do").build(), click -> clicked.incrementAndGet());
+            }
+        };
+        menu.permission("test.staff");
+        var grant = p.addAttachment(menus, "test.staff", true);
+        assertTrue(menu.open(p));
+        p.removeAttachment(grant);
+        p.simulateInventoryClick(p.getOpenInventory(), org.bukkit.event.inventory.ClickType.LEFT, 0);
+        server.getScheduler().performTicks(1);
+        assertEquals(0, clicked.get());
+        assertFalse(chestOpen(p), "the menu closes");
+    }
+
+    @Test
     void formsOffByDefault() {
         menus.settings().set("bedrock.forms", false);
         menus.forms().configure(menus.settings().getSection("bedrock"));
