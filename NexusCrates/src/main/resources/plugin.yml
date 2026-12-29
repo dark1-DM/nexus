@@ -16,7 +16,7 @@ permissions:
     description: Open many crates at once with no animation (/crate openmany).
     default: true
   nexuscrates.bypass.limit:
-    description: Ignore a crate's daily opening limit.
+    description: Ignore a crate's daily, once-only and cooldown limits.
     default: op
   nexuscrates.bypass.permission:
     description: Open crates that have their own permission.

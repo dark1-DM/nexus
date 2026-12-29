@@ -16,14 +16,19 @@ import java.util.random.RandomGenerator;
 public record Crate(String id, String displayName, ItemStack icon, String permission, KeyMode keyMode,
                     Animation animation, boolean preview, ConfigurationSection keySection, List<String> hologram,
                     List<Location> blocks, List<CrateReward> rewards, int order, Pity pity, List<Milestone> milestones,
-                    int dailyLimit) {
+                    int dailyLimit, boolean once, int cooldownMinutes) {
+
+    /** True when a player's earlier openings decide whether they may open it again. */
+    public boolean restricted() {
+        return once || cooldownMinutes > 0;
+    }
 
     /** A crate without pity, milestones or a daily limit. */
     public Crate(String id, String displayName, ItemStack icon, String permission, KeyMode keyMode, Animation animation,
                  boolean preview, ConfigurationSection keySection, List<String> hologram, List<Location> blocks,
                  List<CrateReward> rewards, int order) {
         this(id, displayName, icon, permission, keyMode, animation, preview, keySection, hologram, blocks, rewards, order,
-                new Pity(0, java.util.Set.of()), List.of(), 0);
+                new Pity(0, java.util.Set.of()), List.of(), 0, false, 0);
     }
 
     /**

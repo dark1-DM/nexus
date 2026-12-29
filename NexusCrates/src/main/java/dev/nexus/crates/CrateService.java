@@ -30,7 +30,7 @@ public final class CrateService {
 
     /** Outcome of an attempt to open a crate. */
     public enum OpenResult { STARTED, PENDING, NO_KEY, NO_PERMISSION, NO_REWARDS, INVENTORY_FULL, BUSY, LOADING,
-        LIMIT_REACHED }
+        LIMIT_REACHED, ALREADY_OPENED, COOLDOWN }
 
     private final NexusCrates plugin;
     private final NexusAPI nexus;
@@ -72,6 +72,34 @@ public final class CrateService {
             return Integer.MAX_VALUE;
         }
         return Math.max(0, crate.dailyLimit() - progress(player.getUniqueId(), crate.id()).today(today()));
+    }
+
+    /**
+     * Why this player can't open a once-only or cooldown crate now: {@code Long.MAX_VALUE} = never again,
+     * otherwise the milliseconds still to wait, 0 = they may.
+     */
+    public long lockedMillis(Player player, Crate crate) {
+        if (!crate.restricted() || nexus.permissions().has(player, "nexuscrates.bypass.limit")) {
+            return 0;
+        }
+        ProgressRepository.Progress p = progress(player.getUniqueId(), crate.id());
+        if (crate.once() && p.opens() > 0) {
+            return Long.MAX_VALUE;
+        }
+        return Math.max(0, p.lastOpen() + crate.cooldownMinutes() * 60_000L - System.currentTimeMillis());
+    }
+
+    /** LOADING, ALREADY_OPENED, COOLDOWN or LIMIT_REACHED, or null when the player's history allows an opening. */
+    private OpenResult refusedByHistory(Player player, Crate crate) {
+        // without the history every limit would read as unused
+        if ((crate.restricted() || crate.dailyLimit() > 0) && progressRepo != null && !progress.containsKey(player.getUniqueId())) {
+            return OpenResult.LOADING;
+        }
+        long locked = lockedMillis(player, crate);
+        if (locked > 0) {
+            return locked == Long.MAX_VALUE ? OpenResult.ALREADY_OPENED : OpenResult.COOLDOWN;
+        }
+        return openingsLeftToday(player, crate) <= 0 ? OpenResult.LIMIT_REACHED : null;
     }
 
     /** Openings left until pity guarantees a prize (0 = off or due now). */
@@ -253,8 +281,9 @@ public final class CrateService {
         if (crate.totalWeight() <= 0) {
             return OpenResult.NO_REWARDS;
         }
-        if (openingsLeftToday(player, crate) <= 0) {
-            return OpenResult.LIMIT_REACHED;
+        OpenResult refused = refusedByHistory(player, crate);
+        if (refused != null) {
+            return refused;
         }
         boolean[] pity = new boolean[1];
         CrateReward reward = pickFor(id, crate, pity);
@@ -324,6 +353,8 @@ public final class CrateService {
             case BUSY -> plugin.messages().send(player, "open.busy", ph);
             case LOADING -> plugin.messages().send(player, "open.loading", ph);
             case LIMIT_REACHED -> plugin.messages().send(player, "open.limit", ph.add("limit", crate.dailyLimit()));
+            case ALREADY_OPENED -> plugin.messages().send(player, "open.used", ph);
+            case COOLDOWN -> plugin.messages().send(player, "open.cooldown", ph.add("time", nexus.time().formatMillis(lockedMillis(player, crate))));
             default -> {
                 return;
             }
@@ -394,11 +425,14 @@ public final class CrateService {
         }
         int max = Math.max(1, plugin.settingsFile().getInt("opening.mass-open-max", 64));
         int want = Math.min(Math.max(1, amount), max);
-        int left = openingsLeftToday(player, crate);
-        if (left <= 0) {
-            return CompletableFuture.completedFuture(new MassResult(OpenResult.LIMIT_REACHED, Map.of(), 0));
+        OpenResult refused = refusedByHistory(player, crate);
+        if (refused != null) {
+            return CompletableFuture.completedFuture(new MassResult(refused, Map.of(), 0));
         }
-        want = Math.min(want, left);
+        want = Math.min(want, openingsLeftToday(player, crate));
+        if (crate.restricted() && !nexus.permissions().has(player, "nexuscrates.bypass.limit")) {
+            want = 1;
+        }
         int physical = 0;
         if (crate.keyMode().physical()) {
             int have = physicalKeys(player, crate);

@@ -117,7 +117,8 @@ public final class CrateCatalog {
                 KeyMode.parse(s.getString("key-mode", "any")), Animation.parse(s.getString("animation", "roll")),
                 s.getBoolean("preview", true), key, s.getStringList("hologram"), List.copyOf(blocks),
                 List.copyOf(rewards), s.getInt("order", 100), parsePity(id, s), parseMilestones(id, s),
-                Math.max(0, s.getInt("limits.per-day", 0)));
+                Math.max(0, s.getInt("limits.per-day", 0)), s.getBoolean("limits.once", false),
+                Math.max(0, s.getInt("limits.cooldown-minutes", 0)));
     }
 
     private Crate.Pity parsePity(String id, ConfigurationSection s) {

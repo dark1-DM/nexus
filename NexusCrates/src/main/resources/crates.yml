@@ -9,6 +9,14 @@
 #    items, money, xp-levels, xp, commands, player-commands, messages, broadcast.
 #  icon is what the preview and animation show (defaults to the first item).
 #  broadcast: true tells the whole server (messages.yml open.broadcast).
+#
+#  Loot vaults: put a crate on a VAULT block (/crate setblock) and limit it per player:
+#    limits:
+#      once: true               # each player opens it one time, ever
+#      cooldown-minutes: 1440   # or: again after this long
+#  Both are per crate, not per block; make two crates for two separate vaults. Openings made before you set a limit
+#  count. nexuscrates.bypass.limit (ops) ignores them. Give its keys from events or bosses with a prize command:
+#    "crate givekey %player% <crate> 1 virtual"
 # ============================================================
 
 crates:

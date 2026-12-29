@@ -15,6 +15,8 @@ open:
   inventory-full: "<prefix><#FF5C7A>Make room in your inventory first. <gray>Your key was not used."
   busy: "<prefix><#FF5C7A>You're already opening a crate."
   limit: "<prefix><#FF5C7A>You can open the <crate> <#FF5C7A>only <white><limit></white> times a day. Come back tomorrow."
+  used: "<prefix><#FF5C7A>You already opened the <crate><#FF5C7A>. It opens once per player."
+  cooldown: "<prefix><#FFB84D>You can open the <crate> <#FFB84D>again in <white><time></white>."
   loading: "<prefix><gray>Your keys are still loading, try again in a moment."
   at-block: "<prefix><#FF5C7A>Open the <crate> <#FF5C7A>at its block."
   won: "<prefix><gray>You won <reward> <dark_gray>(<rarity><dark_gray>, <chance>)</dark_gray> <gray>from the <crate><gray>!"
