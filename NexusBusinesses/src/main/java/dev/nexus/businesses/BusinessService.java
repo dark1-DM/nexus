@@ -92,20 +92,36 @@ public final class BusinessService {
         return ready && (nexus.journal().durable() || !settings.requireAtomic());
     }
 
-    /** Blocking start-up: settles founding fees a crash left open, then loads. */
+    /** {@link #settle()} and {@link #open()} in one blocking call. Main thread. Returns how many open foundings were settled. */
     public int recover() {
-        int n = nexus.journal().recover(SCOPE);
-        ready = nexus.economy().isAvailable();
+        int n = settle();
+        open();
+        return n;
+    }
+
+    /** Settles founding fees a crash left open. Only touches the database, so it may run off the main thread. Blocking. */
+    public int settle() {
+        return nexus.journal().recover(SCOPE);
+    }
+
+    /** Loads the businesses and opens them for money moves. Call after {@link #settle()}, on the main thread. */
+    public void open() {
         try {
             load();
         } catch (SQLException e) {
             plugin.getLogger().log(Level.SEVERE, "Businesses: could not load", e);
         }
-        return n;
+        ready = nexus.economy().isAvailable();
     }
 
-    /** Reads from the database into the live objects (existing objects are updated in place). Waits for queued saves first. */
+    /**
+     * Reads from the database into the live objects (existing objects are updated in place). Waits for queued saves first. Main thread only:
+     * players change these objects there, and a reload on another thread could write older rows over a change just made.
+     */
     public void load() throws SQLException {
+        if (!Bukkit.isPrimaryThread()) {
+            throw new IllegalStateException("Businesses must be loaded on the main thread");
+        }
         // A join, firing or raise whose write is still queued would otherwise be undone by the rows read here.
         Map<UUID, Business> read;
         long before;
