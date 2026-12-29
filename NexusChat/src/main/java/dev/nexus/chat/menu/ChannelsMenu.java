@@ -1,5 +1,6 @@
 package dev.nexus.chat.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.chat.ChatChannel;
 import dev.nexus.chat.NexusChat;
 import dev.nexus.core.message.Placeholders;
@@ -56,14 +57,14 @@ public final class ChannelsMenu extends PaginatedMenu {
             String state = c.id().equals(active.id()) ? "talking here" : service.isHidden(viewer, c.id()) ? "hidden" : "listening";
             Placeholders ph = Placeholders.create().add("channel", c.label()).add("state", state)
                     .add("range", c.radius() > 0 ? (int) c.radius() + " blocks" : "everywhere");
-            out.add(MenuItem.of(template.item(c.id().equals(active.id()) ? "active-item" : "entry-item", ph), click -> {
+            out.add(MenuItem.of(template.item(c.id().equals(active.id()) ? "active-item" : "entry-item", ph), MenuItem.clicks(click -> {
                 if (click.isRight()) {
                     service.toggleHidden(click.player(), c.id());
                 } else {
                     service.setActive(click.player(), c.id());
                 }
                 refresh();
-            }));
+            }, ClickType.RIGHT)));
         }
         return out;
     }

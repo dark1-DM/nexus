@@ -1,5 +1,7 @@
 package dev.nexus.npc.menu;
 
+import dev.nexus.menus.MenuItem;
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.item.ItemBuilder;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.menus.ConfirmMenu;
@@ -123,12 +125,12 @@ public final class NpcEditorMenu extends Menu {
             Placeholders lp = Placeholders.of("n", i + 1).add("line", dev.nexus.core.message.TextFormatter.escape(n.actions().get(i)));
             var item = ItemBuilder.of(Material.PAPER).name(template.text("action-item.name", "<white>Action <n>"), lp)
                     .lore(template.lines("action-item.lore"), lp).build();
-            set(slots.get(i), item, c -> {
+            set(slots.get(i), item, MenuItem.clicks(c -> {
                 if (c.isRight()) {
                     svc().removeAction(id, index);
                     refresh();
                 }
-            });
+            }, ClickType.RIGHT));
         }
     }
 }

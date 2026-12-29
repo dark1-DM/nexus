@@ -1,5 +1,6 @@
 package dev.nexus.mounts.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.item.ItemBuilder;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.menus.MenuItem;
@@ -58,7 +59,7 @@ public final class GarageMenu extends PaginatedMenu {
         for (MountData m : s.owned(viewer.getUniqueId())) {
             MountKind k = s.kind(m.kind);
             var stack = ItemBuilder.retype(template.item("mount-item", describe(plugin, m)), k == null ? org.bukkit.Material.SADDLE : k.icon());
-            out.add(MenuItem.of(stack, c -> {
+            out.add(MenuItem.of(stack, MenuItem.clicks(c -> {
                 if (c.type() == org.bukkit.event.inventory.ClickType.RIGHT) {
                     new MountMenu(plugin, m).parent(this).open(c.player());
                     return;
@@ -75,7 +76,7 @@ public final class GarageMenu extends PaginatedMenu {
                     }
                 }
                 refresh();
-            }));
+            }, ClickType.RIGHT)));
         }
         return out;
     }

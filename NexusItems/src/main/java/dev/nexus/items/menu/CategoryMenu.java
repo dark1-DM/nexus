@@ -1,5 +1,6 @@
 package dev.nexus.items.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.item.ItemBuilder;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.items.CustomItem;
@@ -64,7 +65,7 @@ public final class CategoryMenu extends PaginatedMenu {
                 extra.addAll(template.section().getStringList("item-lore-admin"));
             }
             Placeholders ph = Placeholders.create().add("id", item.id()).parsed("rarity", item.rarity().name());
-            out.add(MenuItem.of(ItemBuilder.from(shown).addLore(extra, ph).build(), c -> {
+            out.add(MenuItem.of(ItemBuilder.from(shown).addLore(extra, ph).build(), MenuItem.clicksIf(admin, c -> {
                 if (admin && c.isShift()) {
                     ItemStack give = plugin.factory().create(item, 1);
                     int amount = c.isRight() ? give.getMaxStackSize() : 1;
@@ -75,7 +76,7 @@ public final class CategoryMenu extends PaginatedMenu {
                 if (recipe) {
                     new RecipeMenu(plugin, viewer, item).parent(this).open(viewer);
                 }
-            }));
+            }, ClickType.SHIFT_LEFT, ClickType.SHIFT_RIGHT)));
         }
         return out;
     }

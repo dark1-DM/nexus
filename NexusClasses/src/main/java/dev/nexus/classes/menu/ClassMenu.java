@@ -1,5 +1,7 @@
 package dev.nexus.classes.menu;
 
+import dev.nexus.menus.MenuItem;
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.classes.ClassDef;
 import dev.nexus.classes.ClassService;
 import dev.nexus.classes.NexusClasses;
@@ -79,7 +81,7 @@ public final class ClassMenu extends Menu {
                 stack = ItemBuilder.from(stack).glow(true).build();
             }
             for (int target : template.slots(SLOT_CHARS[i])) {
-                set(target, stack, c -> {
+                set(target, stack, MenuItem.clicks(c -> {
                     if (c.isShift()) {
                         svc.select(c.player(), index);
                         refresh();
@@ -89,7 +91,7 @@ public final class ClassMenu extends Menu {
                         plugin.listener().report(c.player(), svc.cast(c.player(), index));
                         refresh();
                     }
-                });
+                }, ClickType.RIGHT, ClickType.SHIFT_LEFT));
             }
         }
         int n = 0;

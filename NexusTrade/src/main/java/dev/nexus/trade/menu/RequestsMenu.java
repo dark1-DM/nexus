@@ -1,5 +1,6 @@
 package dev.nexus.trade.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.menus.MenuItem;
 import dev.nexus.menus.MenuTemplate;
@@ -44,14 +45,14 @@ public final class RequestsMenu extends PaginatedMenu {
         long now = System.currentTimeMillis();
         for (TradeService.Request request : plugin.trade().incomingFor(viewer.getUniqueId()).values()) {
             Placeholders ph = Placeholders.of("player", request.fromName(), "seconds", Math.max(0, (request.expiresAt() - now) / 1000));
-            out.add(MenuItem.of(TradeMenus.head(template.item("request-item", ph), request.from()), click -> {
+            out.add(MenuItem.of(TradeMenus.head(template.item("request-item", ph), request.from()), MenuItem.clicks(click -> {
                 if (click.isRight()) {
                     TradeMenus.report(plugin, click.player(), plugin.trade().deny(click.player(), request.from()));
                     refresh();
                 } else {
                     TradeMenus.report(plugin, click.player(), plugin.trade().accept(click.player(), request.from()));
                 }
-            }));
+            }, ClickType.RIGHT)));
         }
         return out;
     }

@@ -1,5 +1,6 @@
 package dev.nexus.relationships.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.menus.MenuItem;
 import dev.nexus.menus.MenuTemplate;
@@ -59,7 +60,7 @@ public final class ProposalsMenu extends PaginatedMenu {
         SimpleDateFormat fmt = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.ROOT);
         for (RelStore.Proposal pr : loaded) {
             Placeholders ph = Placeholders.of("player", pr.fromName(), "date", fmt.format(new java.util.Date(pr.createdAt())));
-            out.add(MenuItem.of(template.item("entry-item", ph), click -> {
+            out.add(MenuItem.of(template.item("entry-item", ph), MenuItem.clicks(click -> {
                 Player p = click.player();
                 var service = plugin.service();
                 if (click.isRight()) {
@@ -70,7 +71,7 @@ public final class ProposalsMenu extends PaginatedMenu {
                         reopen(p);
                     }));
                 }
-            }));
+            }, ClickType.RIGHT)));
         }
         if (out.isEmpty() && isLoaded) {
             out.add(MenuItem.display(template.item("empty-item", null)));

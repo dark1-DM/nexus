@@ -1,5 +1,6 @@
 package dev.nexus.enchants.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.item.ItemBuilder;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.enchants.EnchantDef;
@@ -52,7 +53,7 @@ public final class BrowseMenu extends PaginatedMenu {
                     .add("targets", def.targets().isEmpty() ? "any" : String.join(", ", def.targets()).toLowerCase(Locale.ROOT))
                     .add("conflicts", def.conflicts().isEmpty() ? "none" : String.join(", ", def.conflicts()));
             var stack = ItemBuilder.retype(template.item("entry-item", ph), Material.ENCHANTED_BOOK);
-            out.add(MenuItem.of(stack, click -> {
+            out.add(MenuItem.of(stack, MenuItem.clicksIf(viewer().hasPermission("nexusenchants.admin"), click -> {
                 Player p = click.player();
                 if (!p.hasPermission("nexusenchants.admin")) {
                     return;
@@ -61,7 +62,7 @@ public final class BrowseMenu extends PaginatedMenu {
                 p.getInventory().addItem(service.book(def, level)).values().forEach(rest -> p.getWorld().dropItemNaturally(p.getLocation(), rest));
                 plugin.messages().send(p, "done.given", Placeholders.create().parsed("name", def.name())
                         .add("level", EnchantService.roman(level)).add("player", p.getName()));
-            }));
+            }, ClickType.SHIFT_LEFT)));
         }
         return out;
     }

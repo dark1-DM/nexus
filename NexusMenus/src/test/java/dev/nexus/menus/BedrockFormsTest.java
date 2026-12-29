@@ -300,8 +300,8 @@ class BedrockFormsTest {
         Menu menu = new Menu(menus, Component.text("Friends"), 1) {
             @Override
             protected void render() {
-                set(0, MenuItem.of(dev.nexus.core.item.ItemBuilder.of(Material.PLAYER_HEAD).name("Alex").lore(List.of("Right click to remove"), null).build(),
-                        click -> seen.add(click.type())).also(org.bukkit.event.inventory.ClickType.RIGHT));
+                set(0, dev.nexus.core.item.ItemBuilder.of(Material.PLAYER_HEAD).name("Alex").lore(List.of("Right click to remove"), null).build(),
+                        MenuItem.clicks(click -> seen.add(click.type()), org.bukkit.event.inventory.ClickType.RIGHT));
             }
         };
         menu.open(p);

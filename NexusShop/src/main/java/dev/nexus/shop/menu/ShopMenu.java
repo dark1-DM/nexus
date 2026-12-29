@@ -1,5 +1,7 @@
 package dev.nexus.shop.menu;
 
+import dev.nexus.menus.MenuItem;
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.menus.ConfirmMenu;
 import dev.nexus.core.item.ItemBuilder;
 import dev.nexus.menus.Menu;
@@ -68,7 +70,7 @@ public final class ShopMenu extends Menu {
             if (editing) {
                 builder.addLore(plugin.menus().getStringList("editor.category-lines"), cph.add("id", category.id()));
             }
-            set(slot, builder.build(), click -> {
+            set(slot, builder.build(), MenuItem.clicksIf(editing, click -> {
                 if (editing && click.isShift() && click.isRight()) {
                     ItemStack hand = click.player().getInventory().getItemInMainHand();
                     if (!hand.getType().isAir() && plugin.editor().setCategoryIcon(category.id(), hand.getType())) {
@@ -77,7 +79,7 @@ public final class ShopMenu extends Menu {
                     return;
                 }
                 new CategoryMenu(plugin, viewer, category.id(), editing).parent(this).open(click.player());
-            });
+            }, ClickType.SHIFT_RIGHT));
         }
     }
 

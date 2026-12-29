@@ -1,5 +1,7 @@
 package dev.nexus.admin;
 
+import dev.nexus.menus.MenuItem;
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.admin.menu.AdminPanel;
 import dev.nexus.admin.menu.DatabaseMenu;
 import dev.nexus.admin.menu.IntegrationsMenu;
@@ -67,14 +69,14 @@ public final class AdminActions {
                     new IntegrationsMenu(plugin), panel);
             case "sections" -> click -> open(plugin, click.player(), "nexusadmin.use", new SectionsMenu(plugin), panel);
             case "database" -> click -> open(plugin, click.player(), "nexusadmin.database", new DatabaseMenu(plugin), panel);
-            case "log" -> click -> {
+            case "log" -> MenuItem.clicks(click -> {
                 if (click.isRight()) {
                     prompt(plugin, click.player(), "log-filter", panel, text -> open(plugin, click.player(), "nexusadmin.log",
                             new LogMenu(plugin, text.equals("-") ? "" : text, false), panel));
                 } else {
                     open(plugin, click.player(), "nexusadmin.log", new LogMenu(plugin, "", false), panel);
                 }
-            };
+            }, ClickType.RIGHT);
             case "reload-all" -> click -> reloadAll(plugin, click.player(), panel);
             case "toggle-debug" -> click -> {
                 if (check(plugin, click.player(), "nexusadmin.debug")) {
