@@ -19,6 +19,7 @@ This file is the summary. The per-stage notes with every detail, test result and
 ### Fixed
 
 - NexusEvents: a prize whose payment failed was lost; it now stays owed and is retried.
+- NexusTowns: the start-up load runs on the main thread, so it can no longer put older data over a change a player just made. Founding a town no longer fails if the start-up claim repair reaches its chunk first.
 - NexusGraves: no grave is made when a later listener (a duel, a region plugin) keeps the inventory, so the items are no longer copied.
 - NexusAlchemy and NexusCooking: stations now need container permission in claims and regions, sneaking or not (new cancellable `StationUseEvent` in NexusCore).
 - With `currency.decimals` below 2, a move between accounts that the currency cannot hold exactly is refused, and taxes, fees and interest are rounded down to what it can hold.
