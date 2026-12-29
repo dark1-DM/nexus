@@ -191,7 +191,7 @@ public final class TownCommands {
                         var r = svc.reconcile();
                         plugin.getServer().getScheduler().runTask(plugin, () -> msg.send(ctx.sender(), r.clean() ? "info.books-clean" : "info.books-mismatch",
                                 Placeholders.of("books", Amounts.format(r.booksCents()), "account", Amounts.format(r.accountCents()), "open", String.valueOf(r.openIntents()))));
-                    } catch (java.sql.SQLException e) {
+                    } catch (java.sql.SQLException | IllegalStateException e) {
                         plugin.getServer().getScheduler().runTask(plugin, () -> msg.send(ctx.sender(), "error.failed"));
                     }
                 });

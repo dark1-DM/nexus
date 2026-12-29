@@ -42,13 +42,17 @@ public interface LedgerService {
 
     /**
      * Blocks until every move this provider accepted so far is stored for good (a crash after this call returns cannot lose
-     * them). Providers that save at once may leave it empty. Call it off the main thread. @since API 10
+     * them). Providers that save at once may leave it empty. Call it off the main thread.
+     *
+     * @throws IllegalStateException when the moves could not be stored yet
+     * @since API 10
      */
     default void sync() {
     }
 
     /**
-     * Whether a move with this idempotency key has been stored: TRUE yes, FALSE no, null when this provider cannot tell.
+     * Whether a move with this idempotency key has been stored: TRUE yes, FALSE no, null when this provider cannot tell
+     * (including while it has changes it could not store).
      * Used to finish or cancel a journal entry after a crash. @since API 10
      */
     default Boolean applied(String key) {

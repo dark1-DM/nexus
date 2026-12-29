@@ -13,7 +13,9 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Purchases in the database. How often each player bought each product is read when they join and kept in memory,
- * so a limit can be checked on the main thread; every purchase is written in the background.
+ * so a limit can be checked on the main thread; every purchase is written in the background. The rows are what limits
+ * are counted from, so they are written even with the purchase log off: such a row is marked as not logged, carries no
+ * name or price and never appears in the history.
  */
 public final class PurchaseStore {
 
@@ -36,7 +38,9 @@ public final class PurchaseStore {
                         + "name VARCHAR(200) NOT NULL, "
                         + "price DOUBLE NOT NULL, "
                         + "created_at BIGINT NOT NULL)",
-                "CREATE INDEX idx_" + table + "_player ON " + table + " (player)"))));
+                "CREATE INDEX idx_" + table + "_player ON " + table + " (player)")),
+                Migration.of(2, "count purchases without logging them", db, d -> List.of(
+                        "ALTER TABLE " + table + " ADD COLUMN logged INT NOT NULL DEFAULT 1"))));
     }
 
     /** Reads the purchase counts of a player in the background. */
@@ -69,16 +73,14 @@ public final class PurchaseStore {
     /** Counts a purchase now and writes it in the background. */
     public void record(UUID player, Product product, double price, boolean log) {
         counts.computeIfAbsent(player, k -> new ConcurrentHashMap<>()).merge(product.key(), 1, Integer::sum);
-        if (!log) {
-            return;
-        }
-        db.updateAsync("INSERT INTO " + table + " (player, product, name, price, created_at) VALUES (?, ?, ?, ?, ?)",
-                player.toString(), product.key(), product.name(), price, System.currentTimeMillis());
+        db.updateAsync("INSERT INTO " + table + " (player, product, name, price, created_at, logged) VALUES (?, ?, ?, ?, ?, ?)",
+                player.toString(), product.key(), log ? product.name() : "", log ? price : 0, System.currentTimeMillis(),
+                log ? 1 : 0);
     }
 
     /** The latest purchases, newest first, of one player or (null) of everyone. */
     public CompletableFuture<List<Purchase>> recent(UUID player, int limit) {
-        String where = player == null ? "" : " WHERE player = ?";
+        String where = " WHERE logged = 1" + (player == null ? "" : " AND player = ?");
         Object[] params = player == null ? new Object[0] : new Object[]{player.toString()};
         return db.selectAsync("SELECT player, product, name, price, created_at FROM " + table + where
                 + " ORDER BY id DESC LIMIT " + Math.max(1, Math.min(200, limit)), rs -> new Purchase(
