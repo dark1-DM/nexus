@@ -45,6 +45,11 @@ public final class Ledgers implements LedgerService {
         if (legs == null || legs.isEmpty()) {
             return Result.failure("no legs");
         }
+        // A move between accounts must reach every wallet exactly as written: rounding each leg on its own would create
+        // or destroy money, and the caller's records would no longer match. Single deposits and charges may round.
+        if (legs.size() > 1 && legs.stream().anyMatch(leg -> !economy.holds(leg.amount()))) {
+            return Result.failure("the currency cannot hold one of these amounts exactly (see currency.decimals)");
+        }
         boolean claimed = false;
         if (key != null && once != null) {
             try {

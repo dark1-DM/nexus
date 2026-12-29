@@ -1,5 +1,6 @@
 package dev.nexus.alchemy.event;
 
+import dev.nexus.core.event.StationUseEvent;
 import dev.nexus.alchemy.AlchemyService;
 import dev.nexus.alchemy.Defs;
 import dev.nexus.alchemy.NexusAlchemy;
@@ -92,7 +93,7 @@ public final class AlchemyListener implements Listener {
             return;
         }
         e.setCancelled(true);
-        if (!p.hasPermission("nexusalchemy.use")) {
+        if (!p.hasPermission("nexusalchemy.use") || !new StationUseEvent(p, b).callEvent()) {
             return;
         }
         ItemStack hand = p.getInventory().getItemInMainHand();

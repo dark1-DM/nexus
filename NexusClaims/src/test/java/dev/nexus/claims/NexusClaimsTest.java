@@ -395,6 +395,25 @@ class NexusClaimsTest {
     }
 
     @Test
+    void stationsNeedContainerTrustEvenOnOpenBlocks() throws Exception {
+        PlayerMock alice = join("Alice");
+        PlayerMock bob = join("Bob");
+        moveTo(alice, 0, 0);
+        run(alice, "claim");
+        Block board = world.getBlockAt(5, 64, 5);
+        board.setType(Material.STONECUTTER); // anyone may click it, but not use a station on it
+        assertFalse(stationAllowed(bob, board));
+        assertTrue(stationAllowed(alice, board));
+        run(alice, "claim trust Bob container");
+        assertTrue(stationAllowed(bob, board));
+        assertTrue(stationAllowed(bob, block(5, 5)), "unclaimed land");
+    }
+
+    private boolean stationAllowed(PlayerMock p, Block b) {
+        return new dev.nexus.core.event.StationUseEvent(p, b).callEvent();
+    }
+
+    @Test
     void managersAndPublicFlags() throws Exception {
         PlayerMock alice = join("Alice");
         PlayerMock bob = join("Bob");

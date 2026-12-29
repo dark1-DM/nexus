@@ -4,6 +4,15 @@ All notable changes to Nexus are listed here, newest first. The format follows [
 
 This file is the summary. The per-stage notes with every detail, test result and known flaky test are in [documentation/CHANGELOG.md](documentation/CHANGELOG.md), and what was and was not tested for the candidate is in [documentation/RELEASE.md](documentation/RELEASE.md).
 
+## Unreleased
+
+### Fixed
+
+- NexusGraves: no grave is made when a later listener (a duel, a region plugin) keeps the inventory, so the items are no longer copied.
+- NexusAlchemy and NexusCooking: stations now need container permission in claims and regions, sneaking or not (new cancellable `StationUseEvent` in NexusCore).
+- With `currency.decimals` below 2, a move between accounts that the currency cannot hold exactly is refused, and taxes, fees and interest are rounded down to what it can hold.
+- NexusAntiExploit: the anvil check only flags what the anvil added, so custom gear can be repaired and renamed.
+
 ## [2.0.0] - unreleased (release candidate built 2026-12-14)
 
 76 modules: NexusCore, NexusMenus and 74 plugins, all versioned 2.0.0 (no `-SNAPSHOT`). NexusCore API version 10.

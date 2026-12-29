@@ -124,6 +124,22 @@ class NexusGravesTest {
     }
 
     @Test
+    void aLateKeepInventoryDecisionMakesNoGrave() {
+        PlayerMock p = join("Alex");
+        server.getPluginManager().registerEvents(new org.bukkit.event.Listener() {
+            @org.bukkit.event.EventHandler(priority = org.bukkit.event.EventPriority.HIGHEST)
+            public void keep(org.bukkit.event.entity.PlayerDeathEvent e) {
+                e.setKeepInventory(true);
+            }
+        }, plugin);
+        var event = new org.bukkit.event.entity.PlayerDeathEvent(p, org.bukkit.damage.DamageSource.builder(org.bukkit.damage.DamageType.GENERIC).build(), loot(), 12,
+                Component.text("died"), false);
+        server.getPluginManager().callEvent(event);
+        assertEquals(3, event.getDrops().size());
+        assertEquals(0, plugin.service().count(p.getUniqueId()));
+    }
+
+    @Test
     void takeHandsOutOnceAndRemovesTheGrave() throws Exception {
         PlayerMock p = join("Alex");
         Grave g = make(p);

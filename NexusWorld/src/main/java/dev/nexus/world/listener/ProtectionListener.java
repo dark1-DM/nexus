@@ -1,5 +1,6 @@
 package dev.nexus.world.listener;
 
+import dev.nexus.core.event.StationUseEvent;
 import dev.nexus.world.NexusWorld;
 import dev.nexus.world.region.RegionFlag;
 import dev.nexus.world.region.RegionManager;
@@ -226,6 +227,13 @@ public final class ProtectionListener implements Listener {
                 e.setUseItemInHand(org.bukkit.event.Event.Result.DENY);
                 e.setCancelled(true);
             }
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onStationUse(StationUseEvent e) {
+        if (denied(e.player(), e.block().getLocation(), RegionFlag.CONTAINERS)) {
+            e.setCancelled(true);
         }
     }
 
