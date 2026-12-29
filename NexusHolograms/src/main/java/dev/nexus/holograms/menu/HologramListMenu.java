@@ -1,5 +1,6 @@
 package dev.nexus.holograms.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.item.ItemBuilder;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.holograms.Hologram;
@@ -54,14 +55,14 @@ public final class HologramListMenu extends PaginatedMenu {
             var item = ItemBuilder.of(h.enabled() ? Material.NAME_TAG : Material.BARRIER)
                     .name(template.text("entry-item.name", "<white><name>"), ph)
                     .lore(template.lines("entry-item.lore"), ph).build();
-            out.add(MenuItem.of(item, c -> {
+            out.add(MenuItem.of(item, MenuItem.clicksIf(h.location().isWorldLoaded(), c -> {
                 if (c.isShift() && h.location().isWorldLoaded()) {
                     c.player().closeInventory();
                     c.player().teleportAsync(h.location().toLocation());
                 } else {
                     new HologramEditorMenu(plugin, h.name()).parent(this).open(c.player());
                 }
-            }));
+            }, ClickType.SHIFT_LEFT)));
         }
         if (out.isEmpty()) {
             out.add(MenuItem.display(template.item("empty-item", null)));

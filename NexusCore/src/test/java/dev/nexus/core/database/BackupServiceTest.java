@@ -7,12 +7,16 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import java.io.File;
+import java.io.StringWriter;
+import java.lang.reflect.Proxy;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.Statement;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
+import java.util.function.BiFunction;
 import java.util.logging.Logger;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -105,6 +109,69 @@ class BackupServiceTest {
         assertEquals(List.of("nexus-mysql-20261204-120000-pre-import.sql.gz", "nexus-mysql-20261203-090000-manual.sql.gz",
                         "nexus-sqlite-20261202-100000-manual.db", "nexus-sqlite-20261201-100000-manual.db"),
                 backups.list().stream().map(File::getName).toList());
+    }
+
+    /**
+     * Runs without a MySQL server: checks how the dump drives the connection. {@code MysqlIntegrationTest} checks the
+     * result against a real one.
+     */
+    @Test
+    void mysqlDumpReadsEveryTableInOneStreamingSnapshot() throws Exception {
+        List<String> calls = new ArrayList<>();
+        backups.dumpMysql(recordingConnection(calls), new StringWriter());
+        assertEquals(List.of("autoCommit false", "isolation " + Connection.TRANSACTION_REPEATABLE_READ,
+                        "START TRANSACTION WITH CONSISTENT SNAPSHOT",
+                        "SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name",
+                        "SHOW CREATE TABLE `t_a`", "fetchSize " + Integer.MIN_VALUE, "SELECT * FROM `t_a`",
+                        "SHOW CREATE TABLE `t_b`", "fetchSize " + Integer.MIN_VALUE, "SELECT * FROM `t_b`",
+                        "rollback", "isolation " + Connection.TRANSACTION_READ_COMMITTED, "autoCommit true"),
+                calls);
+    }
+
+    /** A connection that records what is asked of it; the table list is t_a and t_b, every table is empty. */
+    private static Connection recordingConnection(List<String> calls) {
+        return fake(Connection.class, (method, args) -> switch (method) {
+            case "getAutoCommit" -> true;
+            case "getTransactionIsolation" -> Connection.TRANSACTION_READ_COMMITTED;
+            case "setAutoCommit" -> record(calls, "autoCommit " + args[0]);
+            case "setTransactionIsolation" -> record(calls, "isolation " + args[0]);
+            case "rollback", "commit" -> record(calls, method);
+            case "createStatement" -> fake(Statement.class, (m, a) -> switch (m) {
+                case "setFetchSize" -> record(calls, "fetchSize " + a[0]);
+                case "execute" -> {
+                    record(calls, (String) a[0]);
+                    yield false;
+                }
+                case "executeQuery" -> {
+                    String sql = (String) a[0];
+                    record(calls, sql);
+                    yield rows(sql.startsWith("SELECT name") ? List.of("t_a", "t_b")
+                            : sql.startsWith("SHOW") ? List.of("CREATE TABLE x (id INT)") : List.of());
+                }
+                default -> null;
+            });
+            default -> null;
+        });
+    }
+
+    private static Object record(List<String> calls, String call) {
+        calls.add(call);
+        return null;
+    }
+
+    private static ResultSet rows(List<String> values) {
+        int[] at = {-1};
+        return fake(ResultSet.class, (m, a) -> switch (m) {
+            case "next" -> ++at[0] < values.size();
+            case "getString" -> values.get(at[0]);
+            case "getMetaData" -> fake(java.sql.ResultSetMetaData.class, (mm, aa) -> 1);
+            default -> null;
+        });
+    }
+
+    private static <T> T fake(Class<T> type, BiFunction<String, Object[], Object> answer) {
+        return type.cast(Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{type},
+                (proxy, method, args) -> answer.apply(method.getName(), args)));
     }
 
     @Test

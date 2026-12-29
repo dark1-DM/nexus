@@ -1,5 +1,6 @@
 package dev.nexus.warps.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.item.ItemBuilder;
 import dev.nexus.menus.MenuClick;
 import dev.nexus.menus.MenuItem;
@@ -78,7 +79,7 @@ public final class WarpsMenu extends PaginatedMenu {
             Placeholders ph = plugin.warps().placeholders(warp)
                     .parsed("click_hint", plugin.messages().file().getString(manage ? "hint.manage" : "hint.teleport", ""));
             ItemStack stack = ItemBuilder.retype(template.item(path, ph), warp.icon());
-            out.add(MenuItem.of(stack, click -> onWarpClick(click, warp.name())));
+            out.add(MenuItem.of(stack, MenuItem.clicksIf(!manage, click -> onWarpClick(click, warp.name()), ClickType.SHIFT_LEFT)));
         }
         return out;
     }

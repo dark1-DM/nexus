@@ -1,5 +1,6 @@
 package dev.nexus.dungeons.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.item.ItemBuilder;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.dungeons.DungeonDefinition;
@@ -52,14 +53,14 @@ public final class DungeonListMenu extends PaginatedMenu {
             }
             Placeholders ph = Placeholders.create().parsed("display", d.display()).add("description", d.description()).add("party", d.minParty() + "-" + d.maxParty())
                     .add("keys", keys).add("cost", d.keys()).parsed("status", status);
-            out.add(MenuItem.of(ItemBuilder.retype(template.item("dungeon-item", ph), d.icon()), c -> {
+            out.add(MenuItem.of(ItemBuilder.retype(template.item("dungeon-item", ph), d.icon()), MenuItem.clicks(c -> {
                 if (c.isRight()) {
                     var def = d.difficulty(d.defaultDifficulty());
                     RecordsMenu.open(plugin, c.player(), d, def, this);
                 } else {
                     DifficultyMenu.open(plugin, c.player(), d, this);
                 }
-            }));
+            }, ClickType.RIGHT)));
         }
         return out;
     }

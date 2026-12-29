@@ -1,5 +1,7 @@
 package dev.nexus.shop.menu;
 
+import dev.nexus.menus.MenuItem;
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.menus.ConfirmMenu;
 import dev.nexus.core.item.ItemBuilder;
 import dev.nexus.menus.Menu;
@@ -63,7 +65,7 @@ public final class ItemEditorMenu extends Menu {
         Map<String, Consumer<MenuClick>> actions = Map.of(
                 "set-buy", c -> askPrice(c.player(), true),
                 "set-sell", c -> askPrice(c.player(), false),
-                "unit", c -> changeUnit(c),
+                "unit", MenuItem.clicks(c -> changeUnit(c), ClickType.RIGHT, ClickType.SHIFT_LEFT, ClickType.SHIFT_RIGHT),
                 "set-stock", c -> askStock(c.player(), "amount"),
                 "set-player-limit", c -> askStock(c.player(), "per-player"),
                 "set-player-sell-limit", c -> askStock(c.player(), "per-player-sell"),

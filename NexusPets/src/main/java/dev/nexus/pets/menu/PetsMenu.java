@@ -62,7 +62,7 @@ public final class PetsMenu extends PaginatedMenu {
         for (PetData pet : s.sortedByLevel(viewer.getUniqueId())) {
             PetSpecies sp = s.catalog().get(pet.species);
             var stack = ItemBuilder.retype(template.item("pet-item", describe(plugin, pet)), sp == null ? org.bukkit.Material.BONE : sp.icon());
-            out.add(MenuItem.of(stack, c -> {
+            out.add(MenuItem.of(stack, MenuItem.clicks(c -> {
                 if (c.type() == ClickType.RIGHT) {
                     new PetMenu(plugin, pet).parent(this).open(c.player());
                     return;
@@ -77,7 +77,7 @@ public final class PetsMenu extends PaginatedMenu {
                     }
                 }
                 refresh();
-            }));
+            }, ClickType.RIGHT)));
         }
         return out;
     }

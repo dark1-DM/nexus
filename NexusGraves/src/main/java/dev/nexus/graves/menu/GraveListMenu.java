@@ -1,5 +1,6 @@
 package dev.nexus.graves.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.graves.Grave;
 import dev.nexus.graves.GraveService;
@@ -48,7 +49,7 @@ public final class GraveListMenu extends PaginatedMenu {
                     .add("left", plugin.nexus().time().formatMillis(Math.max(0, g.expiresAt() - service.now())))
                     .add("state", plugin.messages().text(open ? "state.public" : "state.owner", open ? "open to everyone" : "owner only", null))
                     .add("stacks", g.items().size());
-            out.add(MenuItem.of(template.item("grave-item", ph), click -> {
+            out.add(MenuItem.of(template.item("grave-item", ph), MenuItem.clicks(click -> {
                 Player p = click.player();
                 if (click.isRight()) {
                     track(p, g);
@@ -62,7 +63,7 @@ public final class GraveListMenu extends PaginatedMenu {
                     return;
                 }
                 new GraveMenu(plugin, g, this).open(p);
-            }));
+            }, ClickType.RIGHT)));
         }
         if (out.isEmpty()) {
             out.add(MenuItem.display(template.item("empty-item", null)));

@@ -1,5 +1,6 @@
 package dev.nexus.party.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.menus.MenuClick;
 import dev.nexus.menus.MenuItem;
@@ -49,7 +50,7 @@ public final class InvitesMenu extends PaginatedMenu {
                     .map(dev.nexus.party.Party::name).findFirst().orElse("?");
             Placeholders ph = Placeholders.create().add("player", invite.fromName()).add("party", partyName)
                     .add("seconds", Math.max(0, (invite.expiresAt() - now) / 1000));
-            out.add(MenuItem.of(template.item("invite-item", ph), click -> {
+            out.add(MenuItem.of(template.item("invite-item", ph), MenuItem.clicks(click -> {
                 Player p = click.player();
                 if (click.isRight() || click.isShift()) {
                     PartyMenus.report(plugin, p, plugin.parties().deny(p, invite.fromName()));
@@ -63,7 +64,7 @@ public final class InvitesMenu extends PaginatedMenu {
                         refresh();
                     }
                 }
-            }));
+            }, ClickType.RIGHT)));
         }
         return out;
     }

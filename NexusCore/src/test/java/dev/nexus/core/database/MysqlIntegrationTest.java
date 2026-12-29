@@ -126,6 +126,52 @@ class MysqlIntegrationTest {
                 rs -> rs.getString(1)).orElseThrow());
     }
 
+    /** A move between two tables while the dump runs must not show up half in the file. */
+    @Test
+    void mysqlDumpIsOnePointInTime() throws Exception {
+        mysql.run(c -> {
+            try (Statement st = c.createStatement()) {
+                for (String table : List.of("it_bank", "it_wallet")) {
+                    st.execute("CREATE TABLE " + table + " (id INT PRIMARY KEY, amount INT NOT NULL)");
+                }
+                st.execute("INSERT INTO it_bank VALUES (1, 0)");
+                st.execute("INSERT INTO it_wallet VALUES (1, 100)");
+            }
+        });
+        boolean[] moved = {false};
+        java.io.StringWriter sql = new java.io.StringWriter() {
+            @Override
+            public void write(String s) {
+                super.write(s);
+                // it_bank is being read; move the money before the dump reaches it_wallet
+                if (!moved[0] && s.startsWith("INSERT INTO `it_bank`")) {
+                    moved[0] = true;
+                    try {
+                        mysql.transaction(c -> {
+                            try (Statement st = c.createStatement()) {
+                                st.executeUpdate("UPDATE it_wallet SET amount = 0");
+                                st.executeUpdate("UPDATE it_bank SET amount = 100");
+                            }
+                            return null;
+                        });
+                    } catch (java.sql.SQLException e) {
+                        throw new IllegalStateException(e);
+                    }
+                }
+            }
+        };
+        mysql.run(c -> {
+            try {
+                backups.dumpMysql(c, sql);
+            } catch (java.io.IOException e) {
+                throw new java.io.UncheckedIOException(e);
+            }
+        });
+        assertTrue(moved[0]);
+        assertTrue(sql.toString().contains("INSERT INTO `it_bank` VALUES\n(1, 0);"), sql.toString());
+        assertTrue(sql.toString().contains("INSERT INTO `it_wallet` VALUES\n(1, 100);"), sql.toString());
+    }
+
     @Test
     void importsASqliteDatabase() throws Exception {
         DatabaseSettings lite = new DatabaseSettings(DatabaseType.SQLITE, "it_", "old.db", "", 0, "", "", "", "", 1, 5000, 60000);

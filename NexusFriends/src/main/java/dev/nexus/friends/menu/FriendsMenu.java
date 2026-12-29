@@ -1,5 +1,6 @@
 package dev.nexus.friends.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.friends.Entry;
 import dev.nexus.friends.NexusFriends;
@@ -79,7 +80,7 @@ public final class FriendsMenu extends PaginatedMenu {
             boolean online = plugin.getServer().getPlayer(e.id()) != null;
             Placeholders ph = Placeholders.create().add("player", e.name()).add("date", fmt.format(new java.util.Date(e.at())))
                     .add("status", online ? "online" : "offline");
-            out.add(MenuItem.of(template.item(mode == Mode.FRIENDS && online ? "online-item" : "entry-item", ph), click -> {
+            out.add(MenuItem.of(template.item(mode == Mode.FRIENDS && online ? "online-item" : "entry-item", ph), MenuItem.clicksIf(mode != Mode.BLOCKS, click -> {
                 Player p = click.player();
                 var service = plugin.service();
                 switch (mode) {
@@ -97,7 +98,7 @@ public final class FriendsMenu extends PaginatedMenu {
                     }
                     case BLOCKS -> service.unblock(p.getUniqueId(), e.id()).thenRun(() -> reopen(p));
                 }
-            }));
+            }, ClickType.RIGHT)));
         }
         if (out.isEmpty() && isLoaded) {
             out.add(MenuItem.display(template.item("empty-item", null)));

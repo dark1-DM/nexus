@@ -1,5 +1,7 @@
 package dev.nexus.holograms.menu;
 
+import dev.nexus.menus.MenuItem;
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.item.ItemBuilder;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.holograms.Hologram;
@@ -131,7 +133,7 @@ public final class HologramEditorMenu extends Menu {
             var item = ItemBuilder.of(line.type() == Line.Type.TEXT ? Material.PAPER : Material.ITEM_FRAME)
                     .name(template.text("line-item.name", "<white>Line <n>"), lp)
                     .lore(template.lines("line-item.lore"), lp).build();
-            set(slots.get(i), item, c -> {
+            set(slots.get(i), item, MenuItem.clicks(c -> {
                 if (c.isShift()) {
                     svc().swapLines(name, index, c.isRight() ? index + 1 : index - 1);
                 } else if (c.isRight()) {
@@ -143,7 +145,7 @@ public final class HologramEditorMenu extends Menu {
                     return;
                 }
                 refresh();
-            });
+            }, ClickType.RIGHT, ClickType.SHIFT_LEFT, ClickType.SHIFT_RIGHT));
         }
     }
 }

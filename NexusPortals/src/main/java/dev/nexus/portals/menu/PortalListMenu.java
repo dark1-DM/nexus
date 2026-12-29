@@ -1,5 +1,6 @@
 package dev.nexus.portals.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.item.ItemBuilder;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.menus.MenuItem;
@@ -47,7 +48,7 @@ public final class PortalListMenu extends PaginatedMenu {
             Placeholders ph = PortalCommands.info(p);
             var item = ItemBuilder.of(p.enabled() ? Material.ENDER_EYE : Material.ENDER_PEARL)
                     .name(template.text("entry-item.name", "<white><name>"), ph).lore(template.lines("entry-item.lore"), ph).build();
-            out.add(MenuItem.of(item, c -> {
+            out.add(MenuItem.of(item, MenuItem.clicks(c -> {
                 if (c.isShift()) {
                     var w = plugin.getServer().getWorld(p.world());
                     if (w != null) {
@@ -57,7 +58,7 @@ public final class PortalListMenu extends PaginatedMenu {
                 } else {
                     new PortalEditorMenu(plugin, p.name()).parent(this).open(c.player());
                 }
-            }));
+            }, ClickType.SHIFT_LEFT)));
         }
         if (out.isEmpty()) {
             out.add(MenuItem.display(template.item("empty-item", null)));

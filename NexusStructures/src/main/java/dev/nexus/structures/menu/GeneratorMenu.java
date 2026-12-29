@@ -1,5 +1,7 @@
 package dev.nexus.structures.menu;
 
+import dev.nexus.menus.MenuItem;
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.item.ItemBuilder;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.menus.Menu;
@@ -89,11 +91,11 @@ public final class GeneratorMenu extends Menu {
         ph.parsed("problem", problem);
 
         Map<String, Consumer<MenuClick>> actions = new HashMap<>();
-        actions.put("type", c -> {
+        actions.put("type", MenuItem.clicks(c -> {
             int at = Math.max(0, all.indexOf(generator));
             select(all.get((at + (c.isRight() ? all.size() - 1 : 1)) % all.size()));
             refresh();
-        });
+        }, ClickType.RIGHT));
         actions.put("rotate", c -> {
             rotation = (rotation + 90) % 360;
             refresh();
@@ -127,11 +129,11 @@ public final class GeneratorMenu extends Menu {
             Placeholders row = Placeholders.create().addAll(ph).parsed("label", spec.label()).add("value", values.get(spec.key()))
                     .add("range", spec.isNumber() ? spec.min() + " to " + spec.max() : String.join(", ", spec.choices()));
             Material icon = spec.icon().isItem() ? spec.icon() : Material.PAPER;
-            set(slots.get(i), ItemBuilder.retype(template.item(spec.isNumber() ? "number-item" : "choice-item", row), icon), c -> {
+            set(slots.get(i), ItemBuilder.retype(template.item(spec.isNumber() ? "number-item" : "choice-item", row), icon), MenuItem.clicks(c -> {
                 int steps = c.isShift() ? 5 : 1;
                 values.put(spec.key(), spec.shifted(values.get(spec.key()), c.isRight() ? -steps : steps));
                 refresh();
-            });
+            }, ClickType.RIGHT, ClickType.SHIFT_LEFT, ClickType.SHIFT_RIGHT));
         }
         for (int slot : template.slots('i')) {
             set(slot, ItemBuilder.retype(template.item(design == null ? "problem-item" : "info-item", ph), generator.icon()), null);

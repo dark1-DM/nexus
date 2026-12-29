@@ -1,5 +1,6 @@
 package dev.nexus.magic.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.item.ItemBuilder;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.magic.MagicService;
@@ -50,7 +51,7 @@ public final class SpellBookMenu extends PaginatedMenu {
                     .add("cost", svc.costOf(viewer.getUniqueId(), spell)).add("cooldown", spell.cooldownSeconds()).add("level", level)
                     .add("casts", svc.castsOf(viewer.getUniqueId(), spell.id()));
             var stack = ItemBuilder.retype(template.item("entry-item", ph), spell.icon());
-            out.add(MenuItem.of(stack, click -> {
+            out.add(MenuItem.of(stack, MenuItem.clicks(click -> {
                 if (click.isRight()) {
                     if (svc.bind(click.player(), svc.selected(click.player().getUniqueId()), spell.id())) {
                         plugin.messages().send(click.player(), "bound", Placeholders.create().add("slot", svc.selected(click.player().getUniqueId()) + 1).parsed("spell", spell.name()));
@@ -59,7 +60,7 @@ public final class SpellBookMenu extends PaginatedMenu {
                     click.player().closeInventory();
                     plugin.listener().report(click.player(), svc.cast(click.player(), spell.id()));
                 }
-            }));
+            }, ClickType.RIGHT)));
         }
         return out;
     }
