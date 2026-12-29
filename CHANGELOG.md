@@ -12,6 +12,8 @@ This file is the summary. The per-stage notes with every detail, test result and
 - NexusAlchemy and NexusCooking: stations now need container permission in claims and regions, sneaking or not (new cancellable `StationUseEvent` in NexusCore).
 - With `currency.decimals` below 2, a move between accounts that the currency cannot hold exactly is refused, and taxes, fees and interest are rounded down to what it can hold.
 - NexusAntiExploit: the anvil check only flags what the anvil added, so custom gear can be repaired and renamed.
+- NexusMenus: a menu left open after its permission is taken away no longer accepts clicks; it closes.
+- Bedrock forms: buttons that also do something on right or shift click now ask which is meant (texts under `bedrock.click-buttons`). NexusEvents and NexusClaims menus are not covered yet.
 
 ## [2.0.0] - unreleased (release candidate built 2026-12-14)
 
