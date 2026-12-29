@@ -366,6 +366,17 @@ class NexusBusinessesTest {
         assertNotNull(svc.byName("Corner Shop"));
     }
 
+    @Test
+    void nothingCanBeFoundedBeforeTheBusinessesAreLoaded() {
+        PlayerMock ann = join("Ann", 5000);
+        server.getPluginManager().disablePlugin(plugin);
+        plugin = MockBukkit.load(NexusBusinesses.class);
+        svc = plugin.service();
+        var s = svc.settings();
+        svc.update(new BusinessSettings(0, s.maxEmployees(), s.payrollPeriodMillis(), s.maxSalaryCents(), s.minName(), s.maxName(), s.inviteMillis(), s.requireAtomic()));
+        assertEquals(Result.LOADING, result(svc.create(ann, "Too Soon")), "a free founding must wait too");
+    }
+
     // ------------------------------------------------------------------ menus
 
     private String title(PlayerMock p) {
