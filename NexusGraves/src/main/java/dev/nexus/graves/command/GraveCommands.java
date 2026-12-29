@@ -62,7 +62,7 @@ public final class GraveCommands {
             }
             Location at = g.get().location(plugin.getServer().getWorld(g.get().worldName()));
             boolean near = at.getWorld() != null && at.getWorld().equals(p.getWorld()) && p.getLocation().distance(at) <= service.settings().openDistance();
-            if (!near && !p.hasPermission("nexusgraves.admin")) {
+            if (!near && !p.hasPermission("nexusgraves.admin.others")) {
                 msg.send(p, "error.too-far", Placeholders.of("distance", (int) service.settings().openDistance()));
                 return;
             }
@@ -72,11 +72,11 @@ public final class GraveCommands {
             }
             new GraveMenu(plugin, g.get(), null).open(p);
         }).completes((s, args) -> args.length == 1 && s instanceof Player p ? refs(service, p) : List.of()));
-        cmd.addSub(SubCommand.of("view").permission("nexusgraves.admin").playerOnly().minArgs(1).executes(ctx ->
+        cmd.addSub(SubCommand.of("view").permission("nexusgraves.admin.view").playerOnly().minArgs(1).executes(ctx ->
                 PlayerArgs.resolve(plugin, plugin.nexus(), ctx.sender(), ctx.arg(0), (uuid, name) -> {
                     plugin.getServer().getScheduler().runTask(plugin, () -> new GraveListMenu(plugin, uuid).open(ctx.player()));
                 })).completes((s, args) -> args.length == 1 ? PlayerArgs.online(plugin, args[0]) : List.of()));
-        cmd.addSub(SubCommand.of("remove").permission("nexusgraves.admin").minArgs(1).executes(ctx -> {
+        cmd.addSub(SubCommand.of("remove").permission("nexusgraves.admin.remove").minArgs(1).executes(ctx -> {
             Optional<Grave> g = service.byRef(ctx.arg(0));
             if (g.isEmpty()) {
                 msg.send(ctx.sender(), "error.none");
@@ -85,7 +85,7 @@ public final class GraveCommands {
             service.close(g.get(), true);
             msg.send(ctx.sender(), "info.removed", Placeholders.of("ref", ctx.arg(0)));
         }));
-        cmd.addSub(SubCommand.of("reload").permission("nexusgraves.admin").executes(ctx -> {
+        cmd.addSub(SubCommand.of("reload").permission("nexusgraves.admin.reload").executes(ctx -> {
             plugin.reload();
             msg.send(ctx.sender(), "info.reloaded");
         }));
@@ -100,7 +100,7 @@ public final class GraveCommands {
     private static Optional<Grave> pick(GraveService service, Player p, String ref) {
         if (ref != null) {
             Optional<Grave> g = service.byRef(ref);
-            if (g.isPresent() && (g.get().owner().equals(p.getUniqueId()) || p.hasPermission("nexusgraves.admin"))) {
+            if (g.isPresent() && (g.get().owner().equals(p.getUniqueId()) || p.hasPermission("nexusgraves.admin.others"))) {
                 return g;
             }
             return Optional.empty();

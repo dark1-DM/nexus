@@ -19,6 +19,8 @@ Bosses with phases, telegraphed abilities, a damage ranking that resists leechin
 ## Permissions
 `nexusbosses.use` (default true), `nexusbosses.spawn` (op), `nexusbosses.admin` (op).
 
+`nexusbosses.admin` includes these, which can also be given one by one (all op): `.kill` (Remove a running boss), `.bypass` (Take part in boss fights while in creative), `.reload` (reload).
+
 ## API
 `BossService`: `spawn(id, location)`, `spawn(id, location, instanceKey, healthScale, damageScale)`, `fight(key)`, `schedule(id, minutes)`, `cancel(key, respawnMinutes)`. Events: `BossSpawnedEvent`, `BossKilledEvent` (fired once, at the moment of death, with the final ranking). Placeholders: `%nexus_bosses_alive%`, `%nexus_bosses_alive_<id>%`.
 

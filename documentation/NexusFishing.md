@@ -17,5 +17,7 @@ Catch tables with rarity, size and weight, bait, hotspots, records, a collection
 ## Permissions
 `nexusfishing.use` (default true), `nexusfishing.admin` (op).
 
+`nexusfishing.admin` includes these, which can also be given one by one (all op): `.tournament` (Start and stop fishing tournaments), `.give` (Give fishing items), `.reload` (reload).
+
 ## Not built
 Rod upgrades through NexusForge, selling through the Shop price service (Fishing has its own sell command), visual effects on the bobber.

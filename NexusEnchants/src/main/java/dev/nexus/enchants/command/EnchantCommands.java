@@ -57,7 +57,7 @@ public final class EnchantCommands {
                     .add("targets", def.targets().isEmpty() ? "any" : String.join(", ", def.targets()).toLowerCase(Locale.ROOT))
                     .add("conflicts", def.conflicts().isEmpty() ? "none" : String.join(", ", def.conflicts())));
         }).completes((s, a) -> a.length == 1 ? ids(plugin, a[0]) : List.of()));
-        cmd.addSub(SubCommand.of("give").permission("nexusenchants.admin").minArgs(2).executes(ctx -> {
+        cmd.addSub(SubCommand.of("give").permission("nexusenchants.admin.give").minArgs(2).executes(ctx -> {
             Player target = ctx.onlinePlayerArg(0).orElse(null);
             if (target == null) {
                 ctx.reply("error.no-player", Placeholders.of("player", ctx.arg(0)));
@@ -85,7 +85,7 @@ public final class EnchantCommands {
             ctx.reply(service.remove(held, ctx.arg(0)) ? "done.removed" : "error.not-on-item", Placeholders.of("id", ctx.arg(0)));
         }).completes((s, a) -> a.length == 1 && s instanceof Player p
                 ? new ArrayList<>(service.enchantsOf(p.getInventory().getItemInMainHand()).keySet()) : List.of()));
-        cmd.addSub(SubCommand.of("reload").permission("nexusenchants.admin").executes(ctx -> {
+        cmd.addSub(SubCommand.of("reload").permission("nexusenchants.admin.reload").executes(ctx -> {
             plugin.reload();
             ctx.reply("reloaded");
         }));
@@ -102,7 +102,7 @@ public final class EnchantCommands {
         }
         ItemStack held = p.getInventory().getItemInMainHand();
         int level = ctx.intArg(1, 1, def.maxLevel()).orElse(1);
-        boolean force = p.hasPermission("nexusenchants.admin");
+        boolean force = p.hasPermission("nexusenchants.admin.bypass");
         EnchantService.Result r = service.apply(held, def.id(), level, force);
         if (r == EnchantService.Result.OK) {
             p.getInventory().setItemInMainHand(held);

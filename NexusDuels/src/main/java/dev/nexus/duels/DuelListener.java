@@ -104,7 +104,7 @@ public final class DuelListener implements Listener {
         if (label.contains(":")) {
             label = label.substring(label.indexOf(':') + 1);
         }
-        if (label.equals("duel") || label.equals("duels") || e.getPlayer().hasPermission("nexusduels.admin")) {
+        if (label.equals("duel") || label.equals("duels") || e.getPlayer().hasPermission("nexusduels.admin.bypass")) {
             return;
         }
         var blocked = service.settings().blockedCommands();

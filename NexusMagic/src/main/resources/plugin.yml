@@ -20,3 +20,16 @@ permissions:
   nexusmagic.admin:
     description: Hand out books and scrolls, make players forget spells, set mana, reload.
     default: op
+    children:
+      nexusmagic.admin.give: true
+      nexusmagic.admin.players: true
+      nexusmagic.admin.reload: true
+  nexusmagic.admin.give:
+    description: "Give spells and wands."
+    default: op
+  nexusmagic.admin.players:
+    description: "Make players forget spells and set mana."
+    default: op
+  nexusmagic.admin.reload:
+    description: "Reload the config files."
+    default: op

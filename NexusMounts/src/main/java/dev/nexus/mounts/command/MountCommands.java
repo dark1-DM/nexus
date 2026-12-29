@@ -83,7 +83,7 @@ public final class MountCommands {
         }));
         cmd.addSub(SubCommand.of("trust").playerOnly().minArgs(1).executes(ctx -> trust(ctx, s, true)));
         cmd.addSub(SubCommand.of("untrust").playerOnly().minArgs(1).executes(ctx -> trust(ctx, s, false)));
-        cmd.addSub(SubCommand.of("give").permission("nexusmounts.admin").minArgs(2).executes(ctx -> {
+        cmd.addSub(SubCommand.of("give").permission("nexusmounts.admin.give").minArgs(2).executes(ctx -> {
             Player target = ctx.onlinePlayerArg(0).orElse(null);
             if (target == null) {
                 ctx.coreMessages().send(ctx.sender(), "general.player-not-online", Placeholders.of("player", ctx.arg(0)));
@@ -91,7 +91,7 @@ public final class MountCommands {
             }
             s.give(target, ctx.arg(1).toLowerCase(Locale.ROOT), 0, 0, 0).thenAccept(r -> ctx.reply("give." + r.name().toLowerCase(), Placeholders.of("player", target.getName())));
         }).completes((sender, a) -> a.length == 2 ? List.copyOf(s.kinds().keySet()) : List.of()));
-        cmd.addSub(SubCommand.of("reload").permission("nexusmounts.admin").executes(ctx -> {
+        cmd.addSub(SubCommand.of("reload").permission("nexusmounts.admin.reload").executes(ctx -> {
             plugin.reload();
             ctx.reply("reloaded");
         }));

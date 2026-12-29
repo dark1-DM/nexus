@@ -14,3 +14,16 @@ permissions:
   nexusvotes.admin:
     description: Send test votes, read the queue, reload.
     default: op
+    children:
+      nexusvotes.admin.test: true
+      nexusvotes.admin.queue: true
+      nexusvotes.admin.reload: true
+  nexusvotes.admin.test:
+    description: "Send a test vote."
+    default: op
+  nexusvotes.admin.queue:
+    description: "See how many rewards are waiting."
+    default: op
+  nexusvotes.admin.reload:
+    description: "Reload the config files."
+    default: op

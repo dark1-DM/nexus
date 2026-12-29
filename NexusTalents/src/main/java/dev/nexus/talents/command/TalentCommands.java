@@ -50,10 +50,10 @@ public final class TalentCommands {
                         : args.length == 2 ? service.tree(args[0]).map(t -> t.nodes().stream().map(Tree.Node::id).toList()).orElse(List.of()) : List.of()));
         cmd.addSub(SubCommand.of("respec").playerOnly().executes(ctx -> {
             String tree = ctx.size() > 0 ? ctx.arg(0) : null;
-            service.respec(ctx.player(), tree, ctx.player().hasPermission("nexustalents.admin")).thenAccept(r -> plugin.getServer().getScheduler().runTask(plugin, () ->
+            service.respec(ctx.player(), tree, ctx.player().hasPermission("nexustalents.admin.bypass")).thenAccept(r -> plugin.getServer().getScheduler().runTask(plugin, () ->
                     msg.send(ctx.player(), "respec." + r.name().toLowerCase(Locale.ROOT).replace('_', '-'), Placeholders.of("tree", tree == null ? "all" : tree))));
         }).completes((s, args) -> args.length == 1 ? service.trees().stream().map(Tree::id).toList() : List.of()));
-        cmd.addSub(SubCommand.of("grant").permission("nexustalents.admin").minArgs(2).executes(ctx -> {
+        cmd.addSub(SubCommand.of("grant").permission("nexustalents.admin.players").minArgs(2).executes(ctx -> {
             var amount = ctx.intArg(1, -100000, 100000);
             if (amount.isEmpty()) {
                 msg.send(ctx.sender(), "error.number");
@@ -63,7 +63,7 @@ public final class TalentCommands {
             PlayerArgs.resolve(plugin, plugin.nexus(), ctx.sender(), ctx.arg(0), (uuid, name) -> service.grant(uuid, pool, amount.getAsInt()).thenAccept(now ->
                     plugin.getServer().getScheduler().runTask(plugin, () -> msg.send(ctx.sender(), "points.granted", Placeholders.of("player", name, "pool", pool, "points", now)))));
         }).completes((s, args) -> args.length == 1 ? PlayerArgs.online(plugin, args[0]) : List.of()));
-        cmd.addSub(SubCommand.of("reset").permission("nexustalents.admin").minArgs(1).executes(ctx -> {
+        cmd.addSub(SubCommand.of("reset").permission("nexustalents.admin.players").minArgs(1).executes(ctx -> {
             Player target = plugin.getServer().getPlayerExact(ctx.arg(0));
             if (target == null) {
                 msg.send(ctx.sender(), "error.offline");
@@ -72,7 +72,7 @@ public final class TalentCommands {
             service.respec(target, ctx.size() > 1 ? ctx.arg(1) : null, true).thenAccept(r -> plugin.getServer().getScheduler().runTask(plugin, () ->
                     msg.send(ctx.sender(), "points.reset", Placeholders.of("player", target.getName(), "result", r.name().toLowerCase(Locale.ROOT)))));
         }).completes((s, args) -> args.length == 1 ? PlayerArgs.online(plugin, args[0]) : List.of()));
-        cmd.addSub(SubCommand.of("reload").permission("nexustalents.admin").executes(ctx -> {
+        cmd.addSub(SubCommand.of("reload").permission("nexustalents.admin.reload").executes(ctx -> {
             plugin.reload();
             msg.send(ctx.sender(), "info.reloaded");
         }));

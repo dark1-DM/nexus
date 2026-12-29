@@ -17,5 +17,7 @@ Mine areas that refill by timer or by how much was mined, with rich veins and pi
 ## Permissions
 `nexusmines.use` (default true), `nexusmines.admin` (op), `nexusmines.tier.1` to `.4` (default false).
 
+`nexusmines.admin` includes these, which can also be given one by one (all op): `.setup` (Create mines and set their corners and exit), `.reset` (Reset mines and start boosts), `.delete` (Delete mines), `.bypass` (Mine any tier and place blocks in mines), `.reload` (reload).
+
 ## Not built
 Double ore through NexusEvents (the `/mine boost` command does the job instead), tiers from NexusSkills levels, mines that follow NexusWorld region bounds.

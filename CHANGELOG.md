@@ -6,6 +6,11 @@ This file is the summary. The per-stage notes with every detail, test result and
 
 ## Unreleased
 
+### Changed
+
+- Admin permissions that covered several jobs are split (for example `nexusmines.admin.reset`); `<plugin>.admin` still grants all of them.
+- NexusPermissions: the shipped role templates give real permission sets. An existing `roles.yml` is kept as it is.
+
 ### Fixed
 
 - NexusGraves: no grave is made when a later listener (a duel, a region plugin) keeps the inventory, so the items are no longer copied.

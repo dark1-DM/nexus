@@ -53,7 +53,7 @@ public final class ForgeCommands {
             }
             report(plugin, ctx.player(), svc.salvage(ctx.player(), null));
         }));
-        cmd.addSub(SubCommand.of("gem").permission("nexusforge.admin").minArgs(2).executes(ctx -> {
+        cmd.addSub(SubCommand.of("gem").permission("nexusforge.admin.give").minArgs(2).executes(ctx -> {
             Player target = ctx.onlinePlayerArg(0).orElse(null);
             ForgeSettings.GemDef gem = svc.settings().gems().get(ctx.arg(1).toLowerCase(Locale.ROOT));
             if (target == null || gem == null) {
@@ -65,7 +65,7 @@ public final class ForgeCommands {
             target.getInventory().addItem(stack).values().forEach(r -> target.getWorld().dropItemNaturally(target.getLocation(), r));
             ctx.reply("done.gem", Placeholders.create().add("gem", gem.name()).add("player", target.getName()));
         }).completes((s, a) -> a.length == 1 ? PlayerArgs.online(plugin, a[0]) : a.length == 2 ? svc.settings().gems().keySet().stream().filter(g -> g.startsWith(a[1].toLowerCase(Locale.ROOT))).toList() : List.of()));
-        cmd.addSub(SubCommand.of("charm").permission("nexusforge.admin").minArgs(1).executes(ctx -> {
+        cmd.addSub(SubCommand.of("charm").permission("nexusforge.admin.give").minArgs(1).executes(ctx -> {
             Player target = ctx.onlinePlayerArg(0).orElse(null);
             if (target == null) {
                 ctx.reply("error.no-player", Placeholders.of("player", ctx.arg(0)));
@@ -76,7 +76,7 @@ public final class ForgeCommands {
             target.getInventory().addItem(stack).values().forEach(r -> target.getWorld().dropItemNaturally(target.getLocation(), r));
             ctx.reply("done.charm", Placeholders.of("player", target.getName()));
         }).completes((s, a) -> a.length == 1 ? PlayerArgs.online(plugin, a[0]) : List.of()));
-        cmd.addSub(SubCommand.of("log").permission("nexusforge.admin").minArgs(1).executes(ctx -> PlayerArgs.resolve(plugin, plugin.nexus(), ctx.sender(), ctx.arg(0), (uuid, name) ->
+        cmd.addSub(SubCommand.of("log").permission("nexusforge.admin.log").minArgs(1).executes(ctx -> PlayerArgs.resolve(plugin, plugin.nexus(), ctx.sender(), ctx.arg(0), (uuid, name) ->
                 svc.store().recent(uuid, 10).thenAccept(rows -> plugin.getServer().getScheduler().runTask(plugin, () -> {
                     if (rows.isEmpty()) {
                         msg.send(ctx.sender(), "log-empty", Placeholders.of("player", name));
@@ -86,7 +86,7 @@ public final class ForgeCommands {
                                 .add("from", r.from()).add("to", r.to()).add("outcome", r.outcome()).add("chance", String.format(Locale.ROOT, "%.0f", r.chance())));
                     }
                 })))).completes((s, a) -> a.length == 1 ? PlayerArgs.online(plugin, a[0]) : List.of()));
-        cmd.addSub(SubCommand.of("reload").permission("nexusforge.admin").executes(ctx -> {
+        cmd.addSub(SubCommand.of("reload").permission("nexusforge.admin.reload").executes(ctx -> {
             plugin.reload();
             ctx.reply("reloaded");
         }));

@@ -25,6 +25,8 @@ Players: `/dungeon` (menu), `create`, `ready`, `unready`, `cancel`, `leave`, `re
 ## Permissions
 `nexusdungeons.use` and `nexusdungeons.create` (default true), `nexusdungeons.admin` (op), `nexusdungeons.enter.<id>` (default true, registered for every dungeon; set it to false to restrict one).
 
+`nexusdungeons.admin` includes these, which can also be given one by one (all op): `.give` (Give dungeon keys and shards), `.runs` (List, visit and abort dungeon runs), `.check` (Check a dungeon definition), `.reload` (reload).
+
 ## API
 `DungeonService`: `create(player, dungeon, difficulty)`, `keys`, `grantKeys`, `runOf(player)`, `revive`, `abortRun`. Events: `DungeonStartedEvent`, `DungeonRoomClearedEvent`, `DungeonEndedEvent` (state `COMPLETED`, `FAILED` or `ABORTED`). Progress ids: `dungeon.clear`, `dungeon.clear.<id>`, `dungeon.clear.<id>.<difficulty>`. Placeholders: `%nexus_dungeons_runs%`, `%nexus_dungeons_in_run%`, `%nexus_dungeons_keys_<id>%`.
 

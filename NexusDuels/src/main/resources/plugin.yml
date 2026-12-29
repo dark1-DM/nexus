@@ -20,3 +20,16 @@ permissions:
   nexusduels.admin:
     description: Manage arenas, reload, and use any command inside a duel.
     default: op
+    children:
+      nexusduels.admin.arena: true
+      nexusduels.admin.bypass: true
+      nexusduels.admin.reload: true
+  nexusduels.admin.arena:
+    description: "Set up duel arenas."
+    default: op
+  nexusduels.admin.bypass:
+    description: "Run any command during a duel."
+    default: op
+  nexusduels.admin.reload:
+    description: "Reload the config files."
+    default: op

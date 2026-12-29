@@ -16,6 +16,8 @@ Talent trees where points buy ranks of nodes with prerequisites, and effects app
 ## Permissions
 `nexustalents.use` (default true), `nexustalents.respec` (default true), `nexustalents.bypass.respec` (op), `nexustalents.admin` (op).
 
+`nexustalents.admin` includes these, which can also be given one by one (all op): `.players` (Grant points and reset talent trees), `.bypass` (Respec without paying), `.reload` (reload).
+
 ## API
 `TalentService`: `registerTree`, `registerEffect`, `grant`, `points`, `rank`, `respec`. Event `TalentChangedEvent`. Placeholders `%nexus_talents_points%`, `%nexus_talents_points_<pool>%`. Capability `rpg.talents`.
 

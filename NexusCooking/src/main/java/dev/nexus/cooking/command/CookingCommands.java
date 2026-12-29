@@ -61,7 +61,7 @@ public final class CookingCommands {
                 ctx.reply("error");
             }
         }));
-        cmd.addSub(SubCommand.of("give").permission("nexuscooking.admin").minArgs(3).executes(ctx -> {
+        cmd.addSub(SubCommand.of("give").permission("nexuscooking.admin.give").minArgs(3).executes(ctx -> {
             Player target = ctx.onlinePlayerArg(0).orElse(null);
             if (target == null) {
                 ctx.coreMessages().send(ctx.sender(), "general.player-not-online", Placeholders.of("player", ctx.arg(0)));
@@ -104,7 +104,7 @@ public final class CookingCommands {
             }
             return List.of();
         }));
-        cmd.addSub(SubCommand.of("discover").permission("nexuscooking.admin").minArgs(2).executes(ctx -> {
+        cmd.addSub(SubCommand.of("discover").permission("nexuscooking.admin.players").minArgs(2).executes(ctx -> {
             Player target = ctx.onlinePlayerArg(0).orElse(null);
             if (target == null) {
                 ctx.coreMessages().send(ctx.sender(), "general.player-not-online", Placeholders.of("player", ctx.arg(0)));
@@ -123,7 +123,7 @@ public final class CookingCommands {
             }
             ctx.reply("discover", Placeholders.of("count", n));
         }));
-        cmd.addSub(SubCommand.of("reload").permission("nexuscooking.admin").executes(ctx -> {
+        cmd.addSub(SubCommand.of("reload").permission("nexuscooking.admin.reload").executes(ctx -> {
             plugin.reload();
             ctx.reply("reloaded");
         }));

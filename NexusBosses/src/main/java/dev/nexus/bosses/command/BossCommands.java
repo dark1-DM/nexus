@@ -100,9 +100,9 @@ public final class BossCommands {
             s.setSpawnPoint(def.get().id(), ctx.player().getLocation());
             ctx.reply("setspawn", Placeholders.create().parsed("boss", def.get().display()));
         }).completes((sender, a) -> a.length == 1 ? new ArrayList<>(s.definitions().keySet()) : List.of()));
-        cmd.addSub(SubCommand.of("kill").permission("nexusbosses.admin").minArgs(1).executes(ctx -> ctx.reply(s.cancel(ctx.arg(0).toLowerCase(), 5) ? "kill.ok" : "kill.none"))
+        cmd.addSub(SubCommand.of("kill").permission("nexusbosses.admin.kill").minArgs(1).executes(ctx -> ctx.reply(s.cancel(ctx.arg(0).toLowerCase(), 5) ? "kill.ok" : "kill.none"))
                 .completes((sender, a) -> a.length == 1 ? s.fights().stream().map(BossFight::key).toList() : List.of()));
-        cmd.addSub(SubCommand.of("reload").permission("nexusbosses.admin").executes(ctx -> {
+        cmd.addSub(SubCommand.of("reload").permission("nexusbosses.admin.reload").executes(ctx -> {
             plugin.reload();
             ctx.reply("reloaded", Placeholders.of("count", s.definitions().size()));
             plugin.problems().forEach(p -> ctx.reply("reload-problems", Placeholders.of("problem", p)));

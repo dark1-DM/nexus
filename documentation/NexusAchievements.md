@@ -14,6 +14,8 @@ Achievements owns the chosen title and badge. Profiles (and any other plugin) re
 ## Permissions
 `nexusachievements.use` (default true), `nexusachievements.admin` (op).
 
+`nexusachievements.admin` includes these, which can also be given one by one (all op): `.players` (Grant and revoke achievements and set progress), `.reload` (reload).
+
 ## Saving
 Progress of online players is held in memory, saved every 30 seconds, on quit, on shutdown and at once when something unlocks. With several servers on one database a player's progress is loaded when they join; two servers do not merge progress made at the same time.
 

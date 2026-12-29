@@ -577,7 +577,7 @@ public final class MountService {
     /** Whether this person may ride, hurt or open a locked horse. */
     public boolean mayUse(Entity horse, Player p) {
         UUID owner = locks.get(horse.getUniqueId());
-        return owner == null || owner.equals(p.getUniqueId()) || trusted(owner, p.getUniqueId()) || p.hasPermission("nexusmounts.admin");
+        return owner == null || owner.equals(p.getUniqueId()) || trusted(owner, p.getUniqueId()) || p.hasPermission("nexusmounts.admin.others");
     }
 
     public LockResult lock(Player p, Entity e) {
@@ -599,7 +599,7 @@ public final class MountService {
 
     public boolean unlock(Player p, Entity e) {
         UUID owner = locks.get(e.getUniqueId());
-        if (owner == null || !(owner.equals(p.getUniqueId()) || p.hasPermission("nexusmounts.admin"))) {
+        if (owner == null || !(owner.equals(p.getUniqueId()) || p.hasPermission("nexusmounts.admin.others"))) {
             return false;
         }
         locks.remove(e.getUniqueId());

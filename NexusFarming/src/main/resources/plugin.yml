@@ -14,3 +14,20 @@ permissions:
   nexusfarming.admin:
     description: Give farming items, force a growth sweep, reload.
     default: op
+    children:
+      nexusfarming.admin.give: true
+      nexusfarming.admin.sweep: true
+      nexusfarming.admin.bypass: true
+      nexusfarming.admin.reload: true
+  nexusfarming.admin.give:
+    description: "Give farming items."
+    default: op
+  nexusfarming.admin.sweep:
+    description: "Run the device cleanup."
+    default: op
+  nexusfarming.admin.bypass:
+    description: "Ignore device limits."
+    default: op
+  nexusfarming.admin.reload:
+    description: "Reload the config files."
+    default: op

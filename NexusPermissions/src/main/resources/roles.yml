@@ -28,6 +28,19 @@ templates:
       - "@admin"
       - nexuschat.color
       - nexuschat.staff
+      # What the lower roles have and "@admin" does not, so an Owner can create and give them.
+      - nexuschat.spy
+      - nexuschat.bypass
+      - nexusmentors.staff
+      - nexuskits.kit.vip
+      - nexusrewards.rank.vip
+      - nexushomes.limit.6
+      - nexuswarps.limit.3
+      - nexusclaims.claims.5
+      - nexusclaims.chunks.128
+      - nexusauction.limit.10
+      - nexusmounts.limit.5
+      - nexuspets.limit.8
   admin:
     name: "Admin"
     icon: DIAMOND_SWORD
@@ -35,47 +48,109 @@ templates:
     prefix: "<#FFB86B><bold>Admin</bold> "
     description:
       - "<gray>Runs the server day to day."
+      - "<gray>No /eco, permission or plugin management."
     permissions:
       - nexusadmin.admin
       - nexusmoderation.admin
       - nexusstore.admin
       - nexuschat.color
       - nexuschat.staff
+      - nexuschat.spy
+      - nexuschat.bypass
+      # Running the server. /eco, bank, permissions and plugin management stay with the owner.
+      - nexusantiexploit.admin
+      - nexusauction.admin
+      - nexusclaims.admin
+      - nexuscombat.admin
+      - nexuscrates.admin
+      - nexusevents.admin
+      - nexusgraves.admin
+      - nexusguilds.admin
+      - nexusholograms.admin
+      - nexushomes.admin
+      - nexusjobs.admin
+      - nexuskits.admin
+      - nexusmail.admin
+      - nexusnotifications.admin
+      - nexusnpc.admin
+      - nexusparty.admin
+      - nexusportals.admin
+      - nexusquests.admin
+      - nexusscoreboard.admin
+      - nexusshop.admin
+      - nexusspawn.admin
+      - nexustrade.admin
+      - nexuswarps.admin
+      - nexusworld.admin
   moderator:
     name: "Moderator"
     icon: IRON_SWORD
     weight: 500
     prefix: "<#4F8CFF>Mod "
     description:
-      - "<gray>Keeps the chat and the players in line."
+      - "<gray>Moderates and helps players."
     permissions:
       - nexusmoderation.admin
       - nexuschat.color
       - nexuschat.staff
+      - nexuschat.spy
+      - nexuschat.bypass
+      # Look into reports and help players, without changing anything they own.
+      - nexusadmin.use
+      - nexusadmin.players
+      - nexusadmin.player.teleport
+      - nexusadmin.player.bring
+      - nexusadmin.player.inventory
+      - nexusadmin.player.enderchest
+      - nexusadmin.player.kick
+      - nexusgraves.admin.view
+      - nexusgraves.admin.others
+      - nexusdungeons.admin.runs
+      - nexusantiexploit.use
+      - nexusantiexploit.alerts
+      - nexusnotifications.staff
+      - nexusmentors.staff
+      - nexusnetwork.find
   helper:
     name: "Helper"
     icon: SHIELD
     weight: 300
     prefix: "<#5CE1A0>Helper "
     description:
-      - "<gray>Answers questions, sees staff chat."
+      - "<gray>Answers questions, reads reports, warns."
     permissions:
       - nexuschat.color
       - nexuschat.staff
+      - nexusmoderation.use
+      - nexusmoderation.history
+      - nexusmoderation.reports
+      - nexusmoderation.warn
+      - nexusmentors.staff
   vip:
     name: "VIP"
     icon: GOLD_INGOT
     weight: 100
     prefix: "<#FFB86B>VIP "
     description:
-      - "<gray>A supporter rank with a prefix and chat colors."
+      - "<gray>A supporter rank: chat colors, the VIP kit and daily,"
+      - "<gray>and more homes, warps, claims and listings."
     permissions:
       - nexuschat.color
+      - nexuskits.kit.vip
+      - nexusrewards.rank.vip
+      # Higher limits than the defaults in each plugin's config.yml.
+      - nexushomes.limit.6
+      - nexuswarps.limit.3
+      - nexusclaims.claims.5
+      - nexusclaims.chunks.128
+      - nexusauction.limit.10
+      - nexusmounts.limit.5
+      - nexuspets.limit.8
   member:
     name: "Member"
     icon: PAPER
     weight: 10
     prefix: "<gray>"
     description:
-      - "<gray>A plain role without extra permissions."
+      - "<gray>A normal player. Player features are already on by default."
     permissions: []

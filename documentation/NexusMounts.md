@@ -18,5 +18,7 @@ Summonable horses with upgrades and a dash, plus locks for vanilla horses.
 ## Permissions
 `nexusmounts.use` (default true), `nexusmounts.admin` (op; also lets staff use any locked horse), `nexusmounts.limit.<n>`.
 
+`nexusmounts.admin` includes these, which can also be given one by one (all op): `.give` (Give mounts), `.others` (Use and handle other players' mounts), `.reload` (reload).
+
 ## Not built
 Mount vouchers as items, mounts other than horse-like mobs.
