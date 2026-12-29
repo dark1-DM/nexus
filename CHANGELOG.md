@@ -23,6 +23,7 @@ This file is the summary. The per-stage notes with every detail, test result and
 - NexusEconomy: a balance save that fails is no longer reported to the money journal as stored. `LedgerService.sync()` now throws `IllegalStateException` while the write is pending and `applied()` answers unknown, so the move stays open until it is saved.
 - NexusCore: MySQL/MariaDB backups are read in one consistent-snapshot transaction, so money and items moved during a backup are no longer half in the file, and large tables are streamed.
 - NexusStore: purchase limits hold across rejoins and restarts with `log-purchases: false`. Purchases made while logging was off before this fix were never stored and are not counted.
+- NexusBusinesses: the start-up task no longer reloads businesses on a background thread, where an older database read could undo a founding, firing or other change just made. Founding with a fee is refused until they are loaded.
 
 ## [2.0.0] - unreleased (release candidate built 2026-12-14)
 

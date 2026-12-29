@@ -44,10 +44,10 @@ class NexusBusinessesTest {
         plugin = MockBukkit.load(NexusBusinesses.class);
         svc = plugin.service();
         dev.nexus.menus.NexusMenus.service().configure(0, "");
-        // Let the recovery the plugin runs 40 ticks after start finish now; in the middle of a test its reload can
-        // put older rows back over a sale that is still being saved.
+        // Let the recovery the plugin runs 40 ticks after start, and the load it then hands to the main thread, finish now.
         server.getScheduler().performTicks(41);
         server.getScheduler().waitAsyncTasksFinished();
+        server.getScheduler().performTicks(1);
         bank.recover();
         svc.recover();
     }
@@ -335,6 +335,35 @@ class NexusBusinessesTest {
         fresh.recover();
         assertEquals(7500, fresh.byName("Corner Shop").turnoverCents());
         fresh.close();
+    }
+
+    @Test
+    void businessDataIsOnlyReloadedOnTheMainThread() {
+        var offThread = CompletableFuture.runAsync(() -> {
+            try {
+                svc.load();
+            } catch (java.sql.SQLException e) {
+                throw new IllegalStateException(e);
+            }
+        });
+        var refused = assertThrows(java.util.concurrent.ExecutionException.class, offThread::get);
+        assertInstanceOf(IllegalStateException.class, refused.getCause());
+    }
+
+    @Test
+    void theStartUpTaskLoadsTheBusinesses() throws InterruptedException {
+        PlayerMock ann = join("Ann", 5000);
+        found(ann, "Corner Shop");
+        server.getPluginManager().disablePlugin(plugin);
+        plugin = MockBukkit.load(NexusBusinesses.class);
+        svc = plugin.service();
+        assertFalse(svc.ready(), "nothing is loaded yet");
+        for (int i = 0; i < 300 && !svc.ready(); i++) {
+            server.getScheduler().performTicks(1);
+            Thread.sleep(5);
+        }
+        assertTrue(svc.ready(), "the start-up task did not finish");
+        assertNotNull(svc.byName("Corner Shop"));
     }
 
     // ------------------------------------------------------------------ menus
