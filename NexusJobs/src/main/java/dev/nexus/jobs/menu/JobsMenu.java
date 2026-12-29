@@ -1,5 +1,6 @@
 package dev.nexus.jobs.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.item.ItemBuilder;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.core.util.ProgressBar;
@@ -67,13 +68,13 @@ public final class JobsMenu extends PaginatedMenu {
                 b.glow(true);
             }
             var item = withDescription(plugin, viewer, ItemBuilder.retype(b.build(), job.icon()), job, ph);
-            out.add(MenuItem.of(item, click -> {
+            out.add(MenuItem.of(item, MenuItem.clicksIf(!joined, click -> {
                 if (click.isRight() || joined) {
                     new JobMenu(plugin, viewer, job).parent(this).open(viewer);
                 } else {
                     confirmJoin(plugin, viewer, job, this);
                 }
-            }));
+            }, ClickType.RIGHT)));
         }
         return out;
     }

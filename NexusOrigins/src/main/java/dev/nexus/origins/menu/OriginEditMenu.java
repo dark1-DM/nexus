@@ -1,5 +1,6 @@
 package dev.nexus.origins.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.menus.ConfirmMenu;
 import dev.nexus.menus.IconPickerMenu;
@@ -53,7 +54,7 @@ public final class OriginEditMenu extends PaginatedMenu {
         OriginEditor ed = plugin.editor();
         for (String attr : ed.attributes(originId)) {
             Placeholders ph = Placeholders.create().add("attribute", attr).add("value", String.valueOf(ed.attributeValue(originId, attr)));
-            out.add(MenuItem.of(template.item("attribute-item", ph), c -> editAttribute(c, attr)));
+            out.add(MenuItem.of(template.item("attribute-item", ph), MenuItem.clicks(c -> editAttribute(c, attr), ClickType.SHIFT_RIGHT)));
         }
         String base = "origins." + originId + ".abilities.";
         for (String ab : ed.abilities(originId)) {
@@ -61,7 +62,7 @@ public final class OriginEditMenu extends PaginatedMenu {
                     .add("type", plugin.originsFile().getString(base + ab + ".type", "?"))
                     .add("cooldown", plugin.originsFile().getInt(base + ab + ".cooldown", 30))
                     .add("unlock_level", plugin.originsFile().getInt(base + ab + ".unlock-level", 1));
-            out.add(MenuItem.of(template.item("ability-item", ph), c -> {
+            out.add(MenuItem.of(template.item("ability-item", ph), MenuItem.clicks(c -> {
                 String key = c.isRight() ? "unlock-level" : "cooldown";
                 EditorMenu.askValue(plugin, c.player(), "editor.prompt-" + key, this, t -> {
                     try {
@@ -70,7 +71,7 @@ public final class OriginEditMenu extends PaginatedMenu {
                         return false;
                     }
                 });
-            }));
+            }, ClickType.RIGHT)));
         }
         return out;
     }

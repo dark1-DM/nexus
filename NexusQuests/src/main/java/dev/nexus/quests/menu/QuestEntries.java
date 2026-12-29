@@ -1,5 +1,6 @@
 package dev.nexus.quests.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.item.ItemBuilder;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.core.util.ProgressBar;
@@ -87,7 +88,7 @@ final class QuestEntries {
         b.addLore(footer, ph);
         b.glow(state.equals("completed") || state.equals("available"));
         String finalState = state;
-        return MenuItem.of(b.build(), click -> {
+        return MenuItem.of(b.build(), MenuItem.clicksIf(state.equals("in-progress") && q.needsAccept(), click -> {
             switch (finalState) {
                 case "completed" -> quests.claim(click.player(), q, true, atNpc);
                 case "available" -> quests.accept(click.player(), q, atNpc, true);
@@ -102,6 +103,6 @@ final class QuestEntries {
                 }
             }
             menu.refresh();
-        });
+        }, ClickType.SHIFT_RIGHT));
     }
 }

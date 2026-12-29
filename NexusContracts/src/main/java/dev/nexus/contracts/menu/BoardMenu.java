@@ -1,5 +1,6 @@
 package dev.nexus.contracts.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.contracts.Contract;
 import dev.nexus.contracts.NexusContracts;
 import dev.nexus.contracts.command.ContractCommands;
@@ -61,7 +62,7 @@ public final class BoardMenu extends PaginatedMenu {
             String lore = c.type() == Contract.Type.BOUNTY ? "bounty-item.lore" : "request-item.lore";
             var item = ItemBuilder.of(m).name(template.text(c.type() == Contract.Type.BOUNTY ? "bounty-item.name" : "request-item.name", "<white><what>"), ph)
                     .lore(template.lines(lore), ph).build();
-            out.add(MenuItem.of(item, click -> {
+            out.add(MenuItem.of(item, MenuItem.clicksIf(c.creator().equals(viewer().getUniqueId()), click -> {
                 Player p = click.player();
                 if (click.isRight() && c.creator().equals(p.getUniqueId())) {
                     plugin.service().cancel(p.getUniqueId(), false, c.id()).thenAccept(r -> plugin.getServer().getScheduler().runTask(plugin, () -> {
@@ -72,7 +73,7 @@ public final class BoardMenu extends PaginatedMenu {
                     p.closeInventory();
                     ContractCommands.fulfill(plugin, p, c.id());
                 }
-            }));
+            }, ClickType.RIGHT)));
         }
         if (out.isEmpty() && isLoaded) {
             out.add(MenuItem.display(template.item("empty-item", null)));

@@ -1,5 +1,6 @@
 package dev.nexus.menus.config;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.item.ItemBuilder;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.menus.ChatPrompt;
@@ -80,7 +81,7 @@ public final class ConfigSettingsMenu extends PaginatedMenu {
                             Placeholders.create())
                     .addLore(template.lines("setting-footer"), ph)
                     .glow(!isDefault).build();
-            out.add(MenuItem.of(stack, click -> click(click, s)));
+            out.add(MenuItem.of(stack, MenuItem.clicks(click -> click(click, s), ClickType.RIGHT)));
         }
         return out;
     }

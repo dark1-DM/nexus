@@ -1,5 +1,6 @@
 package dev.nexus.quests.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.item.ItemParser;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.menus.ChatPrompt;
@@ -62,7 +63,7 @@ public final class QuestEditMenu extends PaginatedMenu {
                     .add("amount", String.valueOf(o.get("amount") == null ? 1 : o.get("amount")))
                     .add("targets", targets == null ? (o.get("location") != null ? String.valueOf(o.get("location")) : "*") : String.valueOf(targets));
             int index = i;
-            out.add(MenuItem.of(template.item("objective-entry", ph), c -> editObjective(c, index)));
+            out.add(MenuItem.of(template.item("objective-entry", ph), MenuItem.clicks(c -> editObjective(c, index), ClickType.SHIFT_RIGHT)));
         }
         return out;
     }

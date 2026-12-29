@@ -55,6 +55,18 @@ public final class MenuListener implements Listener {
         if (event.getClickedInventory() == null) {
             return;
         }
+        if (!menu.canOpen(player)) {
+            // The permission was taken away while the menu was open. Closing from inside a click is not safe.
+            plugin.getServer().getScheduler().runTask(plugin, () -> {
+                if (player.getOpenInventory().getTopInventory().getHolder(false) == menu) {
+                    player.closeInventory();
+                    if (GuiContext.messages() != null) {
+                        GuiContext.messages().send(player, "gui.no-access");
+                    }
+                }
+            });
+            return;
+        }
         long now = System.currentTimeMillis();
         if (event.getClickedInventory() != top) {
             if (LockedItem.is(event.getCurrentItem())) {

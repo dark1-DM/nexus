@@ -483,10 +483,10 @@ public final class MenuTemplate {
                 if (handler != null && !sound.isEmpty()) {
                     // A button's own sound replaces the shared click sound for this button.
                     Consumer<MenuClick> plain = handler;
-                    handler = click -> {
+                    handler = MenuItem.clicks(click -> {
                         GuiContext.sounds().play(click.player(), sound);
                         plain.accept(click);
-                    };
+                    }, new MenuItem(null, plain).also().toArray(org.bukkit.event.inventory.ClickType[]::new));
                 }
                 if (handler != null && !permission.isEmpty()) {
                     // Checked again on click, so a menu opened before a permission was removed can't be used.

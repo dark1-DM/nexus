@@ -1,5 +1,6 @@
 package dev.nexus.npc.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.item.ItemBuilder;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.menus.MenuItem;
@@ -47,14 +48,14 @@ public final class NpcListMenu extends PaginatedMenu {
             Placeholders ph = NpcCommands.info(n);
             var item = ItemBuilder.of(n.kind() == Npc.Kind.PLAYER ? Material.PLAYER_HEAD : Material.VILLAGER_SPAWN_EGG)
                     .name(template.text("entry-item.name", "<white><id>"), ph).lore(template.lines("entry-item.lore"), ph).build();
-            out.add(MenuItem.of(item, c -> {
+            out.add(MenuItem.of(item, MenuItem.clicksIf(n.location().isWorldLoaded(), c -> {
                 if (c.isShift() && n.location().isWorldLoaded()) {
                     c.player().closeInventory();
                     c.player().teleportAsync(n.location().toLocation());
                 } else {
                     new NpcEditorMenu(plugin, n.id()).parent(this).open(c.player());
                 }
-            }));
+            }, ClickType.SHIFT_LEFT)));
         }
         if (out.isEmpty()) {
             out.add(MenuItem.display(template.item("empty-item", null)));
