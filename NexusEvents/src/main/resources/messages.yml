@@ -6,8 +6,18 @@ broadcast:
   ended: "<prefix><gray>The <white><event> <gray>competition is over. Winner: <#FFB84D><winner>"
   goal-reached: "<prefix><#5CE1A0>The server reached the <white><event> <#5CE1A0>goal! Everyone who helped is rewarded."
   goal-missed: "<prefix><gray>The <white><event> <gray>goal was not reached this time."
+  world:
+    supply-drop: "<prefix><#5CE1A0>A supply drop landed at <white><x> <y> <z><#5CE1A0>! First to open it wins."
+    treasure-hunt: "<prefix><#5CE1A0>Treasure hunt: <white><left> <#5CE1A0>caches are hidden around <white><x> <z><#5CE1A0>."
+    king-of-the-hill: "<prefix><#5CE1A0>King of the Hill at <white><x> <y> <z><#5CE1A0>. Stand there alone to score."
+    boss-invasion: "<prefix><#FF5C7A>An invasion! A boss appeared at <white><x> <y> <z><#FF5C7A>."
+    found: "<prefix><#FFB84D><player> <gray>found one in <white><event><gray>. <left> left."
   ending: "<prefix><gray>The <white><event> <gray>competition ends in <#FFB84D><minutes> <gray>min!"
+hill:
+  holding: "<#5CE1A0>You hold the hill <white><score>"
+  contested: "<#FFB84D>Contested! <gray>Only one player on the hill scores."
 bossbar:
+  world: "<white><event> <dark_gray>| <#5CE1A0>X <x> Z <z> <dark_gray>| <gray><left> left"
   goal: "<white><event> <dark_gray>| <#5CE1A0><total>/<target> <dark_gray>| <gray><left> left <dark_gray>| <gray>you <score>"
   joined: "<white><event> <dark_gray>| <gray><left> left <dark_gray>| <#FFB84D>#<position> <gray>(<score>)"
   open: "<white><event> <dark_gray>| <gray><left> left <dark_gray>| <#5CE1A0>join in!"

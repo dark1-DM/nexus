@@ -37,6 +37,8 @@ public final class EventService {
         final Set<UUID> dirty = ConcurrentHashMap.newKeySet();
         /** "killer:victim" pairs already counted. Kept in memory only, so a restart forgets them. */
         final Set<String> victims = ConcurrentHashMap.newKeySet();
+        /** Set when there is nothing left to do (treasure found, boss dead); the next tick ends the run. */
+        volatile boolean done;
 
         Live(EventDef def, long runId, long endsAt) {
             this.def = def;
@@ -69,12 +71,26 @@ public final class EventService {
     private final Map<String, Live> live = new ConcurrentHashMap<>();
     private final Set<String> warned = ConcurrentHashMap.newKeySet();
     private long lastRetry;
+    private java.util.function.Predicate<EventDef> available = d -> true;
 
     public EventService(Plugin plugin, NexusAPI nexus, EventStore store, List<EventDef> defs) {
         this.plugin = plugin;
         this.nexus = nexus;
         this.store = store;
         this.defs = defs;
+    }
+
+    void availability(java.util.function.Predicate<EventDef> available) {
+        this.available = available;
+    }
+
+    /** Points from something this plugin watches itself (world events). */
+    public void addScore(Live l, Player p, long amount) {
+        if (amount > 0) {
+            l.scores.merge(p.getUniqueId(), amount, Long::sum);
+            l.names.put(p.getUniqueId(), p.getName());
+            l.dirty.add(p.getUniqueId());
+        }
     }
 
     public EventStore store() {
@@ -134,7 +150,7 @@ public final class EventService {
 
     public synchronized void tick(long now) {
         for (Live l : new ArrayList<>(live.values())) {
-            if (now >= l.endsAt || l.def.community() && l.total() >= l.def.target()) {
+            if (now >= l.endsAt || l.done || l.def.community() && l.total() >= l.def.target()) {
                 finish(l);
             }
         }
@@ -143,7 +159,7 @@ public final class EventService {
             payOwed();
         }
         for (EventDef d : defs) {
-            if (live.containsKey(d.id())) {
+            if (live.containsKey(d.id()) || !available.test(d)) {
                 continue;
             }
             if (!d.days().isEmpty() && !d.days().contains(Instant.ofEpochMilli(now).atZone(ZoneId.systemDefault()).getDayOfWeek())) {
@@ -207,7 +223,7 @@ public final class EventService {
         long now = System.currentTimeMillis();
         for (Live l : live.values()) {
             EventDef d = l.def;
-            if (d.type() != e.type() || now >= l.endsAt) {
+            if (d.arena() != null || d.type() != e.type() || now >= l.endsAt) {
                 continue;
             }
             if (!d.keys().isEmpty() && !d.keys().contains(String.valueOf(e.key()).toUpperCase(Locale.ROOT))) {

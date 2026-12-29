@@ -28,6 +28,7 @@ public class NexusEvents extends JavaPlugin implements Listener {
     private BukkitTask ticker;
     private org.bukkit.scheduler.BukkitTask displayTicker;
     private EventDisplay display;
+    private WorldEvents worldEvents;
 
     @Override
     public void onEnable() {
@@ -65,7 +66,14 @@ public class NexusEvents extends JavaPlugin implements Listener {
         nexus.modules().register(this, "events", this::reload);
         getServer().getScheduler().runTaskLaterAsynchronously(this, () -> service.restore(System.currentTimeMillis()), 40L);
         display = new EventDisplay(this);
-        displayTicker = getServer().getScheduler().runTaskTimer(this, () -> display.tick(System.currentTimeMillis()), 20L, 20L);
+        worldEvents = new WorldEvents(this);
+        service.availability(worldEvents::available);
+        getServer().getPluginManager().registerEvents(worldEvents, this);
+        displayTicker = getServer().getScheduler().runTaskTimer(this, () -> {
+            long now = System.currentTimeMillis();
+            worldEvents.tick(now);
+            display.tick(now);
+        }, 20L, 20L);
         ticker = getServer().getScheduler().runTaskTimerAsynchronously(this, () -> {
             service.flush();
             service.tick(System.currentTimeMillis());
@@ -113,6 +121,9 @@ public class NexusEvents extends JavaPlugin implements Listener {
         if (display != null) {
             display.clear();
         }
+        if (worldEvents != null) {
+            worldEvents.removeAll();
+        }
         if (service != null) {
             service.flush();
         }
@@ -137,6 +148,10 @@ public class NexusEvents extends JavaPlugin implements Listener {
         config.set("events." + id + "." + path, value);
         config.save();
         service.update(EventDef.load(config));
+    }
+
+    public WorldEvents worldEvents() {
+        return worldEvents;
     }
 
     public EventDisplay display() {

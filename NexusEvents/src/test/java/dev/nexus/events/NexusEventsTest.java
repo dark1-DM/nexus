@@ -39,6 +39,7 @@ class NexusEventsTest {
         economy = MockBukkit.load(NexusEconomy.class);
         plugin = MockBukkit.load(NexusEvents.class);
         svc = plugin.service();
+        plugin.worldEvents().chunkLoader = (world, chunk) -> java.util.concurrent.CompletableFuture.completedFuture(null);
         dev.nexus.menus.NexusMenus.service().configure(0, "");
         server.getScheduler().performTicks(1);
     }
@@ -274,6 +275,87 @@ class NexusEventsTest {
         settle();
         assertEquals(0, core.economy().getBalance(a) - a0, 0.001);
         assertTrue(svc.store().owed().isEmpty());
+    }
+
+    // ------------------------------------------------------------------ world events
+
+    private void worldTick() {
+        plugin.worldEvents().tick(System.currentTimeMillis());
+        server.getScheduler().performTicks(3);
+    }
+
+    private org.bukkit.block.Block droppedBlock() {
+        var lines = org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(new java.io.File(plugin.getDataFolder(), "world-props.yml")).getStringList("blocks");
+        assertEquals(1, lines.size(), "one block placed: " + lines);
+        String[] part = lines.getFirst().split(";");
+        return server.getWorld(part[0]).getBlockAt(Integer.parseInt(part[1]), Integer.parseInt(part[2]), Integer.parseInt(part[3]));
+    }
+
+    @Test
+    void theFirstPlayerToOpenASupplyDropWins() throws Exception {
+        PlayerMock a = join("Alice");
+        double before = core.economy().getBalance(a);
+        a.setGameMode(GameMode.SURVIVAL);
+        svc.start(svc.def("supply-drop"), System.currentTimeMillis());
+        worldTick();
+        var block = droppedBlock();
+        assertEquals(Material.RAW_GOLD_BLOCK, block.getType());
+        var breaking = new org.bukkit.event.block.BlockBreakEvent(block, a);
+        server.getPluginManager().callEvent(breaking);
+        assertTrue(breaking.isCancelled(), "the block can't be taken");
+        assertEquals(Material.AIR, block.getType());
+        svc.tick(System.currentTimeMillis());
+        settle();
+        assertNull(svc.running("supply-drop"));
+        assertEquals(300, core.economy().getBalance(a) - before, 0.001);
+    }
+
+    @Test
+    void stoppingAWorldEventTakesItsBlockAway() throws Exception {
+        svc.start(svc.def("supply-drop"), System.currentTimeMillis());
+        worldTick();
+        var block = droppedBlock();
+        assertTrue(svc.stop("supply-drop"));
+        worldTick();
+        assertEquals(Material.AIR, block.getType());
+    }
+
+    @Test
+    void aBlockLeftByACrashIsRemovedAtStart() throws Exception {
+        svc.start(svc.def("supply-drop"), System.currentTimeMillis());
+        worldTick();
+        var block = droppedBlock();
+        var restarted = new WorldEvents(plugin);
+        svc.stop("supply-drop");
+        restarted.tick(System.currentTimeMillis());
+        assertEquals(Material.AIR, block.getType());
+    }
+
+    @Test
+    void onlyOnePlayerAloneOnTheHillScores() throws Exception {
+        PlayerMock a = join("Alice");
+        PlayerMock b = join("Bob");
+        a.setGameMode(GameMode.SURVIVAL);
+        b.setGameMode(GameMode.SURVIVAL);
+        b.teleport(new org.bukkit.Location(a.getWorld(), 50_000, 80, 50_000));
+        var l = svc.start(svc.def("king-of-the-hill"), System.currentTimeMillis());
+        worldTick();
+        var hill = plugin.worldEvents().where(l);
+        assertNotNull(hill);
+        a.teleport(hill);
+        worldTick();
+        assertEquals(1, l.scoreOf(a.getUniqueId()));
+        b.teleport(hill);
+        worldTick();
+        assertEquals(1, l.scoreOf(a.getUniqueId()), "contested");
+        assertEquals(0, l.scoreOf(b.getUniqueId()));
+    }
+
+    @Test
+    void aBossInvasionWaitsForNexusBosses() {
+        var day = java.time.LocalDate.of(2026, 3, 7); // a Saturday
+        svc.tick(day.atTime(19, 0, 30).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli());
+        assertNull(svc.running("boss-invasion"), "no boss plugin, so it does not start");
     }
 
     // ------------------------------------------------------------------ menus

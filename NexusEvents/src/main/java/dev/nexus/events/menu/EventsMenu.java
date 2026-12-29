@@ -44,7 +44,7 @@ public final class EventsMenu extends PaginatedMenu {
         Player viewer = viewer();
         for (EventDef d : defs) {
             var l = plugin.service().running(d.id());
-            Placeholders ph = Placeholders.create().add("event", d.name()).add("id", d.id()).add("type", d.type().name().toLowerCase().replace('_', ' '))
+            Placeholders ph = Placeholders.create().add("event", d.name()).add("id", d.id()).add("type", (d.arena() == null ? d.type().name() : d.arena().kind().name()).toLowerCase().replace('_', ' '))
                     .add("left", l == null ? "" : EventCommands.minutes(l.endsAt - System.currentTimeMillis())).add("players", l == null ? "0" : String.valueOf(l.participants()))
                     .add("score", l == null || viewer == null ? "0" : String.valueOf(l.scoreOf(viewer.getUniqueId())))
                     .add("total", l == null ? "0" : String.valueOf(l.total())).add("target", String.valueOf(d.target()));

@@ -137,7 +137,9 @@ public class NexusBosses extends JavaPlugin {
             }
         }
         if (getServer().getPluginManager().isPluginEnabled("NexusEvents")) {
-            getServer().getPluginManager().registerEvents(new EventHook(service), this);
+            EventHook hook = new EventHook(service);
+            getServer().getPluginManager().registerEvents(hook, this);
+            getServer().getServicesManager().register(dev.nexus.events.BossSpawner.class, hook, this, ServicePriority.Normal);
         }
     }
 
