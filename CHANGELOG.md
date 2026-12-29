@@ -12,6 +12,9 @@ This file is the summary. The per-stage notes with every detail, test result and
 - NexusAlchemy and NexusCooking: stations now need container permission in claims and regions, sneaking or not (new cancellable `StationUseEvent` in NexusCore).
 - With `currency.decimals` below 2, a move between accounts that the currency cannot hold exactly is refused, and taxes, fees and interest are rounded down to what it can hold.
 - NexusAntiExploit: the anvil check only flags what the anvil added, so custom gear can be repaired and renamed.
+- NexusEconomy: a balance save that fails is no longer reported to the money journal as stored. `LedgerService.sync()` now throws `IllegalStateException` while the write is pending and `applied()` answers unknown, so the move stays open until it is saved.
+- NexusCore: MySQL/MariaDB backups are read in one consistent-snapshot transaction, so money and items moved during a backup are no longer half in the file, and large tables are streamed.
+- NexusStore: purchase limits hold across rejoins and restarts with `log-purchases: false`. Purchases made while logging was off before this fix were never stored and are not counted.
 
 ## [2.0.0] - unreleased (release candidate built 2026-12-14)
 

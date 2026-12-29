@@ -284,7 +284,11 @@ public final class MoneyJournal {
         List<LedgerService.Leg> back = legs.stream().map(l -> new LedgerService.Leg(l.account(), -l.amount())).toList();
         LedgerService.Result r = ledger.apply(key + ":undo", "undo: " + reason, back);
         if (r.ok()) {
-            ledger.sync();
+            try {
+                ledger.sync();
+            } catch (RuntimeException e) {
+                log.log(Level.SEVERE, "Money journal: the reversal of " + key + " is not saved yet; the ledger keeps retrying.", e);
+            }
             log.warning("Money journal: " + key + " was cancelled by recovery while its money moved; the move has been reversed.");
         } else {
             log.severe("Money journal: " + key + " was cancelled by recovery after its money moved and the reversal failed (" + r.error() + "). Fix the balances by hand.");

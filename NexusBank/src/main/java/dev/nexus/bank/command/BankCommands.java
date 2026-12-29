@@ -82,7 +82,7 @@ public final class BankCommands {
                 var r = service.reconcile();
                 main(plugin, () -> ctx.reply(r.clean() ? "admin.clean" : "admin.mismatch", Placeholders.of("accounts", Amounts.format(r.accountsCents()),
                         "vault", Amounts.format(r.vaultCents()), "open", String.valueOf(r.openIntents()))));
-            } catch (SQLException e) {
+            } catch (SQLException | IllegalStateException e) {
                 main(plugin, () -> ctx.reply("error.failed"));
             }
         })));

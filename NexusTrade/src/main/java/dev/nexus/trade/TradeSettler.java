@@ -446,7 +446,11 @@ final class TradeSettler {
         double now = nexus.economy().getBalance(escrow);
         if (now > 0) {
             nexus.ledger().apply(null, "trade escrow", List.of(new Leg(ESCROW, -now)));
-            nexus.ledger().sync();
+            try {
+                nexus.ledger().sync();
+            } catch (IllegalStateException e) {
+                plugin.getLogger().warning("Trade escrow account not saved yet: " + e.getMessage());
+            }
         }
     }
 

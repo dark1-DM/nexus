@@ -12,8 +12,8 @@ the coins themselves come from **NexusEconomy** (or any plugin that registers a 
    in the store's `config.yml` (`currency:`).
 3. Until that currency exists the store stays closed and the console says why.
 
-Purchases are written to the `store_purchases` table (turn off with `log-purchases: false`; per-player limits then
-only last until the next restart).
+Purchases are written to the `store_purchases` table. `log-purchases: false` keeps them out of `/store history` and
+`/store log` and stores no product name or price; a row per purchase is still written so per-player limits hold.
 
 ## For players
 
