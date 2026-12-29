@@ -53,7 +53,7 @@ public final class BrowseMenu extends PaginatedMenu {
                     .add("targets", def.targets().isEmpty() ? "any" : String.join(", ", def.targets()).toLowerCase(Locale.ROOT))
                     .add("conflicts", def.conflicts().isEmpty() ? "none" : String.join(", ", def.conflicts()));
             var stack = ItemBuilder.retype(template.item("entry-item", ph), Material.ENCHANTED_BOOK);
-            out.add(MenuItem.of(stack, MenuItem.clicksIf(viewer().hasPermission("nexusenchants.admin"), click -> {
+            out.add(MenuItem.of(stack, MenuItem.clicksIf(viewer().hasPermission("nexusenchants.admin.give"), click -> {
                 Player p = click.player();
                 if (!p.hasPermission("nexusenchants.admin.give")) {
                     return;
