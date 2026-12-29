@@ -306,4 +306,17 @@ class NexusStoreTest {
         assertEquals(1, plugin.store().purchases().bought(p.getUniqueId(), "ranks:vip"));
         assertNotNull(plugin.store().purchases().recent(p.getUniqueId(), 5).get().getFirst());
     }
+
+    @Test
+    void limitsHoldWithThePurchaseLogOff() throws Exception {
+        PlayerMock p = join("Quiet", 2000);
+        plugin.store().update(plugin.store().catalog(), plugin.messages(), "coins", false, true);
+        assertEquals(StoreService.Result.BOUGHT, plugin.store().buy(p, product("ranks", "vip")));
+        settle();
+        plugin.store().purchases().forget(p.getUniqueId());
+        plugin.store().purchases().load(p.getUniqueId()).get();
+        assertEquals(1, plugin.store().purchases().bought(p.getUniqueId(), "ranks:vip"));
+        assertEquals(StoreService.Result.LIMIT, plugin.store().buy(p, product("ranks", "vip")));
+        assertTrue(plugin.store().purchases().recent(p.getUniqueId(), 5).get().isEmpty(), "nothing is logged");
+    }
 }

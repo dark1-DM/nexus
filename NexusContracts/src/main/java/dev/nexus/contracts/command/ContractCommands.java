@@ -85,7 +85,7 @@ public final class ContractCommands {
                 var r = service.reconcile();
                 run(plugin, () -> ctx.reply(r.clean() ? "admin.clean" : "admin.mismatch", Placeholders.of("held", Amounts.format(r.escrowCents()),
                         "expected", Amounts.format(r.escrowedCents()), "open", String.valueOf(r.openIntents()))));
-            } catch (SQLException e) {
+            } catch (SQLException | IllegalStateException e) {
                 run(plugin, () -> ctx.reply("error.failed"));
             }
         })));

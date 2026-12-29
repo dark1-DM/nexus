@@ -4,6 +4,14 @@ All notable changes to Nexus are listed here, newest first. The format follows [
 
 This file is the summary. The per-stage notes with every detail, test result and known flaky test are in [documentation/CHANGELOG.md](documentation/CHANGELOG.md), and what was and was not tested for the candidate is in [documentation/RELEASE.md](documentation/RELEASE.md).
 
+## Unreleased
+
+### Fixed
+
+- NexusEconomy: a balance save that fails is no longer reported to the money journal as stored. `LedgerService.sync()` now throws `IllegalStateException` while the write is pending and `applied()` answers unknown, so the move stays open until it is saved.
+- NexusCore: MySQL/MariaDB backups are read in one consistent-snapshot transaction, so money and items moved during a backup are no longer half in the file, and large tables are streamed.
+- NexusStore: purchase limits hold across rejoins and restarts with `log-purchases: false`. Purchases made while logging was off before this fix were never stored and are not counted.
+
 ## [2.0.0] - unreleased (release candidate built 2026-12-14)
 
 76 modules: NexusCore, NexusMenus and 74 plugins, all versioned 2.0.0 (no `-SNAPSHOT`). NexusCore API version 10.

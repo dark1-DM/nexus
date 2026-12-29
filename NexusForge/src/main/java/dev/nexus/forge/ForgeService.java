@@ -483,7 +483,12 @@ public final class ForgeService {
                 plugin.getLogger().warning(player.getName() + " got a forge result but the fee of " + due + " could not be collected.");
             }
         }
-        nexus.ledger().sync();
+        try {
+            nexus.ledger().sync();
+        } catch (IllegalStateException e) {
+            // the item is already changed and saved: report the result, the ledger keeps retrying the fee
+            plugin.getLogger().warning("Forge: the fee of " + player.getName() + " is not saved yet. " + e.getMessage());
+        }
         return attempt;
     }
 
