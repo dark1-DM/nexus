@@ -1,5 +1,6 @@
 package dev.nexus.claims.listener;
 
+import dev.nexus.core.event.StationUseEvent;
 import dev.nexus.claims.ChunkPos;
 import dev.nexus.claims.Claim;
 import dev.nexus.claims.ClaimFlag;
@@ -233,6 +234,14 @@ public final class ProtectionListener implements Listener {
             return TrustLevel.CONTAINER;
         }
         return m.isInteractable() ? TrustLevel.ACCESS : null;
+    }
+
+    /** Brewing and cooking stations hold what their users put in them, so they need the same trust as a chest. */
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onStationUse(StationUseEvent event) {
+        if (!check(event.player(), event.block().getLocation(), TrustLevel.CONTAINER)) {
+            event.setCancelled(true);
+        }
     }
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)

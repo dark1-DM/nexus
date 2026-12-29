@@ -348,7 +348,7 @@ public final class BankService {
             return 0;
         }
         long interest = Math.round(balanceCents * s.dailyRate());
-        return s.maxInterestPerAccountCents() > 0 ? Math.min(interest, s.maxInterestPerAccountCents()) : interest;
+        return nexus.economy().floorCents(s.maxInterestPerAccountCents() > 0 ? Math.min(interest, s.maxInterestPerAccountCents()) : interest);
     }
 
     /** Pays today's interest to every account that has not got it yet. Blocking; returns the cents paid. */
@@ -378,6 +378,7 @@ public final class BankService {
             if (s.maxInterestTotalPerDayCents() > 0) {
                 interest = Math.min(interest, s.maxInterestTotalPerDayCents() - paidToday - total);
             }
+            interest = nexus.economy().floorCents(interest);
             if (interest <= 0) {
                 continue;
             }

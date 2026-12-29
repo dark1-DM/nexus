@@ -40,7 +40,9 @@ public final class GraveListener implements Listener {
         this.messages = messages;
     }
 
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    // MONITOR on purpose: a HIGH or HIGHEST listener (duels, region plugins) may still keep the inventory.
+    // Taking the drops before that decision would leave the player with the items and the grave with a copy.
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onDeath(PlayerDeathEvent e) {
         Player p = e.getEntity();
         GraveSettings s = service.settings();

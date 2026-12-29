@@ -350,7 +350,7 @@ public final class TownService implements ClaimService.AccessProvider {
     }
 
     public long chunkCostCents() {
-        return settings.claimCostCents();
+        return nexus.economy().floorCents(settings.claimCostCents());
     }
 
     /** What the player may do in a town's claim. Outsiders get nothing; residents depend on role and plot. */
@@ -736,7 +736,7 @@ public final class TownService implements ClaimService.AccessProvider {
         if (!actor.getUniqueId().equals(t.mayor())) {
             return Result.NO_PERMISSION;
         }
-        if (cents < 0) {
+        if (cents < 0 || !nexus.economy().holdsCents(cents)) {
             return Result.BAD_AMOUNT;
         }
         if (cents > settings.maxTaxCents()) {
@@ -828,7 +828,7 @@ public final class TownService implements ClaimService.AccessProvider {
         if (settings.requireAdjacent() && claims.claimsOf(t.id()).stream().noneMatch(c -> c.chunks().stream().anyMatch(o -> o.isNextTo(pos)))) {
             return Result.NOT_ADJACENT;
         }
-        long cost = settings.claimCostCents();
+        long cost = nexus.economy().floorCents(settings.claimCostCents());
         if (cost > t.treasuryCents()) {
             return Result.NO_TREASURY_FUNDS;
         }
@@ -909,7 +909,7 @@ public final class TownService implements ClaimService.AccessProvider {
         if (t.resident(actor.getUniqueId()) == null || !t.roleOf(actor.getUniqueId()).atLeast(Town.Role.ASSISTANT)) {
             return Result.NO_PERMISSION;
         }
-        if (cents != 0 && (cents < settings.minPlotPriceCents() || cents > settings.maxPlotPriceCents())) {
+        if (cents != 0 && (cents < settings.minPlotPriceCents() || cents > settings.maxPlotPriceCents() || !nexus.economy().holdsCents(cents))) {
             return Result.BAD_AMOUNT;
         }
         String k = key(pos);

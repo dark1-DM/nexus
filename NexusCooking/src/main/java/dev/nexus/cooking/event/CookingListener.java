@@ -1,5 +1,6 @@
 package dev.nexus.cooking.event;
 
+import dev.nexus.core.event.StationUseEvent;
 import dev.nexus.cooking.CookingService;
 import dev.nexus.cooking.NexusCooking;
 import dev.nexus.cooking.Station;
@@ -100,7 +101,7 @@ public final class CookingListener implements Listener {
             return;
         }
         e.setCancelled(true);
-        if (!p.hasPermission("nexuscooking.use")) {
+        if (!p.hasPermission("nexuscooking.use") || !new StationUseEvent(p, b).callEvent()) {
             return;
         }
         switch (s.state) {

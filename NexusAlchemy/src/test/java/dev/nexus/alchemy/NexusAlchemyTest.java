@@ -95,6 +95,27 @@ class NexusAlchemyTest {
     }
 
     @Test
+    void aProtectionPluginCanStopAStrangerTakingABrew() {
+        Station s = brewSwiftness(50);
+        s.state = Station.State.READY;
+        int outputs = s.outputs;
+        PlayerMock stranger = server.addPlayer("Eve");
+        settle();
+        server.getPluginManager().registerEvents(new org.bukkit.event.Listener() {
+            @org.bukkit.event.EventHandler
+            public void deny(dev.nexus.core.event.StationUseEvent e) {
+                e.setCancelled(e.player().equals(stranger));
+            }
+        }, plugin);
+        stranger.getInventory().setItemInMainHand(new ItemStack(Material.GLASS_BOTTLE));
+        stranger.setSneaking(true);
+        server.getPluginManager().callEvent(new org.bukkit.event.player.PlayerInteractEvent(stranger, org.bukkit.event.block.Action.RIGHT_CLICK_BLOCK,
+                stranger.getInventory().getItemInMainHand(), server.getWorld("world").getBlockAt(s.x, s.y, s.z), BlockFace.UP, EquipmentSlot.HAND));
+        assertEquals(outputs, s.outputs);
+        assertEquals(Material.GLASS_BOTTLE, stranger.getInventory().getItemInMainHand().getType());
+    }
+
+    @Test
     void commandIsRegistered() {
         assertNotNull(server.getCommandMap().getCommand("alchemy"));
     }
