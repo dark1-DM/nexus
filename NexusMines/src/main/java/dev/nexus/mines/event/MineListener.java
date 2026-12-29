@@ -44,7 +44,7 @@ public final class MineListener implements Listener {
             return;
         }
         int need = service.required(mine, b.getType());
-        if (need > service.tierOf(p) && !p.hasPermission("nexusmines.admin")) {
+        if (need > service.tierOf(p) && !p.hasPermission("nexusmines.admin.bypass")) {
             e.setCancelled(true);
             plugin.messages().send(p, "break.tier", Placeholders.of("need", need));
         }
@@ -71,7 +71,7 @@ public final class MineListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onPlace(BlockPlaceEvent e) {
-        if (!service.settings().blockPlacing() || e.getPlayer().hasPermission("nexusmines.admin")) {
+        if (!service.settings().blockPlacing() || e.getPlayer().hasPermission("nexusmines.admin.bypass")) {
             return;
         }
         if (service.mineAt(e.getBlockPlaced()) != null) {

@@ -80,10 +80,10 @@ public final class DuelCommands {
                 msg.send(ctx.sender(), "arena.line", Placeholders.of("id", a.id(), "name", a.name(), "state", !a.complete() ? "incomplete" : service.arenaBusy(a.id()) ? "busy" : "free"));
             }
         }));
-        cmd.addSub(SubCommand.of("arena").permission("nexusduels.admin").playerOnly().minArgs(2).executes(ctx -> arena(plugin, ctx))
+        cmd.addSub(SubCommand.of("arena").permission("nexusduels.admin.arena").playerOnly().minArgs(2).executes(ctx -> arena(plugin, ctx))
                 .completes((s, args) -> args.length == 1 ? List.of("create", "set", "delete") : args.length == 2 ? service.arenas().stream().map(Arena::id).toList()
                         : args.length == 3 ? List.of("first", "second", "spectate") : List.of()));
-        cmd.addSub(SubCommand.of("reload").permission("nexusduels.admin").executes(ctx -> {
+        cmd.addSub(SubCommand.of("reload").permission("nexusduels.admin.reload").executes(ctx -> {
             plugin.reload();
             msg.send(ctx.sender(), "info.reloaded");
         }));

@@ -20,3 +20,16 @@ permissions:
   nexusforge.admin:
     description: Hand out gems and charms, read the forge log, reload.
     default: op
+    children:
+      nexusforge.admin.give: true
+      nexusforge.admin.log: true
+      nexusforge.admin.reload: true
+  nexusforge.admin.give:
+    description: "Give gems and charms."
+    default: op
+  nexusforge.admin.log:
+    description: "Read a player's forge log."
+    default: op
+  nexusforge.admin.reload:
+    description: "Reload the config files."
+    default: op

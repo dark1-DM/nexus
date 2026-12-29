@@ -13,3 +13,12 @@ permissions:
   nexusachievements.admin:
     description: Grant, revoke, add progress, reload.
     default: op
+    children:
+      nexusachievements.admin.players: true
+      nexusachievements.admin.reload: true
+  nexusachievements.admin.players:
+    description: "Grant and revoke achievements and set progress."
+    default: op
+  nexusachievements.admin.reload:
+    description: "Reload the config files."
+    default: op

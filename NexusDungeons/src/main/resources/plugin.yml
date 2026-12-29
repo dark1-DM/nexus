@@ -19,3 +19,20 @@ permissions:
   nexusdungeons.admin:
     description: Give keys and revive shards, end runs, reload.
     default: op
+    children:
+      nexusdungeons.admin.give: true
+      nexusdungeons.admin.runs: true
+      nexusdungeons.admin.check: true
+      nexusdungeons.admin.reload: true
+  nexusdungeons.admin.give:
+    description: "Give dungeon keys and shards."
+    default: op
+  nexusdungeons.admin.runs:
+    description: "List, visit and abort dungeon runs."
+    default: op
+  nexusdungeons.admin.check:
+    description: "Check a dungeon definition."
+    default: op
+  nexusdungeons.admin.reload:
+    description: "Reload the config files."
+    default: op

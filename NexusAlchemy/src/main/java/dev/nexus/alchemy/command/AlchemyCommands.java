@@ -52,7 +52,7 @@ public final class AlchemyCommands {
                 ctx.reply("error");
             }
         }));
-        cmd.addSub(SubCommand.of("give").permission("nexusalchemy.admin").minArgs(3).executes(ctx -> {
+        cmd.addSub(SubCommand.of("give").permission("nexusalchemy.admin.give").minArgs(3).executes(ctx -> {
             Player target = ctx.onlinePlayerArg(0).orElse(null);
             if (target == null) {
                 ctx.coreMessages().send(ctx.sender(), "general.player-not-online", Placeholders.of("player", ctx.arg(0)));
@@ -96,7 +96,7 @@ public final class AlchemyCommands {
             }
             return List.of();
         }));
-        cmd.addSub(SubCommand.of("discover").permission("nexusalchemy.admin").minArgs(2).executes(ctx -> {
+        cmd.addSub(SubCommand.of("discover").permission("nexusalchemy.admin.players").minArgs(2).executes(ctx -> {
             Player target = ctx.onlinePlayerArg(0).orElse(null);
             if (target == null) {
                 ctx.coreMessages().send(ctx.sender(), "general.player-not-online", Placeholders.of("player", ctx.arg(0)));
@@ -115,7 +115,7 @@ public final class AlchemyCommands {
             }
             ctx.reply("discover", Placeholders.of("count", n));
         }));
-        cmd.addSub(SubCommand.of("reload").permission("nexusalchemy.admin").executes(ctx -> {
+        cmd.addSub(SubCommand.of("reload").permission("nexusalchemy.admin.reload").executes(ctx -> {
             plugin.reload();
             ctx.reply("reloaded");
         }));

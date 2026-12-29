@@ -74,7 +74,7 @@ public final class FishCommands {
                 ctx.reply("tournament.line", Placeholders.create().add("rank", rank++).add("player", name).add("score", Math.round(e.getValue().value * 100) / 100.0).add("catches", e.getValue().catches));
             }
         }).completes((sender, a) -> a.length == 1 ? List.of("start", "stop") : List.of()));
-        cmd.addSub(SubCommand.of("start").permission("nexusfishing.admin").minArgs(1).executes(ctx -> {
+        cmd.addSub(SubCommand.of("start").permission("nexusfishing.admin.tournament").minArgs(1).executes(ctx -> {
             Tournament.Scoring sc = Tournament.Scoring.parse(ctx.arg(0));
             if (sc == null) {
                 ctx.reply("tournament.bad-scoring");
@@ -89,8 +89,8 @@ public final class FishCommands {
                 ctx.reply("error");
             }
         }).completes((sender, a) -> a.length == 1 ? List.of("count", "weight", "biggest", "points") : List.of()));
-        cmd.addSub(SubCommand.of("stop").permission("nexusfishing.admin").executes(ctx -> ctx.reply(s.endTournament() ? "tournament.stopped" : "tournament.none")));
-        cmd.addSub(SubCommand.of("give").permission("nexusfishing.admin").minArgs(3).executes(ctx -> {
+        cmd.addSub(SubCommand.of("stop").permission("nexusfishing.admin.tournament").executes(ctx -> ctx.reply(s.endTournament() ? "tournament.stopped" : "tournament.none")));
+        cmd.addSub(SubCommand.of("give").permission("nexusfishing.admin.give").minArgs(3).executes(ctx -> {
             Player target = ctx.onlinePlayerArg(0).orElse(null);
             if (target == null) {
                 ctx.coreMessages().send(ctx.sender(), "general.player-not-online", Placeholders.of("player", ctx.arg(0)));
@@ -113,7 +113,7 @@ public final class FishCommands {
             target.getInventory().addItem(item).values().forEach(rest -> target.getWorld().dropItemNaturally(target.getLocation(), rest));
             ctx.reply("give.ok", Placeholders.of("player", target.getName()));
         }).completes((sender, a) -> a.length == 2 ? List.of("bait", "fish") : a.length == 3 ? (a[1].equalsIgnoreCase("bait") ? List.copyOf(s.baits().keySet()) : List.copyOf(s.fish().keySet())) : List.of()));
-        cmd.addSub(SubCommand.of("reload").permission("nexusfishing.admin").executes(ctx -> {
+        cmd.addSub(SubCommand.of("reload").permission("nexusfishing.admin.reload").executes(ctx -> {
             plugin.reload();
             ctx.reply("reloaded");
         }));

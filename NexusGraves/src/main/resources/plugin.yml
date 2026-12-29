@@ -16,3 +16,20 @@ permissions:
   nexusgraves.admin:
     description: Open any grave at any time, remove graves, reload.
     default: op
+    children:
+      nexusgraves.admin.view: true
+      nexusgraves.admin.remove: true
+      nexusgraves.admin.others: true
+      nexusgraves.admin.reload: true
+  nexusgraves.admin.view:
+    description: "Look inside players' graves."
+    default: op
+  nexusgraves.admin.remove:
+    description: "Remove graves."
+    default: op
+  nexusgraves.admin.others:
+    description: "Open and reach other players' graves from anywhere."
+    default: op
+  nexusgraves.admin.reload:
+    description: "Reload the config files."
+    default: op

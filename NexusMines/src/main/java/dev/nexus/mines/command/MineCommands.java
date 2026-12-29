@@ -64,21 +64,21 @@ public final class MineCommands {
             var to = m.exit() != null ? m.exit() : m.center();
             plugin.nexus().teleports().teleport(ctx.player(), to, "mine");
         }).completes((sender, a) -> a.length == 1 ? new ArrayList<>(s.mines().keySet()) : List.of()));
-        cmd.addSub(SubCommand.of("pos1").permission("nexusmines.admin").playerOnly().executes(ctx -> {
+        cmd.addSub(SubCommand.of("pos1").permission("nexusmines.admin.setup").playerOnly().executes(ctx -> {
             s.selection(ctx.player().getUniqueId())[0] = ctx.player().getLocation().getBlock().getLocation();
             ctx.reply("pos", Placeholders.of("n", 1));
         }));
-        cmd.addSub(SubCommand.of("pos2").permission("nexusmines.admin").playerOnly().executes(ctx -> {
+        cmd.addSub(SubCommand.of("pos2").permission("nexusmines.admin.setup").playerOnly().executes(ctx -> {
             s.selection(ctx.player().getUniqueId())[1] = ctx.player().getLocation().getBlock().getLocation();
             ctx.reply("pos", Placeholders.of("n", 2));
         }));
-        cmd.addSub(SubCommand.of("create").permission("nexusmines.admin").playerOnly().minArgs(2).executes(ctx -> {
+        cmd.addSub(SubCommand.of("create").permission("nexusmines.admin.setup").playerOnly().minArgs(2).executes(ctx -> {
             int minutes = ctx.intArg(2, 0, 100000).orElse(s.settings().defaultResetMinutes());
             int percent = ctx.intArg(3, 0, 100).orElse(s.settings().defaultResetPercent());
             MineService.CreateResult r = s.create(ctx.player(), ctx.arg(0).toLowerCase(), ctx.arg(1).toLowerCase(), minutes, percent);
             ctx.reply("create." + r.name().toLowerCase(), Placeholders.of("id", ctx.arg(0)));
         }).completes((sender, a) -> a.length == 2 ? new ArrayList<>(s.tables().keySet()) : List.of()));
-        cmd.addSub(SubCommand.of("setexit").permission("nexusmines.admin").playerOnly().minArgs(1).executes(ctx -> {
+        cmd.addSub(SubCommand.of("setexit").permission("nexusmines.admin.setup").playerOnly().minArgs(1).executes(ctx -> {
             Mine m = s.mines().get(ctx.arg(0).toLowerCase());
             if (m == null) {
                 ctx.reply("no-such-mine");
@@ -91,11 +91,11 @@ public final class MineCommands {
             m.exitZ = p.getLocation().getZ();
             ctx.reply("setexit");
         }).completes((sender, a) -> a.length == 1 ? new ArrayList<>(s.mines().keySet()) : List.of()));
-        cmd.addSub(SubCommand.of("reset").permission("nexusmines.admin").minArgs(1).executes(ctx -> ctx.reply(s.reset(ctx.arg(0).toLowerCase()) ? "reset.started" : "reset.cannot",
+        cmd.addSub(SubCommand.of("reset").permission("nexusmines.admin.reset").minArgs(1).executes(ctx -> ctx.reply(s.reset(ctx.arg(0).toLowerCase()) ? "reset.started" : "reset.cannot",
                 Placeholders.of("id", ctx.arg(0)))).completes((sender, a) -> a.length == 1 ? new ArrayList<>(s.mines().keySet()) : List.of()));
-        cmd.addSub(SubCommand.of("delete").permission("nexusmines.admin").minArgs(1).executes(ctx -> ctx.reply(s.delete(ctx.arg(0).toLowerCase()) ? "deleted" : "no-such-mine"))
+        cmd.addSub(SubCommand.of("delete").permission("nexusmines.admin.delete").minArgs(1).executes(ctx -> ctx.reply(s.delete(ctx.arg(0).toLowerCase()) ? "deleted" : "no-such-mine"))
                 .completes((sender, a) -> a.length == 1 ? new ArrayList<>(s.mines().keySet()) : List.of()));
-        cmd.addSub(SubCommand.of("boost").permission("nexusmines.admin").minArgs(2).executes(ctx -> {
+        cmd.addSub(SubCommand.of("boost").permission("nexusmines.admin.reset").minArgs(2).executes(ctx -> {
             var mult = ctx.doubleArg(0, 1, 5);
             var minutes = ctx.intArg(1, 1, 1440);
             if (mult.isEmpty() || minutes.isEmpty()) {
@@ -105,8 +105,8 @@ public final class MineCommands {
             s.boost(mult.getAsDouble(), minutes.getAsInt());
             ctx.reply("boost.on", Placeholders.of("mult", mult.getAsDouble(), "minutes", minutes.getAsInt()));
         }));
-        cmd.addSub(SubCommand.of("tables").permission("nexusmines.admin").executes(ctx -> ctx.reply("tables", Placeholders.of("tables", String.join(", ", s.tables().keySet())))));
-        cmd.addSub(SubCommand.of("reload").permission("nexusmines.admin").executes(ctx -> {
+        cmd.addSub(SubCommand.of("tables").permission("nexusmines.admin.setup").executes(ctx -> ctx.reply("tables", Placeholders.of("tables", String.join(", ", s.tables().keySet())))));
+        cmd.addSub(SubCommand.of("reload").permission("nexusmines.admin.reload").executes(ctx -> {
             plugin.reload();
             ctx.reply("reloaded");
         }));

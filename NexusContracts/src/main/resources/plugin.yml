@@ -14,3 +14,16 @@ permissions:
   nexuscontracts.admin:
     description: Reconcile, cancel any contract, reload.
     default: op
+    children:
+      nexuscontracts.admin.cancel: true
+      nexuscontracts.admin.reconcile: true
+      nexuscontracts.admin.reload: true
+  nexuscontracts.admin.cancel:
+    description: "Cancel other players' contracts."
+    default: op
+  nexuscontracts.admin.reconcile:
+    description: "Check and repair contract money."
+    default: op
+  nexuscontracts.admin.reload:
+    description: "Reload the config files."
+    default: op

@@ -19,3 +19,7 @@ Custom item ids `enchants:<id>:<level>` for books, placeholder `%nexus_enchants_
 
 ## Limits
 The anvil result slot could not be taken with the bot client used in testing (the same happens with a vanilla sword and book), so the anvil was verified up to the preview the player sees. The enchanting table was not tried live.
+
+## Admin permissions
+
+`nexusenchants.admin` includes these, which can also be given one by one (all op): `.give`, `.bypass`, `.reload`. `plugin.yml` says what each allows.

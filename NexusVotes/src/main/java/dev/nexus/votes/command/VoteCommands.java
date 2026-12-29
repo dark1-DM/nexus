@@ -72,15 +72,15 @@ public final class VoteCommands {
                 msg.send(ctx.sender(), "top.empty");
             }
         }))));
-        cmd.addSub(SubCommand.of("test").permission("nexusvotes.admin").minArgs(1).executes(ctx -> {
+        cmd.addSub(SubCommand.of("test").permission("nexusvotes.admin.test").minArgs(1).executes(ctx -> {
             String name = ctx.arg(0);
             String site = ctx.arg(1, "test");
             service.ingest(Vote.of(name, site, "", service.now() - 1)).thenAccept(r -> plugin.getServer().getScheduler().runTask(plugin, () ->
                     msg.send(ctx.sender(), "admin.test", Placeholders.of("player", name, "result", r.name().toLowerCase()))));
         }).completes((s, args) -> args.length == 1 ? PlayerArgs.online(plugin, args[0]) : List.of()));
-        cmd.addSub(SubCommand.of("queue").permission("nexusvotes.admin").executes(ctx -> service.store().queuedTotal().thenAccept(n -> plugin.getServer().getScheduler().runTask(plugin, () ->
+        cmd.addSub(SubCommand.of("queue").permission("nexusvotes.admin.queue").executes(ctx -> service.store().queuedTotal().thenAccept(n -> plugin.getServer().getScheduler().runTask(plugin, () ->
                 msg.send(ctx.sender(), "admin.queue", Placeholders.of("count", n))))));
-        cmd.addSub(SubCommand.of("reload").permission("nexusvotes.admin").executes(ctx -> {
+        cmd.addSub(SubCommand.of("reload").permission("nexusvotes.admin.reload").executes(ctx -> {
             plugin.reload();
             msg.send(ctx.sender(), "info.reloaded");
         }));

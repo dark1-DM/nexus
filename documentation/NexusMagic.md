@@ -41,3 +41,7 @@ Spell types: PROJECTILE (line of sight, damages the first living thing hit throu
 - Mana is saved on quit, every 120 seconds and on shutdown. After a crash it comes back as of the last save plus regeneration for the time away.
 - Casts are counted in the database after every cast; learned spells are written at once.
 - A projectile that misses still costs mana and starts the cooldown.
+
+## Admin permissions
+
+`nexusmagic.admin` includes these, which can also be given one by one (all op): `.give`, `.players`, `.reload`. `plugin.yml` says what each allows.

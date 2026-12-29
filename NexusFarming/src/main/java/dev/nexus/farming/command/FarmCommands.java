@@ -86,7 +86,7 @@ public final class FarmCommands {
             FarmService.Status x = st.get();
             ctx.reply("look.crop", Placeholders.create().add("name", x.crop().name()).add("percent", Math.round(x.fraction() * 100)).add("quality", x.quality()).add("speed", Math.round(x.speed() * 100)));
         }));
-        cmd.addSub(SubCommand.of("give").permission("nexusfarming.admin").minArgs(3).executes(ctx -> {
+        cmd.addSub(SubCommand.of("give").permission("nexusfarming.admin.give").minArgs(3).executes(ctx -> {
             Player target = ctx.onlinePlayerArg(0).orElse(null);
             if (target == null) {
                 ctx.coreMessages().send(ctx.sender(), "general.player-not-online", Placeholders.of("player", ctx.arg(0)));
@@ -130,11 +130,11 @@ public final class FarmCommands {
             }
             return List.of();
         }));
-        cmd.addSub(SubCommand.of("sweep").permission("nexusfarming.admin").executes(ctx -> {
+        cmd.addSub(SubCommand.of("sweep").permission("nexusfarming.admin.sweep").executes(ctx -> {
             s.sweepNow();
             ctx.reply("sweep", Placeholders.of("count", s.plotCount()));
         }));
-        cmd.addSub(SubCommand.of("reload").permission("nexusfarming.admin").executes(ctx -> {
+        cmd.addSub(SubCommand.of("reload").permission("nexusfarming.admin.reload").executes(ctx -> {
             plugin.reload();
             ctx.reply("reloaded");
         }));

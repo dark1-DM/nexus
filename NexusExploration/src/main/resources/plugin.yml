@@ -14,3 +14,16 @@ permissions:
   nexusexploration.admin:
     description: Bind and release relics, give maps, grant or remove discoveries, reload.
     default: op
+    children:
+      nexusexploration.admin.players: true
+      nexusexploration.admin.world: true
+      nexusexploration.admin.reload: true
+  nexusexploration.admin.players:
+    description: "See and change other players' discoveries."
+    default: op
+  nexusexploration.admin.world:
+    description: "Make explorer maps and place relics."
+    default: op
+  nexusexploration.admin.reload:
+    description: "Reload the config files."
+    default: op

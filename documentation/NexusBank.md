@@ -10,3 +10,7 @@ Known limits: the vault account shows up in NexusEconomy's balance top; Guild ba
 
 The `max-balance` limit is checked inside the database update that credits the account (and, for deposits, by reserving room in the same transaction that opens the journal intent), so simultaneous transfers and deposits to one account, also from several servers, cannot pass it together. Interest is not limited by `max-balance`, as before.
 Permissions: `nexusbank.use` (default true), `nexusbank.admin` (op).
+
+## Admin permissions
+
+`nexusbank.admin` includes these, which can also be given one by one (all op): `.reconcile`, `.interest`, `.reload`. `plugin.yml` says what each allows.

@@ -56,7 +56,7 @@ public final class GraveListMenu extends PaginatedMenu {
                 }
                 Location at = g.location(plugin.getServer().getWorld(g.worldName()));
                 boolean near = at.getWorld() != null && p.getWorld().equals(at.getWorld()) && p.getLocation().distance(at) <= service.settings().openDistance();
-                if (!near && !p.hasPermission("nexusgraves.admin")) {
+                if (!near && !p.hasPermission("nexusgraves.admin.others")) {
                     plugin.messages().send(p, "error.too-far", Placeholders.of("distance", (int) service.settings().openDistance()));
                     track(p, g);
                     return;

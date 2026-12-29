@@ -17,5 +17,7 @@ Cauldron brewing with multi-dose flasks, quality, barrel aging and sickness.
 ## Permissions
 `nexusalchemy.use` (default true), `nexusalchemy.admin` (op).
 
+`nexusalchemy.admin` includes these, which can also be given one by one (all op): `.give` (Give alchemy items), `.players` (Force recipe discoveries), `.bypass` (Ignore station limits), `.reload` (reload).
+
 ## Not built
 Splash and lingering flasks, brewing stands, persisted sickness.

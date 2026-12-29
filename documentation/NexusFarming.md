@@ -18,5 +18,7 @@ Crops that grow on a real clock, with seasons, fertiliser, sprinklers and harves
 ## Permissions
 `nexusfarming.use` (default true), `nexusfarming.admin` (op).
 
+`nexusfarming.admin` includes these, which can also be given one by one (all op): `.give` (Give farming items), `.sweep` (Run the device cleanup), `.bypass` (Ignore device limits), `.reload` (reload).
+
 ## Not built
 Animal husbandry, tree and bush farming, selling produce through the shop price service.

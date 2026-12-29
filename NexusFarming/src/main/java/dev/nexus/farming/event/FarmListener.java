@@ -72,7 +72,7 @@ public final class FarmListener implements Listener {
                 return;
             }
             int max = plugin.settingsFile().getInt("limits.devices-per-player", 10);
-            if (!p.hasPermission("nexusfarming.admin") && service.devicesOf(p.getUniqueId()) >= max) {
+            if (!p.hasPermission("nexusfarming.admin.bypass") && service.devicesOf(p.getUniqueId()) >= max) {
                 e.setCancelled(true);
                 plugin.messages().send(p, "device.limit");
                 return;

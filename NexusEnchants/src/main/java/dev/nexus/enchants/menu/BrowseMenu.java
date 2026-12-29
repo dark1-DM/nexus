@@ -54,7 +54,7 @@ public final class BrowseMenu extends PaginatedMenu {
             var stack = ItemBuilder.retype(template.item("entry-item", ph), Material.ENCHANTED_BOOK);
             out.add(MenuItem.of(stack, click -> {
                 Player p = click.player();
-                if (!p.hasPermission("nexusenchants.admin")) {
+                if (!p.hasPermission("nexusenchants.admin.give")) {
                     return;
                 }
                 int level = click.isShift() ? def.maxLevel() : 1;

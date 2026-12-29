@@ -21,5 +21,7 @@ Pets that follow, defend and level up. The database holds the pets; the mob is o
 ## Permissions
 `nexuspets.use` (default true), `nexuspets.admin` (op), `nexuspets.limit.<n>`.
 
+`nexuspets.admin` includes these, which can also be given one by one (all op): `.give` (Give pets and eggs), `.players` (Set pets' levels), `.reload` (reload).
+
 ## Not built
 Skins from NexusCosmetics (pets have their own looks in pets.yml).

@@ -48,7 +48,7 @@ public final class ExploreCommands {
         cmd.addSub(SubCommand.of("atlas").playerOnly().executes(ctx -> new AtlasMenu(plugin).open(ctx.player())));
         cmd.addSub(SubCommand.of("relics").playerOnly().executes(ctx -> new RelicsMenu(plugin).open(ctx.player())));
         cmd.addSub(SubCommand.of("stats").executes(ctx -> {
-            Player target = ctx.size() > 0 && ctx.sender().hasPermission("nexusexploration.admin") ? ctx.onlinePlayerArg(0).orElse(null) : ctx.isPlayer() ? ctx.player() : null;
+            Player target = ctx.size() > 0 && ctx.sender().hasPermission("nexusexploration.admin.players") ? ctx.onlinePlayerArg(0).orElse(null) : ctx.isPlayer() ? ctx.player() : null;
             if (target == null) {
                 ctx.reply("error.no-player", Placeholders.of("player", ctx.arg(0, "")));
                 return;
@@ -91,7 +91,7 @@ public final class ExploreCommands {
             service.discovered(p.getUniqueId()).stream().filter(k -> k.startsWith("structure:") || k.startsWith("poi:") || k.startsWith("landmark:")).forEach(out::add);
             return out;
         }));
-        cmd.addSub(SubCommand.of("map").permission("nexusexploration.admin").minArgs(2).executes(ctx -> {
+        cmd.addSub(SubCommand.of("map").permission("nexusexploration.admin.world").minArgs(2).executes(ctx -> {
             if (!ctx.arg(0).equalsIgnoreCase("give")) {
                 msg.send(ctx.sender(), "help");
                 return;
@@ -131,9 +131,9 @@ public final class ExploreCommands {
             }
             ctx.reply("treasure.given", Placeholders.create().add("player", target.getName()).parsed("name", name));
         }));
-        cmd.addSub(SubCommand.of("relic").permission("nexusexploration.admin").minArgs(1).executes(ctx -> relic(plugin, ctx))
+        cmd.addSub(SubCommand.of("relic").permission("nexusexploration.admin.world").minArgs(1).executes(ctx -> relic(plugin, ctx))
                 .completes((s, a) -> a.length == 1 ? List.of("list", "bind", "unbind", "release") : a.length == 2 ? service.catalog().relics().stream().map(Catalog.RelicDef::id).toList() : List.of()));
-        cmd.addSub(SubCommand.of("grant").permission("nexusexploration.admin").minArgs(2).executes(ctx -> {
+        cmd.addSub(SubCommand.of("grant").permission("nexusexploration.admin.players").minArgs(2).executes(ctx -> {
             Player target = ctx.onlinePlayerArg(0).orElse(null);
             if (target == null) {
                 ctx.reply("error.no-player", Placeholders.of("player", ctx.arg(0)));
@@ -146,7 +146,7 @@ public final class ExploreCommands {
                 ctx.reply("error.bad-key");
             }
         }));
-        cmd.addSub(SubCommand.of("forget").permission("nexusexploration.admin").minArgs(1).executes(ctx -> {
+        cmd.addSub(SubCommand.of("forget").permission("nexusexploration.admin.players").minArgs(1).executes(ctx -> {
             Player target = ctx.onlinePlayerArg(0).orElse(null);
             if (target == null) {
                 ctx.reply("error.no-player", Placeholders.of("player", ctx.arg(0)));
@@ -162,7 +162,7 @@ public final class ExploreCommands {
                 ctx.reply("admin.forgot", Placeholders.of("n", n, "player", target.getName()));
             }));
         }));
-        cmd.addSub(SubCommand.of("reload").permission("nexusexploration.admin").executes(ctx -> {
+        cmd.addSub(SubCommand.of("reload").permission("nexusexploration.admin.reload").executes(ctx -> {
             plugin.reload();
             ctx.reply("admin.reloaded", Placeholders.of("pages", service.catalog().pages().size(), "relics", service.catalog().relics().size()));
         }));

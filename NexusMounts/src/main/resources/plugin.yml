@@ -14,3 +14,16 @@ permissions:
   nexusmounts.admin:
     description: Give mounts, use any locked horse, reload.
     default: op
+    children:
+      nexusmounts.admin.give: true
+      nexusmounts.admin.others: true
+      nexusmounts.admin.reload: true
+  nexusmounts.admin.give:
+    description: "Give mounts."
+    default: op
+  nexusmounts.admin.others:
+    description: "Use and handle other players' mounts."
+    default: op
+  nexusmounts.admin.reload:
+    description: "Reload the config files."
+    default: op
