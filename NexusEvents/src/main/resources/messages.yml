@@ -27,8 +27,8 @@ error:
   failed: "<prefix><#FF5C7A>That did not work."
   disabled: "<prefix><#FFB84D>Switch the event on first."
 editor:
-  on: "<#5CE1A0>on"
-  off: "<#FF5C7A>off"
+  switched-on: "<#5CE1A0>on"
+  switched-off: "<#FF5C7A>off"
   running: "<#5CE1A0>running"
   stopped: "<gray>not running"
   none: "none"

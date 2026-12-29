@@ -48,7 +48,7 @@ public final class EventEditorMenu extends Menu {
         boolean on = s.getBoolean("enabled", true);
         var running = plugin.service().running(id);
         Placeholders ph = Placeholders.create().add("id", id).add("event", s.getString("name", id))
-                .add("enabled", word(on ? "editor.on" : "editor.off"))
+                .add("enabled", word(on ? "editor.switched-on" : "editor.switched-off"))
                 .add("state", word(running != null ? "editor.running" : "editor.stopped"))
                 .add("duration", String.valueOf(s.getInt("duration-minutes", 30)))
                 .add("every", String.valueOf(s.getInt("every-minutes", 0)))
