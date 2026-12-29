@@ -12,7 +12,14 @@ public final class EventEndedEvent extends Event {
     private final String name;
     private final List<EventStore.Score> ranking;
 
+    private final Boolean goalReached;
+
     public EventEndedEvent(String id, String name, List<EventStore.Score> ranking) {
+        this(id, name, ranking, null);
+    }
+
+    public EventEndedEvent(String id, String name, List<EventStore.Score> ranking, Boolean goalReached) {
+        this.goalReached = goalReached;
         this.id = id;
         this.name = name;
         this.ranking = ranking;
@@ -28,6 +35,11 @@ public final class EventEndedEvent extends Event {
 
     public List<EventStore.Score> ranking() {
         return ranking;
+    }
+
+    /** For a community goal whether it was reached; null for a competition. */
+    public Boolean goalReached() {
+        return goalReached;
     }
 
     @Override

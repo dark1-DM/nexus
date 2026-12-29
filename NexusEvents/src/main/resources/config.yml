@@ -8,6 +8,8 @@
 #   min-score   needed for any reward
 #   participation   money and commands for everyone with min-score who won no rank prize
 #   unique-victims  PLAYER_KILL only: killing the same player twice in one run counts once
+#   mode: community   the whole server works toward "target". When it is reached the run ends and everyone with
+#                     min-score gets "participation" (rank prizes too, if set). Missed target = no rewards.
 
 bossbar:
   enabled: true
@@ -126,6 +128,34 @@ events:
       1: {money: 750, commands: []}
       2: {money: 400, commands: []}
       3: {money: 200, commands: []}
+  great-dig:
+    name: "The Great Dig"
+    icon: DIAMOND_SHOVEL
+    mode: community
+    target: 5000
+    type: BLOCK_BREAK
+    keys: []
+    duration-minutes: 120
+    every-minutes: 0
+    daily-at: ["14:00"]
+    days: [sunday]
+    min-score: 50
+    max-score-per-minute: 200
+    participation: {money: 200, commands: []}
+  monster-siege:
+    name: "Monster Siege"
+    icon: ZOMBIE_HEAD
+    mode: community
+    target: 500
+    type: MOB_KILL
+    keys: []
+    duration-minutes: 60
+    every-minutes: 0
+    daily-at: ["16:00"]
+    days: [saturday]
+    min-score: 10
+    max-score-per-minute: 60
+    participation: {money: 200, commands: []}
 
 commands:
   event:

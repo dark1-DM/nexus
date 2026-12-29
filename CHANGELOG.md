@@ -9,6 +9,7 @@ This file is the summary. The per-stage notes with every detail, test result and
 ### Added
 
 - NexusEvents: fishing, mining, harvest, breeding and PvP competitions on a weekly calendar (`days`), participation rewards, a boss bar with your rank, countdown announcements and the `/event editor` menu.
+- NexusEvents: community goals (`mode: community`) that the whole server works toward.
 
 ### Fixed
 

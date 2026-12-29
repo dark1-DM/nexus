@@ -56,12 +56,18 @@ public final class EventEditorMenu extends Menu {
                 .add("times", list(s.getStringList("daily-at")))
                 .add("days", list(s.getStringList("days")))
                 .add("prize1", money(s, "prizes.1.money")).add("prize2", money(s, "prizes.2.money")).add("prize3", money(s, "prizes.3.money"))
-                .add("participation", money(s, "participation.money"));
+                .add("participation", money(s, "participation.money"))
+                .add("target", "community".equalsIgnoreCase(s.getString("mode", "competition")) ? String.valueOf(s.getLong("target", 1000)) : word("editor.none"));
         Map<String, Consumer<MenuClick>> actions = new HashMap<>();
         actions.put("enabled", c -> change(c.player(), "enabled", !on));
         actions.put("duration", c -> change(c.player(), "duration-minutes", step(c, s.getInt("duration-minutes", 30), 5, 1, 1440)));
         actions.put("every", c -> change(c.player(), "every-minutes", step(c, s.getInt("every-minutes", 0), 30, 0, 10080)));
         actions.put("min-score", c -> change(c.player(), "min-score", step(c, (int) s.getLong("min-score", 1), 1, 1, 1_000_000)));
+        actions.put("target", c -> {
+            if ("community".equalsIgnoreCase(s.getString("mode", "competition"))) {
+                change(c.player(), "target", (long) step(c, (int) s.getLong("target", 1000), 100, 100, 10_000_000));
+            }
+        });
         actions.put("daily-at", c -> ask(c.player(), "daily-at", "editor.ask-times", EventEditorMenu::times));
         actions.put("days", c -> ask(c.player(), "days", "editor.ask-days", EventEditorMenu::days));
         for (int i = 1; i <= 3; i++) {

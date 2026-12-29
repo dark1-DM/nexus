@@ -15,7 +15,12 @@ import java.util.Set;
 /** One competition from config.yml. Prizes: position (1 based) to money in cents and console commands. */
 public record EventDef(String id, String name, Material icon, ProgressType type, Set<String> keys, int durationMinutes, int everyMinutes, List<LocalTime> dailyAt,
                        long minScore, int maxScorePerMinute, List<Prize> prizes, Set<DayOfWeek> days, Prize participation,
-                       boolean uniqueVictims) {
+                       boolean uniqueVictims, long target) {
+
+    /** A community goal: the whole server collects {@code target}, and nothing is paid if it is missed. */
+    public boolean community() {
+        return target > 0;
+    }
 
     public record Prize(int position, long moneyCents, List<String> commands) {
     }
@@ -80,7 +85,8 @@ public record EventDef(String id, String name, Material icon, ProgressType type,
             out.add(new EventDef(id.toLowerCase(Locale.ROOT), s.getString("name", id), icon == null ? Material.GOLDEN_SWORD : icon, type, Set.copyOf(keys),
                     Math.max(1, s.getInt("duration-minutes", 30)), Math.max(0, s.getInt("every-minutes", 0)), List.copyOf(times), Math.max(1, s.getLong("min-score", 1)),
                     Math.max(1, s.getInt("max-score-per-minute", 600)), List.copyOf(prizes), Set.copyOf(days), participation,
-                    s.getBoolean("unique-victims", true)));
+                    s.getBoolean("unique-victims", true),
+                    "community".equalsIgnoreCase(s.getString("mode", "competition")) ? Math.max(1, s.getLong("target", 1000)) : 0));
         }
         return out;
     }

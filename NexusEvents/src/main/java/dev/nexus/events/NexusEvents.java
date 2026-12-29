@@ -84,6 +84,10 @@ public class NexusEvents extends JavaPlugin implements Listener {
 
     @EventHandler
     public void onEnded(EventEndedEvent e) {
+        if (e.goalReached() != null) {
+            broadcast(e.goalReached() ? "broadcast.goal-reached" : "broadcast.goal-missed", dev.nexus.core.message.Placeholders.of("event", e.name()));
+            return;
+        }
         String winner = e.ranking().isEmpty() ? "nobody" : e.ranking().get(0).name();
         broadcast("broadcast.ended", dev.nexus.core.message.Placeholders.of("event", e.name(), "winner", winner));
     }

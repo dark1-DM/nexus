@@ -40,9 +40,12 @@ public final class EventDisplay {
             if (score > 0) {
                 position = ranks.computeIfAbsent(l.runId, id -> ranks(l)).getOrDefault(p.getUniqueId(), 0);
             }
-            var text = plugin.messages().get(score > 0 ? "bossbar.joined" : "bossbar.open",
-                    Placeholders.create().add("event", l.def.name()).add("left", clock(l.endsAt - now)).add("position", String.valueOf(position)).add("score", String.valueOf(score)), p);
-            float progress = Math.max(0f, Math.min(1f, (l.endsAt - now) / (l.def.durationMinutes() * 60_000f)));
+            long total = l.def.community() ? l.total() : 0;
+            var text = plugin.messages().get(l.def.community() ? "bossbar.goal" : score > 0 ? "bossbar.joined" : "bossbar.open",
+                    Placeholders.create().add("event", l.def.name()).add("left", clock(l.endsAt - now)).add("position", String.valueOf(position)).add("score", String.valueOf(score))
+                            .add("total", String.valueOf(total)).add("target", String.valueOf(l.def.target())), p);
+            // a competition bar runs down with the time, a community goal fills up
+            float progress = Math.max(0f, Math.min(1f, l.def.community() ? total / (float) l.def.target() : (l.endsAt - now) / (l.def.durationMinutes() * 60_000f)));
             BossBar bar = bars.get(p.getUniqueId());
             if (bar == null) {
                 bar = BossBar.bossBar(text, progress, BossBar.Color.PURPLE, BossBar.Overlay.PROGRESS);

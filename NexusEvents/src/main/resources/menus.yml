@@ -18,6 +18,9 @@ events:
   running-item:
     name: "<#5CE1A0><bold><event>"
     lore: ["<gray>Counts: <white><type>", "<gray>Time left: <white><left>", "<gray>Players: <white><players>", "<gray>Your score: <white><score>", "", "<#5CE1A0>Click for the leaderboard"]
+  goal-item:
+    name: "<#5CE1A0><bold><event>"
+    lore: ["<gray>Server goal: <white><total> <gray>/ <white><target>", "<gray>Time left: <white><left>", "<gray>Players: <white><players>", "<gray>Your share: <white><score>", "", "<#5CE1A0>Click for who helped most"]
   idle-item:
     name: "<gray><event>"
     lore: ["<gray>Counts: <white><type>", "<gray>Not running now", "", "<#9d8cff>Click for the last results"]
@@ -79,7 +82,7 @@ event-editor:
   layout:
     - "a#######b"
     - "#E#D#V#M#"
-    - "#T#W#R###"
+    - "#T#W#R#G#"
     - "#1#2#3#P#"
     - "b#######a"
     - "###B#C###"
@@ -93,6 +96,7 @@ event-editor:
     'D': {material: CLOCK, name: "<white>Length: <duration> min", lore: ["<gray>Left +5, right -5, shift x10"], action: duration}
     'V': {material: REPEATER, name: "<white>Every: <every> min", lore: ["<gray>0 = not on an interval", "<gray>Left +30, right -30, shift x10"], action: every}
     'M': {material: TARGET, name: "<white>Minimum score: <min>", lore: ["<gray>Left +1, right -1, shift x10"], action: min-score}
+    'G': {material: BEACON, name: "<white>Community target: <target>", lore: ["<gray>Only for mode: community", "<gray>Left +100, right -100, shift x10"], action: target}
     'T': {material: COMPASS, name: "<white>Daily at: <times>", lore: ["<#9d8cff>Click to type"], action: daily-at}
     'W': {material: MAP, name: "<white>Days: <days>", lore: ["<#9d8cff>Click to type"], action: days}
     'R': {material: FIREWORK_ROCKET, name: "<white>Now: <state>", lore: ["<#9d8cff>Click to start or stop"], action: run}

@@ -6,6 +6,7 @@ Each event in `config.yml` has a type (`MOB_KILL`, `BLOCK_BREAK`, ...) and optio
 
 The default calendar (server time): Mob Hunt every 4 hours; at 18:00 the Lumberjack Cup (Mon, Thu), Fishing Derby (Tue, Sat), Mining Rush (Wed, Sun) and Harvest Festival (Fri); on Saturday also Breeding Day (15:00) and PvP Hour (20:00). Upgrading adds the new events and the `days` and `participation` settings to an existing `config.yml`; set `enabled: false` on any you don't want, and check the `days` it gave your own `lumberjack` and the participation money it added.
 
+- `mode: community` events (The Great Dig on Sunday 14:00, Monster Siege on Saturday 16:00) have one server-wide `target`. Reaching it ends the run within a few seconds and pays everyone with `min-score`; a missed target pays nothing, also when an admin stops the run.
 - `days` limits a schedule to some weekdays. `participation` pays everyone over `min-score` who won no rank prize. In `PLAYER_KILL` events the same victim counts once per run (`unique-victims`; a restart forgets who was counted).
 - A boss bar shows the time left and your rank (`bossbar.enabled`), and the server is told when 10, 5 and 1 minutes are left (`announce-minutes-left`).
 - `/event editor` (admin) switches events on and off, changes length, schedule, minimum score and prizes, and starts or stops them. Changes are saved to `config.yml`; a run already going on keeps its old settings. Console commands in prizes are edited in the file.

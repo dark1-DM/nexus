@@ -51,6 +51,15 @@ public final class EventService {
         public int participants() {
             return scores.size();
         }
+
+        /** Everybody's score together (the progress of a community goal). */
+        public long total() {
+            long sum = 0;
+            for (long s : scores.values()) {
+                sum += s;
+            }
+            return sum;
+        }
     }
 
     private final Plugin plugin;
@@ -125,7 +134,7 @@ public final class EventService {
 
     public synchronized void tick(long now) {
         for (Live l : new ArrayList<>(live.values())) {
-            if (now >= l.endsAt) {
+            if (now >= l.endsAt || l.def.community() && l.total() >= l.def.target()) {
                 finish(l);
             }
         }
@@ -258,8 +267,9 @@ public final class EventService {
         live.remove(l.def.id());
         flush(l);
         List<EventStore.Score> ranking = standings(l, Integer.MAX_VALUE);
+        Boolean reached = l.def.community() ? l.total() >= l.def.target() : null;
         try {
-            if (!store.end(l.runId, owed(l, ranking))) {
+            if (!store.end(l.runId, Boolean.FALSE.equals(reached) ? List.of() : owed(l, ranking))) {
                 return; // another server or an earlier call ended it
             }
         } catch (SQLException e) {
@@ -269,7 +279,7 @@ public final class EventService {
         }
         payOwed();
         List<EventStore.Score> top = ranking.size() > 1000 ? new ArrayList<>(ranking.subList(0, 1000)) : ranking;
-        plugin.getServer().getScheduler().runTask(plugin, () -> plugin.getServer().getPluginManager().callEvent(new EventEndedEvent(l.def.id(), l.def.name(), top)));
+        plugin.getServer().getScheduler().runTask(plugin, () -> plugin.getServer().getPluginManager().callEvent(new EventEndedEvent(l.def.id(), l.def.name(), top, reached)));
     }
 
     /** Rank prizes, then the participation reward for everyone else who reached the minimum score. */

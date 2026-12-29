@@ -225,6 +225,57 @@ class NexusEventsTest {
         assertEquals(35, plugin.settingsFile().getInt("events.mob-hunt.duration-minutes", 0));
     }
 
+    @Test
+    void theEditorSaysWhetherAnEventIsOnOrOff() {
+        PlayerMock a = join("Alice");
+        a.setOp(true);
+        server.dispatchCommand(a, "event editor");
+        settle();
+        a.simulateInventoryClick(a.getOpenInventory(), ClickType.LEFT, 10); // the first event
+        settle();
+        assertEquals("Enabled: on", nameAt(a, 9 + 1));
+        a.simulateInventoryClick(a.getOpenInventory(), ClickType.LEFT, 9 + 1); // 'E', switch off
+        settle();
+        assertEquals("Enabled: off", nameAt(a, 9 + 1));
+    }
+
+    private static String nameAt(PlayerMock p, int slot) {
+        return net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText()
+                .serialize(p.getOpenInventory().getTopInventory().getItem(slot).getItemMeta().displayName());
+    }
+
+    @Test
+    void aReachedCommunityGoalPaysEveryoneWhoHelped() throws Exception {
+        PlayerMock a = join("Alice");
+        PlayerMock b = join("Bob");
+        double a0 = core.economy().getBalance(a);
+        double b0 = core.economy().getBalance(b);
+        var l = svc.start(svc.def("monster-siege"), System.currentTimeMillis());
+        l.scores.put(a.getUniqueId(), 495L);
+        l.names.put(a.getUniqueId(), "Alice");
+        kill(b, 4);
+        svc.tick(System.currentTimeMillis());
+        assertNotNull(svc.running("monster-siege"), "499 of 500");
+        kill(b, 8);
+        svc.tick(System.currentTimeMillis());
+        settle();
+        assertNull(svc.running("monster-siege"), "ends as soon as the goal is reached");
+        assertEquals(200, core.economy().getBalance(a) - a0, 0.001);
+        assertEquals(200, core.economy().getBalance(b) - b0, 0.001);
+    }
+
+    @Test
+    void aMissedCommunityGoalPaysNothing() throws Exception {
+        PlayerMock a = join("Alice");
+        double a0 = core.economy().getBalance(a);
+        svc.start(svc.def("monster-siege"), System.currentTimeMillis());
+        kill(a, 50);
+        assertTrue(svc.stop("monster-siege"));
+        settle();
+        assertEquals(0, core.economy().getBalance(a) - a0, 0.001);
+        assertTrue(svc.store().owed().isEmpty());
+    }
+
     // ------------------------------------------------------------------ menus
 
     private static List<Integer> itemSlots(PlayerMock p) {

@@ -4,8 +4,11 @@ prefix: "<gradient:#7F5AF0:#4F8CFF><bold>EVENTS</bold></gradient> <dark_gray>»<
 broadcast:
   started: "<prefix><#5CE1A0>The <white><event> <#5CE1A0>competition has started! <gray>/event"
   ended: "<prefix><gray>The <white><event> <gray>competition is over. Winner: <#FFB84D><winner>"
+  goal-reached: "<prefix><#5CE1A0>The server reached the <white><event> <#5CE1A0>goal! Everyone who helped is rewarded."
+  goal-missed: "<prefix><gray>The <white><event> <gray>goal was not reached this time."
   ending: "<prefix><gray>The <white><event> <gray>competition ends in <#FFB84D><minutes> <gray>min!"
 bossbar:
+  goal: "<white><event> <dark_gray>| <#5CE1A0><total>/<target> <dark_gray>| <gray><left> left <dark_gray>| <gray>you <score>"
   joined: "<white><event> <dark_gray>| <gray><left> left <dark_gray>| <#FFB84D>#<position> <gray>(<score>)"
   open: "<white><event> <dark_gray>| <gray><left> left <dark_gray>| <#5CE1A0>join in!"
 list:
@@ -27,10 +30,10 @@ error:
   failed: "<prefix><#FF5C7A>That did not work."
   disabled: "<prefix><#FFB84D>Switch the event on first."
 editor:
-  switched-on: "<#5CE1A0>on"
-  switched-off: "<#FF5C7A>off"
-  running: "<#5CE1A0>running"
-  stopped: "<gray>not running"
+  switched-on: "on"
+  switched-off: "off"
+  running: "running"
+  stopped: "not running"
   none: "none"
   invalid: "<prefix><#FF5C7A>That value can't be used."
   ask-times: "<gray>Type the start times, like <white>18:00 20:30</white>, or <white>none</white>."

@@ -46,9 +46,11 @@ public final class EventsMenu extends PaginatedMenu {
             var l = plugin.service().running(d.id());
             Placeholders ph = Placeholders.create().add("event", d.name()).add("id", d.id()).add("type", d.type().name().toLowerCase().replace('_', ' '))
                     .add("left", l == null ? "" : EventCommands.minutes(l.endsAt - System.currentTimeMillis())).add("players", l == null ? "0" : String.valueOf(l.participants()))
-                    .add("score", l == null || viewer == null ? "0" : String.valueOf(l.scoreOf(viewer.getUniqueId())));
-            var item = ItemBuilder.of(d.icon()).name(template.text(l != null ? "running-item.name" : "idle-item.name", "<white><event>"), ph)
-                    .lore(template.lines(l != null ? "running-item.lore" : "idle-item.lore"), ph);
+                    .add("score", l == null || viewer == null ? "0" : String.valueOf(l.scoreOf(viewer.getUniqueId())))
+                    .add("total", l == null ? "0" : String.valueOf(l.total())).add("target", String.valueOf(d.target()));
+            String running = d.community() ? "goal-item" : "running-item";
+            var item = ItemBuilder.of(d.icon()).name(template.text(l != null ? running + ".name" : "idle-item.name", "<white><event>"), ph)
+                    .lore(template.lines(l != null ? running + ".lore" : "idle-item.lore"), ph);
             if (l != null) {
                 item.glow(true);
             }
