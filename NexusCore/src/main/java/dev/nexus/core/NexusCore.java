@@ -178,6 +178,10 @@ public class NexusCore extends JavaPlugin implements NexusAPI, Listener {
 
     @Override
     public void onDisable() {
+        // let running money moves finish while the database is still open
+        if (journal != null) {
+            journal.shutdown();
+        }
         Nexus.set(null);
         if (maps != null) {
             maps.shutdown();

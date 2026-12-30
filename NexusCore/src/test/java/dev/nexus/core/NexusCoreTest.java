@@ -486,4 +486,30 @@ class NexusCoreTest {
         assertFalse(Nexus.isAvailable());
         assertTrue(plugin.database().isClosed());
     }
+
+    @Test
+    void disableWaitsForARunningMoneyMove() throws Exception {
+        plugin.journal().register("test", "move", new dev.nexus.core.ledger.MoneyJournal.Handler() {
+            @Override
+            public void commit(java.sql.Connection c, dev.nexus.core.ledger.MoneyJournal.Entry e) {
+            }
+
+            @Override
+            public void rollback(dev.nexus.core.ledger.MoneyJournal.Entry e) {
+            }
+        });
+        var started = new java.util.concurrent.CountDownLatch(1);
+        var move = plugin.journal().run("test", "move", "", "test", List.of(), c -> {
+            started.countDown();
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            return true;
+        });
+        assertTrue(started.await(5, TimeUnit.SECONDS));
+        server.getPluginManager().disablePlugin(plugin);
+        assertTrue(move.isDone(), "the database was closed while a money move was still running");
+    }
 }
