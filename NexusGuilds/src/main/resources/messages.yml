@@ -45,6 +45,7 @@ error:
   already-in-guild: "<prefix><#FF5C7A>You are already in a guild. Leave it first with /guild leave."
   target-in-guild: "<prefix><#FF5C7A><player> is already in a guild."
   not-in-guild: "<prefix><#FF5C7A>You are not in a guild."
+  no-vaults: "<prefix><#FF5C7A>Guild vaults are not available on this server."
   no-rank: "<prefix><#FF5C7A>Your guild rank doesn't allow that."
   invalid-name: "<prefix><#FF5C7A>That guild name isn't allowed. Use 3-16 letters, numbers, - and _."
   invalid-tag: "<prefix><#FF5C7A>That tag isn't allowed. Use 2-5 letters or numbers."
@@ -189,6 +190,9 @@ commands:
     withdraw:
       usage: "/<label> withdraw <amount>"
       description: "take money from the guild bank"
+    vault:
+      usage: "/<label> vault [page]"
+      description: "open the guild vault"
     balance:
       usage: "/<label> balance"
       description: "show the guild bank"

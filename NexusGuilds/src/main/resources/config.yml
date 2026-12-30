@@ -42,6 +42,9 @@ ranks:
   upgrade: leader
   settings: leader
   rename: leader
+  # The guild vault (/guild vault, needs NexusVaults).
+  vault-put: member
+  vault-take: officer
 
 # Guild levels: how many members fit and what the upgrade to that level costs (paid from the guild bank).
 levels:

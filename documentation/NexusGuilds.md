@@ -44,6 +44,7 @@ Names and aliases are set under `commands` (`guild`: `/guild`, `/g`, `/guilds`; 
 | `/guild leave`, `disband` | `nexusguilds.use` | Leave or disband (leader). |
 | `/guild rename <name>`, `tag <tag>`, `description <text>`, `motd <text>`, `open`, `close`, `friendlyfire <on\|off>` | rank | Settings. |
 | `/guild sethome`, `/guild home` | rank / `nexusguilds.command.home` | Guild home. |
+| `/guild vault [page]` | rank (`vault-put`, `vault-take`) | Shared storage, with [NexusVaults](NexusVaults.md). |
 | `/guild deposit <amount>`, `withdraw <amount>`, `balance`, `upgrade`, `history` | rank | Bank and levels. |
 | `/guild chat [message]`, `/gc` | `nexusguilds.command.chat` | Guild chat. |
 | `/guild info [guild]`, `members [guild]`, `list`, `top` | `nexusguilds.use` | Information and ranking. |

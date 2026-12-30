@@ -58,6 +58,7 @@
         <module>NexusAchievements</module>
         <module>NexusProfiles</module>
         <module>NexusBank</module>
+        <module>NexusVaults</module>
         <module>NexusPlayerShops</module>
         <module>NexusReputation</module>
         <module>NexusContracts</module>

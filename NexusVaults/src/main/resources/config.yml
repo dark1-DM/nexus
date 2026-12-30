@@ -1,0 +1,35 @@
+# NexusVaults config.
+
+# Rows per vault page (1-6). Items already stored are never cut off when this gets smaller.
+rows: 6
+
+# Pages everyone has. nexusvaults.pages.<n> gives n pages; the highest one counts.
+default-pages: 1
+# The most pages a player can have, bought ones included.
+max-pages: 10
+
+# Extra pages bought with /pv buy (needs an economy). price: 0 = buying is off.
+buy:
+  price: 5000
+  max-bought: 3
+
+# Pages of each guild vault (/guild vault). Who may put and take is set in NexusGuilds (ranks.vault-put / vault-take).
+guild:
+  enabled: true
+  pages: 2
+
+# Items that can't be put into any vault (material names, * is a wildcard).
+blocked-items: [BEDROCK, BARRIER, "*COMMAND_BLOCK*", STRUCTURE_BLOCK, STRUCTURE_VOID, JIGSAW]
+
+# Worlds where vaults can't be opened.
+disabled-worlds: []
+
+commands:
+  pv:
+    enabled: true
+    name: pv
+    aliases: [vault, vaults]
+  pvadmin:
+    enabled: true
+    name: pvadmin
+    aliases: []

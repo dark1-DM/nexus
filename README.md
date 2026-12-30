@@ -10,7 +10,7 @@ JARs; install the ones you want. Each has a guide in [documentation](documentati
 | Group | Plugins |
 |---|---|
 | Foundation | NexusCore, NexusMenus, NexusNetwork, NexusPermissions, NexusWorld, NexusWorlds, NexusLoot, NexusMobs, NexusInstances, NexusSeasons, NexusNotifications, NexusPluginManager, NexusAdmin |
-| Economy | NexusEconomy, NexusShop, NexusAuction, NexusBank, NexusPlayerShops, NexusContracts, NexusBusinesses, NexusTrade, NexusMail, NexusReputation, NexusStore |
+| Economy | NexusEconomy, NexusShop, NexusAuction, NexusBank, NexusVaults, NexusPlayerShops, NexusContracts, NexusBusinesses, NexusTrade, NexusMail, NexusReputation, NexusStore |
 | Land and governance | NexusClaims, NexusTowns, NexusAlliances, NexusGuilds, NexusParty, NexusEvents |
 | Player basics | NexusEssentials, NexusHomes, NexusWarps, NexusSpawn, NexusKits, NexusRewards, NexusCrates, NexusFriends, NexusChat, NexusProfiles, NexusAchievements, NexusCosmetics |
 | Progression | NexusOrigins, NexusSkills, NexusJobs, NexusClasses, NexusTalents, NexusEnchants, NexusForge, NexusMagic, NexusItems, NexusQuests |

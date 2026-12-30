@@ -18,7 +18,9 @@ public enum GuildAction {
     BANK_WITHDRAW(GuildRank.OFFICER),
     UPGRADE(GuildRank.LEADER),
     SETTINGS(GuildRank.LEADER),
-    RENAME(GuildRank.LEADER);
+    RENAME(GuildRank.LEADER),
+    VAULT_PUT(GuildRank.MEMBER),
+    VAULT_TAKE(GuildRank.OFFICER);
 
     private final GuildRank defaultRank;
 

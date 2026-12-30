@@ -490,6 +490,15 @@ Buttons that run another plugin's command also need that plugin's permission (fo
 | `nexusguilds.admin` | op | All of: `nexusguilds.admin.spy`, `.disband`, `.reload`. |
 | `nexusguilds.bypass.cooldown`, `.delay`, `.cost`, `.closed` | op | Skip home cooldown / warm-up, skip creation/rename/tag fees (never bank deposits), join guilds that are not open. |
 
+## NexusVaults
+
+| Permission | Default | Description |
+|---|---|---|
+| `nexusvaults.use` | everyone | `/pv`, buying pages, the guild vault log, recovered items. |
+| `nexusvaults.pages.<n>` | nobody | Vault pages a player has (highest one counts). |
+| `nexusvaults.admin` | op | `/pvadmin`, `/pv reload`, vaults in disabled worlds. |
+| `nexusvaults.admin.edit` | op | Move items in other players' and guilds' vaults (audited). |
+
 ## NexusMail
 
 | Permission | Default | Description |
