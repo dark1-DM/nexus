@@ -48,6 +48,7 @@ public final class TownService implements ClaimService.AccessProvider {
     private final ClaimService claims;
     private volatile TownSettings settings;
     private volatile boolean ready;
+    private volatile boolean loaded;
     private final Map<UUID, Town> towns = new ConcurrentHashMap<>();
     private final Map<UUID, Town> byPlayer = new ConcurrentHashMap<>();
     private final Map<UUID, Invite> invites = new ConcurrentHashMap<>();
@@ -289,6 +290,7 @@ public final class TownService implements ClaimService.AccessProvider {
                 byPlayer.put(id, t);
             }
         }
+        loaded = true;
     }
 
     /** Claims the founding chunk of every town that has no claim left (the server stopped between founding and claiming). Main thread. */
@@ -490,6 +492,9 @@ public final class TownService implements ClaimService.AccessProvider {
         UUID who = player.getUniqueId();
         if (name == null || name.length() < settings.minName() || name.length() > settings.maxName() || !NAME.matcher(name).matches()) {
             return done(Result.INVALID_NAME);
+        }
+        if (!loaded) {
+            return done(Result.LOADING); // names and residents are unknown until the towns have been read
         }
         if (byName(name) != null) {
             return done(Result.NAME_TAKEN);

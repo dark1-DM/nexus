@@ -40,6 +40,7 @@ error:
   no-treasury-funds: "<prefix><#FF5C7A>The town treasury does not have enough."
   not-safe: "<prefix><#FF5C7A>Money moves are paused: the economy cannot make them crash-safe."
   busy: "<prefix><#FFB84D>Wait for your last action to finish."
+  loading: "<prefix><#FFB84D>Towns are still loading. Try again in a moment."
   full: "<prefix><#FFB84D>The town is full."
   not-invited: "<prefix><#FFB84D>You have no invite. Ask the town."
   closed: "<prefix><#FFB84D>That town is invite-only."

@@ -31,6 +31,7 @@ error:
   no-business-funds: "<prefix><#FF5C7A>The business account does not have enough."
   not-safe: "<prefix><#FF5C7A>Money moves are paused: the economy cannot make them crash-safe."
   busy: "<prefix><#FFB84D>Wait for your last action to finish."
+  loading: "<prefix><#FFB84D>Businesses are still loading. Try again in a moment."
   full: "<prefix><#FFB84D>The business has no room for more employees."
   not-invited: "<prefix><#FFB84D>You have no invite."
   not-hiring: "<prefix><#FFB84D>That business is not hiring."
