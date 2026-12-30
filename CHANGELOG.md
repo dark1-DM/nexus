@@ -10,13 +10,27 @@ This file is the summary. The per-stage notes with every detail, test result and
 
 - NexusCrates: loot vaults — a crate can open once per player (`limits.once`) or on a cooldown (`limits.cooldown-minutes`).
 
+### Changed
+
+- Admin permissions that covered several jobs are split (for example `nexusmines.admin.reset`); `<plugin>.admin` still grants all of them.
+- NexusPermissions: the shipped role templates give real permission sets. An existing `roles.yml` is kept as it is.
+
 ### Fixed
 
 - NexusCrates: a crate with a daily limit could be opened while the player's history was still loading.
+- NexusBusinesses: a business can no longer be founded before the businesses have loaded, including when founding is free.
+- NexusTowns: a town can no longer be founded before the towns have loaded, including when founding is free.
+- NexusTowns: the start-up load runs on the main thread, so it can no longer put older data over a change a player just made. Founding a town no longer fails if the start-up claim repair reaches its chunk first.
 - NexusGraves: no grave is made when a later listener (a duel, a region plugin) keeps the inventory, so the items are no longer copied.
 - NexusAlchemy and NexusCooking: stations now need container permission in claims and regions, sneaking or not (new cancellable `StationUseEvent` in NexusCore).
 - With `currency.decimals` below 2, a move between accounts that the currency cannot hold exactly is refused, and taxes, fees and interest are rounded down to what it can hold.
 - NexusAntiExploit: the anvil check only flags what the anvil added, so custom gear can be repaired and renamed.
+- NexusMenus: a menu left open after its permission is taken away no longer accepts clicks; it closes.
+- Bedrock forms: buttons that also do something on right or shift click now ask which is meant (texts under `bedrock.click-buttons`). NexusEvents and NexusClaims menus are not covered yet.
+- NexusEconomy: a balance save that fails is no longer reported to the money journal as stored. `LedgerService.sync()` now throws `IllegalStateException` while the write is pending and `applied()` answers unknown, so the move stays open until it is saved.
+- NexusCore: MySQL/MariaDB backups are read in one consistent-snapshot transaction, so money and items moved during a backup are no longer half in the file, and large tables are streamed.
+- NexusStore: purchase limits hold across rejoins and restarts with `log-purchases: false`. Purchases made while logging was off before this fix were never stored and are not counted.
+- NexusBusinesses: the start-up task no longer reloads businesses on a background thread, where an older database read could undo a founding, firing or other change just made. Founding with a fee is refused until they are loaded.
 
 ## [2.0.0] - unreleased (release candidate built 2026-12-14)
 

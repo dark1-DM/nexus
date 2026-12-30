@@ -1,5 +1,7 @@
 package dev.nexus.npc.menu;
 
+import dev.nexus.menus.MenuItem;
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.item.ItemBuilder;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.menus.Menu;
@@ -55,12 +57,12 @@ public final class DialogMenu extends Menu {
             List<String> actions = item.getStringList("actions");
             var stack = ItemBuilder.of(material).name(item.getString("name", " "), Placeholders.create())
                     .lore(item.getStringList("lore"), Placeholders.create()).build();
-            set(slot, stack, c -> {
+            set(slot, stack, MenuItem.clicksIf(actions.stream().anyMatch(a -> a.contains("@right")), c -> {
                 if (item.getBoolean("close", true)) {
                     c.player().closeInventory();
                 }
                 plugin.npcs().run(c.player(), actions, c.isRight() ? NpcAction.Click.RIGHT : NpcAction.Click.LEFT);
-            });
+            }, ClickType.RIGHT));
         }
     }
 }

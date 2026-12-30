@@ -18,6 +18,7 @@ public enum Result {
     NO_TREASURY_FUNDS("error.no-treasury-funds"),
     NOT_SAFE("error.not-safe"),
     BUSY("error.busy"),
+    LOADING("error.loading"),
     FULL("error.full"),
     NOT_INVITED("error.not-invited"),
     MAYOR_CANNOT_LEAVE("error.mayor-cannot-leave"),

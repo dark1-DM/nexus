@@ -1,5 +1,6 @@
 package dev.nexus.auction.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.auction.AuctionCategories;
 import dev.nexus.auction.AuctionResult;
 import dev.nexus.auction.AuctionService;
@@ -275,7 +276,7 @@ public final class AuctionMenu extends PaginatedMenu {
             setPage(0);
             refresh();
         });
-        actions.put("price-range", this::promptRange);
+        actions.put("price-range", MenuItem.clicksIf(filter.hasPriceRange(), this::promptRange, ClickType.RIGHT));
         template.apply(this, ph, actions);
         if (category != null) {
             for (int slot : template.slots('K')) {

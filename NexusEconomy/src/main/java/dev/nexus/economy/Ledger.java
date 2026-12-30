@@ -679,13 +679,21 @@ public final class Ledger {
 
     /** Writes pending changes now (blocking). Safe to call from any thread; only one write runs at a time. */
     public void flush() {
+        save();
+    }
+
+    /**
+     * Like {@link #flush()}, but says whether everything accepted before this call is now stored. False means the write
+     * failed and the changes are still only in memory. Changes made while the write runs do not count.
+     */
+    boolean save() {
         flushLock.lock();
         try {
             List<Account> changed;
             List<Transaction> rows;
             synchronized (lock) {
                 if (dirty.isEmpty() && pendingRows.isEmpty()) {
-                    return;
+                    return true;
                 }
                 changed = new ArrayList<>(dirty.size());
                 dirty.values().forEach(a -> changed.add(a.copy()));
@@ -715,6 +723,7 @@ public final class Ledger {
                 } else {
                     repository.write(changed, rows);
                 }
+                return true;
             } catch (SQLException | RuntimeException e) {
                 plugin.getLogger().log(Level.SEVERE, "Could not save " + changed.size() + " balances; retrying shortly.", e);
                 synchronized (lock) {
@@ -729,6 +738,7 @@ public final class Ledger {
                 if (plugin.isEnabled()) {
                     scheduleFlush();
                 }
+                return false;
             }
         } finally {
             flushLock.unlock();

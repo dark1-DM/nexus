@@ -147,11 +147,16 @@ public abstract class Menu implements InventoryHolder {
      * Used by the Bedrock form view. Returns false when the slot has no action.
      */
     public boolean performClick(Player player, int slot) {
+        return performClick(player, slot, org.bukkit.event.inventory.ClickType.LEFT);
+    }
+
+    /** As {@link #performClick(Player, int)}, with a chosen click type. */
+    public boolean performClick(Player player, int slot, org.bukkit.event.inventory.ClickType type) {
         MenuItem item = items.get(slot);
         if (item == null || item.action() == null) {
             return false;
         }
-        item.action().accept(new MenuClick(player, this, slot, org.bukkit.event.inventory.ClickType.LEFT, null));
+        item.action().accept(new MenuClick(player, this, slot, type, null));
         return true;
     }
 

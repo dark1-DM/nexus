@@ -64,8 +64,9 @@ public class NexusTowns extends JavaPlugin implements Listener {
         nexus.modules().register(this, "towns", this::reload);
         // Settle what a crash left open once the economy has registered its ledger, then load the towns and give back lost claims.
         getServer().getScheduler().runTaskLaterAsynchronously(this, () -> {
-            int n = service.recover();
+            int n = service.settle();
             getServer().getScheduler().runTask(this, () -> {
+                service.open();
                 int repaired = service.repairClaims();
                 if (repaired > 0) {
                     getLogger().info("Claimed the founding chunk again for " + repaired + " town(s).");

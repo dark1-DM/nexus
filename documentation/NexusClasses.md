@@ -18,3 +18,7 @@ Region flag `class-abilities`, events `ClassChangeEvent`, `ClassLevelUpEvent`, `
 
 ## Limits
 XP is held in memory and saved on level-up, on quit and every 120 seconds, so a killed server loses the XP gained since the last save (the class choice itself is saved at once).
+
+## Admin permissions
+
+`nexusclasses.admin` includes these, which can also be given one by one (all op): `.players`, `.stats`, `.reload`. `plugin.yml` says what each allows.

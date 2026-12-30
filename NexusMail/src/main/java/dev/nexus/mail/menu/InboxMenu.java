@@ -1,5 +1,6 @@
 package dev.nexus.mail.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.item.ItemBuilder;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.mail.Mail;
@@ -75,13 +76,13 @@ public final class InboxMenu extends PaginatedMenu {
             ItemBuilder builder = ItemBuilder.from(template.item(key, ph));
             MailMenus.addText(builder, m.message(), "<dark_gray>▏ <gray><line>", 32, 3);
             ItemStack stack = builder.build();
-            out.add(MenuItem.of(stack, click -> {
+            out.add(MenuItem.of(stack, MenuItem.clicksIf(m.hasUnclaimed(), click -> {
                 if (click.isRight() && m.hasUnclaimed()) {
                     quickClaim(click.player(), m);
                 } else {
                     new MailViewMenu(plugin, m.id()).parent(this).open(click.player());
                 }
-            }));
+            }, ClickType.RIGHT)));
         }
         return out;
     }

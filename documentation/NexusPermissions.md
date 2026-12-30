@@ -44,6 +44,19 @@ Templates (`roles.yml`) set the weight, chat prefix, icon and a list of permissi
 moderator, helper, vip and member. A permission list entry `@admin` stands for every `<plugin>.admin` permission of the
 installed Nexus plugins, `-node` denies one. Edit the file freely; `/perms reload` reads it again.
 
+| Role | What it adds over a normal player |
+|---|---|
+| owner | every `<plugin>.admin`, plus everything the roles below have |
+| admin | the admin dashboard, moderation, the store, and the admin node of the gameplay and world plugins; no `/eco`, bank, permissions or plugin management |
+| moderator | moderation, social spy, player teleport and inventory viewing, kicking, graves, anti-exploit alerts |
+| helper | staff chat, moderation history and reports, warnings |
+| vip | chat colors, the VIP kit and daily reward, 6 homes, 3 warps, 5 claims, 128 chunks, 10 auction listings, 5 mounts, 8 pets |
+| member | nothing; player features are on by default |
+
+The limits assume the shipped defaults in each plugin's `config.yml`; raise them if you raised those. An existing
+`roles.yml` is never overwritten: delete it (or rename it) and run `/perms reload` to get these templates. Roles that
+were already created keep their permissions.
+
 Every change is written to the same tables as `/perms`, synced to other servers and recorded in the admin log
 (`perms.role...`). The panel needs `nexusperms.command.roles`; creating and deleting needs `nexusperms.command.group`,
 changing members `nexusperms.command.user`. Role icons are stored as the group's `meta.icon` node.

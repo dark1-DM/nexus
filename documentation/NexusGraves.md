@@ -17,6 +17,8 @@ A player who dies leaves a grave with their items and experience. The owner has 
 ## Permissions
 `nexusgraves.use` (default true), `nexusgraves.loot` (default true), `nexusgraves.admin` (op).
 
+`nexusgraves.admin` includes these, which can also be given one by one (all op): `.view` (Look inside players' graves), `.remove` (Remove graves), `.others` (Open and reach other players' graves from anywhere), `.reload` (reload).
+
 ## API
 `GraveService`, `GraveCreateEvent` (cancellable). Placeholder `%nexus_graves_count%`, capability `world.graves`.
 

@@ -1,5 +1,6 @@
 package dev.nexus.jobs.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.core.progress.ProgressType;
 import dev.nexus.jobs.Job;
@@ -83,7 +84,7 @@ public final class JobEditorMenu extends PaginatedMenu {
             if (parsed != null) {
                 item = ItemBuilder.retype(item, JobMenu.icon(parsed));
             }
-            out.add(MenuItem.of(item, c -> editAction(c, index)));
+            out.add(MenuItem.of(item, MenuItem.clicks(c -> editAction(c, index), ClickType.RIGHT, ClickType.SHIFT_LEFT, ClickType.SHIFT_RIGHT)));
         }
         return out;
     }

@@ -1,5 +1,6 @@
 package dev.nexus.notifications.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.core.message.TextFormatter;
 import dev.nexus.menus.MenuItem;
@@ -72,14 +73,14 @@ public final class InboxMenu extends PaginatedMenu {
             lore.add(0, TextFormatter.parse("<white>" + n.text()));
             meta.lore(lore);
             stack.setItemMeta(meta);
-            out.add(MenuItem.of(stack, click -> {
+            out.add(MenuItem.of(stack, MenuItem.clicks(click -> {
                 var store = plugin.service().store();
                 if (click.isRight()) {
                     store.delete(click.player().getUniqueId(), n.id()).thenRun(() -> reopen(click.player()));
                 } else {
                     store.markRead(click.player().getUniqueId(), n.id()).thenRun(() -> reopen(click.player()));
                 }
-            }));
+            }, ClickType.RIGHT)));
         }
         if (out.isEmpty() && isLoaded) {
             out.add(MenuItem.display(template.item("empty-item", null)));

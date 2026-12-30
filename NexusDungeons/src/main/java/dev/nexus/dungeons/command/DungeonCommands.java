@@ -113,7 +113,7 @@ public final class DungeonCommands {
             }
         }).completes((sender, a) -> a.length == 1 ? new ArrayList<>(s.definitions().keySet()) : List.of()));
 
-        cmd.addSub(SubCommand.of("key").permission("nexusdungeons.admin").minArgs(4).executes(ctx -> {
+        cmd.addSub(SubCommand.of("key").permission("nexusdungeons.admin.give").minArgs(4).executes(ctx -> {
             Player target = Bukkit.getPlayerExact(ctx.arg(1));
             var def = s.definition(ctx.arg(2));
             var amount = ctx.intArg(3, 1, 10000);
@@ -147,7 +147,7 @@ public final class DungeonCommands {
             case 3 -> new ArrayList<>(s.definitions().keySet());
             default -> List.of();
         }));
-        cmd.addSub(SubCommand.of("shard").permission("nexusdungeons.admin").minArgs(1).executes(ctx -> {
+        cmd.addSub(SubCommand.of("shard").permission("nexusdungeons.admin.give").minArgs(1).executes(ctx -> {
             Player target = Bukkit.getPlayerExact(ctx.arg(0));
             if (target == null) {
                 ctx.reply("player-not-found");
@@ -157,7 +157,7 @@ public final class DungeonCommands {
             target.getInventory().addItem(s.reviveItem(amount)).values().forEach(left -> target.getWorld().dropItem(target.getLocation(), left));
             ctx.reply("shard", Placeholders.of("player", target.getName(), "amount", amount));
         }).completes((sender, a) -> a.length == 1 ? Bukkit.getOnlinePlayers().stream().map(Player::getName).collect(Collectors.toList()) : List.of()));
-        cmd.addSub(SubCommand.of("runs").permission("nexusdungeons.admin").executes(ctx -> {
+        cmd.addSub(SubCommand.of("runs").permission("nexusdungeons.admin.runs").executes(ctx -> {
             if (s.runs().isEmpty()) {
                 ctx.reply("runs.none");
             }
@@ -167,16 +167,16 @@ public final class DungeonCommands {
                         .add("players", r.members().values().stream().filter(m -> !m.left()).map(DungeonRun.Member::name).collect(Collectors.joining(", "))));
             }
         }));
-        cmd.addSub(SubCommand.of("goto").permission("nexusdungeons.admin").playerOnly().minArgs(1).executes(ctx -> {
+        cmd.addSub(SubCommand.of("goto").permission("nexusdungeons.admin.runs").playerOnly().minArgs(1).executes(ctx -> {
             var n = ctx.intArg(0, 1, 64);
             ctx.reply(n.isPresent() && s.gotoRoom(ctx.player(), n.getAsInt()) ? "goto.ok" : "goto.none");
         }));
-        cmd.addSub(SubCommand.of("abort").permission("nexusdungeons.admin").minArgs(1).executes(ctx -> {
+        cmd.addSub(SubCommand.of("abort").permission("nexusdungeons.admin.runs").minArgs(1).executes(ctx -> {
             String wanted = ctx.arg(0);
             String id = s.runs().stream().map(DungeonRun::id).filter(i -> i.startsWith(wanted)).findFirst().orElse(wanted);
             ctx.reply(s.abortRun(id) ? "abort.ok" : "abort.none");
         }).completes((sender, a) -> a.length == 1 ? s.runs().stream().map(r -> r.id().substring(0, 8)).collect(Collectors.toList()) : List.of()));
-        cmd.addSub(SubCommand.of("check").permission("nexusdungeons.admin").minArgs(1).executes(ctx -> {
+        cmd.addSub(SubCommand.of("check").permission("nexusdungeons.admin.check").minArgs(1).executes(ctx -> {
             var def = s.definition(ctx.arg(0));
             if (def.isEmpty()) {
                 ctx.reply("no-such-dungeon");
@@ -188,7 +188,7 @@ public final class DungeonCommands {
             }
             problems.forEach(p -> ctx.reply("check.problem", Placeholders.of("problem", p)));
         }).completes((sender, a) -> a.length == 1 ? new ArrayList<>(s.definitions().keySet()) : List.of()));
-        cmd.addSub(SubCommand.of("reload").permission("nexusdungeons.admin").executes(ctx -> {
+        cmd.addSub(SubCommand.of("reload").permission("nexusdungeons.admin.reload").executes(ctx -> {
             plugin.reload();
             ctx.reply("reloaded", Placeholders.of("count", s.definitions().size()));
             plugin.problems().forEach(p -> ctx.reply("reload-problems", Placeholders.of("problem", p)));

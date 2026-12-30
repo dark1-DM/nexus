@@ -19,3 +19,16 @@ permissions:
   nexustalents.admin:
     description: Grant, take and reset points, reload.
     default: op
+    children:
+      nexustalents.admin.players: true
+      nexustalents.admin.bypass: true
+      nexustalents.admin.reload: true
+  nexustalents.admin.players:
+    description: "Grant points and reset talent trees."
+    default: op
+  nexustalents.admin.bypass:
+    description: "Respec without paying."
+    default: op
+  nexustalents.admin.reload:
+    description: "Reload the config files."
+    default: op

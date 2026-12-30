@@ -1,5 +1,6 @@
 package dev.nexus.guilds.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.guilds.GuildService;
 import dev.nexus.guilds.NexusGuilds;
@@ -47,7 +48,7 @@ public final class InvitesMenu extends PaginatedMenu {
         for (GuildService.Invite invite : plugin.guilds().invitesOf(viewer.getUniqueId())) {
             Placeholders ph = Placeholders.create().add("player", invite.fromName()).add("guild", invite.guildName())
                     .add("seconds", Math.max(0, (invite.expiresAt() - now) / 1000));
-            out.add(MenuItem.of(template.item("invite-item", ph), click -> {
+            out.add(MenuItem.of(template.item("invite-item", ph), MenuItem.clicks(click -> {
                 Player p = click.player();
                 if (click.isRight() || click.isShift()) {
                     GuildMenus.report(plugin, p, plugin.guilds().deny(p, invite.guildName()));
@@ -58,7 +59,7 @@ public final class InvitesMenu extends PaginatedMenu {
                 } else {
                     refresh();
                 }
-            }));
+            }, ClickType.RIGHT)));
         }
         return out;
     }

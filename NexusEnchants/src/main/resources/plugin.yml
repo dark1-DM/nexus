@@ -17,3 +17,16 @@ permissions:
   nexusenchants.admin:
     description: Give books, ignore item and conflict rules in /enchants apply, reload.
     default: op
+    children:
+      nexusenchants.admin.give: true
+      nexusenchants.admin.bypass: true
+      nexusenchants.admin.reload: true
+  nexusenchants.admin.give:
+    description: "Give enchanted books."
+    default: op
+  nexusenchants.admin.bypass:
+    description: "Apply enchants that normal rules refuse."
+    default: op
+  nexusenchants.admin.reload:
+    description: "Reload the config files."
+    default: op

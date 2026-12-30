@@ -1,5 +1,6 @@
 package dev.nexus.playershops.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.item.ItemBuilder;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.menus.MenuItem;
@@ -66,7 +67,7 @@ public final class ShopMenu extends PaginatedMenu {
             Placeholders ph = Placeholders.create().add("id", String.valueOf(l.id())).add("price", Amounts.format(l.priceCents())).add("stock", String.valueOf(l.stock()))
                     .add("owner", l.ownerName());
             ItemStack shown = ItemBuilder.from(l.item().clone()).lore(template.lines(mine ? "listing-item.lore-own" : "listing-item.lore"), ph).build();
-            out.add(MenuItem.of(shown, click -> {
+            out.add(MenuItem.of(shown, MenuItem.clicksIf(!mine, click -> {
                 if (mine) {
                     return;
                 }
@@ -80,7 +81,7 @@ public final class ShopMenu extends PaginatedMenu {
                     }
                     onOpen(p);
                 }));
-            }));
+            }, ClickType.RIGHT, ClickType.SHIFT_LEFT)));
         }
         if (out.isEmpty() && isLoaded) {
             out.add(MenuItem.display(template.item("empty-item", null)));

@@ -32,8 +32,9 @@ import java.util.zip.GZIPOutputStream;
  * <p>
  * SQLite: a consistent copy of the database file made with {@code VACUUM INTO} while the server runs. MySQL/MariaDB:
  * a gzip-compressed SQL file with {@code CREATE TABLE} and {@code INSERT} statements for every table with the Nexus
- * prefix, which can be loaded back with the {@code mysql} client. Files go to {@code plugins/NexusCore/backups/} and
- * only the newest {@code keep} are kept.
+ * prefix, which can be loaded back with the {@code mysql} client. The dump is read in one consistent-snapshot
+ * transaction, so all InnoDB tables show the same moment even while the server keeps writing. Files go to
+ * {@code plugins/NexusCore/backups/} and only the newest {@code keep} are kept.
  * <p>
  * A backup is taken automatically before the first schema migration that changes existing data, so an upgrade can
  * always be undone.
@@ -177,7 +178,25 @@ public final class BackupService {
 
     // ---- MySQL dump ----
 
-    private void dumpMysql(Connection c, Writer out) throws SQLException, IOException {
+    /** Writes every table as it was at one point in time: all reads happen in one REPEATABLE READ snapshot. */
+    void dumpMysql(Connection c, Writer out) throws SQLException, IOException {
+        boolean autoCommit = c.getAutoCommit();
+        int isolation = c.getTransactionIsolation();
+        c.setAutoCommit(false);
+        try {
+            c.setTransactionIsolation(Connection.TRANSACTION_REPEATABLE_READ);
+            try (Statement st = c.createStatement()) {
+                st.execute("START TRANSACTION WITH CONSISTENT SNAPSHOT");
+            }
+            dumpTables(c, out);
+        } finally {
+            c.rollback(); // nothing was written: this only ends the snapshot
+            c.setTransactionIsolation(isolation);
+            c.setAutoCommit(autoCommit);
+        }
+    }
+
+    private void dumpTables(Connection c, Writer out) throws SQLException, IOException {
         out.write("-- Nexus backup " + LocalDateTime.now() + "\n");
         out.write("SET FOREIGN_KEY_CHECKS=0;\nSET NAMES utf8mb4;\n\n");
         for (String table : nexusTables(c)) {
@@ -189,28 +208,31 @@ public final class BackupService {
                 out.write(rs.getString(2));
                 out.write(";\n\n");
             }
-            try (Statement st = c.createStatement(); ResultSet rs = st.executeQuery("SELECT * FROM `" + table + "`")) {
-                ResultSetMetaData meta = rs.getMetaData();
-                int columns = meta.getColumnCount();
-                int inBatch = 0;
-                while (rs.next()) {
-                    out.write(inBatch == 0 ? "INSERT INTO `" + table + "` VALUES\n(" : ",\n(");
-                    for (int i = 1; i <= columns; i++) {
-                        if (i > 1) {
-                            out.write(", ");
+            try (Statement st = c.createStatement(ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_READ_ONLY)) {
+                st.setFetchSize(Integer.MIN_VALUE); // Connector/J: stream row by row instead of holding the table in memory
+                try (ResultSet rs = st.executeQuery("SELECT * FROM `" + table + "`")) {
+                    ResultSetMetaData meta = rs.getMetaData();
+                    int columns = meta.getColumnCount();
+                    int inBatch = 0;
+                    while (rs.next()) {
+                        out.write(inBatch == 0 ? "INSERT INTO `" + table + "` VALUES\n(" : ",\n(");
+                        for (int i = 1; i <= columns; i++) {
+                            if (i > 1) {
+                                out.write(", ");
+                            }
+                            out.write(literal(rs.getObject(i)));
                         }
-                        out.write(literal(rs.getObject(i)));
+                        out.write(")");
+                        if (++inBatch == INSERT_BATCH) {
+                            out.write(";\n");
+                            inBatch = 0;
+                        }
                     }
-                    out.write(")");
-                    if (++inBatch == INSERT_BATCH) {
+                    if (inBatch > 0) {
                         out.write(";\n");
-                        inBatch = 0;
                     }
+                    out.write("\n");
                 }
-                if (inBatch > 0) {
-                    out.write(";\n");
-                }
-                out.write("\n");
             }
         }
         out.write("SET FOREIGN_KEY_CHECKS=1;\n");

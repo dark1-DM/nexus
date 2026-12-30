@@ -43,6 +43,8 @@ With `bedrock.forms: true` and Floodgate installed, Bedrock players get forms in
 
 - **List menus** (homes, warps, shop, kits…) become a button list. Every item with a click action is a button, in slot
   order, labelled with its name and first lore line. Items without an action are shown as text above the buttons.
+- **Buttons with a second action** (right or shift click in the chest menu) open a small form first that asks which
+  is meant. A menu declares these with `MenuItem.clicks`; the texts are under `bedrock.click-buttons`.
 - **Confirm menus** become a yes/no dialog.
 - **Chat prompts** ("type the new name in chat") become a text-field form. An empty answer cancels.
 - Pressing a button runs exactly the same action as a chest click, so permissions, prices, cooldowns and confirmations

@@ -70,11 +70,15 @@ public class NexusBusinesses extends JavaPlugin implements Listener {
         BusinessCommands.registerAll(this);
         nexus.capabilities().provide("economy.businesses", getName());
         nexus.modules().register(this, "businesses", this::reload);
+        // Settle what a crash left open once the economy has registered its ledger, then load the businesses.
         getServer().getScheduler().runTaskLaterAsynchronously(this, () -> {
-            int n = service.recover();
-            if (n > 0) {
-                getLogger().info("Settled " + n + " business founding(s) left open by the last shutdown.");
-            }
+            int n = service.settle();
+            getServer().getScheduler().runTask(this, () -> {
+                service.open();
+                if (n > 0) {
+                    getLogger().info("Settled " + n + " business founding(s) left open by the last shutdown.");
+                }
+            });
         }, 40L);
         // Payroll every 5 minutes: safe to repeat on every server, a period is paid once per employee.
         ticker = getServer().getScheduler().runTaskTimerAsynchronously(this, () -> {

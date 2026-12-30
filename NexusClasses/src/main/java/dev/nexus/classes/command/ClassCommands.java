@@ -86,7 +86,7 @@ public final class ClassCommands {
             }
             msg.send(p, "info", svc.placeholders(p));
         }));
-        cmd.addSub(SubCommand.of("simulate").permission("nexusclasses.admin").minArgs(2).executes(ctx -> {
+        cmd.addSub(SubCommand.of("simulate").permission("nexusclasses.admin.stats").minArgs(2).executes(ctx -> {
             ClassDef def = svc.catalog().get(ctx.arg(0));
             if (def == null) {
                 ctx.reply("error.unknown-class", Placeholders.of("class", ctx.arg(0)));
@@ -97,8 +97,8 @@ public final class ClassCommands {
                 ctx.sender().sendMessage(net.kyori.adventure.text.Component.text(line));
             }
         }).completes((s, a) -> a.length == 1 ? classIds(svc, a[0]) : List.of()));
-        cmd.addSub(SubCommand.of("stats").permission("nexusclasses.admin").playerOnly().executes(ctx -> new BalanceMenu(plugin).open(ctx.player())));
-        cmd.addSub(SubCommand.of("set").permission("nexusclasses.admin").minArgs(2).executes(ctx -> {
+        cmd.addSub(SubCommand.of("stats").permission("nexusclasses.admin.stats").playerOnly().executes(ctx -> new BalanceMenu(plugin).open(ctx.player())));
+        cmd.addSub(SubCommand.of("set").permission("nexusclasses.admin.players").minArgs(2).executes(ctx -> {
             Player target = ctx.onlinePlayerArg(0).orElse(null);
             ClassDef def = svc.catalog().get(ctx.arg(1));
             if (target == null || def == null) {
@@ -107,7 +107,7 @@ public final class ClassCommands {
             }
             ctx.reply(svc.choose(target, def.id(), true) == ClassService.Result.OK ? "done.set" : "error.failed", Placeholders.create().add("player", target.getName()).parsed("class", def.name()));
         }).completes((s, a) -> a.length == 1 ? PlayerArgs.online(plugin, a[0]) : a.length == 2 ? classIds(svc, a[1]) : List.of()));
-        cmd.addSub(SubCommand.of("reset").permission("nexusclasses.admin").minArgs(1).executes(ctx -> {
+        cmd.addSub(SubCommand.of("reset").permission("nexusclasses.admin.players").minArgs(1).executes(ctx -> {
             Player target = ctx.onlinePlayerArg(0).orElse(null);
             if (target == null) {
                 ctx.reply("error.no-player", Placeholders.of("player", ctx.arg(0)));
@@ -116,7 +116,7 @@ public final class ClassCommands {
             svc.reset(target.getUniqueId());
             ctx.reply("done.reset", Placeholders.of("player", target.getName()));
         }).completes((s, a) -> a.length == 1 ? PlayerArgs.online(plugin, a[0]) : List.of()));
-        cmd.addSub(SubCommand.of("xp").permission("nexusclasses.admin").minArgs(2).executes(ctx -> {
+        cmd.addSub(SubCommand.of("xp").permission("nexusclasses.admin.players").minArgs(2).executes(ctx -> {
             Player target = ctx.onlinePlayerArg(0).orElse(null);
             if (target == null) {
                 ctx.reply("error.no-player", Placeholders.of("player", ctx.arg(0)));
@@ -125,7 +125,7 @@ public final class ClassCommands {
             svc.addXp(target, ctx.doubleArg(1, 0, 1_000_000).orElse(0));
             ctx.reply("done.xp", Placeholders.of("player", target.getName()));
         }));
-        cmd.addSub(SubCommand.of("reload").permission("nexusclasses.admin").executes(ctx -> {
+        cmd.addSub(SubCommand.of("reload").permission("nexusclasses.admin.reload").executes(ctx -> {
             plugin.reload();
             ctx.reply("reloaded");
         }));

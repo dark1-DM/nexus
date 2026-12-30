@@ -14,6 +14,27 @@ permissions:
   nexusmines.admin:
     description: Create, change, reset and delete mines; ignore tiers and placing rules.
     default: op
+    children:
+      nexusmines.admin.setup: true
+      nexusmines.admin.reset: true
+      nexusmines.admin.delete: true
+      nexusmines.admin.bypass: true
+      nexusmines.admin.reload: true
+  nexusmines.admin.setup:
+    description: "Create mines and set their corners and exit."
+    default: op
+  nexusmines.admin.reset:
+    description: "Reset mines and start boosts."
+    default: op
+  nexusmines.admin.delete:
+    description: "Delete mines."
+    default: op
+  nexusmines.admin.bypass:
+    description: "Mine any tier and place blocks in mines."
+    default: op
+  nexusmines.admin.reload:
+    description: "Reload the config files."
+    default: op
   nexusmines.tier.1:
     description: Counts as a stone pickaxe for tier checks.
     default: false

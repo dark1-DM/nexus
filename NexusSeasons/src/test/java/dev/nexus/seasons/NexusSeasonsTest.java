@@ -201,8 +201,10 @@ class NexusSeasonsTest {
         p.addAttachment(plugin, "nexusseasons.admin.set", false);
         p.performCommand("season info");
         assertNotNull(p.nextComponentMessage());
+        // The plugin runs on the real clock, so today may already be winter: start from a known season.
+        plugin.service().set("world", "spring");
         p.performCommand("season set winter");
-        assertNotEquals("winter", plugin.service().current("world").orElseThrow().id(), "players cannot set the season");
+        assertEquals("spring", plugin.service().current("world").orElseThrow().id(), "players cannot set the season");
         op.performCommand("season set winter");
         assertEquals("winter", plugin.service().current("world").orElseThrow().id());
         assertTrue(core.audit() != null);

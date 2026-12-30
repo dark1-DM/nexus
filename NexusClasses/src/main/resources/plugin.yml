@@ -26,3 +26,16 @@ permissions:
   nexusclasses.admin:
     description: Set, reset and give XP, simulate balance, open the usage panel, reload.
     default: op
+    children:
+      nexusclasses.admin.players: true
+      nexusclasses.admin.stats: true
+      nexusclasses.admin.reload: true
+  nexusclasses.admin.players:
+    description: "Set, reset and give class XP."
+    default: op
+  nexusclasses.admin.stats:
+    description: "Simulate balance and open the usage panel."
+    default: op
+  nexusclasses.admin.reload:
+    description: "Reload the config files."
+    default: op

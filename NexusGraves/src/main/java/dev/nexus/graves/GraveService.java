@@ -142,7 +142,7 @@ public final class GraveService {
     }
 
     public Access access(Player p, Grave g) {
-        if (p.hasPermission("nexusgraves.admin")) {
+        if (p.hasPermission("nexusgraves.admin.others")) {
             return Access.ADMIN;
         }
         if (p.getUniqueId().equals(g.owner())) {

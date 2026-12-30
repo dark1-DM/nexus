@@ -14,3 +14,16 @@ permissions:
   nexuspets.admin:
     description: Give pets and eggs, set levels, reload.
     default: op
+    children:
+      nexuspets.admin.give: true
+      nexuspets.admin.players: true
+      nexuspets.admin.reload: true
+  nexuspets.admin.give:
+    description: "Give pets and eggs."
+    default: op
+  nexuspets.admin.players:
+    description: "Set pets' levels."
+    default: op
+  nexuspets.admin.reload:
+    description: "Reload the config files."
+    default: op

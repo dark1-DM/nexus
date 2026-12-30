@@ -1,5 +1,6 @@
 package dev.nexus.graves.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.graves.Grave;
 import dev.nexus.graves.GraveService;
@@ -48,7 +49,7 @@ public final class GraveListMenu extends PaginatedMenu {
                     .add("left", plugin.nexus().time().formatMillis(Math.max(0, g.expiresAt() - service.now())))
                     .add("state", plugin.messages().text(open ? "state.public" : "state.owner", open ? "open to everyone" : "owner only", null))
                     .add("stacks", g.items().size());
-            out.add(MenuItem.of(template.item("grave-item", ph), click -> {
+            out.add(MenuItem.of(template.item("grave-item", ph), MenuItem.clicks(click -> {
                 Player p = click.player();
                 if (click.isRight()) {
                     track(p, g);
@@ -56,13 +57,13 @@ public final class GraveListMenu extends PaginatedMenu {
                 }
                 Location at = g.location(plugin.getServer().getWorld(g.worldName()));
                 boolean near = at.getWorld() != null && p.getWorld().equals(at.getWorld()) && p.getLocation().distance(at) <= service.settings().openDistance();
-                if (!near && !p.hasPermission("nexusgraves.admin")) {
+                if (!near && !p.hasPermission("nexusgraves.admin.others")) {
                     plugin.messages().send(p, "error.too-far", Placeholders.of("distance", (int) service.settings().openDistance()));
                     track(p, g);
                     return;
                 }
                 new GraveMenu(plugin, g, this).open(p);
-            }));
+            }, ClickType.RIGHT)));
         }
         if (out.isEmpty()) {
             out.add(MenuItem.display(template.item("empty-item", null)));

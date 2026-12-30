@@ -1,5 +1,6 @@
 package dev.nexus.network.menu;
 
+import org.bukkit.event.inventory.ClickType;
 import dev.nexus.core.message.Placeholders;
 import dev.nexus.menus.MenuItem;
 import dev.nexus.menus.MenuTemplate;
@@ -60,7 +61,7 @@ public final class ServersMenu extends PaginatedMenu {
                     .add("tps", String.format(Locale.ROOT, "%.1f", s.tps())).add("version", s.version())
                     .add("here", s.id().equals(plugin.network().serverId()) ? "You are here" : "Click to go there");
             ItemStack stack = template.item(key, ph);
-            out.add(MenuItem.of(stack, click -> {
+            out.add(MenuItem.of(stack, MenuItem.clicksIf(viewer().hasPermission("nexusnetwork.maintenance"), click -> {
                 Player p = click.player();
                 if (click.isRight() && p.hasPermission("nexusnetwork.maintenance")) {
                     boolean now = !s.maintenance();
@@ -74,7 +75,7 @@ public final class ServersMenu extends PaginatedMenu {
                     var r = plugin.network().transfer(p, s.id());
                     plugin.messages().send(p, "transfer." + r.name().toLowerCase(Locale.ROOT).replace('_', '-'), Placeholders.of("server", s.id(), "player", p.getName()));
                 }
-            }));
+            }, ClickType.RIGHT)));
         }
         return out;
     }

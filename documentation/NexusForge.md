@@ -16,3 +16,7 @@ Crash behaviour: the item change and the materials are saved first, the fee is t
 
 ## Commands
 `/forge` (menu), `info`, `upgrade [protect]`, `reforge`, `socket`, `extract`, `salvage`, `repair`; admin: `gem <player> <id>`, `charm <player>`, `log <player>`, `reload`. Permissions `nexusforge.use`, `.upgrade`, `.reforge`, `.admin`. Optional smithing table requirement in `config.yml`.
+
+## Admin permissions
+
+`nexusforge.admin` includes these, which can also be given one by one (all op): `.give`, `.log`, `.reload`. `plugin.yml` says what each allows.

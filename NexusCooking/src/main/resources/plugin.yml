@@ -14,3 +14,20 @@ permissions:
   nexuscooking.admin:
     description: Give cooking items, force discoveries, ignore station limits, reload.
     default: op
+    children:
+      nexuscooking.admin.give: true
+      nexuscooking.admin.players: true
+      nexuscooking.admin.bypass: true
+      nexuscooking.admin.reload: true
+  nexuscooking.admin.give:
+    description: "Give cooking items."
+    default: op
+  nexuscooking.admin.players:
+    description: "Force recipe discoveries."
+    default: op
+  nexuscooking.admin.bypass:
+    description: "Ignore station limits."
+    default: op
+  nexuscooking.admin.reload:
+    description: "Reload the config files."
+    default: op

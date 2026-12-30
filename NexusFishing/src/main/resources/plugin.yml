@@ -14,3 +14,16 @@ permissions:
   nexusfishing.admin:
     description: Start and stop tournaments, give bait and fish, reload.
     default: op
+    children:
+      nexusfishing.admin.tournament: true
+      nexusfishing.admin.give: true
+      nexusfishing.admin.reload: true
+  nexusfishing.admin.tournament:
+    description: "Start and stop fishing tournaments."
+    default: op
+  nexusfishing.admin.give:
+    description: "Give fishing items."
+    default: op
+  nexusfishing.admin.reload:
+    description: "Reload the config files."
+    default: op
