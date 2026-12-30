@@ -12,6 +12,7 @@ public enum Result {
     NO_FUNDS("error.no-funds"),
     NO_BUSINESS_FUNDS("error.no-business-funds"),
     NOT_SAFE("error.not-safe"),
+    LOADING("error.loading"),
     BUSY("error.busy"),
     FULL("error.full"),
     NOT_INVITED("error.not-invited"),

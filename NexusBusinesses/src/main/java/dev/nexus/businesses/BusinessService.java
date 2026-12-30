@@ -84,6 +84,9 @@ public final class BusinessService {
         return bank;
     }
 
+    /** True once the businesses have been read; until then nothing is known about who owns one or which names are taken. */
+    private volatile boolean loaded;
+
     public boolean ready() {
         return ready;
     }
@@ -154,6 +157,7 @@ public final class BusinessService {
                 byPlayer.put(id, b);
             }
         }
+        loaded = true;
     }
 
     // ------------------------------------------------------------------ queries
@@ -244,6 +248,9 @@ public final class BusinessService {
         String n = name == null ? "" : name.trim();
         if (n.length() < settings.minName() || n.length() > settings.maxName() || !NAME.matcher(n).matches()) {
             return done(Result.INVALID_NAME);
+        }
+        if (!loaded) {
+            return done(Result.LOADING);
         }
         if (byName(n) != null) {
             return done(Result.NAME_TAKEN);
