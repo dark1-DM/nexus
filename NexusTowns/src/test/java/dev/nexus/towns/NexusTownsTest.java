@@ -534,6 +534,19 @@ class NexusTownsTest {
     }
 
     @Test
+    void nothingCanBeFoundedBeforeTheTownsAreLoaded() {
+        server.getPluginManager().disablePlugin(plugin);
+        plugin = MockBukkit.load(NexusTowns.class);
+        svc = plugin.service();
+        var s = svc.settings();
+        svc.update(new dev.nexus.towns.TownSettings(0, s.claimCostCents(), s.baseChunks(), s.chunksPerResident(), s.maxResidents(), s.taxPeriodMillis(),
+                s.maxTaxCents(), s.kickAfterMissed(), s.residentsBuild(), s.requireAdjacent(), s.minName(), s.maxName(), s.minPlotPriceCents(),
+                s.maxPlotPriceCents(), s.inviteMillis(), s.requireAtomic()));
+        PlayerMock early = server.addPlayer("Early");
+        assertEquals(Result.LOADING, svc.create(early, "Fort").join());
+    }
+
+    @Test
     void foundingSurvivesTheClaimRepairGettingThereFirst() throws Exception {
         PlayerMock mayor = join("Mayor", 5000, 0, 0);
         var founding = svc.create(mayor, "Fort");
