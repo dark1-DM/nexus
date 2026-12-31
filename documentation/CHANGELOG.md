@@ -1,5 +1,9 @@
 # Changelog
 
+## Configuration Studio: undo and redo stop at hand edits
+
+- NexusMenus: undo and redo in Configuration Studio now refuse when the file was edited outside Studio since the last change made there, and say so, instead of replacing the file and losing the edit. The next change made in Studio backs the file up with the hand edit in it, after which undo works again. Studio records a hash of what it last wrote in `config-backups/<plugin>/<file>.written`; history from before this change has no record and still undoes.
+
 ## NexusWorlds: first version
 
 - New module for permanent worlds: `/worlds` with list, info, tp, create, load, unload, setspawn, difficulty, pvp, autoload, backups,
