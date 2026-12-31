@@ -30,6 +30,7 @@ public class NexusClaims extends JavaPlugin {
     private ClaimService claims;
     private ProtectionRules rules;
     private BorderVisualizer visualizer;
+    private dev.nexus.claims.listener.EasyClaimListener easyClaim;
 
     @Override
     public void onEnable() {
@@ -77,6 +78,9 @@ public class NexusClaims extends JavaPlugin {
         visualizer = new BorderVisualizer(this);
         getServer().getPluginManager().registerEvents(new ProtectionListener(this), this);
         getServer().getPluginManager().registerEvents(new BorderListener(this), this);
+        easyClaim = new dev.nexus.claims.listener.EasyClaimListener(this);
+        getServer().getPluginManager().registerEvents(easyClaim, this);
+        getServer().getScheduler().runTaskTimer(this, easyClaim::drawForHolders, 10L, 10L);
         registerHooks();
         for (Player online : getServer().getOnlinePlayers()) {
             claims.loadPlayer(online.getUniqueId());
@@ -183,6 +187,10 @@ public class NexusClaims extends JavaPlugin {
             nexus.commands().unregisterAll(this);
             dev.nexus.menus.NexusMenus.closeMenusOf(this);
         }
+    }
+
+    public dev.nexus.claims.listener.EasyClaimListener easyClaim() {
+        return easyClaim;
     }
 
     /** Reloads config, menus and messages and re-registers commands. Claims stay in memory. */

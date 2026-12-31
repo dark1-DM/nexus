@@ -77,6 +77,14 @@ public final class ClaimCommands {
                 .playerOnly().executes(ctx -> claimSelection(plugin, ctx.player(),
                         ctx.size() >= 1 && ctx.arg(0).equalsIgnoreCase("confirm")))
                 .completes((sender, args) -> args.length <= 1 ? List.of("confirm") : List.of()));
+        cmd.addSub(SubCommand.of("radius").aliases("r").permission("nexusclaims.command.radius").playerOnly().minArgs(1)
+                .executes(ctx -> claimRadius(plugin, ctx.player(), ctx.intArg(0, 1, 100).orElse(0),
+                        ctx.size() >= 2 && ctx.arg(1).equalsIgnoreCase("confirm")))
+                .completes((sender, args) -> args.length <= 1 ? List.of("1", "2") : args.length == 2 ? List.of("confirm") : List.of()));
+        cmd.addSub(SubCommand.of("tool").aliases("wand").permission("nexusclaims.command.tool").playerOnly()
+                .executes(ctx -> plugin.easyClaim().giveTool(ctx.player())));
+        cmd.addSub(SubCommand.of("auto").aliases("autoclaim").permission("nexusclaims.command.auto").playerOnly()
+                .executes(ctx -> plugin.easyClaim().toggleWalking(ctx.player())));
         cmd.addSub(SubCommand.of("menu").aliases("gui").playerOnly().executes(ctx -> openMenu(plugin, ctx.player())));
         cmd.addSub(SubCommand.of("map").permission("nexusclaims.command.map").playerOnly()
                 .executes(ctx -> new ClaimMapMenu(plugin, ctx.player()).open(ctx.player())));
@@ -355,14 +363,40 @@ public final class ClaimCommands {
             error(plugin, player, "selection.too-big", Placeholders.of("chunks", area.chunkCount(), "max", max));
             return;
         }
+        claimChunks(plugin, player, area.chunks(), confirm, "selection.preview", Placeholders.create().add("world", area.world().getName()));
+    }
+
+    /** /claim radius <n> [confirm]: claims the square of chunks around the player, all or nothing. */
+    static void claimRadius(NexusClaims plugin, Player player, int radius, boolean confirm) {
+        int max = plugin.settingsFile().getInt("radius.max", 3);
+        if (!plugin.settingsFile().getBoolean("radius.enabled", true) || max < 1) {
+            error(plugin, player, "radius.disabled", Placeholders.create());
+            return;
+        }
+        if (radius < 1 || radius > max) {
+            error(plugin, player, "radius.bad", Placeholders.of("max", max));
+            return;
+        }
+        ChunkPos center = ChunkPos.of(player.getLocation());
+        List<ChunkPos> chunks = new ArrayList<>();
+        for (int x = -radius; x <= radius; x++) {
+            for (int z = -radius; z <= radius; z++) {
+                chunks.add(center.offset(x, z));
+            }
+        }
+        claimChunks(plugin, player, chunks, confirm, "radius.preview", Placeholders.create().add("radius", radius));
+    }
+
+    private static void claimChunks(NexusClaims plugin, Player player, List<ChunkPos> chunks, boolean confirm, String previewKey,
+                                    Placeholders more) {
         ClaimService claims = plugin.claims();
-        var check = confirm ? claims.claimArea(player, area.chunks()) : claims.checkArea(player, area.chunks());
+        var check = confirm ? claims.claimArea(player, chunks) : claims.checkArea(player, chunks);
         Placeholders ph = Placeholders.create()
-                .add("chunks", area.chunkCount())
+                .add("chunks", chunks.size())
                 .add("new", check.toClaim().size())
                 .add("yours", check.alreadyYours())
                 .add("price", plugin.nexus().economy().format(check.cost()))
-                .add("world", area.world().getName());
+                .addAll(more);
         if (check.problem() != null) {
             Claim at = check.problemAt() == null ? null : claims.claimAt(check.problemAt());
             Placeholders extra = Placeholders.create();
@@ -384,7 +418,7 @@ public final class ClaimCommands {
             return;
         }
         if (!confirm) {
-            plugin.messages().send(player, "selection.preview", ph);
+            plugin.messages().send(player, previewKey, ph);
             return;
         }
         Claim c = claims.claimAt(check.toClaim().getFirst());

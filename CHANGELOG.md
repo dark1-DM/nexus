@@ -6,6 +6,10 @@ This file is the summary. The per-stage notes with every detail, test result and
 
 ## Unreleased
 
+### Added
+
+- NexusClaims: easier claiming — a claim tool with visible borders, `/claim radius <n>`, `/claim auto` and a hint for new players.
+
 ### Changed
 
 - Admin permissions that covered several jobs are split (for example `nexusmines.admin.reset`); `<plugin>.admin` still grants all of them.

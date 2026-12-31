@@ -56,6 +56,30 @@ claim:
   refunded: "<prefix><gray>Refunded <white><refund></white>."
   showing: "<prefix><gray>Showing claim borders for <white><seconds></white> seconds."
 
+tool:
+  name: "<#FFB84D><bold>Claim tool"
+  lore:
+    - "<gray>Right-click: claim that chunk"
+    - "<gray>Hold it to see claim borders"
+  given: "<prefix><#5CE1A0>Here is your claim tool. <gray>Right-click a block to claim its chunk."
+  already: "<prefix><gray>You already have a claim tool."
+  no-room: "<prefix><#FF5C7A>Make room in your inventory first."
+  disabled: "<prefix><#FF5C7A>The claim tool is switched off."
+  confirm: "<prefix><gray>The chunk at <white><x></white>, <white><z></white> costs <white><price></white>. Right-click it again to claim it."
+
+radius:
+  preview: "<prefix><gray>Radius <white><radius></white> covers <white><chunks></white> chunks: <white><new></white> new, <white><yours></white> already yours. Price: <white><price></white>. <click:run_command:'/claim radius <radius> confirm'><#9D7BFF><u>Click here</u></#9D7BFF></click> or type <white>/claim radius <radius> confirm</white> to claim them."
+  disabled: "<prefix><#FF5C7A>Claiming by radius is switched off."
+  bad: "<prefix><#FF5C7A>Use a radius from 1 to <white><max></white>."
+
+auto:
+  switched-on: "<prefix><#5CE1A0>Auto-claim on. <gray>Walk next to your land to add chunks (<white><price></white> each). <white>/claim auto</white> stops it."
+  switched-off: "<prefix><gray>Auto-claim off."
+  disabled: "<prefix><#FF5C7A>Auto-claim is switched off."
+
+starter:
+  prompt: "<prefix><gray>Protect what you build: stand where you want it and use <click:run_command:'/claim tool'><#9D7BFF><u>/claim tool</u></#9D7BFF></click> or <click:run_command:'/claim'><#9D7BFF><u>/claim</u></#9D7BFF></click>."
+
 selection:
   no-worldedit: "<prefix><#FF5C7A>Claiming a selection needs WorldEdit, which isn't installed or is turned off."
   none: "<prefix><#FF5C7A>Select an area with WorldEdit first <gray>(//wand, then click two corners)."
@@ -217,6 +241,15 @@ commands:
     selection:
       usage: "/<label> selection [confirm]"
       description: "claim every chunk of your WorldEdit selection"
+    radius:
+      usage: "/<label> radius <n> [confirm]"
+      description: "claim the chunks around you"
+    tool:
+      usage: "/<label> tool"
+      description: "get the claim tool"
+    auto:
+      usage: "/<label> auto"
+      description: "claim while you walk"
     menu:
       usage: "/<label> menu"
       description: "open your claims"

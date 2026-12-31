@@ -26,6 +26,30 @@ claims:
   # After /claim transfer, keep the old owner in the claim as a manager (false = they lose access).
   transfer-keep-old-owner: false
 
+# The claim tool (/claim tool): right-click to claim a chunk. While it is in your hand, claim borders are drawn and a
+# free chunk you stand in is outlined.
+tool:
+  enabled: true
+  item: STICK
+  # When a chunk costs money, ask for a second right-click before paying.
+  confirm-when-paid: true
+  free-particle: FLAME
+
+# /claim radius <n>: the square of chunks around you, all or nothing (radius 1 = 9 chunks, 2 = 25, 3 = 49).
+radius:
+  enabled: true
+  max: 3
+
+# /claim auto: claims the chunks you walk into, as long as they touch land you already own.
+auto-claim:
+  enabled: true
+
+# A hint on join for players who have no claim yet and have played less than this.
+starter:
+  enabled: true
+  max-playtime-minutes: 120
+  delay-seconds: 10
+
 # Upkeep: land costs money every day. Each player pays cost-per-chunk-per-day for every chunk beyond free-chunks,
 # taken from their balance once a day (online or not). A day that can't be paid is added to the next one; when more
 # than grace-days are unpaid, the player's claims are released without a refund. Server and town claims never pay.

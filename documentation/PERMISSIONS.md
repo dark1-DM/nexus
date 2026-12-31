@@ -185,6 +185,9 @@ A plugin appears in the menu only for players who have that plugin's own permiss
 | `nexusclaims.use` | everyone | `/claim`, `/claims` and the claims menu. |
 | `nexusclaims.command.claim` | everyone | Claim chunks (`/claim`, `/claim here`, the map). |
 | `nexusclaims.command.selection` | everyone | `/claim selection [confirm]`: claim every chunk under your WorldEdit selection. |
+| `nexusclaims.command.radius` | everyone | `/claim radius <n> [confirm]`. |
+| `nexusclaims.command.tool` | everyone | `/claim tool`: the claim tool (claiming with it also needs `nexusclaims.command.claim`). |
+| `nexusclaims.command.auto` | everyone | `/claim auto`: claim while walking. |
 | `nexusclaims.command.unclaim` | everyone | Unclaim chunks of your claims. |
 | `nexusclaims.command.delete` | everyone | Delete a whole claim of yours. |
 | `nexusclaims.command.rename` | everyone | Rename your claims. |
