@@ -19,6 +19,9 @@ permissions:
       nexusclaims.use: true
       nexusclaims.command.claim: true
       nexusclaims.command.selection: true
+      nexusclaims.command.radius: true
+      nexusclaims.command.tool: true
+      nexusclaims.command.auto: true
       nexusclaims.command.unclaim: true
       nexusclaims.command.delete: true
       nexusclaims.command.rename: true
@@ -39,6 +42,15 @@ permissions:
     default: true
   nexusclaims.command.selection:
     description: Claim every chunk of your WorldEdit selection (/claim selection).
+    default: true
+  nexusclaims.command.radius:
+    description: Claim the chunks around you (/claim radius).
+    default: true
+  nexusclaims.command.tool:
+    description: Get the claim tool (/claim tool).
+    default: true
+  nexusclaims.command.auto:
+    description: Claim while walking (/claim auto).
     default: true
   nexusclaims.command.unclaim:
     description: Unclaim chunks of your own claims (/unclaim).

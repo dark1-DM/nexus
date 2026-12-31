@@ -497,6 +497,7 @@ entries:
     - Claim chunks so only you and the players you trust can build, open chests and fight there.
     how:
     - "/claim here claims the chunk you stand in."
+    - "/claim tool gives a claim tool; /claim radius 1 claims the chunks around you."
     - "/claim trust <player> lets someone help."
     - "/claim show shows the borders, /claim menu opens your claims."
     - "/claim flag changes the rules of a claim, such as PvP."

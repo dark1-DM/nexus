@@ -89,6 +89,13 @@ worlds, other claims, the buffer, GriefPrevention claims and WorldGuard regions,
 The money is taken once, in one transaction with the chunk rows; if the payment fails nothing is stored. Chunks touching a claim of yours join it. The most
 chunks at once is `worldedit.max-chunks` (64); `worldedit.enabled: false` turns the command off.
 
+## Easier claiming
+
+- **Claim tool** (`/claim tool`, a stick by default): right-click a block to claim its chunk. When the chunk costs money a second right-click within 10 seconds confirms (`tool.confirm-when-paid`). While the tool is in hand, claim borders are drawn and a free chunk you stand in is outlined.
+- **Radius** (`/claim radius <n>`, then `confirm`): the square of chunks around you, `(2n+1)²` chunks, all or nothing like a WorldEdit selection. `radius.max` is 3 by default.
+- **Auto-claim** (`/claim auto`): claims the chunks you walk into when they touch your land, so wandering off starts no new claims. The chunk you switch it on in is claimed too. Each chunk is paid without asking. It stops at your chunk or claim limit, when you can't pay, when you change world and when you leave. It follows walking, not teleports or riding.
+- **New players** with no claim and little playtime get a hint on join (`starter`).
+
 ## Web map (BlueMap)
 
 With BlueMap installed, every claim appears on the web map in a "Claims" marker set: neighbouring chunks are merged
@@ -156,6 +163,9 @@ Monsters can always be hurt. Wilderness is not protected.
 | `/claim untrust <player>`, `/untrust` | `nexusclaims.command.trust` | Remove a trusted player |
 | `/claim flag [flag] [true\|false]` | `nexusclaims.command.flags` | No arguments: flags menu. With a flag and no value: toggle it |
 | `/claim show` | `nexusclaims.command.show` | Show claim borders with particles |
+| `/claim radius <n> [confirm]` (`r`) | `nexusclaims.command.radius` | Claim the chunks around you |
+| `/claim tool` (`wand`) | `nexusclaims.command.tool` | Get the claim tool |
+| `/claim auto` (`autoclaim`) | `nexusclaims.command.auto` | Claim while walking |
 | `/claim upkeep` | everyone | Daily upkeep, what is overdue and when the next charge is due |
 | `/claim blocks [player]` (`chunks`, `limit`) | everyone (`nexusclaims.admin.others` for others) | Chunk limit: base, playtime, bonus, bought |
 | `/claim buy <chunks>` | `nexusclaims.command.buy` | Buy extra chunks |
