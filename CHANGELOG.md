@@ -6,6 +6,11 @@ This file is the summary. The per-stage notes with every detail, test result and
 
 ## Unreleased
 
+### Added
+
+- NexusEvents: fishing, mining, harvest, breeding and PvP competitions on a weekly calendar (`days`), participation rewards, a boss bar with your rank, countdown announcements and the `/event editor` menu.
+- NexusEvents: community goals (`mode: community`) that the whole server works toward.
+
 ### Changed
 
 - Admin permissions that covered several jobs are split (for example `nexusmines.admin.reset`); `<plugin>.admin` still grants all of them.
@@ -13,6 +18,7 @@ This file is the summary. The per-stage notes with every detail, test result and
 
 ### Fixed
 
+- NexusEvents: a prize whose payment failed was lost; it now stays owed and is retried.
 - NexusCore: shutting down now waits (up to 10 seconds) for money moves that are still running before the database closes.
 - NexusBusinesses: a business can no longer be founded before the businesses have loaded, including when founding is free.
 - NexusTowns: a town can no longer be founded before the towns have loaded, including when founding is free.

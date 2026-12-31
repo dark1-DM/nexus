@@ -892,7 +892,8 @@ entries:
     command: event
     permission: nexusevents.use
     what:
-    - Events count what you already do, such as mob kills or blocks broken. The best players win prizes.
+    - Events count what you already do, such as mob kills, fish caught or blocks broken. The best players win prizes, and many
+      events also reward everyone who takes part.
     how:
     - "/event opens the list."
     - "/event top <event> shows the standings."

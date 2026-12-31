@@ -9,7 +9,7 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
-/** Tables {@code ev_runs} (one row per running or finished competition) and {@code ev_scores}. */
+/** Tables {@code ev_runs} (one row per running or finished competition), {@code ev_scores} and {@code ev_prizes}. */
 public final class EventStore {
 
     public record Run(long id, String event, String state, long startedAt, long endsAt) {
@@ -18,7 +18,12 @@ public final class EventStore {
     public record Score(UUID player, String name, long score) {
     }
 
+    /** A prize that is owed until its money is paid and its commands were run. {@code position} 0 = participation. */
+    public record Owed(long run, String event, int position, UUID player, String name, long cents, List<String> commands) {
+    }
+
     private final DatabaseService db;
+    private final String prizes;
     private final String runs;
     private final String scores;
 
@@ -26,10 +31,14 @@ public final class EventStore {
         this.db = db;
         this.runs = db.table("ev_runs");
         this.scores = db.table("ev_scores");
+        this.prizes = db.table("ev_prizes");
         db.migrate("events", List.of(Migration.of(1, "create event tables", db, d -> List.of(
                 "CREATE TABLE IF NOT EXISTS " + runs + " (id " + d.type().autoIncrementPrimaryKey() + ", event VARCHAR(40) NOT NULL, state VARCHAR(10) NOT NULL, "
                         + "started_at BIGINT NOT NULL, ends_at BIGINT NOT NULL)",
-                "CREATE TABLE IF NOT EXISTS " + scores + " (run BIGINT NOT NULL, player CHAR(36) NOT NULL, name VARCHAR(32) NOT NULL, score BIGINT NOT NULL, PRIMARY KEY (run, player))"))));
+                "CREATE TABLE IF NOT EXISTS " + scores + " (run BIGINT NOT NULL, player CHAR(36) NOT NULL, name VARCHAR(32) NOT NULL, score BIGINT NOT NULL, PRIMARY KEY (run, player))")),
+                Migration.of(2, "create owed prizes", db, d -> List.of(
+                        "CREATE TABLE IF NOT EXISTS " + prizes + " (run BIGINT NOT NULL, player CHAR(36) NOT NULL, event VARCHAR(40) NOT NULL, position INTEGER NOT NULL, "
+                                + "name VARCHAR(32) NOT NULL, cents BIGINT NOT NULL, commands TEXT NOT NULL, paid INTEGER NOT NULL, PRIMARY KEY (run, player))"))));
     }
 
     public long start(String event, long now, long endsAt) throws SQLException {
@@ -49,7 +58,42 @@ public final class EventStore {
 
     /** Ends a run exactly once: true only for the caller that changed ACTIVE to ENDED. */
     public boolean end(long run) throws SQLException {
-        return db.update("UPDATE " + runs + " SET state = 'ENDED' WHERE id = ? AND state = 'ACTIVE'", run) == 1;
+        return end(run, List.of());
+    }
+
+    /** Ends a run and records what it owes in the same transaction, so a crash can't end a run and forget its prizes. */
+    public boolean end(long run, List<Owed> owed) throws SQLException {
+        return db.transaction(c -> {
+            try (var st = c.prepareStatement("UPDATE " + runs + " SET state = 'ENDED' WHERE id = ? AND state = 'ACTIVE'")) {
+                st.setLong(1, run);
+                if (st.executeUpdate() != 1) {
+                    return false;
+                }
+            }
+            try (var st = c.prepareStatement("INSERT INTO " + prizes + " (run, player, event, position, name, cents, commands, paid) VALUES (?,?,?,?,?,?,?,0)")) {
+                for (Owed o : owed) {
+                    st.setLong(1, run);
+                    st.setString(2, o.player().toString());
+                    st.setString(3, o.event());
+                    st.setInt(4, o.position());
+                    st.setString(5, o.name());
+                    st.setLong(6, o.cents());
+                    st.setString(7, String.join("\n", o.commands()));
+                    st.executeUpdate();
+                }
+            }
+            return true;
+        });
+    }
+
+    public List<Owed> owed() throws SQLException {
+        return db.select("SELECT run, event, position, player, name, cents, commands FROM " + prizes + " WHERE paid = 0 ORDER BY run, position",
+                rs -> new Owed(rs.getLong(1), rs.getString(2), rs.getInt(3), UUID.fromString(rs.getString(4)), rs.getString(5), rs.getLong(6),
+                        rs.getString(7).isEmpty() ? List.of() : List.of(rs.getString(7).split("\n"))));
+    }
+
+    public void paid(long run, UUID player) throws SQLException {
+        db.update("UPDATE " + prizes + " SET paid = 1 WHERE run = ? AND player = ?", run, player.toString());
     }
 
     public List<Run> active() throws SQLException {
