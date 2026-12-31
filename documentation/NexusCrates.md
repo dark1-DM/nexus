@@ -120,6 +120,28 @@ crates:
 Prizes take the same reward keys as kits: `items`, `money`, `xp-levels`, `xp`, `commands`, `player-commands`,
 `messages`, `broadcast`. `crates.yml` is a content file: prizes or crates you delete stay deleted after updates.
 
+## Loot vaults
+
+A loot vault is a crate with a per-player limit, usually on a vault block:
+
+```yaml
+crates:
+  dungeon-vault:
+    name: "<gold>Dungeon Vault"
+    icon: VAULT
+    key-mode: any
+    limits:
+      once: true             # one opening per player, ever
+      # cooldown-minutes: 1440   # instead of once: again after a day
+```
+
+Create it with `/crate create dungeon-vault`, add prizes, look at a vault block and use `/crate setblock dungeon-vault`.
+Limits are per crate, not per block, and count openings made before the limit was set. `nexuscrates.bypass.limit`
+(default: op) ignores them, so test with a normal account.
+
+To hand out keys, add a console command to an event prize (`config.yml` of NexusEvents) or to a boss reward:
+`crate givekey %player% dungeon-vault 1 virtual`.
+
 ## config.yml
 
 `opening.*` (menu opening, inventory-space rule, sneak to skip, animation speed, knockback, `recover-delay-ticks`,

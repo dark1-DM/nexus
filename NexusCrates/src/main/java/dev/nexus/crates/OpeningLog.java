@@ -69,7 +69,9 @@ public final class OpeningLog {
                                 + "since_pity INT NOT NULL, "
                                 + "day BIGINT NOT NULL, "
                                 + "day_opens INT NOT NULL, "
-                                + "PRIMARY KEY (uuid, crate))"))));
+                                + "PRIMARY KEY (uuid, crate))")),
+                Migration.of(4, "when a crate was last opened, for cooldowns", db, d -> List.of(
+                        "ALTER TABLE " + d.table("crate_progress") + " ADD COLUMN last_open BIGINT NOT NULL DEFAULT 0"))));
     }
 
     public CompletableFuture<Void> insert(Entry e) {

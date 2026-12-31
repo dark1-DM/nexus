@@ -550,4 +550,48 @@ class NexusCratesTest {
         bob.performCommand("crate editor");
         assertFalse(holder(bob) instanceof dev.nexus.crates.menu.editor.CrateListEditorMenu);
     }
+
+    @Test
+    void aOnceOnlyVaultOpensOneTimePerPlayerEvenAfterRejoining() throws Exception {
+        PlayerMock p = join("Alice");
+        Crate vault = vault("once", "limits.once", true, p);
+        assertEquals(CrateService.OpenResult.STARTED, plugin.crates().open(p, vault, null));
+        settle();
+        assertEquals(CrateService.OpenResult.ALREADY_OPENED, plugin.crates().open(p, vault, null));
+        plugin.crates().forget(p.getUniqueId());
+        assertEquals(CrateService.OpenResult.LOADING, plugin.crates().open(p, vault, null), "unknown history never opens");
+        plugin.crates().load(p.getUniqueId());
+        settle();
+        assertEquals(CrateService.OpenResult.ALREADY_OPENED, plugin.crates().open(p, vault, null));
+        assertEquals(2, plugin.crates().physicalKeys(p, vault), "a refused opening keeps the key");
+    }
+
+    @Test
+    void aCooldownVaultRefusesUntilTheTimeHasPassed() throws Exception {
+        PlayerMock p = join("Alice");
+        Crate vault = vault("daily", "limits.cooldown-minutes", 60, p);
+        assertEquals(CrateService.OpenResult.STARTED, plugin.crates().open(p, vault, null));
+        settle();
+        assertEquals(CrateService.OpenResult.COOLDOWN, plugin.crates().open(p, vault, null));
+        long left = plugin.crates().lockedMillis(p, vault);
+        assertTrue(left > 3_500_000 && left <= 3_600_000, "about an hour: " + left);
+        assertEquals(0, plugin.crates().openMany(p, vault, 3).get(5, TimeUnit.SECONDS).opened());
+    }
+
+    /** An instant crate with one prize, limited, and three of its keys in the player's inventory. */
+    private Crate vault(String id, String limit, Object value, PlayerMock p) throws Exception {
+        server.dispatchCommand(server.getConsoleSender(), "crate create " + id);
+        plugin.catalog().setCrateValue(id, "animation", "instant");
+        plugin.catalog().setCrateValue(id, limit, value);
+        p.setOp(true);
+        p.getInventory().setItemInMainHand(new ItemStack(Material.IRON_INGOT));
+        server.dispatchCommand(p, "crate addreward " + id + " iron 1");
+        settle();
+        Crate crate = plugin.catalog().get(id);
+        assertFalse(crate.rewards().isEmpty(), "the vault has a prize");
+        p.getInventory().clear();
+        server.dispatchCommand(server.getConsoleSender(), "crate givekey Alice " + id + " 3 physical");
+        p.setOp(false);
+        return crate;
+    }
 }
