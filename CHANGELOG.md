@@ -19,6 +19,7 @@ This file is the summary. The per-stage notes with every detail, test result and
 ### Fixed
 
 - NexusEvents: a prize whose payment failed was lost; it now stays owed and is retried.
+- NexusCore: shutting down now waits (up to 10 seconds) for money moves that are still running before the database closes.
 - NexusBusinesses: a business can no longer be founded before the businesses have loaded, including when founding is free.
 - NexusTowns: a town can no longer be founded before the towns have loaded, including when founding is free.
 - NexusTowns: the start-up load runs on the main thread, so it can no longer put older data over a change a player just made. Founding a town no longer fails if the start-up claim repair reaches its chunk first.
