@@ -11,6 +11,7 @@ import dev.nexus.guilds.Guild;
 import dev.nexus.guilds.GuildRank;
 import dev.nexus.guilds.GuildResult;
 import dev.nexus.guilds.GuildService;
+import dev.nexus.guilds.GuildVaultAccess;
 import dev.nexus.guilds.NexusGuilds;
 import dev.nexus.guilds.menu.GuildMenus;
 import org.bukkit.command.CommandSender;
@@ -161,6 +162,14 @@ public final class GuildCommands {
                 .executes(ctx -> report(plugin, ctx.player(), guilds.setHome(ctx.player()), Placeholders.create())));
         cmd.addSub(SubCommand.of("home").permission("nexusguilds.command.home").playerOnly()
                 .executes(ctx -> reportLater(plugin, ctx.player(), guilds.teleportHome(ctx.player()), null, Placeholders.create())));
+        cmd.addSub(SubCommand.of("vault").permission("nexusguilds.use").playerOnly().executes(ctx -> {
+            var vaults = plugin.getServer().getServicesManager().load(GuildVaultAccess.class);
+            if (vaults == null) {
+                msg.send(ctx.player(), "error.no-vaults");
+                return;
+            }
+            vaults.open(ctx.player(), ctx.size() == 0 ? 1 : ctx.intArg(0, 1, 1000).orElse(0));
+        }));
         cmd.addSub(SubCommand.of("deposit").permission("nexusguilds.use").playerOnly().minArgs(1).executes(ctx -> {
             var amount = ctx.doubleArg(0, 0.01, 1_000_000_000d);
             if (amount.isEmpty()) {

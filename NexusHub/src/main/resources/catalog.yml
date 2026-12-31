@@ -234,6 +234,23 @@ entries:
     - Amounts accept 500, 12.50, 2k, 1.5m and 3b.
     needs:
     - NexusEconomy
+  vaults:
+    plugin: NexusVaults
+    category: economy
+    icon: CHEST
+    name: Vaults
+    summary: Private storage pages, and a shared vault for your guild.
+    command: pv
+    permission: nexusvaults.use
+    what:
+    - Storage you can open from anywhere with /pv, plus a guild vault your members share.
+    how:
+    - "/pv opens your vault; /pv 2 opens a page directly."
+    - "/pv buy buys another page."
+    - "/guild vault opens the guild vault; /pv log shows who moved what."
+    tips:
+    - Some items can't be stored.
+    needs: []
   shop:
     plugin: NexusShop
     category: economy

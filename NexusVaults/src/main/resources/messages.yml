@@ -1,0 +1,51 @@
+# NexusVaults messages.
+prefix: "<gradient:#7F5AF0:#4F8CFF><bold>VAULT</bold></gradient> <dark_gray>»</dark_gray> "
+
+title:
+  own: "<dark_gray>Vault <page>"
+  guild: "<dark_gray>Guild vault <page>"
+  recovery: "<dark_gray>Recovered items <page>"
+  staff: "<dark_gray><player> - vault <page>"
+info:
+  bought: "<prefix><#5CE1A0>You bought a vault page. You now have <white><pages></white>."
+  staff-guild: "<dark_gray><player> - guild vault <page>"
+  recovery-ready: "<prefix><#FFB84D>Your guild's vault items are waiting for you: <white>/pv recovered</white>."
+  log-header: "<prefix><gray>Latest moves in the vault of <white><guild></white>:"
+  log-entry: "<gray><time> <white><player></white> <action> <white><amount>x <item></white>"
+  log-empty: "<prefix><gray>Nothing has been moved yet."
+  reloaded: "<prefix><gray>Reloaded."
+error:
+  in-use: "<prefix><#FFB84D>That vault is open somewhere else. Try again in a moment."
+  blocked: "<prefix><#FF5C7A>That item can't be stored."
+  no-take: "<prefix><#FF5C7A>You may not take items from this vault."
+  no-put: "<prefix><#FF5C7A>You may not put items into this vault."
+  no-page: "<prefix><#FF5C7A>You don't have that vault page."
+  world: "<prefix><#FF5C7A>You can't open a vault in this world."
+  broken: "<prefix><#FF5C7A>This vault could not be read. Nothing was changed; tell the staff."
+  failed: "<prefix><#FF5C7A>That did not work."
+  no-guild: "<prefix><#FF5C7A>You are not in a guild."
+  guild-off: "<prefix><#FF5C7A>Guild vaults are switched off."
+  buy-off: "<prefix><#FF5C7A>Vault pages can't be bought here."
+  buy-max: "<prefix><#FFB84D>You have bought all the pages you can."
+  buy-money: "<prefix><#FF5C7A>You can't afford it: <white><price></white>."
+  unknown-player: "<prefix><#FF5C7A>Nobody called <white><player></white> has played here."
+  nothing: "<prefix><gray>There is nothing to recover."
+
+commands:
+  pv:
+    buy:
+      usage: "/<label> buy"
+      description: "buy another vault page"
+    recovered:
+      usage: "/<label> recovered"
+      description: "take items back from a disbanded guild's vault"
+    log:
+      usage: "/<label> log"
+      description: "show who moved what in the guild vault"
+    reload:
+      usage: "/<label> reload"
+      description: "reload the vault settings"
+  pvadmin:
+    guild:
+      usage: "/<label> guild <name> [page]"
+      description: "look into a guild vault"

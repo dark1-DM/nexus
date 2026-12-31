@@ -1,0 +1,19 @@
+name: NexusVaults
+version: '${project.version}'
+main: dev.nexus.vaults.NexusVaults
+api-version: '26.3'
+description: Private item storage for players and shared storage for guilds.
+authors: [Nexus]
+depend: [NexusCore, NexusMenus]
+softdepend: [NexusEconomy, NexusGuilds]
+
+permissions:
+  nexusvaults.use:
+    description: Open your own vault.
+    default: true
+  nexusvaults.admin:
+    description: Look into other players' and guilds' vaults.
+    default: op
+  nexusvaults.admin.edit:
+    description: Move items in other players' and guilds' vaults (written to the audit log).
+    default: op

@@ -6,6 +6,10 @@ This file is the summary. The per-stage notes with every detail, test result and
 
 ## Unreleased
 
+### Added
+
+- NexusVaults (new plugin): player vaults (`/pv`, pages by permission or bought) and guild vaults (`/guild vault`, ranks `vault-put` and `vault-take`, with a log of who moved what).
+
 ### Changed
 
 - Admin permissions that covered several jobs are split (for example `nexusmines.admin.reset`); `<plugin>.admin` still grants all of them.
