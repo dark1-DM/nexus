@@ -50,9 +50,13 @@ const mode = async who => { const b = logText().length; consoleCmd(`data get ent
   await sleep(3500);
   const hA = await health('Alice');
   await hit('Alice', 'Cy', 6);
-  check('an outsider cannot hurt a duelist', (await health('Alice')) === hA, hA);
+  const hA2 = await health('Alice');
+  check('an outsider cannot hurt a duelist', hA !== null && hA2 !== null && hA2 >= hA, `${hA} -> ${hA2}`);
+  // compare with the health before the hit: an earlier suite in a chained run can leave Cy hurt
+  const hC = await health('Cy');
   await hit('Cy', 'Alice', 6);
-  check('and a duelist cannot hurt an outsider', (await health('Cy')) >= 20 || (await health('Cy')) > 13, await health('Cy'));
+  const hC2 = await health('Cy');
+  check('and a duelist cannot hurt an outsider', hC !== null && hC2 !== null && hC2 >= hC, `${hC} -> ${hC2}`);
   await hit('Bob', 'Alice', 5);
   const hb = await health('Bob');
   check('a normal hit between the duelists hurts', hb !== null && hb < 20, hb);
