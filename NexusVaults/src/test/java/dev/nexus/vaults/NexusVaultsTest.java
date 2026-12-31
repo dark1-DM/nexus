@@ -55,6 +55,22 @@ class NexusVaultsTest {
         }
     }
 
+    private void waitFor(java.util.function.BooleanSupplier done, String what) throws InterruptedException {
+        for (int i = 0; i < 200 && !done.getAsBoolean(); i++) {
+            server.getScheduler().performTicks(1);
+            Thread.sleep(20);
+        }
+        assertTrue(done.getAsBoolean(), what);
+    }
+
+    private java.util.List<Integer> pages(String owner) {
+        try {
+            return plugin.service().store().pagesWithItems(owner);
+        } catch (java.sql.SQLException e) {
+            throw new AssertionError(e);
+        }
+    }
+
     private static Vault top(PlayerMock p) {
         Inventory top = p.getOpenInventory().getTopInventory();
         return top != null && top.getHolder(false) instanceof Vault v ? v : null;
@@ -215,14 +231,11 @@ class NexusVaultsTest {
         top(member).getInventory().setItem(2, new ItemStack(Material.GOLD_INGOT, 7));
         guilds.guilds().forceDisband(guilds.guilds().guildOf(leader.getUniqueId()).orElseThrow());
         assertNull(top(member), "closed for everyone");
-        server.getScheduler().waitAsyncTasksFinished();
-        settle();
-        server.getScheduler().waitAsyncTasksFinished();
-        settle();
+        // the move runs off the main thread once the last write is stored
+        String recovery = "r:" + leader.getUniqueId();
+        waitFor(() -> !pages(recovery).isEmpty(), "the pages were not handed to the leader");
         plugin.openRecovery(leader);
-        server.getScheduler().waitAsyncTasksFinished();
-        settle();
-        assertNotNull(top(leader));
+        waitFor(() -> top(leader) != null, "the recovery page did not open");
         assertEquals(new ItemStack(Material.GOLD_INGOT, 7), leader.getOpenInventory().getTopInventory().getItem(2));
         assertFalse(click(leader, InventoryAction.PLACE_ALL, new ItemStack(Material.STONE)), "recovery only gives out");
         assertTrue(click(leader, InventoryAction.PICKUP_ALL, new ItemStack(Material.AIR)));
