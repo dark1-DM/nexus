@@ -1,5 +1,6 @@
 package dev.nexus.bosses;
 
+import dev.nexus.events.BossSpawner;
 import dev.nexus.events.EventStartedEvent;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -7,13 +8,27 @@ import org.bukkit.World;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
-/** Brings a boss when the NexusEvents event named in its {@code event} key starts. Only registered when NexusEvents is running. */
-final class EventHook implements Listener {
+/**
+ * Brings a boss when the NexusEvents event named in its {@code event} key starts, and spawns the bosses of boss
+ * invasions. Only registered when NexusEvents is running.
+ */
+final class EventHook implements Listener, BossSpawner {
 
     private final BossService service;
 
     EventHook(BossService service) {
         this.service = service;
+    }
+
+    @Override
+    public java.util.UUID spawn(String bossId, Location at, String instance) {
+        var result = service.spawn(bossId, at, instance, 1.0, 1.0);
+        return result.entity() == null ? null : result.entity().getUniqueId();
+    }
+
+    @Override
+    public void remove(String bossId, String instance) {
+        service.cancel(bossId.toLowerCase(java.util.Locale.ROOT) + "@" + instance, 0);
     }
 
     @EventHandler

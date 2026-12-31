@@ -5,7 +5,7 @@ api-version: '26.3'
 description: Scheduled competitions counted from progress events, with leaderboards and once-only prizes.
 authors: [Nexus]
 depend: [NexusCore, NexusMenus]
-softdepend: [NexusEconomy]
+softdepend: [NexusEconomy, NexusClaims, NexusWorld]
 
 permissions:
   nexusevents.use:

@@ -10,6 +10,10 @@
 #   unique-victims  PLAYER_KILL only: killing the same player twice in one run counts once
 #   mode: community   the whole server works toward "target". When it is reached the run ends and everyone with
 #                     min-score gets "participation" (rank prizes too, if set). Missed target = no rewards.
+#   mode: world       something happens in the world, at a random place outside claims and regions. "kind" is
+#                     supply-drop, treasure-hunt (count, spread), king-of-the-hill (zone-radius) or boss-invasion
+#                     (boss: an id from NexusBosses bosses.yml; needs NexusBosses). world, min-radius and max-radius
+#                     say how far from that world's spawn; block is what gets placed for drops and caches.
 
 bossbar:
   enabled: true
@@ -156,6 +160,79 @@ events:
     min-score: 10
     max-score-per-minute: 60
     participation: {money: 200, commands: []}
+  supply-drop:
+    name: "Supply Drop"
+    icon: RAW_GOLD_BLOCK
+    mode: world
+    kind: supply-drop
+    world: world
+    min-radius: 200
+    max-radius: 1000
+    block: RAW_GOLD_BLOCK
+    duration-minutes: 15
+    every-minutes: 0
+    daily-at: ["12:00"]
+    days: []
+    min-score: 1
+    prizes:
+      1: {money: 300, commands: []}
+  treasure-hunt:
+    name: "Treasure Hunt"
+    icon: FILLED_MAP
+    mode: world
+    kind: treasure-hunt
+    world: world
+    min-radius: 200
+    max-radius: 1000
+    count: 5
+    spread: 40
+    block: RAW_GOLD_BLOCK
+    duration-minutes: 20
+    every-minutes: 0
+    daily-at: ["16:00"]
+    days: [friday]
+    min-score: 1
+    prizes:
+      1: {money: 500, commands: []}
+      2: {money: 250, commands: []}
+      3: {money: 100, commands: []}
+  king-of-the-hill:
+    name: "King of the Hill"
+    icon: GOLDEN_HELMET
+    mode: world
+    kind: king-of-the-hill
+    world: world
+    min-radius: 200
+    max-radius: 1000
+    zone-radius: 5
+    duration-minutes: 10
+    every-minutes: 0
+    daily-at: ["19:00"]
+    days: [sunday]
+    min-score: 1
+    prizes:
+      1: {money: 500, commands: []}
+      2: {money: 250, commands: []}
+      3: {money: 100, commands: []}
+  boss-invasion:
+    name: "Boss Invasion"
+    icon: WITHER_SKELETON_SKULL
+    mode: world
+    kind: boss-invasion
+    world: world
+    min-radius: 200
+    max-radius: 1000
+    boss: grave_warden
+    duration-minutes: 20
+    every-minutes: 0
+    daily-at: ["19:00"]
+    days: [saturday]
+    min-score: 1
+    prizes:
+      1: {money: 500, commands: []}
+      2: {money: 250, commands: []}
+      3: {money: 100, commands: []}
+    participation: {money: 50, commands: []}
 
 commands:
   event:

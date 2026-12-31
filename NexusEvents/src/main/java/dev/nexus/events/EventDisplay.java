@@ -41,9 +41,11 @@ public final class EventDisplay {
                 position = ranks.computeIfAbsent(l.runId, id -> ranks(l)).getOrDefault(p.getUniqueId(), 0);
             }
             long total = l.def.community() ? l.total() : 0;
-            var text = plugin.messages().get(l.def.community() ? "bossbar.goal" : score > 0 ? "bossbar.joined" : "bossbar.open",
+            var place = l.def.arena() == null ? null : plugin.worldEvents().where(l);
+            var text = plugin.messages().get(l.def.community() ? "bossbar.goal" : place != null ? "bossbar.world" : score > 0 ? "bossbar.joined" : "bossbar.open",
                     Placeholders.create().add("event", l.def.name()).add("left", clock(l.endsAt - now)).add("position", String.valueOf(position)).add("score", String.valueOf(score))
-                            .add("total", String.valueOf(total)).add("target", String.valueOf(l.def.target())), p);
+                            .add("total", String.valueOf(total)).add("target", String.valueOf(l.def.target()))
+                            .add("x", place == null ? "" : String.valueOf(place.getBlockX())).add("z", place == null ? "" : String.valueOf(place.getBlockZ())), p);
             // a competition bar runs down with the time, a community goal fills up
             float progress = Math.max(0f, Math.min(1f, l.def.community() ? total / (float) l.def.target() : (l.endsAt - now) / (l.def.durationMinutes() * 60_000f)));
             BossBar bar = bars.get(p.getUniqueId());
